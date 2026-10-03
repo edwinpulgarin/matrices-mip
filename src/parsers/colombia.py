@@ -1,5 +1,5 @@
 """
-Parser del COU de Colombia (DANE, base 2015) — versión SIN PRORRATEO.
+Parser del COU de Colombia (DANE, base 2015) — versión SIN SUPUESTOS DE REPARTO.
 
 Colombia es el único caso donde el dato limpio viene repartido en dos archivos,
 y hay que cruzarlos:
@@ -9,9 +9,12 @@ y hay que cruzarlos:
       De acá sale la matriz de PRODUCCIÓN (V) y el consumo intermedio a precios
       de comprador (para medir la cuña de impuestos y márgenes por industria).
 
-  data/raw/colombia/DANE_MUPNI_2020p.xlsx
+  data/raw/colombia/DANE_MUPNI_2022-2023p.xlsx
       Matriz de utilización desagregada en productos nacionales e importados
-      (MUPNI), 2014-2020, ya a precios básicos y con el origen MEDIDO.
+      (MUPNI), 2014-2023p, ya a precios básicos y con el origen MEDIDO. Es el
+      vintage más nuevo publicado por el DANE (hay ediciones previas que sólo
+      llegan a 2020p; cada edición nueva es ACUMULATIVA y revisa los años
+      anteriores, no sólo agrega el siguiente).
       De acá salen U_dom, U_imp y la demanda final doméstica.
 
 Mapeo de hojas (ambos archivos usan «Cuadro N», numerados por año):
@@ -33,7 +36,7 @@ Nivel de agregación
 -------------------
 Se trabaja al nivel de la MUPNI (~68 divisiones CPC × 61 industrias), que es el
 más fino donde existe el corte doméstico/importado medido. El COU a seis dígitos
-llega a 394 productos, pero ahí el origen habría que prorratearlo.
+llega a 394 productos, pero ahí el origen habría que repartirlo proporcionalmente.
 """
 
 from __future__ import annotations
@@ -110,16 +113,20 @@ def _cols_industria(d: pd.DataFrame, c_ini: int) -> list[int]:
     return cols
 
 
+MUPNI_ARCHIVO = "DANE_MUPNI_2022-2023p.xlsx"   # vintage más nuevo: cubre 2014-2023p
+MUPNI_K_MAX = 9                                # 2014 + 9 = 2023
+
+
 def parse(carpeta: str | Path, anio: int = 2020, verbose: bool = False) -> dict:
     carpeta = Path(carpeta)
     f_cou = carpeta / "DANE_COU_2014_2024_corrientes.xlsx"
-    f_mup = carpeta / "DANE_MUPNI_2020p.xlsx"
+    f_mup = carpeta / MUPNI_ARCHIVO
     for f in (f_cou, f_mup):
         if not f.exists():
             raise FileNotFoundError(f)
     k = anio - 2014
-    if not 0 <= k <= 6:
-        raise ValueError(f"la MUPNI cubre 2014-2020; pediste {anio}")
+    if not 0 <= k <= MUPNI_K_MAX:
+        raise ValueError(f"la MUPNI ({MUPNI_ARCHIVO}) cubre 2014-{2014+MUPNI_K_MAX}; pediste {anio}")
 
     hoja = lambda f, n: pd.read_excel(f, f"Cuadro {n}", header=None)
     of = hoja(f_cou, 1 + 2 * k)          # oferta, dos dígitos
@@ -281,7 +288,7 @@ def parse(carpeta: str | Path, anio: int = 2020, verbose: bool = False) -> dict:
 # TOTAL, y ahí las dos partes se vuelven a sumar.
 #
 # El propio COU permite medir el primer supuesto: publica cada componente de
-# demanda final a precios básicos, así que el resultado prorrateado se puede
+# demanda final a precios básicos, así que el resultado estimado por proporcionalidad se puede
 # contrastar contra el dato. `Y_basico` sale del parser justamente para eso.
 
 _HR_ENC = range(8, 13)      # filas del encabezado de dos y tres niveles
@@ -347,8 +354,50 @@ _FD_COU = [
 ]
 
 
-def parse_cou(carpeta: str | Path, anio: int = 2019, verbose: bool = False) -> dict:
-    """COU del DANE, y sólo el COU: oferta, utilización y puente de valoración."""
+MUPNI_ULTIMO = 2023      # último año donde la MUPNI reconcilia con el COU vigente
+
+
+def estructura_origen(carpeta: str | Path, anio: int = MUPNI_ULTIMO) -> pd.DataFrame:
+    """Participación doméstica MEDIDA celda a celda, de la MUPNI de `anio`.
+
+    Devuelve NaN donde la fuente no mide nada (uso total cero en esa celda):
+    ahí no hay proporción que leer y quien la use debe caer a la fila.
+    """
+    d = parse(carpeta, anio)
+    tot = d["U_dom"] + d["U_imp"]
+    sh = d["U_dom"] / tot.where(tot > 0)
+    sh.index = [str(i) for i in sh.index]
+    sh.columns = [str(c) for c in sh.columns]
+    return sh
+
+
+def parse_cou(carpeta: str | Path, anio: int = 2019, verbose: bool = False,
+              origen_medido: bool = True) -> dict:
+    """COU del DANE, y sólo el COU: oferta, utilización y puente de valoración.
+
+    `origen_medido` adjunta la estructura de origen que la MUPNI SÍ mide, para
+    los años en que la MUPNI no llega (2024 en adelante). No es el dato del año
+    —eso no existe— pero es mucho mejor que la alternativa: el §8.33 le aplica a
+    TODAS las industrias la misma tasa importada del producto, y acá cada celda
+    conserva su propia participación medida, escalada después contra la oferta
+    doméstica del año en curso (ver `valoracion.valorar_argentina`, rama del
+    origen medido).
+
+    Que sea legítimo se apoya en una medición, no en una intuición: la
+    participación doméstica celda a celda tiene correlación 0,94 entre 2018 y
+    2019 y desvío absoluto medio de 0,038. La estructura de quién compra
+    nacional y quién importado es estable; lo que se mueve año a año son los
+    niveles, y de eso se encarga el control contra la oferta.
+
+    (Nota histórica: con el vintage viejo de la MUPNI —que llegaba a 2020p—
+    contra el Cuadro 5 del DANE de 2021 la diferencia de la `Z` doméstica
+    pasaba de +4,52 % (proporcionalidad) a +1,25 % (estructura medida de 2019
+    extrapolada). Con el vintage 2022-2023p, 2021 ya es MUPNI medida directa,
+    no extrapolación — ver `MUPNI_ULTIMO`.)
+
+    `origen_medido=False` devuelve la proporcionalidad pura del §8.33, que es lo
+    que hay que usar para MEDIR el sesgo de ese supuesto.
+    """
     carpeta = Path(carpeta)
     f_cou = carpeta / "DANE_COU_2014_2024_corrientes.xlsx"
     if not f_cou.exists():
@@ -441,9 +490,20 @@ def parse_cou(carpeta: str | Path, anio: int = 2019, verbose: bool = False) -> d
               f"U_pc={U_pc.to_numpy().sum():,.0f} OPC={OPC.sum():,.0f} "
               f"VA={VA.to_numpy().sum():,.0f}")
 
+    # La estructura de origen medida, cuando se pide y cuando el año la
+    # necesita. Para 2014-2019 no hace falta: esos libros salen de `parse`, que
+    # trae el dato del propio año.
+    share = None
+    if origen_medido and anio > MUPNI_ULTIMO:
+        share = estructura_origen(carpeta).reindex(
+            index=[str(i) for i in U_pc.index],
+            columns=[str(c) for c in U_pc.columns])
+
     return {
         "V_pi": V_pi, "U_pc": U_pc, "Y_pc": Y_pc, "val": val, "VA": VA,
         "residuo_valoracion": puente,
+        **({"dom_share_U": share, "origen_estructura_anio": MUPNI_ULTIMO}
+           if share is not None else {}),
         # el mismo dato a precios básicos, publicado: sirve para MEDIR el error
         # del reparto proporcional en vez de suponerlo chico
         "Y_basico": Y_basico,
@@ -485,7 +545,7 @@ def parse_cou(carpeta: str | Path, anio: int = 2019, verbose: bool = False) -> d
 #
 # El supuesto es que, dentro de un grupo CPC de dos dígitos y para una misma
 # industria, la participación importada y la cuña de impuestos y márgenes son
-# parejas entre subproductos. Es mucho más débil que el prorrateo del §8.33, que
+# parejas entre subproductos. Es mucho más débil que la proporcionalidad del §8.33, que
 # supone lo mismo a lo ancho de TODAS las industrias. Y los dos invariantes que
 # importan se conservan exactos: los totales por columna de U_dom son los de la
 # MUPNI, y los totales por grupo de producto también.
@@ -549,13 +609,13 @@ def parse_detallado(carpeta: str | Path, anio: int = 2019, verbose: bool = False
     """
     carpeta = Path(carpeta)
     f_cou = carpeta / "DANE_COU_2014_2024_corrientes.xlsx"
-    f_mup = carpeta / "DANE_MUPNI_2020p.xlsx"
+    f_mup = carpeta / MUPNI_ARCHIVO
     for f in (f_cou, f_mup):
         if not f.exists():
             raise FileNotFoundError(f)
     k = anio - 2014
-    if not 0 <= k <= 6:
-        raise ValueError(f"la MUPNI cubre 2014-2020; pediste {anio}")
+    if not 0 <= k <= MUPNI_K_MAX:
+        raise ValueError(f"la MUPNI ({MUPNI_ARCHIVO}) cubre 2014-{2014+MUPNI_K_MAX}; pediste {anio}")
 
     hoja = lambda f, n: pd.read_excel(f, f"Cuadro {n}", header=None)
     of = hoja(f_cou, 23 + 2 * k)          # oferta, seis dígitos

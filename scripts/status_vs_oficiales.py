@@ -190,18 +190,21 @@ def main():
            "",
            "El resto de los libros corresponde a años en los que el país no publica MIP: "
            "son justamente los que este trabajo produce por primera vez.", "",
-           "## Por qué Colombia se aparta, y qué lo demuestra", "",
-           "Las comparaciones domésticas de Colombia (`Z` y `L dom.`) son las que quedan "
-           "por debajo del resto, y la causa está medida: **el COU del DANE no publica "
-           "qué parte de cada celda se importó**, así que el corte por origen sale del "
-           "prorrateo proporcional (§8.33) y deja insumo importado dentro de la matriz "
-           "doméstica —27.226 de más en 2019, sobre un `Z` de 757.403—.", "",
-           "La contraprueba está en el mismo cuadro: la **versión total**, donde las dos "
-           "partes se vuelven a sumar y ese supuesto no interviene, da **−0,01 % en 2019 "
-           "y +0,08 % en 2021** contra el Cuadro 8 del DANE, y el consumo intermedio "
-           "total coincide al 0,09 %. O sea que el método, la valoración y el balanceo "
-           "reproducen al instituto; lo que falta es un dato que la fuente no trae. Cada "
-           "libro lo declara en la hoja «SUT importado». Ver `sesgo_prorrateo.md`.", ""]
+           "## Colombia: el corte por origen deja de ser un supuesto desde 2026-10-03", "",
+           "Hasta la sesión de 2026-10-03, Colombia 2019-2024 reparía el corte "
+           "doméstico/importado por proporcionalidad o por la estructura medida de 2019 "
+           "extrapolada (§8.33), y contra el Cuadro 5 del DANE en 2021 eso dejaba un "
+           "+4,52 % de insumo importado de más dentro de la matriz doméstica. El DANE "
+           "publicó un vintage nuevo de la MUPNI (`DANE_MUPNI_2022-2023p.xlsx`, acumulativo, "
+           "2014-2023p) que **mide el origen celda a celda hasta 2023**, no sólo 2019: "
+           "`Z` 2021 ahora reproduce el Cuadro 5 **exacto** (+0,0000 %, antes +4,52 %), y "
+           "2019 queda a −0,05 % (el vintage revisó ligeramente ese año). Sólo 2024p sigue "
+           "sin MUPNI y usa la estructura medida de 2023 extrapolada.", "",
+           "Lo que todavía no cierra del todo es `L` (3,9-5,3 % de desvío, correlación "
+           "~0,997): eso es el puente de clasificación 61 (COU) vs 68 (MIP del DANE) "
+           "actividades, no el dato ni el método — la matriz `D` del instituto tiene más "
+           "detalle de producto del que el COU publica. Ver `sesgo_proporcionalidad.md` y "
+           "`colombia_todos.md`.", ""]
 
     ruta = ROOT / "reports" / "STATUS_vs_MIP_oficiales.md"
     ruta.write_text("\n".join(md), encoding="utf-8")
