@@ -87,7 +87,7 @@ def _clasif_actividades(ruta: str | Path) -> dict:
 
 # Archivos del desglose por origen. El BCU los publica sólo para 2017; 2012 y
 # 2016 traen únicamente la utilización total, así que ahí el origen se sigue
-# prorrateando por fila.
+# repartiendo proporcionalmente por fila.
 _DETALLE = {
     "nac": ("Utilizacion intermedia Nacional_pc_C", "Utilización Intermedia Nac_pc_C"),
     "imp": ("Utilizacion intermedia Importada_pc_C", "Utilización Intermedia M_pc_C"),
@@ -120,7 +120,7 @@ def _split_origen(carpeta: Path, U_pc: pd.DataFrame, tol: float = 1e-6):
     """Participación doméstica MEDIDA celda a celda, o None si no hay datos.
 
     Devuelve NaN en las celdas donde la fuente no mide nada (uso total cero):
-    ahí no hay proporción que leer y quien llame debe caer al prorrateo por fila.
+    ahí no hay proporción que leer y quien llame debe caer a la proporcionalidad por fila.
     Antes de devolver nada se exige que nacional + importada reproduzca la
     utilización total del COU; si no cierra, el desglose no corresponde a este
     COU y se descarta en vez de mezclar dos fuentes que no casan.

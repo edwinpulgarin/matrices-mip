@@ -31,21 +31,22 @@ oferta que declara cada fuente. Ver `cobertura_fuentes.md`.
 | País | Años | Dim | Origen de los insumos | Estado |
 |---|---|---|---|---|
 | **Argentina** (INDEC) | **1997** (1) | 124×124 | **medido** | ✅ cuadra · contrastable contra la simétrica oficial |
-| **Argentina** (INDEC) | 2004, 2018–2023 (7) | 107–162 | prorrateo | ✅ cuadran |
-| **Brasil** (IBGE) | 2010–2021 (12) | 67–68 | **medido en 2010 y 2015**, prorrateo el resto | ✅ cuadran, sin negativos (incl. 2011–2014 que el repo viejo excluía) |
-| **Uruguay** (BCU) | 2012, 2016, 2017 (3) | 95–107 | **origen medido en 2017**, prorrateo el resto | ✅ cuadran + **validado contra MIP oficial** |
+| **Argentina** (INDEC) | 2004, 2018–2023 (7) | 107–162 | proporcionalidad | ✅ cuadran |
+| **Brasil** (IBGE) | 2010–2021 (12) | 67–68 | **medido en 2010 y 2015**, proporcionalidad el resto | ✅ cuadran, sin negativos (incl. 2011–2014 que el repo viejo excluía) |
+| **Uruguay** (BCU) | 2012, 2016, 2017 (3) | 95–107 | **origen medido en 2017**, proporcionalidad el resto | ✅ cuadran + **validado contra MIP oficial** |
 | **México** (INEGI) | 2013 (1) | 262×262 | **medido** | ✅ cuadran |
 | **México** (INEGI) | 2008, 2013, 2018 **oficiales** (3) | 262–263 | **medido** | ✅ es la MIP publicada por el instituto |
-| **Colombia** (DANE) | **2014–2024p (11)** | 61×61 | sólo COU, un archivo | ✅ cuadran |
+| **Colombia** (DANE) | **2014–2024p (11)** | 61×61 | **MUPNI, origen medido 2014–2019**; COU con proporcionalidad 2020–2024p | ✅ cuadran; 2019 reproduce el Cuadro 5 del DANE al peso |
 
 **Como la matriz publicada es doméstica, los dos supuestos intervienen**: el del
 Cap. 7 (impuestos y márgenes dentro de la fila) y el del §8.33 (corte por origen),
 que es el caro. Está medido en cuatro fuentes: México **+5,65 %** en el
 multiplicador medio, Brasil **+1,32 %** (2010) y **+1,61 %** (2015), Colombia
 **+2,81 %** (2019, COU contra MUPNI) y Uruguay **−15,8 %** de insumo importado.
-El origen está **medido** en Argentina 1997, Brasil 2010 y 2015, Uruguay 2017 y
-los cuatro libros de México; prorrateado en los demás, y cada libro lo declara en
-la hoja «SUT importado» (`sesgo_prorrateo.md`).
+El origen está **medido** en Argentina 1997, Brasil 2010 y 2015, Colombia 2014–2019,
+Uruguay 2017 y los cuatro libros de México; estimado por proporcionalidad en los
+demás, y cada libro lo declara en la hoja «SUT importado»
+(`sesgo_proporcionalidad.md`).
 
 En la **versión total** ese supuesto no interviene, porque las dos partes se vuelven
 a sumar: contra el Cuadro 8 del DANE, Colombia da **−0,01 % (2019)** y **+0,08 %
@@ -84,7 +85,7 @@ Detalle en `uruguay_validacion.md`.
   38 libros publican la matriz doméstica y que de ella salen `A`, `L` y los
   multiplicadores, y mide cuánto cambiaría cada indicador con la versión total,
   por país y por año. Datos en `reports/comparacion_dom_total.csv`.
-- `reports/sesgo_prorrateo.md` — las mediciones del sesgo del prorrateo.
+- `reports/sesgo_proporcionalidad.md` — las mediciones del sesgo de la proporcionalidad.
 - `reports/STATUS_vs_MIP_oficiales.md` — qué matrices reproducen la MIP oficial y cuáles no.
 - `reports/validacion_oficiales.md` — el arnés en R contra las MIP publicadas.
 - `reports/{argentina,brasil,uruguay,mexico,colombia}_todos.md` — gates por año.
@@ -102,6 +103,9 @@ py -3 scripts/mexico_mip_libros.py
 py -3 scripts/argentina97_libros.py
 py -3 scripts/validar_consistencia.py  # auditoría final de los libros
 py -3 scripts/comparar_dom_total.py    # Z doméstica vs. Z total, por país y año
+py -3 scripts/estado_ras.py            # dónde interviene el balanceo, y cuánto
+py -3 scripts/ras_celdas.py            # el RAS celda a celda, antes y después
+py -3 scripts/agregados_vs_cou.py       # los agregados contra el cuadro del instituto
 py -3 scripts/auditar_cobertura.py     # ¿leemos toda la utilización publicada?
 py -3 tests/test_sintetico.py          # identidades sobre COU sintético
 ```

@@ -2,7 +2,7 @@
 
 Industria × industria, precios básicos, **matriz doméstica** (el insumo importado va en fila primaria), millones de pesos corrientes. Nivel rama SCIAN. La versión total (nacional + importada) no se publica: todo lo que trae el libro se deriva de esta matriz.
 
-**Sin ningún prorrateo y sin transformación propia.** INEGI publica la matriz simétrica ya construida y con la doméstica y la importada medidas por separado, así que no interviene ni el supuesto del Cap. 7 (impuestos y márgenes) ni el del Cap. 8 (origen), ni el Modelo D del Cap. 12.
+**Sin ningún supuesto de reparto y sin transformación propia.** INEGI publica la matriz simétrica ya construida y con la doméstica y la importada medidas por separado, así que no interviene ni el supuesto del Cap. 7 (impuestos y márgenes) ni el del Cap. 8 (origen), ni el Modelo D del Cap. 12.
 
 | Año | Dim | VBP | VAB | Importaciones | fila=columna | L·f=x | mult. medio |
 |----:|----:|----:|----:|----:|:---:|:---:|:---:|

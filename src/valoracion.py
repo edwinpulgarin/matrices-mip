@@ -34,7 +34,7 @@ import numpy as np
 import pandas as pd
 
 from . import cobertura as _cobertura
-from .sut import SUT
+from .sut import SUT, COL_CIF
 
 
 # ─── Lo que dice el Handbook, textual ────────────────────────────────────────
@@ -100,37 +100,87 @@ CITAS_HANDBOOK = {
 #   example, 10,000) as opposed to, say, fewer than 100 products». Publicamos con
 #   66 productos (Colombia), 110 (Uruguay), 128 (Brasil), 195-222 (Argentina),
 #   262 (México). Estamos en el régimen del que el manual advierte, y por eso el
-#   sesgo medido es grande y no marginal (`reports/sesgo_prorrateo.md`).
+#   sesgo medido es grande y no marginal (`reports/sesgo_proporcionalidad.md`).
 #
 # §8.38 ORDENA el orden de preferencia: el supuesto se usa «only after direct
 #   information about import use has been compiled». De ahí `ensamblar_directo`,
 #   y de ahí que se haya ido a buscar la matriz de importaciones en cada fuente
-#   antes de prorratear. Donde hay dato, se usa el dato.
+#   antes de repartir proporcionalmente. Donde hay dato, se usa el dato.
 #
-# §8.39 EXPLICA algo que medimos sin buscarlo: «the product imbalances, and the
-#   balancing process, can often be used to correct for implausible results from
-#   an initial allocation based on proportions». En 7 de los 9 libros donde el
-#   RAS interviene, el SUT TOTAL entra cumpliendo las identidades y el doméstico
-#   no: el desbalance lo crea el corte por origen, y el balanceo lo está
-#   corrigiendo. Es exactamente el mecanismo que describe el párrafo
-#   (`reports/comparacion_dom_total.md`, sección 2).
+# §8.39 DESCRIBE un atajo que este módulo dejó de necesitar: «the product
+#   imbalances, and the balancing process, can often be used to correct for
+#   implausible results from an initial allocation based on proportions». Durante
+#   un tiempo fue exactamente lo que pasaba acá: en 7 de los 9 libros donde el
+#   RAS intervenía, el SUT TOTAL entraba cumpliendo las identidades y el
+#   doméstico no, o sea que el balanceo estaba tapando el residuo del corte por
+#   origen en vez de resolverlo.
+#
+#   Ya no. Las dos causas se identificaron y se tratan en su lugar: el ajuste
+#   CIF/FOB se anota con nombre en `COL_CIF` en vez de dejar la fila abierta, y
+#   donde el origen viene medido en precios de comprador el patrón se escala
+#   contra la oferta doméstica en vez de recortarse. De 9 libros con RAS quedó
+#   1, y en ése el desbalance es de la fuente y aparece igual en las dos
+#   versiones (`reports/estado_ras.md` y `comparacion_dom_total.md`, sección 2).
 
 
 def _row_scale(df: pd.DataFrame, factor: pd.Series) -> pd.DataFrame:
     return df.mul(factor.reindex(df.index).fillna(0.0), axis=0)
 
 
+def _v_sin_negativos(V_pi: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Saca las producciones negativas de `V` SIN inventar oferta.
+
+    Las fuentes publican alguna celda de producción negativa —el BCU una en
+    2017, el IBGE cuatro—: son ajustes de reclasificación, no producción, y
+    dejarlas adentro mete participaciones negativas en `D` y con ellas celdas
+    negativas en `Z`, que es justamente lo que el Modelo D evita (Cap. 12).
+
+    Recortarlas a cero a secas parece inocuo y no lo es: **sube la oferta del
+    producto por ese monto** y la fila deja de cerrar contra su uso. En Uruguay
+    2017 una sola celda de −379 dejaba al producto 11 desbalanceado en el 2,5 %
+    de su propia oferta, y el RAS tenía que correr por eso, moviendo de paso
+    otras 4.000 celdas.
+
+    Lo que se hace acá es netear el monto DENTRO DE LA MISMA FILA DE PRODUCTO,
+    contra el mayor productor de ese producto. Así la oferta por producto queda
+    idéntica a la de la fuente —la identidad cierra— y `D` no tiene negativos.
+    Lo que se mueve es producción entre dos industrias, por el monto exacto de
+    la celda, y queda registrado en el reporte para que sea auditable.
+    """
+    neg = V_pi < 0
+    if not bool(neg.to_numpy().any()):
+        return V_pi, {"celdas": 0, "monto": 0.0, "detalle": []}
+
+    V = V_pi.copy()
+    detalle = []
+    for p in V.index[neg.any(axis=1)]:
+        fila = V.loc[p]
+        monto = float(fila[fila < 0].sum())          # negativo
+        donante = fila.idxmax()                      # el mayor productor del producto
+        if float(fila[donante]) + monto < 0:
+            # Ni el mayor productor alcanza a absorberlo: netear acá daría otra
+            # celda negativa y sólo moveríamos el problema de lugar.
+            continue
+        for j in fila.index[fila < 0]:
+            detalle.append({"producto": str(p), "industria": str(j),
+                            "monto": float(fila[j]), "neteado_contra": str(donante)})
+            V.loc[p, j] = 0.0
+        V.loc[p, donante] = float(fila[donante]) + monto
+    return V, {"celdas": len(detalle), "monto": float(sum(x["monto"] for x in detalle)),
+               "detalle": detalle}
+
+
 # Notas de método que se estampan en la portada de cada libro, para que quien lo
 # abra sepa sobre qué supuesto está parado sin tener que leer el repositorio.
 NOTA_DIRECTO = (
-    "SIN PRORRATEO. La fuente publica la utilización a precios básicos y el corte "
+    "SIN SUPUESTOS DE REPARTO. La fuente publica la utilización a precios básicos y el corte "
     "doméstico/importado medido celda a celda, así que no se aplica ningún supuesto de "
     "reparto: ni el del Cap. 7 (impuestos y márgenes) ni el del Cap. 8 (origen). Cada "
     "celda de esta matriz sale de una celda publicada."
 )
 
 NOTA_OFICIAL = (
-    "SIN PRORRATEO. Esta MIP no la reconstruimos: es la matriz simétrica que publica el "
+    "SIN SUPUESTOS DE REPARTO. Esta MIP no la reconstruimos: es la matriz simétrica que publica el "
     "propio instituto, con la matriz doméstica y la de importaciones medidas por "
     "separado, así que no interviene ninguno de los dos supuestos de reparto (Cap. 7 "
     "impuestos y márgenes, Cap. 8 origen). Se calculan sólo A, L y B a partir de esas "
@@ -144,7 +194,7 @@ NOTA_OFICIAL = (
 # celda publicada. Se conserva porque documenta el experimento: mide que la
 # distancia contra la matriz del DANE es GRANULARIDAD y no método.
 NOTA_CO_DETALLE = (
-    "SIN PRORRATEO, sobre el COU de 392 productos. El DANE construye su matriz D a partir "
+    "SIN SUPUESTOS DE REPARTO, sobre el COU de 392 productos. El DANE construye su matriz D a partir "
     "del COU a seis dígitos CPC (Anexo 1 de DSO-MIP-MET-001), y `Z = D·U` no es invariante "
     "a agregar productos, así que trabajar a dos dígitos aleja el resultado de la matriz "
     "publicada. El corte doméstico/importado y los precios básicos siguen siendo los "
@@ -157,16 +207,16 @@ NOTA_CO_DETALLE = (
 )
 
 NOTA_ORIGEN_MEDIDO = (
-    "PRORRATEO SÓLO EN LA VALORACIÓN. El corte doméstico/importado del consumo intermedio "
+    "REPARTO PROPORCIONAL SÓLO EN LA VALORACIÓN. El corte doméstico/importado del consumo intermedio "
     "es MEDIDO celda a celda: el BCU publica la utilización intermedia nacional e "
-    "importada por separado. Sigue prorrateado el reparto de impuestos y márgenes "
+    "importada por separado. Sigue estimándose por proporcionalidad el reparto de impuestos y márgenes "
     "(Cap. 7), que la fuente sólo da por producto. El corte medido cambia la matriz que "
     "se publica, que es la doméstica: medir el origen sube el insumo importado un 20,7 % "
-    "respecto de lo que daría el prorrateo del §8.33."
+    "respecto de lo que daría la proporcionalidad del §8.33."
 )
 
-NOTA_PRORRATEO = (
-    "DOS PRORRATEOS. (1) Esta fuente publica impuestos y márgenes sólo POR PRODUCTO, no "
+NOTA_PROPORCIONAL = (
+    "DOS REPARTOS PROPORCIONALES. (1) Esta fuente publica impuestos y márgenes sólo POR PRODUCTO, no "
     "celda a celda, así que se reparten proporcionalmente por fila: es el ajuste "
     "proporcional que admite el Handbook §7.76, y medido contra el dato real de INEGI "
     "2013 da correlación 0,990 celda a celda y 1,64 % de error mediano por industria. "
@@ -174,7 +224,7 @@ NOTA_PRORRATEO = (
     "fila la proporción doméstica de la oferta de ese producto (§8.33). Éste es el caro: "
     "medido contra INEGI 2013 infla el multiplicador medio 5,65 % —hasta 58,6 % en una "
     "rama—, porque supone que todas las industrias importan en la misma proporción. "
-    "Detalle en reports/sesgo_prorrateo.md."
+    "Detalle en reports/sesgo_proporcionalidad.md."
 )
 
 NOTA_TOTAL = (
@@ -187,9 +237,10 @@ NOTA_TOTAL = (
     "definición: publican la matriz doméstica y todo lo que se deriva de ella."
 )
 
-def ensamblar_directo(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
+def ensamblar_directo(parsed: dict, verbose: bool = False,
+                      correcciones: bool = True) -> tuple[SUT, dict]:
     """
-    Arma el SUT SIN NINGÚN PRORRATEO, para fuentes que ya publican la utilización
+    Arma el SUT SIN NINGÚN SUPUESTO DE REPARTO, para fuentes que ya publican la utilización
     a precios básicos y con el corte doméstico/importado medido celda a celda.
 
     Es la alternativa a `valorar_argentina`, que tiene que repartir impuestos,
@@ -217,7 +268,9 @@ def ensamblar_directo(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
     U_imp = parsed["U_imp"]
     ind = list(U_dom.columns)
 
-    V = V_pi.T.clip(lower=0.0)
+    V_neteada, v_neg = (_v_sin_negativos(V_pi) if correcciones
+                        else (V_pi, {"celdas": 0, "monto": 0.0, "detalle": []}))
+    V = V_neteada.T.clip(lower=0.0)
     g = V.sum(axis=1)
 
     importado_j = U_imp.sum(axis=0).reindex(ind).fillna(0.0)
@@ -241,7 +294,7 @@ def ensamblar_directo(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
               valoracion="básicos",
               meta={"prod_labels": parsed.get("prod_labels", {}),
                     "ind_labels": parsed.get("ind_labels", {}),
-                    "sin_prorrateo": True,
+                    "sin_proporcionalidad": True,
                     # la utilización importada acompaña al SUT para que el libro
                     # pueda mostrarla: es el otro lado del corte por origen, y
                     # sin ella la fila primaria 'importado' no se puede auditar.
@@ -252,7 +305,8 @@ def ensamblar_directo(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
                     "U_imp_medida": True})
 
     rep = {
-        "metodo": "directo (sin prorrateo)",
+        "metodo": "directo (sin supuestos de reparto)",
+        "produccion_negativa": v_neg,
         "importado_total": float(importado_j.sum()),
         "impuestos_total": float(impuestos_j.sum()),
         "va_total": float(vab_j.sum()),
@@ -264,7 +318,8 @@ def ensamblar_directo(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
     return sut, rep
 
 
-def valorar_argentina(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
+def valorar_argentina(parsed: dict, verbose: bool = False,
+                      correcciones: bool = True) -> tuple[SUT, dict]:
     """Construye el SUT doméstico a precios básicos desde el dict del parser AR."""
     # Antes de valorar nada: verificar que leímos toda la utilización que la
     # fuente publica. Si falta una columna, el balanceo la taparía y el error
@@ -358,8 +413,37 @@ def valorar_argentina(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
     # rama. Si la fuente mide el corte celda a celda —Uruguay 2017— se usa el
     # dato, como pide §8.38, y el supuesto queda sólo para las celdas que la
     # fuente no cubre y para la demanda final, que ninguna fuente abre.
+    # ── El ajuste CIF/FOB, antes de repartir nada ─────────────────────────
+    # Los bienes se importan a valor CIF, que YA lleva adentro el flete y el
+    # seguro; la oferta a precios básicos los quiere FOB. La fuente cierra esa
+    # diferencia con una columna de ajuste que imputa a las filas que PRESTAN el
+    # servicio —flete aéreo, flete marítimo, seguros generales—, y ahí la
+    # importación NETA del servicio puede quedar negativa: el INDEC 2018 anota
+    # 7.513.861 de importación contra un ajuste de −12.050.618.
+    #
+    # Cuando eso pasa, la oferta doméstica del producto es MAYOR que la oferta
+    # total a precios básicos, la participación doméstica da más de 1 y hay que
+    # recortarla. El sobrante no es residuo: es producción nacional de flete o
+    # seguro que se usó, pero viajando dentro del valor de los bienes
+    # importados, no como compra separada del servicio. Se anota con nombre en
+    # su propia columna de demanda final.
+    #
+    # Sin esta columna, Argentina 2018 entraba con un producto desbalanceado en
+    # el 59 % de su propia oferta y el RAS tenía que repartir esa diferencia
+    # entre miles de celdas. `SUT.a_total` la retira, porque en la versión total
+    # el mismo ajuste ya entra por `M`.
+    neto_imp = (IMPO + Ajuste).reindex(prod).fillna(0.0)
+    cif = (-neto_imp).clip(lower=0.0)
+    if not correcciones:
+        cif = pd.Series(0.0, index=prod)
+
     dom_share = (OPB / basic.replace(0, np.nan)).fillna(0.0).clip(0, 1)
     share_celda = parsed.get("dom_share_U")
+    # Una estructura EXTRAPOLADA de otro año es una de las correcciones, no un
+    # dato de la fuente: el barrido «antes» de `ras_celdas.py` tiene que verla
+    # apagada junto con las otras, o mediría un pipeline que nunca existió.
+    if not correcciones and parsed.get("origen_estructura_anio") is not None:
+        share_celda = None
     if share_celda is not None:
         share_celda = share_celda.reindex(index=U2.index, columns=U2.columns)
         # donde no hay medición (celda vacía en la fuente) cae a la fila
@@ -368,28 +452,73 @@ def valorar_argentina(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
                                         np.tile(dom_share.reindex(U2.index).fillna(0.0)
                                                 .to_numpy()[:, None], (1, U2.shape[1])),
                                         index=U2.index, columns=U2.columns))
+        # ── El patrón se mide; el total de la fila se sabe ─────────────────
+        # Las dos puntas dan información distinta y hay que usar cada una para
+        # lo que sirve.
+        #
+        # Lo que la fuente MIDE es el patrón: qué industrias compran nacional y
+        # cuáles importado. Lo que sabemos EXACTO es el total de la fila, que es
+        # la oferta doméstica `OPB` menos lo que viaja dentro del valor CIF.
+        #
+        # Y no coinciden solos, por dos razones distintas. Una: el detalle del
+        # BCU mide el corte en precios de COMPRADOR y la matriz se arma en
+        # BÁSICOS, y la cuña de impuestos y márgenes no pesa igual sobre el
+        # producto nacional que sobre el importado —el combustible uruguayo de
+        # 2017 se lleva el 40 % de su fila en impuestos—. Otra: cuando el patrón
+        # viene de un año anterior (Colombia 2020+, estructura medida de 2019),
+        # la composición del año en curso ya no es exactamente ésa.
+        #
+        # Así que el patrón medido se escala hasta dar el total conocido, en las
+        # dos direcciones y con tope en el uso total de cada celda para no
+        # inventar uso importado negativo. Es un ajuste de UNA sola dimensión
+        # sobre celdas medidas, no el supuesto de §8.33. Sin esto, el producto
+        # 49 de Uruguay quedaba a 23,8 % de su propia oferta y el hueco lo
+        # terminaba tapando el RAS.
         U_dom = U2 * share_U
-        # Con el uso intermedio doméstico MEDIDO, la demanda final doméstica ya
-        # no puede salir de la proporción de fila: la oferta doméstica que no se
-        # consumió como insumo tiene que aparecer en demanda final, o la fila del
-        # producto deja de cerrar. Se reparte entre las columnas de demanda final
-        # respetando su composición. El factor se acota a [0,1] porque pasarse de
-        # 1 implicaría demanda final importada negativa; lo que quede sin cerrar
-        # después del tope lo absorbe el balanceo (Cap. 11).
-        resto = (OPB - U_dom.sum(axis=1)).reindex(Y2.index).fillna(0.0)
+        objetivo = (OPB - cif).reindex(U2.index).fillna(0.0)
+
+        # (a) el patrón pone MÁS uso doméstico del que hay oferta: se baja
+        exceso = (U_dom.sum(axis=1) - objetivo).clip(lower=0.0)
+        if correcciones and float(exceso.sum()) > 0:
+            u_fila = U_dom.sum(axis=1).replace(0, np.nan)
+            U_dom = _row_scale(U_dom, (1 - exceso / u_fila).fillna(1.0).clip(0, 1))
+
+        # (b) la demanda final se queda con lo que sobra de la oferta doméstica.
+        # La fuente nunca abre la demanda final por origen, así que acá el
+        # residuo es la mejor información disponible. El factor se acota a [0,1]
+        # porque pasarse de 1 implicaría demanda final importada negativa.
+        resto = (objetivo - U_dom.sum(axis=1)).reindex(Y2.index).fillna(0.0)
         y_fila = Y2.sum(axis=1).replace(0, np.nan)
         Y_dom = _row_scale(Y2, (resto / y_fila).fillna(0.0).clip(0, 1))
+
+        # (c) y si ni con toda la demanda final alcanza, se sube el intermedio
+        falta = (resto - Y_dom.sum(axis=1)).clip(lower=0.0)
+        if correcciones and float(falta.sum()) > 0:
+            margen = (U2 - U_dom).clip(lower=0.0)        # lo que aún es importado
+            m_fila = margen.sum(axis=1).replace(0, np.nan)
+            U_dom = U_dom + _row_scale(margen, (falta / m_fila).fillna(0.0).clip(0, 1))
     else:
         U_dom = _row_scale(U2, dom_share)
         Y_dom = _row_scale(Y2, dom_share)
     U_imp = U2 - U_dom                                   # el otro lado del corte
+    # El otro lado del corte en demanda final se calcula ANTES de agregar la
+    # columna del ajuste: esa columna no tiene contraparte importada.
+    Y_imp = Y2 - Y_dom
+
+    # La columna del ajuste CIF/FOB cierra la fila de esos productos por
+    # identidad: oferta doméstica = uso doméstico + servicio incorporado al CIF.
+    if float(cif.sum()) > 0:
+        Y_dom = Y_dom.copy()
+        Y_dom[COL_CIF] = cif.reindex(Y_dom.index).fillna(0.0)
     importado_j = (U2.sum(axis=0) - U_dom.sum(axis=0))   # importado intermedio por ind
 
     # ── SUT canónico (ind × prod para V) ──────────────────────────────────
-    # ind × prod (oferta pb). Se llevan a 0 los negativos de la matriz de
-    # producción (p.ej. IBGE tiene ~4 ajustes negativos): una producción
-    # negativa no tiene sentido económico y generaría negativos en la MIP.
-    V = V_pi.T.clip(lower=0.0)
+    # Las producciones negativas que publica la fuente se netean dentro de su
+    # propia fila de producto, para sacarlas de `D` sin mover la oferta del
+    # producto. Ver `_v_sin_negativos`.
+    V_neteada, v_neg = (_v_sin_negativos(V_pi) if correcciones
+                        else (V_pi, {"celdas": 0, "monto": 0.0, "detalle": []}))
+    V = V_neteada.T.clip(lower=0.0)
     VA = pd.concat([
         pd.DataFrame([importado_j.reindex(ind).fillna(0.0).to_numpy()],
                      index=["consumo_intermedio_importado"], columns=ind),
@@ -404,15 +533,15 @@ def valorar_argentina(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
               meta={"prod_labels": parsed.get("prod_labels", {}),
                     "ind_labels": parsed.get("ind_labels", {}),
                     # Cuando la fuente no mide el origen, U_imp es RESULTADO del
-                    # prorrateo del paso 3 y no un dato. Se marca como tal para
+                    # proporcionalidad del paso 3 y no un dato. Se marca como tal para
                     # que el libro no la presente con la misma autoridad que la
                     # de Colombia o México.
                     "U_imp": U_imp,
                     # Para la versión total sólo hace falta la SUMA de las dos
                     # partes, y `U_dom + U_imp = U2` por construcción: o sea que
                     # la MIP total no arrastra el supuesto de origen ni siquiera
-                    # acá, donde el corte es prorrateado.
-                    "Y_imp": Y2 - Y_dom,
+                    # acá, donde el corte se estima por proporcionalidad.
+                    "Y_imp": Y_imp,
                     # Importaciones por producto TAL COMO LAS DECLARA la fuente,
                     # incluido el ajuste CIF/FOB. Es lo que la identidad de la
                     # versión total exige, y no coincide con `U_imp + Y_imp`
@@ -429,6 +558,8 @@ def valorar_argentina(parsed: dict, verbose: bool = False) -> tuple[SUT, dict]:
         "origen_medido": share_celda is not None,
         "cobertura": cob,
         "negativos": negativos,
+        "produccion_negativa": v_neg,
+        "ajuste_cif_fob": float(cif.sum()),
     }
     if verbose:
         b = rep["balance"]

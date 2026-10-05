@@ -345,7 +345,7 @@ def _manifest(libros, res, orden):
 
     Se escribe acá, y no a mano, para que el inventario no pueda quedar desfasado
     del resultado de la auditoría: mantenido a mano quedó viejo al sumar países.
-    El método (dato medido vs. prorrateo) se lee de la propia portada del libro.
+    El método (dato medido vs. proporcionalidad) se lee de la propia portada del libro.
     """
     import csv
 
@@ -374,12 +374,12 @@ def _manifest(libros, res, orden):
         # con las que empiezan las notas de `valoracion.py`; si esas notas se
         # reescriben —ya pasó— hay que actualizar acá o el inventario queda con
         # la columna vacía y nadie se entera.
-        metodo = ("sin prorrateo" if "SIN PRORRATEO" in texto
-                  else "prorrateo en la valoración"
-                  if "PRORRATEO SÓLO EN LA VALORACIÓN" in texto
-                  else "prorrateo en valoración y origen" if "DOS PRORRATEOS" in texto
-                  else "prorrateo parcial" if "PRORRATEO PARCIAL" in texto
-                  else "prorrateo" if "CON PRORRATEO" in texto else "")
+        metodo = ("sin supuestos de reparto" if "SIN SUPUESTOS DE REPARTO" in texto
+                  else "proporcionalidad en la valoración"
+                  if "REPARTO PROPORCIONAL SÓLO EN LA VALORACIÓN" in texto
+                  else "proporcionalidad en valoración y origen" if "DOS REPARTOS PROPORCIONALES" in texto
+                  else "proporcionalidad parcial" if "REPARTO PROPORCIONAL PARCIAL" in texto
+                  else "proporcionalidad" if "CON PROPORCIONALIDAD" in texto else "")
         # Ninguna nota debe quedar sin rótulo: la columna vacía pasa inadvertida
         # y el inventario deja de decir sobre qué supuesto está parado el libro.
         if not metodo:

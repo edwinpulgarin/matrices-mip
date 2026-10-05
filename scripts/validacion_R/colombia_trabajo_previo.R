@@ -83,14 +83,7 @@ z_total_libro <- function(libro) {
   list(dom = Zd, imp = Zi, total = Zd + Zi)
 }
 
-#' A = Z·diag(x)⁻¹ y L = (I−A)⁻¹.
-leontief <- function(Z, x) {
-  x2 <- ifelse(abs(x) < 1e-12, 1, x)
-  A <- sweep(Z, 2, x2, "/")
-  L <- solve(diag(nrow(A)) - A)
-  dimnames(L) <- dimnames(A) <- dimnames(Z)
-  list(A = A, L = L)
-}
+#' `leontief()` vive en `_comun.R`: la usan también Argentina y México.
 
 #' La hoja «Leontief» del libro generado en el DANE: fila 1 códigos, fila 2
 #' nombres, filas 3-70 datos; columna 1 código, columna 2 nombre.
@@ -156,6 +149,13 @@ validar_colombia_previo <- function() {
     cat(sprintf("      multiplicador medio: nuestro %.4f · DANE doméstico %.4f (%+.2f %%)\n",
                 mean(colSums(Ln)), mean(colSums(Lo)),
                 100 * (mean(colSums(Ln)) / mean(colSums(Lo)) - 1)))
+    # Los grupos de la partición común se rotulan con los códigos del COU; el
+    # nombre sale del libro, por el primer código de cada grupo.
+    nom_lib <- tryCatch(leer_nombres_libro(libro), error = function(e) NULL)
+    nom_grp <- if (is.null(nom_lib)) NULL else
+      setNames(nom_lib[sub("[+].*$", "", grupos)], grupos)
+    guardar_mult("Colombia", anio, "doméstica", "DANE, Cuadro 5 (Nacional)",
+                 Ln, Lo, nom_grp)
 
     # (4) el contraste directo contra el Cuadro 8. Éste es ahora el homólogo
     # natural: el libro publica la matriz total, igual que el Cuadro 7.
@@ -167,6 +167,8 @@ validar_colombia_previo <- function() {
     cat(sprintf("      multiplicador medio: nuestro %.4f · DANE Cuadro 8 %.4f (%+.2f %%)\n",
                 mean(colSums(Ltn)), mean(colSums(Lt7)),
                 100 * (mean(colSums(Ltn)) / mean(colSums(Lt7)) - 1)))
+    guardar_mult("Colombia", anio, "total", "DANE, Cuadro 8 (Leontief, Nacional e Importado)",
+                 Ltn, Lt7, nom_grp)
   }
   invisible(res)
 }

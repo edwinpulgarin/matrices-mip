@@ -74,7 +74,7 @@ md <- c(
   "(Nacional)** del DANE. Contra él, nuestra `Z` sale **+3,8 % en 2019 y +4,5 % en",
   "2021**, y el espejo lo dice todo: el insumo importado nos da **98.304 donde el",
   "DANE mide 125.530** (−21,7 %). El COU no publica el corte por celda y el",
-  "prorrateo proporcional se lo reparte a todas las industrias por igual, así que",
+  "reparto proporcional se lo reparte a todas las industrias por igual, así que",
   "deja en la matriz doméstica insumo que en realidad se importó. El",
   "multiplicador medio queda **+3,26 % (2019)** y **+3,61 % (2021)** por encima",
   "del DANE.", "",
@@ -85,7 +85,7 @@ md <- c(
   "que el método y el dato están bien y toda la brecha de la doméstica es el",
   "supuesto de origen. Es la cuarta medición del §8.33 del proyecto, después de",
   "México (+5,65 %), Brasil (+1,3/+1,6 %) y Uruguay (−15,8 % de insumo importado).",
-  "Ver `sesgo_prorrateo.md`.", "",
+  "Ver `sesgo_proporcionalidad.md`.", "",
   "**Lo que queda no se puede cerrar, y conviene decirlo.** El DANE publica su MIP",
   "a 68 actividades y el COU trae 61. Del Anexo 2 salen 53 actividades 1:1, tres",
   "casos donde la MIP agrupa varias del COU —agregar es trivial— y **ocho donde una",
@@ -123,7 +123,7 @@ md <- c(
   "",
   "**El consumo intermedio total coincide al 0,09 %, y la producción bruta al peso.**",
   "Lo que se separa es el reparto entre doméstico e importado: el COU no publica ese",
-  "corte por celda, así que el prorrateo (§8.33) le aplica a cada industria la",
+  "corte por celda, así que la proporcionalidad (§8.33) le aplica a cada industria la",
   "proporción importada del producto, y eso deja **27.226 de más** en la matriz",
   "doméstica de 2019. Es el mismo fenómeno medido en México, Brasil y Uruguay.", "",
   "### Las dos Leontief, cada una contra su homólogo", "",
@@ -175,5 +175,16 @@ if (length(resultados)) {
                desvio_abs_pct = m$desvio_abs, stringsAsFactors = FALSE)))
   write.csv(tab, file.path(RAIZ, "reports", "validacion_oficiales.csv"),
             row.names = FALSE, fileEncoding = "UTF-8")
+}
+
+# Y el multiplicador sector por sector contra el del instituto. Va en su propio
+# CSV porque tiene otra granularidad —una fila por sector y no una por caso— y
+# porque es lo que el informe HTML consume para el bloque de contraste.
+if (length(MULT$filas)) {
+  mm <- do.call(rbind, MULT$filas)
+  write.csv(mm, file.path(RAIZ, "reports", "multiplicadores_oficiales.csv"),
+            row.names = FALSE, fileEncoding = "UTF-8")
+  cat(sprintf("[OK] multiplicadores por sector: %d filas, %d contrastes\n",
+              nrow(mm), length(MULT$filas)))
 }
 cat(sprintf("[OK] %d comparaciones. Reporte en %s\n", length(resultados), basename(ruta)))

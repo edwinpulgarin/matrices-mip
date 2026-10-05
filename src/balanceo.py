@@ -130,6 +130,7 @@ def _discrepancia(sut: SUT, previo: dict, verbose: bool,
 
 def balancear(sut: SUT, tol_rel: float = 1e-9, tol_ras: float = 1e-13,
               tol_omitir: float = 1e-9, tol_discrepancia: float = 0.02,
+              tol_material: float = 1e-4,
               verbose: bool = False) -> tuple[SUT, dict]:
     """Devuelve (SUT balanceado, reporte).
 
@@ -166,10 +167,31 @@ def balancear(sut: SUT, tol_rel: float = 1e-9, tol_ras: float = 1e-13,
                   f"(máx rel producto {previo['max_rel_producto']:.1e})")
         return sut, rep
 
-    # Residuo chico: se anota y no se toca nada. El RAS queda para cuando el
-    # descuadre es lo bastante grande como para no poder llamarse discrepancia.
-    if previo["max_rel_producto"] <= tol_discrepancia:
-        return _discrepancia(sut, previo, verbose, tol=tol_omitir)
+    # ── ¿Discrepancia o RAS? Dos condiciones, y las dos tienen que darse ──
+    # La primera es sobre el PRODUCTO: si ninguno descuadra más del 2 % de su
+    # propia oferta, el residuo se llama discrepancia y no se toca una celda.
+    #
+    # La segunda es de MATERIALIDAD, y hace falta porque la primera sola no
+    # distingue un producto mal leído de un residuo de redondeo sobre un
+    # producto minúsculo. Colombia 2018 al detalle de 392 productos descuadra el
+    # 10,5 % en «minerales de níquel», cuya oferta entera es el 0,009 % del
+    # cuadro: el residuo total es 65 sobre 1.732.895, o sea 0,0038 %. Correr el
+    # RAS por eso significa reasignar 392 × 61 celdas para acomodar 65 unidades,
+    # que es exactamente el ajuste que no queremos hacer sin necesidad.
+    #
+    # Así que el RAS sólo entra si además el residuo pesa en el agregado. El
+    # piso es 0,01 % de la oferta total, que es un umbral de inmaterialidad
+    # conservador, no un número elegido para que un caso concreto pase.
+    residuo_rel = float(sut.balance_producto().abs().sum()) / max(float(sut.q.sum()), 1.0)
+    if previo["max_rel_producto"] <= tol_discrepancia or residuo_rel <= tol_material:
+        rep_d = _discrepancia(sut, previo, verbose, tol=tol_omitir)
+        rep_d[1]["residuo_relativo"] = residuo_rel
+        if previo["max_rel_producto"] > tol_discrepancia:
+            rep_d[1]["motivo"] = (
+                f"un producto descuadra el {100 * previo['max_rel_producto']:.1f} % de su "
+                f"propia oferta, pero el residuo total es el {100 * residuo_rel:.4f} % del "
+                "cuadro: inmaterial, se anota como discrepancia en vez de reasignar celdas")
+        return rep_d
 
     ind = sut.industrias
     prod = sut.productos
@@ -220,9 +242,33 @@ def balancear(sut: SUT, tol_rel: float = 1e-9, tol_ras: float = 1e-13,
     total_col = float(interm_col.sum() + fd_col.sum())
     residuo = total_fila - total_col
     if abs(residuo) > tol_rel * max(abs(total_fila), 1.0):
-        # absorber el residuo escalando los totales de demanda final
-        escala = (total_fila - interm_col.sum()) / fd_col.sum() if fd_col.sum() != 0 else 1.0
-        fd_col = fd_col * escala
+        # ── A qué columnas se les puede pedir el residuo ───────────────────
+        # El residuo macro se absorbe en la demanda final, pero no todas sus
+        # columnas pueden absorberlo. Si una columna es el ÚNICO destino de sus
+        # productos, su total ya quedó fijado por la oferta de esos productos:
+        # moverlo vuelve el ajuste infactible —los márgenes dejan de ser
+        # compatibles con el patrón de ceros del cuadro (Bacharach)— y el RAS
+        # se pone a oscilar entre el objetivo de la fila y el de la columna
+        # hasta agotar las iteraciones, dejando identidades abiertas sin que
+        # nada avise.
+        #
+        # Pasa de verdad: en la MIPAr97 la columna «Consumo ISFLSH» tiene
+        # exactamente dos productos —servicios de sindicatos y de otras
+        # asociaciones—, que no tienen uso intermedio ni aparecen en ninguna
+        # otra columna. Escalarla junto con las demás dejaba el 0,135 % de la
+        # oferta de esos dos productos sin cerrar, después de 5.000 iteraciones.
+        #
+        # Así que el residuo se reparte sobre la masa LIBRE de cada columna: la
+        # que no viene de filas cautivas de esa misma columna.
+        fd_block = W_adj[:, n_ind:]
+        fila_mass = W_adj.sum(axis=1)[:, None]
+        cautiva = (fd_block > 0) & (fd_block >= fila_mass - 1e-9 * np.maximum(fila_mass, 1.0))
+        libre = np.where(cautiva, 0.0, fd_block).sum(axis=0)
+        falta = total_fila - float(interm_col.sum()) - float(fd_col.sum())
+        if libre.sum() > 0:
+            fd_col = fd_col + falta * (libre / libre.sum())
+        elif fd_col.sum() != 0:
+            fd_col = fd_col * ((total_fila - interm_col.sum()) / fd_col.sum())
     col_margins = np.concatenate([interm_col.to_numpy(), fd_col.to_numpy()])
 
     W, iters, err = ras(W_adj, fila_margins, col_margins, tol=tol_ras)

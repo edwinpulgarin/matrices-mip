@@ -1,7 +1,7 @@
 """
 Genera el LIBRO de Argentina 1997 desde la publicación de la MIPAr97 del INDEC.
 
-Es el único año de Argentina que se puede construir **sin ningún prorrateo**: el
+Es el único año de Argentina que se puede construir **sin ningún supuesto de reparto**: el
 INDEC publica el COU completo, con la matriz de importaciones celda a celda
 (cuadro 4) y la utilización nacional ya a precios básicos (cuadro 3). Los otros
 años (2004, 2018-2023) sólo traen esas piezas por producto y dependen del
@@ -52,7 +52,7 @@ def main():
                 codes=d["ind_code"], names=d["ind_name"],
                 fuente=("INDEC — Matriz Insumo-Producto Argentina 1997, cuadros 1 a 4 "
                         "(oferta, utilización a precios de comprador y básicos, "
-                        "importaciones CIF), sin prorrateo"),
+                        "importaciones CIF), sin supuestos de reparto"),
                 cou_intermedio=d["U_pc"].sum(axis=0), nota_metodo=NOTA_DIRECTO,
                 sut=sutb, sut_prev=sut, cou_orig=d,
                 prod_codes=d["prod_code"], prod_names=d["prod_name"],
@@ -76,7 +76,7 @@ def main():
     md = [f"# Argentina {ANIO} — reconstruida desde la MIPAr97 del INDEC\n",
           "El INDEC publica el COU completo de 1997, con la matriz de importaciones "
           "celda a celda y la utilización nacional ya a precios básicos. Es el único "
-          "año de Argentina que se construye **sin ningún prorrateo**.\n",
+          "año de Argentina que se construye **sin ningún supuesto de reparto**.\n",
           f"- Dimensión: **{iot.Z.shape[0]} ramas × {len(d['prod_code'])} productos**",
           f"- VBP: {sut.g.sum():,.0f} miles de pesos",
           f"- Consumo intermedio doméstico: {sut.U.to_numpy().sum():,.0f}",

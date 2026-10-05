@@ -28,18 +28,26 @@ from . import demanda_final as df_mod
 from . import crudo as crudo_mod
 
 # ── paleta y tipografía ───────────────────────────────────────────────────
+# Paleta categórica validada (skill dataviz, scripts/validate_palette.js):
+# CVD peor-par ΔE 9.2 (≥8), visión normal peor-par ΔE 24.0 (≥15). Dos pasos del
+# mismo azul de marca (misma rampa secuencial del skill, pasos 450 y 600) en
+# vez de los tres sueltos que había antes (17375E / 2E75B6 / 0B4EA2): texto,
+# enlaces y chips de encabezado llevan el paso claro; las bandas de título
+# grandes (portada, cabecera de cada hoja, Resumen) llevan el paso oscuro,
+# porque cuando una franja «PASO n» (chip) queda pegada arriba de la banda de
+# título, necesitan contraste entre sí o se leen como una sola cosa.
 FUENTE = "Segoe UI"   # la misma que usan los anexos del DANE
-AZUL = "17375E"      # encabezados
-AZUL2 = "2E75B6"     # acentos / enlaces
+AZUL = "2A78D6"       # texto, enlaces, chips de encabezado — paso 450 de la rampa
+AZUL2 = AZUL          # alias: ya no hace falta un segundo azul para los enlaces
 CLARO = "D6E4F0"     # totales
 VERDE = "E2EFDA"     # ok / primarios
 AMBAR = "FCE4D6"     # bloque primario
 GRISCERO = "BFBFBF"  # ceros
 ROJO = "F4CCCC"
 TINTA = "1A1A1A"
-# Color de la banda de título. El anexo del DANE usa su magenta institucional
-# (FFB6004B); acá va el azul CEPAL. Se cambia en un solo lugar.
-INSTITUCIONAL = "0B4EA2"
+# Bandas de título grandes: paso 600 de la misma rampa — más oscuro que AZUL
+# para que no se confunda con el chip "PASO n" que va pegado arriba.
+INSTITUCIONAL = "184F95"
 
 H = Font(name=FUENTE, bold=True, color="FFFFFF", size=10)
 HSUB = Font(name=FUENTE, bold=True, color=AZUL, size=11)
@@ -78,18 +86,25 @@ def _mapa_calor(ws, r0: int, c0: int, r1: int, c1: int, medio: bool = True) -> N
     a todo el mundo—.
     Es UNA regla de formato condicional sobre el rango, no un estilo por celda,
     así que no engorda el archivo ni la generación.
+
+    En GRIS, no en el azul de marca: si el dato usara el mismo azul que los
+    encabezados, una celda de valor alto (p. ej. la diagonal, cerca de 1,0000)
+    se funde visualmente con la fila de encabezado de arriba — pasó en la
+    revisión de Colombia 2021. Encabezados y navegación son "estructura"
+    (azul); la intensidad del dato es otra cosa y necesita su propia familia.
     """
     if r1 < r0 or c1 < c0:
         return
     rango = f"{gcl(c0)}{r0}:{gcl(c1)}{r1}"
+    GRIS_CLARO, GRIS_OSCURO = "E7E6E6", "595959"
     if medio:
         regla = ColorScaleRule(
             start_type="min", start_color="FFFFFF",
-            mid_type="percentile", mid_value=90, mid_color="CFE2F3",
-            end_type="max", end_color=AZUL2)
+            mid_type="percentile", mid_value=90, mid_color=GRIS_CLARO,
+            end_type="max", end_color=GRIS_OSCURO)
     else:
         regla = ColorScaleRule(start_type="min", start_color="FFFFFF",
-                               end_type="max", end_color=AZUL2)
+                               end_type="max", end_color=GRIS_OSCURO)
     ws.conditional_formatting.add(rango, regla)
 
 
@@ -660,7 +675,6 @@ def _hoja_resumen(ws, pais, anio, unidad, escala, iot, an, codes, names, fuente,
 
     graf = BarChart()
     graf.type = "bar"
-    graf.style = 10
     graf.title = "Multiplicador de producción"
     graf.y_axis.title = None
     graf.x_axis.title = None
@@ -670,6 +684,9 @@ def _hoja_resumen(ws, pais, anio, unidad, escala, iot, an, codes, names, fuente,
     etiquetas = Reference(ws, min_col=2, min_row=r0, max_row=fin)
     graf.add_data(datos, titles_from_data=False)
     graf.set_categories(etiquetas)
+    # Un solo hue de marca (ránking por magnitud, no identidades distintas que
+    # necesiten colores propios) en vez del tema automático de Excel.
+    graf.series[0].graphicalProperties.solidFill = AZUL
     ws.add_chart(graf, f"F{r0}")
 
     nota = ("El multiplicador incluye los insumos importados: mide el arrastre total, "
@@ -732,6 +749,8 @@ def _hoja_guia(ws, pais, anio, n_ind, n_prod, dim_ind, dim_prod, es_oficial, hay
                    "gⱼ = Σᵢ zᵢⱼ + zmⱼ + Wⱼ"),
         ("La MIP reproduce la producción observada",
          H["leo"], "L · (f − m) = g" if es_total else "L · f = g"),
+        ("Lo mismo, visto del lado de la oferta (Ghosh)",
+         H["ghosh"], "v · G = g"),
     ]
     if not es_oficial:
         validaciones.append(
@@ -878,7 +897,7 @@ def _hoja_ejemplo(ws, iot, sut, cou_orig, codes, names, prod_codes, prod_names,
                                 "doméstico + importado"))
     if _hay(U_dom) and _v(U_dom) is not None:
         pasos.append(("− lo importado y la cuña de impuestos y márgenes", _v(U_dom),
-                      "Corte medido por la fuente (sin prorrateo)"))
+                      "Corte medido por la fuente (sin supuestos de reparto)"))
     pasos.append(("Utilización doméstica a precios básicos, ya balanceada",
                   float(U.loc[p, j]), f"Hoja «{H['sut_util']}» — después del RAS"))
     for etq, val, de in pasos:
@@ -1323,8 +1342,20 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
     # Cada bloque lleva un color de solapa. Con 24 pestañas grises no se ve dónde
     # termina el punto de partida y empieza el resultado; con color, la estructura
     # del libro se lee desde la barra de pestañas sin abrir nada.
-    C_GUIA, C_ORIGEN, C_COU = "1F4E79", "808080", "2E7D32"
-    C_SUT, C_TRANSF, C_MIP = "E36C0A", "7030A0", "C00000"
+    #
+    # Monocromático (pedido de Edwin, 2026-10-03: "prefiero una familia de
+    # azules/grises" — no colores por categoría, un degradé). Los 6 bloques
+    # son en realidad una SECUENCIA (fuente → resultado), no identidades
+    # sueltas, así que un degradé es más correcto que una paleta categórica:
+    # pasos 250/350/450/550/700 de la misma rampa secuencial de azul del skill
+    # dataviz (`references/palette.md`), de más claro a más oscuro siguiendo
+    # el orden en que se lee el libro. El paso más claro (250, #86b6ef) es el
+    # límite que marca el skill para que siga habiendo contraste contra blanco
+    # (2,06:1) en un ramp ordinal. C_ORIGEN se queda en gris neutro, fuera de
+    # la rampa de azul: es el archivo del instituto sin tocar, material de
+    # fondo, no un paso del cálculo.
+    C_GUIA, C_ORIGEN, C_COU = "86B6EF", "8A8A8A", "5598E7"
+    C_SUT, C_TRANSF, C_MIP = "2A78D6", "1C5CAB", "0D366B"
 
     toc = []
 
@@ -1363,6 +1394,9 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
                      + (f" · hoja «{item['hoja']}»" if item.get("hoja") else "")
                      + ", copiada con su formato y sus logos; mismas coordenadas de celda",
              color=C_ORIGEN)
+    # Nombres de las hojas «0a, 0b…», para ocultarlas por defecto más abajo
+    # (en el loop de creación de pestañas) y avisarlo en el índice.
+    _nombres_crudo = {nombre for nombre, _ in tabs_crudo}
     u_importada = (u_imp if u_imp is not None
                    else (sut.meta.get("U_imp") if sut is not None else None))
     imp_medida = bool(sut.meta.get("U_imp_medida")) if sut is not None else es_oficial
@@ -1439,7 +1473,7 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
                     "recuperar la versión doméstica: Z_dom = Z − D · U^imp" if es_total else
                     "Utilización importada — el otro lado del corte por origen"
                     if imp_medida else
-                    "Utilización importada — RESULTADO del prorrateo, no dato medido"),
+                    "Utilización importada — RESULTADO de la proporcionalidad, no dato medido"),
                    "U^imp", "Cap. 8", "la hoja de COU utilización",
                    _hay(u_importada), C_SUT)
     T_SUTY = _paso("SUT demanda final",
@@ -1500,6 +1534,12 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
     T_B = _paso("B distribución",
           "A dónde va lo que produce cada sector",
           "B = diag(g)⁻¹ · Z", "Cap. 20", "las hojas de Z y de vectores", True, C_MIP)
+    T_G = _paso("Ghosh inversa",
+          "El espejo de Leontief del lado de la oferta: si crece el insumo "
+          "primario de un sector, cuánto empuja eso la producción de cada uno, "
+          "con la verificación v·G = g",
+          "G = (I − B)⁻¹", "Cap. 20 (Miller & Blair, cap. 12)", "la hoja de B",
+          an.G is not None, C_MIP)
     T_AUD = _paso("Auditoría COU",
                   "Reconciliación por industria contra el COU — tiene que dar cero",
                   "COU(comprador) = Σ Z + importado + impuestos", "Cap. 12",
@@ -1515,7 +1555,12 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
     for tab, desc, color in toc:
         cell = ws.cell(r, 2, tab); cell.font = LINKF
         cell.hyperlink = f"#'{tab}'!A1"
-        ws.cell(r, 3, desc).font = CELDA
+        # Las hojas «0a, 0b…» están ocultas por defecto (ver el loop de
+        # creación de pestañas): se avisa acá para que no parezca contenido
+        # faltante — el hipervínculo igual las muestra al hacer clic.
+        desc_mostrada = (f"🔒 oculta por defecto — {desc}" if tab in _nombres_crudo
+                         else desc)
+        ws.cell(r, 3, desc_mostrada).font = CELDA
         if color:
             ws.cell(r, 1).fill = PatternFill("solid", fgColor=color)
         r += 1
@@ -1545,15 +1590,23 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
     # Las pestañas se crean acá, TODAS y en el orden del índice, y después cada
     # bloque rellena la suya con wb[nombre]. Si se crearan sobre la marcha el
     # orden del archivo dependería del orden del código, que no es el de lectura.
+    #
+    # Las hojas «0a, 0b…» (volcado literal del archivo del instituto, con
+    # formato y logos) quedan OCULTAS por defecto: son material de referencia
+    # forense, no el primer lugar que alguien mira. Siguen ahí completas, a un
+    # clic de «Mostrar hoja» — ocultar no es borrar, y `wb[nombre]` las sigue
+    # encontrando igual para `validar_consistencia.py` y el arnés en R.
     for nombre, _, color in toc:
         hoja = wb.create_sheet(nombre)
         if color:
             hoja.sheet_properties.tabColor = color
+        if nombre in _nombres_crudo:
+            hoja.sheet_state = "hidden"
 
     # nombres de hoja por clave, para que las guías no lleven números a mano
     H = {"bal": T_BAL, "leo": T_L, "aud": T_AUD or "—", "d": T_D or "—",
          "ras": T_RAS or "—", "cou_util": T_UTIL or "—", "sut_util": T_SUTU or "—",
-         "z": T_Z, "uimp": T_UIMP or "—"}
+         "z": T_Z, "uimp": T_UIMP or "—", "ghosh": T_G or "—"}
 
     # ── Guías de lectura ──────────────────────────────────────────────────
     n_prod = len(iot.q) if iot.q is not None else (len(prod_keys) if prod_keys else 0)
@@ -1720,6 +1773,35 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
             "B — Coeficientes de distribución", "B = diag(g)⁻¹ · Z   ·   bᵢⱼ = zᵢⱼ / gᵢ   (adimensional)",
             fuente, escala=1.0, fmt=COEF, origen=ORI,
             meta=META_HOJA, eje_filas=EJE_F, eje_cols=EJE_C)
+
+    # ── Ghosh inversa — el espejo de Leontief del lado de la oferta ────────
+    if T_G and an.G is not None:
+        G = an.G.reindex(index=keys, columns=keys)
+        hrG, r0G = _matriz(wb[T_G], G, codes, names,
+                "G — Inversa de Ghosh", "G = (I − B)⁻¹   (adimensional)", fuente,
+                escala=1.0, fmt=COEF, origen=ORI,
+                meta=META_HOJA, eje_filas=EJE_F, eje_cols=EJE_C)
+        ws = wb[T_G]
+        # v' · G = g' : v es el primario COMPLETO por columna —zm + W—, la
+        # misma suma que cierra el balance de columnas en «14. Balances»
+        # (gⱼ = Σᵢ zᵢⱼ + zmⱼ + Wⱼ). W solo no alcanza: en la versión doméstica
+        # excluye a propósito el importado, que acá sí hace falta.
+        v = (zm + W).reindex(keys).fillna(0.0)
+        vG = pd.Series(v.to_numpy() @ G.to_numpy(), index=keys)
+        baseG = 3 + n + 1
+        for j, t in enumerate(["v·G", "g", "dif"]):
+            _hcell(ws, hrG, baseG + j, t)
+            ws.column_dimensions[gcl(baseG + j)].width = 15
+        for i, k in enumerate(keys):
+            rr = r0G + i
+            _valor(ws, rr, baseG, vG[k], escala)
+            _valor(ws, rr, baseG + 1, g[k], escala)
+            _valor(ws, rr, baseG + 2, g[k] - vG[k], escala, fmt="0.000")
+        ws.cell(r0G + n + 2, 1,
+                "Lectura: si el sector de la fila i recibe $1 más de insumo primario "
+                "(valor agregado), la producción de la columna j aumenta en Gᵢⱼ — el "
+                "mismo mecanismo que Leontief, visto desde la oferta en vez de la "
+                "demanda.").font = NOTA
 
     # ── 23. Auditoría COU (solo Modelo D) ─────────────────────────────────
     if T_AUD:
@@ -1935,7 +2017,7 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
             "industrias en proporción al uso total (Handbook §8.33). Los totales por "
             "producto y por columna sí son correctos; el reparto dentro de la fila es "
             "el supuesto. Medido contra INEGI 2013 este paso infla los multiplicadores "
-            "un 5,65 % en promedio. Ver reports/sesgo_prorrateo.md.")
+            "un 5,65 % en promedio. Ver reports/sesgo_proporcionalidad.md.")
         ws.cell(4, 2, nota_imp).font = Font(
             name=FUENTE, italic=True, size=9, color=(TINTA if imp_medida else "C00000"))
 
@@ -1996,6 +2078,7 @@ def build_libro(iot: IOT, an: Analisis, ruta: str | Path, *,
         T_A: (I, I, "adimensional", alcance),
         T_L: (I, I, "adimensional", alcance),
         T_B: (I, I, "adimensional", alcance),
+        T_G: (I, I, "adimensional", alcance),
         T_AUD: (I, "componentes de la reconciliación",
                 "comprador contra básico", "doméstico + importado"),
         T_DF: (I, COMP, *BASICO_DOM),

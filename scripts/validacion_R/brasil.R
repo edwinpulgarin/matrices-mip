@@ -78,6 +78,14 @@ validar_brasil <- function() {
       m <- metricas(nos[fi, co, drop = FALSE], of[fi, co, drop = FALSE],
                     sprintf("Brasil %d", anio), obj)
       imprimir(m); res[[length(res) + 1]] <- m
+      # El multiplicador es la suma de columna de L, así que Brasil es el único
+      # caso donde el contraste sale del dato publicado sin ningún paso nuestro
+      # de por medio: la Tabela 15 ES la Leontief del IBGE. Las Tabelas 14 y 15
+      # son domésticas (`Bn` son los coeficientes nacionales), igual que el libro.
+      if (obj == "L")
+        guardar_mult("Brasil", anio, "doméstica", "IBGE, Tabela 15 (nível 67)",
+                     nos[fi, co, drop = FALSE], of[fi, co, drop = FALSE],
+                     tryCatch(leer_nombres_libro(libro), error = function(e) NULL))
     }
   }
   res

@@ -26,3 +26,16 @@ scratchpad/
 # Caché de conversión .xls -> .xlsx (LibreOffice). Es derivada: se regenera sola
 # a partir de los archivos de origen, y se rehace si el original cambia.
 data/_xls_convertidos/
+
+# Dependencias de Node (herramientas de la sesión, no del pipeline)
+node_modules/
+
+# Archivos de trabajo / temporales
+tmp/
+~$*
+*.lot
+*.fls
+*.fdb_latexmk
+
+# No pertenece al pipeline: calificación de candidatos (datos personales de terceros)
+grading_artifact.mjs

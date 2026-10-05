@@ -3,7 +3,7 @@ MIP simétrica OFICIAL de INEGI (México) — industria × industria, precios b�
 
 A diferencia del resto del repo, acá NO se reconstruye nada: INEGI publica la
 matriz simétrica ya transformada, y con la matriz doméstica y la importada por
-separado. O sea que no interviene ninguno de los dos prorrateos que sí cargan
+separado. O sea que no interviene ninguno de los dos repartos proporcionales que sí cargan
 Argentina, Uruguay y la mayoría de los años de Brasil:
 
     Cap. 7  impuestos y márgenes   -> INEGI ya entrega precios básicos

@@ -18,7 +18,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from src.parsers.argentina import parse
-from src.valoracion import valorar_argentina, NOTA_PRORRATEO
+from src.valoracion import valorar_argentina, NOTA_PROPORCIONAL
 from src.balanceo import balancear
 from src.transformacion import transformar
 from src.analisis import calcular
@@ -51,7 +51,7 @@ def main():
             pais="Argentina", anio=anio,
             codes=d["ind_code"], names=d["ind_name"],
             fuente=f"INDEC — COU {anio}",
-            cou_intermedio=d["U_pc"].sum(axis=0), nota_metodo=NOTA_PRORRATEO,
+            cou_intermedio=d["U_pc"].sum(axis=0), nota_metodo=NOTA_PROPORCIONAL,
             sut=sutb, sut_prev=sut,
             cou_orig=d, prod_codes=d["prod_code"], prod_names=d["prod_name"],
             escala=escala, unidad="millones de pesos corrientes",

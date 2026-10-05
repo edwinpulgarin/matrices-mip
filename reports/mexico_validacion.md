@@ -11,7 +11,7 @@ estaba roto eran las descargas sueltas de `data/raw/mexico/` (ver más abajo).
 | 2013 | rama SCIAN | 262×262 | 27.642.696 | 15.642.668 | 1,9e-15 | 4,2e-17 | 0,00 | **1,5174** |
 
 Millones de pesos corrientes. VAB/VBP = 0,566. **El libro publicado se construye
-sin ningún prorrateo.** Por el camino con proporcionalidad el multiplicador medio
+sin ningún supuesto de reparto.** Por el camino con proporcionalidad el multiplicador medio
 daría 1,6032 (+5,65 %); esa versión se conserva como control en `mexico_todos.md`. El libro pasa las seis
 verificaciones del auditor independiente (`validar_consistencia.py`): 30/30 libros.
 
@@ -77,15 +77,15 @@ los multiplicadores**. En México el sesgo es el más grande de los tres medidos
 (+5,65 %) porque la manufactura de exportación importa casi todos sus insumos;
 en Brasil, mucho más cerrado, es +1,34 % (2010) y +1,57 % (2015). Argentina no
 tiene ninguna fuente con el corte explícito, así que su sesgo sigue sin poder
-medirse — sólo acotarse por ese rango. Ver `sesgo_prorrateo.md`.
+medirse — sólo acotarse por ese rango. Ver `sesgo_proporcionalidad.md`.
 
 El Handbook admite la proporcionalidad como *fallback* cuando no hay matriz de
 importaciones; cuando la hay, manda usarla. Para México la hay.
 
 **Resuelto**: el libro publicado usa el corte explícito de INEGI, sin ningún
-prorrateo. La versión por proporcionalidad se conserva como control de
+proporcionalidad. La versión por proporcionalidad se conserva como control de
 comparabilidad en `mexico_todos.md`, y el sesgo consolidado de los tres países
-donde se pudo medir está en `sesgo_prorrateo.md`.
+donde se pudo medir está en `sesgo_proporcionalidad.md`.
 
 ## Basura en `data/raw/mexico/` (no tocada)
 

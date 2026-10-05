@@ -53,5 +53,23 @@ validar_argentina <- function() {
   m <- metricas(Z_nos[fi, fi, drop = FALSE], Z_ofi[fi, fi, drop = FALSE],
                 "Argentina 1997", "Z")
   imprimir(m)
+
+  # El multiplicador de producción, sector por sector. El INDEC publica la Z del
+  # cuadro 12 pero no la Leontief, así que hay que calcularla: `A = Z·diag(x)⁻¹`
+  # y `L = (I−A)⁻¹`.
+  #
+  # El denominador `x` es el MISMO para las dos matrices, y no es un atajo: la
+  # producción bruta por rama sale del cuadro 1 del propio INDEC, que es la
+  # fuente de la que salió también nuestra reconstrucción, y el contraste de
+  # arriba confirma que las columnas de `Z` coinciden hasta 6,8e-06. Usar dos
+  # vectores distintos metería una diferencia de lectura del cuadro 1 dentro de
+  # un indicador que se quiere leer como diferencia de la matriz.
+  x <- leer_vector_libro(libro)[fi]
+  L_nos <- leontief(Z_nos[fi, fi, drop = FALSE], x)$L
+  L_ofi <- leontief(Z_ofi[fi, fi, drop = FALSE], x)$L
+  guardar_mult("Argentina", 1997, "doméstica",
+               "INDEC, MIPAr97 cuadro 12 (L calculada de su Z)",
+               L_nos, L_ofi,
+               tryCatch(leer_nombres_libro(libro), error = function(e) NULL))
   list(m)
 }

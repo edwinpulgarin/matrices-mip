@@ -197,8 +197,8 @@ def parse(carpeta: str | Path, anio: int = 2013, nivel: str = "RAMA",
     }
 
 
-# ── variante sin prorrateo ────────────────────────────────────────────────
-def parse_sin_prorrateo(carpeta: str | Path, anio: int = 2013, nivel: str = "RAMA",
+# ── variante sin supuestos de reparto ────────────────────────────────────────────────
+def parse_medido(carpeta: str | Path, anio: int = 2013, nivel: str = "RAMA",
                         verbose: bool = False) -> dict:
     """
     Igual que `parse`, pero devuelve además la utilización DOMÉSTICA e IMPORTADA
@@ -207,7 +207,7 @@ def parse_sin_prorrateo(carpeta: str | Path, anio: int = 2013, nivel: str = "RAM
 
     INEGI publica el mismo tabulado en tres versiones —DOMESTICO, IMPORTADO y
     DOMESTICO&IMPORTADO— y a precios básicos además de comprador. Con eso sobran
-    los dos prorrateos: el de impuestos y márgenes y el de origen.
+    los dos repartos proporcionales: el de impuestos y márgenes y el de origen.
     """
     carpeta = Path(carpeta)
     base = parse(carpeta, anio, nivel=nivel, verbose=verbose)
@@ -254,6 +254,6 @@ def parse_sin_prorrateo(carpeta: str | Path, anio: int = 2013, nivel: str = "RAM
                  # los tres tabulados a precios básicos que sólo usa este camino
                  "crudo": base["crudo"] + crudos_pb})
     if verbose:
-        print(f"  [MX {anio} sin prorrateo] U_dom {U_dom.to_numpy().sum():,.0f} · "
+        print(f"  [MX {anio} sin supuestos de reparto] U_dom {U_dom.to_numpy().sum():,.0f} · "
               f"U_imp {U_imp.to_numpy().sum():,.0f} · impuestos {imptax_j.sum():,.0f}")
     return base

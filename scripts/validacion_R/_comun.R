@@ -148,3 +148,63 @@ CABECERA_MD <- c(
   "| Caso | Objeto | n | Dif. suma | Máx. dif. columna | Máx. dif. fila | Correlación | Desvío abs. |",
   "|:--|:--|--:|--:|--:|--:|--:|--:|"
 )
+
+# ── Multiplicadores por sector contra los del instituto ──────────────────────
+# El arnés ya lee las dos matrices de cada caso; lo que faltaba era publicar el
+# indicador que el equipo efectivamente usa, sector por sector y no sólo como
+# promedio. Se junta en un entorno global porque los módulos de país se llaman
+# desde `validar_todo.R` sin pasarse estado entre sí.
+#
+# Una advertencia que vale para todo el bloque: el multiplicador NO se agrega
+# sumando. Donde hace falta llevar las dos matrices a una partición común
+# (Colombia), se agregan `Z` y `x` y recién ahí se recalculan `A` y `L`, con la
+# misma operación de los dos lados.
+MULT <- new.env(parent = emptyenv())
+MULT$filas <- list()
+
+#' A = Z·diag(x)⁻¹ y L = (I−A)⁻¹.
+leontief <- function(Z, x) {
+  x2 <- ifelse(abs(x) < 1e-12, 1, x)
+  A <- sweep(Z, 2, x2, "/")
+  L <- solve(diag(nrow(A)) - A)
+  dimnames(L) <- dimnames(A) <- dimnames(Z)
+  list(A = A, L = L)
+}
+
+#' La denominación de cada industria, de la hoja «Vectores y diagonales».
+leer_nombres_libro <- function(libro) {
+  d <- leer_hoja(libro, hoja_por_sufijo(libro, "Vectores y diagonales"))
+  hr <- fila_con(d, 1, "Código")
+  cod <- trimws(as.character(d[[1]]))
+  fin <- hr
+  while (fin + 1 <= nrow(d) && !is.na(cod[fin + 1]) && cod[fin + 1] != "" &&
+         !grepl("^(Total|Fuente)", cod[fin + 1])) fin <- fin + 1
+  filas <- (hr + 1):fin
+  setNames(trimws(as.character(unlist(d[filas, 2]))), cod[filas])
+}
+
+#' Guarda el multiplicador de producción —la suma de columna de L— de las dos
+#' matrices, sector por sector. `objeto` dice CUÁL de las dos definiciones se
+#' está comparando (doméstica o total), que es la distinción que más ruido causa
+#' cuando alguien compara números de dos publicaciones distintas.
+guardar_mult <- function(pais, anio, objeto, fuente, L_nos, L_ofi, nombres = NULL) {
+  s <- intersect(colnames(L_nos), colnames(L_ofi))
+  if (!length(s)) return(invisible(NULL))
+  mn <- colSums(L_nos)[s]
+  mo <- colSums(L_ofi)[s]
+  nom <- if (is.null(nombres)) s else {
+    v <- nombres[s]; ifelse(is.na(v) | v == "", s, v)
+  }
+  MULT$filas[[length(MULT$filas) + 1]] <- data.frame(
+    pais = pais, anio = anio, objeto = objeto, fuente = fuente,
+    sector = s, nombre = as.character(nom),
+    mult_nuestro = as.numeric(mn), mult_oficial = as.numeric(mo),
+    dif = as.numeric(mn - mo),
+    dif_pct = 100 * (as.numeric(mn) / as.numeric(mo) - 1),
+    stringsAsFactors = FALSE)
+  cat(sprintf("  [mult] %s %d %-12s n=%-4d  medio nuestro %.4f · oficial %.4f (%+.2f %%)  ·  peor sector %+.2f %%\n",
+              pais, anio, objeto, length(s), mean(mn), mean(mo),
+              100 * (mean(mn) / mean(mo) - 1),
+              (100 * (mn / mo - 1))[which.max(abs(mn / mo - 1))]))
+  invisible(NULL)
+}

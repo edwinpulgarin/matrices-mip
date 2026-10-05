@@ -15,7 +15,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 from src.parsers.uruguay import parse
-from src.valoracion import (valorar_argentina as valorar, NOTA_PRORRATEO,
+from src.valoracion import (valorar_argentina as valorar, NOTA_PROPORCIONAL,
                             NOTA_ORIGEN_MEDIDO)
 from src.balanceo import balancear
 from src.transformacion import transformar
@@ -26,7 +26,7 @@ NI = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw/Nueva_Info")
 RAW = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw/uruguay")
 # El tercer elemento es la carpeta con la utilización intermedia abierta en
 # nacional e importada. El BCU la publica sólo para 2017; en 2012 y 2016 el
-# origen se sigue prorrateando por fila porque no hay con qué medirlo.
+# origen se sigue repartiendo proporcionalmente por fila porque no hay con qué medirlo.
 FUENTES = {
     2012: (NI / "Uruguay_2012_Detallada_COU_C.xlsx", "COU_C", None),
     2016: (NI / "Uruguay_2016-2017 Detallada_COU_C.xlsx", "2016 CORRIENTE", None),
@@ -41,7 +41,7 @@ def main():
              "**2017 sale con el origen medido**: el BCU publica la utilización intermedia "
              "nacional e importada celda a celda, así que ahí no se aplica el supuesto de "
              "proporcionalidad de las importaciones (§8.33). En 2012 y 2016 sólo hay "
-             "utilización total, así que el origen se prorratea.\n",
+             "utilización total, así que el origen se reparte proporcionalmente.\n",
              "| Año | Origen | Dim | VBP | VAB | Interm. importado | fila=columna | L·f=x | min Z | mult. medio |",
              "|----:|:-------|----:|----:|----:|----:|:---:|:---:|:---:|:---:|"]
     for anio, (f, hoja, detalle) in FUENTES.items():
@@ -59,19 +59,19 @@ def main():
                         fuente=(f"BCU — COU {anio}" + (", con la utilización intermedia "
                                 "nacional/importada publicada por separado" if medido else "")),
                         cou_intermedio=d["U_pc"].sum(axis=0),
-                        nota_metodo=NOTA_ORIGEN_MEDIDO if medido else NOTA_PRORRATEO,
+                        nota_metodo=NOTA_ORIGEN_MEDIDO if medido else NOTA_PROPORCIONAL,
                         sut=sutb, sut_prev=sut,
                         cou_orig=d, prod_codes=d["prod_code"], prod_names=d["prod_name"],
                         escala=1.0, unidad="millones de pesos uruguayos corrientes",
                         clasif_prod="productos, CPC", clasif_ind="industrias, CIIU")
             ok = "✅" if (rel < 1e-6 and lfx < 1e-6 and iot.min_valor() >= -1e-9) else "⚠️"
-            filas.append(f"| {anio} | {'**medido**' if medido else 'prorrateo'} | "
+            filas.append(f"| {anio} | {'**medido**' if medido else 'proporcionalidad'} | "
                          f"{iot.Z.shape[0]}×{iot.Z.shape[0]} | {sut.g.sum():,.0f} | "
                          f"{d['VA'].values.sum():,.0f} | {rep['importado_total']:,.0f} | "
                          f"{rel:.1e} | {lfx:.1e} | {iot.min_valor():.2f} | "
                          f"{an.mult_produccion.mean():.4f} {ok} |")
             print(f"[OK] Uruguay {anio}: {iot.Z.shape[0]}×{iot.Z.shape[0]} fila=col {rel:.1e}"
-                  f" origen={'medido' if medido else 'prorrateo'}")
+                  f" origen={'medido' if medido else 'proporcionalidad'}")
         except Exception as e:
             print(f"[ERROR] Uruguay {anio}: {type(e).__name__}: {e}")
             filas.append(f"| {anio} | ERROR | {type(e).__name__} | | | | | | | |")

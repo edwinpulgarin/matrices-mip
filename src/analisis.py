@@ -7,6 +7,22 @@ Análisis insumo-producto sobre una IOT simétrica (UN Handbook, Cap. 20).
 
 Identidad de verificación:  L · f = x
 
+Modelo de Ghosh — lado de la oferta (Miller & Blair, cap. 12)
+---------------------------------------------------------------
+Leontief responde "si crece la demanda final de j, ¿cuánto se mueve cada
+sector?". Ghosh responde la pregunta espejo, del lado de la oferta: "si crece
+el insumo primario (valor agregado) de i, ¿cuánto empuja eso la producción de
+cada sector?". Es el mismo Z, leído por fila en vez de por columna:
+
+    B = x̂⁻¹ · Z                coeficientes de distribución (bᵢⱼ = zᵢⱼ / xᵢ)
+    G = (I − B)⁻¹              inversa de Ghosh
+
+Identidad de verificación:  v' · G = x'
+(v = valor agregado + impuestos + todo lo primario, por columna — la misma
+fila que ya usa `transformacion` para cerrar el balance de columnas. Se
+deduce de la identidad de columna x_j = Σ_i z_ij + v_j: escribiendo
+Z = x̂ B, esa identidad es v' = x'(I − B), y por lo tanto x' = v'(I − B)⁻¹.)
+
 Encadenamientos de Rasmussen (Cap. 20.C)
 ----------------------------------------
 Se normalizan las sumas de L por su media global, de modo que 1 es el promedio
@@ -80,6 +96,10 @@ class Analisis:
     fl: pd.Series = None            # encadenamiento hacia adelante, normalizado
     vj: pd.Series = None            # dispersión del arrastre (CV de la columna de L)
     mult_directo: pd.Series = None  # Σ columna de A (primera vuelta)
+    B: pd.DataFrame = None          # x̂⁻¹ · Z, coeficientes de distribución (Ghosh)
+    G: pd.DataFrame = None          # (I − B)⁻¹, inversa de Ghosh
+    check_vG_x: float = None        # max |v·G − x|
+    mult_oferta: pd.Series = None   # Σ_j G[i,j], multiplicador de oferta (fila)
 
     @property
     def mult_indirecto(self) -> pd.Series:
@@ -148,4 +168,24 @@ def calcular(iot: IOT) -> Analisis:
 
     mult_dir = pd.Series(A_arr.sum(axis=0), index=sectores, name="mult_directo")
 
-    return Analisis(A, L, mult, check, bl, fl, vj, mult_dir)
+    # Ghosh (lado de la oferta): mismo Z, normalizado por FILA en vez de por
+    # columna — bᵢⱼ = zᵢⱼ / xᵢ, el espejo exacto de A.
+    B_arr = iot.Z.to_numpy() / x_safe[:, np.newaxis]
+    ImB = np.eye(n) - B_arr
+    try:
+        G_arr = np.linalg.inv(ImB)
+    except np.linalg.LinAlgError:
+        G_arr = np.linalg.pinv(ImB)
+    B = pd.DataFrame(B_arr, index=sectores, columns=sectores)
+    G = pd.DataFrame(G_arr, index=sectores, columns=sectores)
+
+    # v' = x'(I − B) por la identidad de columna (x_j = Σᵢ zᵢⱼ + vⱼ con
+    # Z = x̂B), así que x' = v'G. `iot.va` ya es el primario COMPLETO por
+    # columna (impuestos + VAB + cualquier otra fila primaria), la misma
+    # pieza que usa `transformacion` para cerrar el balance de columnas.
+    v = iot.va.reindex(sectores).fillna(0.0).to_numpy(dtype=float)
+    check_ghosh = float(np.abs(v @ G_arr - x).max())
+    mult_of = pd.Series(G_arr.sum(axis=1), index=sectores, name="mult_oferta")
+
+    return Analisis(A, L, mult, check, bl, fl, vj, mult_dir,
+                    B, G, check_ghosh, mult_of)

@@ -11,7 +11,7 @@ entre ellos **todas las piezas medidas celda a celda**:
     Cuadro 4   Matriz de importaciones a precios CIF
     Cuadro 12  Matriz simétrica de insumo producto (el resultado oficial)
 
-Con eso Argentina 1997 se construye **sin ningún prorrateo**: el corte
+Con eso Argentina 1997 se construye **sin ningún supuesto de reparto**: el corte
 doméstico/importado está medido (cuadro 4) y la cuña de impuestos y márgenes
 sale por diferencia celda a celda (cuadro 2 − cuadro 3 − cuadro 4). Es el único
 año de Argentina donde esto es posible; el COU moderno (2004, 2018-2023) sólo
@@ -152,7 +152,7 @@ def parse(carpeta: str | Path, anio: int = 1997, verbose: bool = False) -> dict:
 
     # Cuña de impuestos, márgenes y gastos de nacionalización: es lo que separa
     # el precio de comprador del básico, MEDIDA celda a celda como diferencia de
-    # cuadros publicados. No hay prorrateo en ningún paso.
+    # cuadros publicados. No hay reparto proporcional en ningún paso.
     cuna = U_pc - U_dom - U_imp
     imptax_j = cuna.sum(axis=0)
 

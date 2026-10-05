@@ -37,8 +37,8 @@ Consecuencias que conviene tener presentes:
   (Handbook §8.33) en las fuentes que no lo miden celda a celda, y ese supuesto
   **infla los multiplicadores** —hasta 5,65 % en promedio en México, 58,6 % en
   una rama—. Cada libro declara en la hoja «SUT importado», en rojo, si su corte
-  por origen está medido o prorrateado. Está medido en Argentina 1997, Brasil
-  2010 y 2015, y los cuatro libros de México; prorrateado en el resto.
+  por origen está medido o estimado por proporcionalidad. Está medido en Argentina 1997, Brasil
+  2010 y 2015, y los cuatro libros de México; estimado por proporcionalidad en el resto.
 - El multiplicador de la hoja total es entre 15 % y 20 % más alto, porque
   incluye producción que ocurre fuera del país. No es comparable con el de la
   matriz doméstica ni mide lo mismo.
@@ -111,7 +111,7 @@ comparaciones válidas y las tres trampas frecuentes.
 Los números son fijos por concepto: si una fuente no publica una pieza, esa hoja
 no existe y el número se saltea. Así «16. A coeficientes técnicos» es la misma
 pestaña en los 38 libros.
-La hoja **8. U importada** avisa en rojo cuando sus celdas salen del prorrateo en
+La hoja **8. U importada** avisa en rojo cuando sus celdas salen de la proporcionalidad en
 vez de estar medidas.
 
 Las pestañas **0** son la hoja del archivo descargado copiada con su formato
@@ -136,13 +136,13 @@ logos que copiar: va la grilla de valores tal como viene.
 
 ## Cobertura
 
-- **Argentina** (INDEC): **1997** desde la MIPAr97 — **sin prorrateo**, 124 ramas ×
+- **Argentina** (INDEC): **1997** desde la MIPAr97 — **medido**, 124 ramas ×
   195 productos, y contrastable contra la matriz simétrica oficial
   (`reports/argentina_1997.md`); 2004 y 2018–2023 desde el COU moderno
 - **Brasil** (IBGE): 2010–2021
 - **Uruguay** (BCU): 2012, 2016, 2017 — validado contra la MIP oficial
 - **México** (INEGI): 2013 reconstruida desde el COU, rama SCIAN 262×262 —
-  **sin prorrateo** (`reports/mexico_validacion.md`); y 2008, 2013 y 2018 desde la
+  **medido** (`reports/mexico_validacion.md`); y 2008, 2013 y 2018 desde la
   **MIP simétrica oficial** (`reports/mexico_mip_oficial.md`)
 - **Colombia** (DANE): **2014–2024p** (11 años), 61×61 — **todo desde el COU**, un solo archivo
 
@@ -155,7 +155,7 @@ Ver `reports/RESUMEN_GENERAL.md` para el detalle metodológico,
 `manifest_publicables.csv` para el inventario y `reports/validacion_consistencia.md`
 para la auditoría final (los 38 pasan las 7 verificaciones de consistencia).
 
-### Origen de los insumos: dato medido vs. prorrateo
+### Origen de los insumos: dato medido vs. proporcionalidad
 
 Para pasar de precios de comprador a básicos y separar lo doméstico de lo
 importado hace falta el dato celda a celda. Donde la fuente lo publica se usa
@@ -178,23 +178,23 @@ vigente es el del **Cap. 7**, impuestos y márgenes dentro de la fila.
 
 | País | Impuestos y márgenes (§7.76, **vigente**) | Origen (§8.33, sólo versión doméstica) |
 |:---|:---|:---|
-| **Colombia 2014–2024** | prorrateo | no interviene |
+| **Colombia 2014–2024** | proporcionalidad | no interviene |
 | México 2013 | medido (INEGI PBASICOS) | medido |
 | México 2008/2013/2018 oficial | no aplica — la MIP viene ya construida | medido |
 | Argentina 1997 | medido (cuadros 5-11, celda a celda) | medido (cuadro 4) |
 | Brasil 2010 y 2015 | medido (Tabelas 05-10) | medido (Tabelas 03/04) |
-| Uruguay 2017 | prorrateo | medido (BCU, nacional/importada) |
-| Argentina moderna, Uruguay 2012 y 2016, Brasil otros 10 años | prorrateo | prorrateo |
+| Uruguay 2017 | proporcionalidad | medido (BCU, nacional/importada) |
+| Argentina moderna, Uruguay 2012 y 2016, Brasil otros 10 años | proporcionalidad | proporcionalidad |
 
 Los dos supuestos están **medidos** contra el dato real. El caro es el del
 origen: en Colombia, construir el mismo año desde el COU (que obliga a
-prorratear el origen) o desde la MUPNI (que lo mide celda a celda) deja la suma
+repartir proporcionalmente el origen) o desde la MUPNI (que lo mide celda a celda) deja la suma
 de `Z` doméstica **+3,84 % en 2019 y +5,15 % en 2020**, el insumo importado
 **−21,7 %** y el multiplicador medio **+2,81 % / +4,00 %**, con correlación celda
 a celda 0,993. La versión con MUPNI da 729.403 en 2019, que es **exactamente** el
 Cuadro 5 del DANE ⇒ toda la brecha contra el instituto es ese supuesto, no la
 clasificación ni el método. El del Cap. 7 (impuestos y márgenes dentro de la
-fila) es dos órdenes de magnitud menor. Detalle en `reports/sesgo_prorrateo.md`.
+fila) es dos órdenes de magnitud menor. Detalle en `reports/sesgo_proporcionalidad.md`.
 
 Se publica igual la versión desde el COU, por decisión explícita («TODO TIENE QUE
 SALIR DEL COU»): la MUPNI llega sólo hasta 2020 y a 66 divisiones CPC, y mezclar
@@ -225,7 +225,7 @@ así que agrupar columnas antes cambiaría el reparto. Agrupadas después, `Z`, 
 
 ```
 py -3 scripts/argentina_libros.py      # → matrices/Argentina/  (COU moderno)
-py -3 scripts/argentina97_libros.py    # → matrices/Argentina/  (MIPAr97, sin prorrateo)
+py -3 scripts/argentina97_libros.py    # → matrices/Argentina/  (MIPAr97, sin supuestos de reparto)
 py -3 scripts/brasil_libros.py         # → matrices/Brasil/
 py -3 scripts/uruguay_libros.py        # → matrices/Uruguay/
 py -3 scripts/mexico_libros.py         # → matrices/Mexico/  (reconstruida desde el COU)
@@ -234,7 +234,16 @@ py -3 scripts/colombia_libros.py       # → matrices/Colombia/
 py -3 scripts/validar_consistencia.py  # auditoría de los libros (identidades + auditabilidad)
 py -3 scripts/auditar_cobertura.py     # ¿leemos toda la utilización que publica cada fuente?
 
-# validación contra las MIP que publica cada instituto (necesita R)
+# el informe HTML para el equipo, y los dos reportes que lo alimentan
+py -3 scripts/estado_ras.py            # dónde interviene el balanceo, y cuánto
+py -3 scripts/ras_celdas.py            # el RAS celda a celda, antes y después de tratar sus causas
+py -3 scripts/agregados_vs_cou.py       # VBP, VAB, consumo intermedio y demanda final contra el COU
+py -3 scripts/comparar_dom_total.py    # Z doméstica vs. Z total, por país y año
+py -3 scripts/informe_dom_total_html.py  # → output/informe_dom_total.html
+
+# validación contra las MIP que publica cada instituto (necesita R).
+# Emite también reports/multiplicadores_oficiales.csv, el contraste del
+# multiplicador sector por sector que consume el informe HTML.
 "C:/Program Files/R/R-4.5.1/bin/Rscript.exe" scripts/validacion_R/validar_todo.R
 py -3 tests/test_sintetico.py
 py -3 tests/test_demanda_final.py

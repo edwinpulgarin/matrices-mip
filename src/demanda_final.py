@@ -54,6 +54,14 @@ CANONICO: dict[str, tuple[str, str]] = {
     "consumo_final": ("Consumo final (hogares + ISFLSH + gobierno)", "P.3"),
     "formacion_bruta_capital": ("Formación bruta de capital (fija + existencias)", "P.5"),
     "exportaciones": ("Exportaciones de bienes y servicios", "P.6"),
+    # El flete y el seguro NACIONALES que viajan dentro del valor CIF de los
+    # bienes importados. Es uso doméstico de un servicio doméstico, pero no
+    # aparece como compra separada del servicio: entra incorporado al precio del
+    # bien. La fuente lo declara con su columna de ajuste CIF/FOB en la oferta y
+    # acá se le da su lugar en el uso, para que la fila del producto cierre sin
+    # que el balanceo tenga que repartir la diferencia. Ver `_v_sin_negativos` y
+    # `COL_CIF` en src/valoracion.py y src/sut.py.
+    "ajuste_cif_fob": ("Servicios incorporados al valor CIF de las importaciones", "—"),
     "discrepancia_estadistica": ("Discrepancia estadística", "—"),
 }
 
@@ -80,6 +88,9 @@ def _norm(s: str) -> str:
 
 # El orden importa: la primera regla que matchea gana.
 _REGLAS: list[tuple[str, tuple[str, ...]]] = [
+    # Va primero: es la única columna que fabricamos nosotros y su nombre es
+    # fijo, así que no hay razón para que compita con los patrones de la fuente.
+    ("ajuste_cif_fob", ("valor cif",)),
     ("discrepancia_estadistica", ("discrepancia",)),
     ("exportaciones", ("exporta",)),
     # «trabajos en curso» son los cultivos en pie que abre INDEC: variación de

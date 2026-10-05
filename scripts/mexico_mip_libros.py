@@ -3,7 +3,7 @@ Genera los LIBROS de México a partir de la MIP simétrica OFICIAL de INEGI.
 
 Es la única de las cinco fuentes que publica la matriz ya transformada, y además
 con la doméstica y la importada por separado. Eso deja los tres años (2008, 2013
-y 2018) sin ninguno de los dos prorrateos, y sin siquiera nuestra transformación
+y 2018) sin ninguno de los dos repartos proporcionales, y sin siquiera nuestra transformación
 de COU a MIP: acá el Modelo D no se aplica, Z viene medida.
 
 Convive con `mexico_libros.py`, que reconstruye 2013 desde el COU. Los dos libros
@@ -46,7 +46,7 @@ def main():
              "importado va en fila primaria), millones de pesos corrientes. Nivel rama "
              "SCIAN. La versión total (nacional + importada) no se publica: todo lo que "
              "trae el libro se deriva de esta matriz.\n",
-             "**Sin ningún prorrateo y sin transformación propia.** INEGI publica la "
+             "**Sin ningún supuesto de reparto y sin transformación propia.** INEGI publica la "
              "matriz simétrica ya construida y con la doméstica y la importada medidas "
              "por separado, así que no interviene ni el supuesto del Cap. 7 (impuestos y "
              "márgenes) ni el del Cap. 8 (origen), ni el Modelo D del Cap. 12.\n",
@@ -119,14 +119,14 @@ def _seccion_contraste(resultados):
     """2013 oficial vs. 2013 reconstruido desde el COU por nuestro Modelo D."""
     if 2013 not in resultados:
         return []
-    from src.parsers.mexico import parse_sin_prorrateo
+    from src.parsers.mexico import parse_medido
     from src.valoracion import ensamblar_directo
     from src.balanceo import balancear
     from src.transformacion import transformar
 
     STG = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw/_cepal_staging")
     try:
-        d = parse_sin_prorrateo(STG / "MEX_COU_2013", 2013, nivel=NIVEL)
+        d = parse_medido(STG / "MEX_COU_2013", 2013, nivel=NIVEL)
         # las dos son domésticas, que es el objeto que se publica
         sut = ensamblar_directo(d)[0]
         sutb, _ = balancear(sut)

@@ -1,9 +1,9 @@
 """
-Parser de la MIP del IBGE (Brasil) — versión SIN PRORRATEO.
+Parser de la MIP del IBGE (Brasil) — versión SIN SUPUESTOS DE REPARTO.
 
 El COU anual del IBGE (`68_tab1/tab2`, que usa `parsers/brasil.py`) sólo publica
 importaciones, impuestos y márgenes POR PRODUCTO, así que para llegar a precios
-básicos y separar el origen hay que prorratear. La publicación de la **Matriz de
+básicos y separar el origen hay que repartir proporcionalmente. La publicación de la **Matriz de
 Insumo-Produto**, en cambio, trae todo medido celda a celda — pero sólo para
 **2010 y 2015**, y a nivel 67 (no 68).
 
@@ -26,7 +26,7 @@ Hojas usadas (todas comparten el mismo layout de columnas):
 
 Las tablas 05 a 10 son la razón por la que estos dos años salen completamente
 limpios: el IBGE publica a qué celda va a parar cada impuesto y cada margen, así
-que tampoco hace falta el prorrateo del Cap. 7.
+que tampoco hace falta la proporcionalidad del Cap. 7.
 """
 
 from __future__ import annotations

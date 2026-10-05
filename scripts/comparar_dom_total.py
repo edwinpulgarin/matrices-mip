@@ -124,8 +124,18 @@ def _br(anio, limpio):
     return cargar
 
 
-def _co(anio):
+def _co(anio, medido):
+    """Colombia: MUPNI hasta 2019 (origen medido), COU de 2020 en adelante.
+
+    Es el mismo corte que publica el libro. Con la MUPNI el origen viene medido
+    celda a celda, así que la versión doméstica no depende del §8.33 y la total
+    se rearma sumando la utilización importada real.
+    """
     def cargar():
+        if medido:
+            from src.parsers.colombia import parse as parse_mupni
+            d = parse_mupni(RAW_CO, anio)
+            return _dos(ensamblar_directo(d)[0], d["ind_name"])
         from src.parsers.colombia import parse_cou
         d = parse_cou(RAW_CO, anio)
         return _dos(valorar_argentina(d)[0], d["ind_name"])
@@ -142,8 +152,8 @@ def _uy(anio, archivo, hoja, detalle):
 
 def _mx_cou():
     def cargar():
-        from src.parsers.mexico import parse_sin_prorrateo
-        d = parse_sin_prorrateo(STG_MX / "MEX_COU_2013", 2013, nivel="RAMA")
+        from src.parsers.mexico import parse_medido
+        d = parse_medido(STG_MX / "MEX_COU_2013", 2013, nivel="RAMA")
         return _dos(ensamblar_directo(d)[0], d["ind_name"])
     return cargar
 
@@ -163,26 +173,26 @@ def _mx_oficial(anio):
 
 # (país, año, variante, libro, loader)
 CASOS = (
-    [("Argentina", 1997, "MIPAr97 · sin prorrateo",
+    [("Argentina", 1997, "MIPAr97 · medido",
       MAT / "Argentina" / "MIP_Argentina_1997_LIBRO.xlsx", _ar97())]
-    + [("Argentina", a, "COU · prorrateo",
+    + [("Argentina", a, "COU · proporcionalidad",
         MAT / "Argentina" / f"MIP_Argentina_{a}_LIBRO.xlsx", _ar(a, f"cou_{a}.xls"))
        for a in (2004, 2018, 2019, 2020, 2021, 2022, 2023)]
-    + [("Brasil", a, "MIP n67 · sin prorrateo" if a in (2010, 2015) else "COU n68 · prorrateo",
+    + [("Brasil", a, "MIP n67 · medido" if a in (2010, 2015) else "COU n68 · proporcionalidad",
         MAT / "Brasil" / f"MIP_Brasil_{a}_LIBRO.xlsx", _br(a, a in (2010, 2015)))
        for a in range(2010, 2022)]
-    + [("Colombia", a, "COU · prorrateo",
-        MAT / "Colombia" / f"MIP_Colombia_{a}_LIBRO.xlsx", _co(a))
+    + [("Colombia", a, "MUPNI · medido" if a <= 2019 else "COU · proporcionalidad",
+        MAT / "Colombia" / f"MIP_Colombia_{a}_LIBRO.xlsx", _co(a, a <= 2019))
        for a in range(2014, 2025)]
-    + [("México", 2013, "COU · sin prorrateo",
+    + [("México", 2013, "COU · medido",
         MAT / "Mexico" / "MIP_Mexico_2013_LIBRO.xlsx", _mx_cou())]
     + [("México", a, "MIP oficial INEGI",
         MAT / "Mexico" / f"MIP_Mexico_{a}_LIBRO_OFICIAL.xlsx", _mx_oficial(a))
        for a in (2008, 2013, 2018)]
-    + [("Uruguay", 2012, "COU · prorrateo",
+    + [("Uruguay", 2012, "COU · proporcionalidad",
         MAT / "Uruguay" / "MIP_Uruguay_2012_LIBRO.xlsx",
         _uy(2012, NI_UY / "Uruguay_2012_Detallada_COU_C.xlsx", "COU_C", None)),
-       ("Uruguay", 2016, "COU · prorrateo",
+       ("Uruguay", 2016, "COU · proporcionalidad",
         MAT / "Uruguay" / "MIP_Uruguay_2016_LIBRO.xlsx",
         _uy(2016, NI_UY / "Uruguay_2016-2017 Detallada_COU_C.xlsx", "2016 CORRIENTE", None)),
        ("Uruguay", 2017, "COU · origen medido",
@@ -435,16 +445,31 @@ def main():
                 md.append(f"| {r.pais} | {r.anio:.0f} | {'sí' if r.ras_dom else 'no'} | "
                           f"{'sí' if r.ras_tot else 'no'} | {r.celdas_dA_neg_pct:.2f} % | "
                           f"{r.min_dA:.1e} |")
-            md += [
-                f"\nY el patrón dice algo que vale la pena mirar aparte: en {solo_dom} de "
-                f"los {len(rotos)} el RAS corre **sobre la versión doméstica y no sobre "
-                "la total**. Ahí el SUT total entra cumpliendo las identidades y no hay "
-                "nada que balancear: el desbalance aparece al separar el origen. O sea "
-                "que lo que el RAS cierra en esos libros es, en buena parte, el residuo "
-                "que deja el propio supuesto de proporcionalidad de las importaciones "
-                "(§8.33). Es una medición nueva del costo de ese supuesto, "
-                "independiente de las cuatro que ya están en "
-                "`reports/sesgo_prorrateo.md`.\n"]
+            # El párrafo de abajo sólo tiene sentido si hay casos donde el RAS
+            # corre en la doméstica y no en la total. Cuando el ajuste CIF/FOB y
+            # el corte por origen medido dejaron de generar desbalance, ese
+            # conjunto quedó vacío y el texto pasó a decir «en 0 de los 1».
+            if solo_dom:
+                md += [
+                    f"\nY el patrón dice algo que vale la pena mirar aparte: en "
+                    f"{solo_dom} de los {len(rotos)} el RAS corre **sobre la versión "
+                    "doméstica y no sobre la total**. Ahí el SUT total entra cumpliendo "
+                    "las identidades y no hay nada que balancear: el desbalance aparece "
+                    "al separar el origen. O sea que lo que el RAS cierra en esos libros "
+                    "es, en buena parte, el residuo que deja el propio supuesto de "
+                    "proporcionalidad de las importaciones (§8.33). Es una medición "
+                    "nueva del costo de ese supuesto, independiente de las cuatro que ya "
+                    "están en `reports/sesgo_proporcionalidad.md`.\n"]
+            else:
+                md += [
+                    "\nY el RAS corre acá sobre **las dos versiones**, no sólo sobre la "
+                    "doméstica. Eso importa porque hubo una época en que no era así: "
+                    "cuando el desbalance lo creaba el corte por origen, el SUT total "
+                    "entraba cuadrado y el doméstico no, y el balanceo terminaba "
+                    "tapando el residuo del supuesto de proporcionalidad (§8.33). Hoy "
+                    "ese residuo ya no existe —el ajuste CIF/FOB se anota con nombre y "
+                    "el origen medido se escala contra la oferta— y lo que queda es un "
+                    "desbalance de la fuente, igual en las dos versiones.\n"]
         else:
             md.append("No se rompe en ningún caso.\n")
         md += [

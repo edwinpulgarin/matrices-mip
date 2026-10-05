@@ -48,7 +48,7 @@ def casos():
     from src.parsers.argentina import parse as ar
     from src.parsers.brasil import parse as br
     from src.parsers.uruguay import parse as uy
-    from src.parsers.mexico import parse_sin_prorrateo as mx
+    from src.parsers.mexico import parse_medido as mx
     from src.parsers.colombia import parse_cou as co   # la versión publicada
 
     for a in (2004, 2018, 2019, 2020, 2021, 2022, 2023):

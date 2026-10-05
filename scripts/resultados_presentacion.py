@@ -22,6 +22,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 import numpy as np
+import pandas as pd
 
 from src.balanceo import balancear
 from src.transformacion import transformar
@@ -36,7 +37,7 @@ RAW = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw")
 NI = RAW / "Nueva_Info"
 STG = RAW / "_cepal_staging"
 
-# (país, año) -> cómo cargarlo. `limpio` = sin ningún prorrateo.
+# (país, año) -> cómo cargarlo. `limpio` = sin ningún supuesto de reparto.
 def _ar(a):
     f = {2004: "cou_2004.xls"}.get(a, f"cou_{a}.xls")
     return p_ar.parse(RAW / "argentina" / f, a), False
@@ -49,7 +50,7 @@ def _br(a):
 def _uy(a):
     # El tercer elemento es la carpeta con la utilización abierta en nacional e
     # importada, que el BCU publica sólo para 2017. Sin pasarla, 2017 se
-    # construía por prorrateo y la presentación mostraba un multiplicador
+    # construía por proporcionalidad y la presentación mostraba un multiplicador
     # (1,6689) que no era el del libro publicado (1,6023): justo la brecha que
     # mide el sesgo. Se carga igual que en `uruguay_libros.py`.
     src = {2012: (NI / "Uruguay_2012_Detallada_COU_C.xlsx", "COU_C", None),
@@ -63,7 +64,7 @@ def _uy(a):
     return p_uy.parse(src[0], a, hoja=src[1], carpeta_detalle=src[2]), False
 
 def _mx(a):
-    return p_mx.parse_sin_prorrateo(STG / f"MEX_COU_{a}", a), True
+    return p_mx.parse_medido(STG / f"MEX_COU_{a}", a), True
 
 def _co(a):
     # sólo el COU: la MUPNI salió del camino de entrega
@@ -121,7 +122,7 @@ def resumen_anio(pais, anio, cfg):
 TIPOS_Q = ("Clave", "Demandante", "Distribuidor", "Independiente")
 
 
-def detalle_foco(pais, anio, paquete):
+def detalle_anio(pais, anio, paquete):
     d, sut, sutb, iot, an, rep, limpio = paquete
     nombres = d["ind_name"]
     idx = an.bl.index
@@ -133,6 +134,33 @@ def detalle_foco(pais, anio, paquete):
     share_va = (va / va.sum()) if va.sum() else va
     tipos = an.clasificar()
 
+    # composición de la demanda final armonizada (se necesita antes para poder
+    # sacar la columna de exportaciones por sector)
+    Y = armonizar(iot.Y)
+    tot = float(Y.to_numpy().sum()) or 1.0
+    demanda = {etiqueta(c): round(float(Y[c].sum()) / tot, 4) for c in COLUMNAS
+               if abs(float(Y[c].sum())) > 0}
+
+    # aporte a las exportaciones: participación de cada sector en el total de
+    # exportaciones de bienes y servicios (columna armonizada P.6). Se recorta
+    # en 0 porque algún país trae ajustes negativos residuales de la
+    # armonización que no son exportación real.
+    exp_col = Y["exportaciones"].reindex(idx).fillna(0.0).clip(lower=0.0)
+    share_exp = (exp_col / exp_col.sum()) if exp_col.sum() else exp_col
+
+    # insumos importados por sector: intensidad importada del consumo
+    # intermedio de cada industria = importado_j / (Z_dom_j + importado_j).
+    # `iot` es siempre el modelo doméstico (Z sólo insumo nacional, importado
+    # en la fila primaria "consumo_intermedio_importado"), así que esta fila
+    # es comparable a `part_importada` del año pero abierta por sector.
+    if "consumo_intermedio_importado" in iot.VA.index:
+        imp_j = iot.VA.loc["consumo_intermedio_importado"].reindex(idx).fillna(0.0).clip(lower=0.0)
+    else:
+        imp_j = pd.Series(0.0, index=idx)
+    ci_dom_j = iot.Z.sum(axis=0).reindex(idx).fillna(0.0)
+    denom = (ci_dom_j + imp_j).replace(0.0, np.nan)
+    imp_ci = (imp_j / denom).fillna(0.0)
+
     sectores = []
     for k in idx:
         sectores.append({
@@ -142,16 +170,12 @@ def detalle_foco(pais, anio, paquete):
             "tipo": tipos[k], "share": round(float(share.get(k, 0.0)), 6),
             "share_va": round(float(share_va.get(k, 0.0)), 6),
             "share_fd": round(float(share_fd.get(k, 0.0)), 6),
+            "share_exp": round(float(share_exp.get(k, 0.0)), 6),
+            "imp_ci": round(float(imp_ci.get(k, 0.0)), 6),
             "mult": round(float(an.mult_produccion[k]), 4),
             "mult_dir": round(float(an.mult_directo[k]), 4),
             "mult_ind": round(float(an.mult_indirecto[k]), 4),
         })
-
-    # composición de la demanda final armonizada
-    Y = armonizar(iot.Y)
-    tot = float(Y.to_numpy().sum()) or 1.0
-    demanda = {etiqueta(c): round(float(Y[c].sum()) / tot, 4) for c in COLUMNAS
-               if abs(float(Y[c].sum())) > 0}
 
     conteo = {t: int((tipos == t).sum()) for t in TIPOS_Q}
     peso = {t: round(float(share[tipos == t].sum()), 4) for t in conteo}
@@ -165,10 +189,19 @@ def detalle_foco(pais, anio, paquete):
     # Candidatos a sector clave en sentido de política: arrastre alto Y disperso.
     claves = sorted([s for s in relevantes if s["tipo"] == "Clave"],
                     key=lambda s: (s["vj"], -s["bl"]))
+    por_va = sorted(relevantes, key=lambda s: -s["share_va"])
+    por_exp = sorted(relevantes, key=lambda s: -s["share_exp"])
+    por_imp = sorted(relevantes, key=lambda s: -s["imp_ci"])
+    # "Más encadenados": arrastre hacia atrás + hacia adelante combinados, no
+    # sólo el tipo "Clave" (que exige BL>1 Y FL>1) — un sector puede ser el más
+    # encadenado del país aun si sólo uno de los dos supera el promedio.
+    mas_encadenados = sorted(relevantes, key=lambda s: -(s["bl"] + s["fl"]))
 
     return {
         "sectores": sectores, "conteo": conteo,
         "peso_vbp": peso, "peso_va": peso_va, "demanda_final": demanda,
+        "top_va": por_va[:10], "top_exp": por_exp[:10], "top_imp": por_imp[:10],
+        "mas_encadenados": mas_encadenados[:10],
         "mult": {
             "medio": round(float(m.mean()), 4),
             "pond": round(an.mult_medio_ponderado(fd), 4),
@@ -190,22 +223,45 @@ def main():
     out = {"paises": {}}
 
     for pais, cfg in PAISES.items():
-        serie, foco_pack = [], None
+        serie, por_anio = [], {}
         for anio in cfg["anios"]:
             try:
                 r, pack = resumen_anio(pais, anio, cfg)
                 serie.append(r)
-                if anio == cfg["foco"]:
-                    foco_pack = pack
+                # Detalle sectorial completo para CADA año disponible, no sólo
+                # el foco: el panel deja elegir año por país. `pack` se
+                # descarta enseguida (son matrices completas, no conviene
+                # tener las de todos los años en memoria a la vez).
+                por_anio[str(anio)] = detalle_anio(pais, anio, pack)
+                del pack
                 print(f"  [{pais} {anio}] n={r['n']} mult={r['mult_medio']:.4f} "
                       f"(dir {r['mult_directo']:.3f} + ind {r['mult_indirecto']:.3f})")
             except Exception as e:
                 print(f"  [ERROR {pais} {anio}] {type(e).__name__}: {e}")
-        det = detalle_foco(pais, cfg["foco"], foco_pack) if foco_pack else {}
         out["paises"][pais] = {
             "fuente": cfg["fuente"], "moneda": cfg["moneda"],
-            "anios": cfg["anios"], "foco": cfg["foco"], "serie": serie, **det,
+            "anios": cfg["anios"], "foco": cfg["foco"], "serie": serie,
+            "por_anio": por_anio,
         }
+
+    # Comparación entre países: una fila por país con su año foco. Es lo único
+    # que se puede comparar honestamente entre fuentes distintas — todo lo que
+    # sigue siendo un RATIO (nunca niveles en moneda corriente).
+    comparacion = []
+    for pais, v in out["paises"].items():
+        foco_row = next((s for s in v["serie"] if s["anio"] == v["foco"]), None)
+        if not foco_row:
+            continue
+        comparacion.append({
+            "pais": pais, "anio": v["foco"], "fuente": v["fuente"], "moneda": v["moneda"],
+            "n": foco_row["n"],
+            "mult_medio": foco_row["mult_medio"],
+            "mult_directo": foco_row["mult_directo"],
+            "mult_indirecto": foco_row["mult_indirecto"],
+            "va_sobre_vbp": foco_row["va_sobre_vbp"],
+            "part_importada": foco_row["part_importada"],
+        })
+    out["comparacion"] = comparacion
 
     ruta = ROOT / "output" / "resultados.json"
     ruta.parent.mkdir(exist_ok=True)

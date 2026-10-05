@@ -30,6 +30,12 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
+# Columna de demanda final que anota el flete y el seguro NACIONALES que viajan
+# dentro del valor CIF de los bienes importados. Existe sólo en la versión
+# doméstica —`a_total` la retira— y vive acá, y no en `valoracion`, porque las
+# dos puntas la necesitan y `valoracion` importa este módulo.
+COL_CIF = "servicios_incorporados_al_valor_cif"
+
 
 @dataclass
 class SUT:
@@ -111,10 +117,16 @@ class SUT:
                 "`meta`; sin ellas la versión total no es reconstruible")
         U_imp = U_imp.reindex(index=self.U.index, columns=self.U.columns).fillna(0.0)
         Y_imp = Y_imp.reindex(index=self.Y.index).fillna(0.0)
+        # La columna del ajuste CIF/FOB es un artefacto de la versión DOMÉSTICA:
+        # anota el flete y el seguro nacionales que viajan dentro del valor de
+        # los bienes importados, para que la fila cierre contra la oferta
+        # doméstica. Acá el mismo ajuste entra por `M`, así que dejarla sería
+        # contarlo dos veces.
+        Y_dom = self.Y.drop(columns=COL_CIF, errors="ignore")
         # La demanda final importada puede traer menos columnas que la doméstica
         # (Colombia mide consumo y formación de capital, no exportaciones de
         # producto importado): se alinean por nombre y lo que falta entra en cero.
-        Y_imp = Y_imp.reindex(columns=self.Y.columns).fillna(0.0)
+        Y_imp = Y_imp.reindex(columns=Y_dom.columns).fillna(0.0)
 
         # Las importaciones por producto son las que DECLARA la fuente, no las
         # que se deducen del corte por origen. La identidad de la versión total
@@ -133,7 +145,7 @@ class SUT:
         VA = self.VA.drop(index="consumo_intermedio_importado", errors="ignore")
         meta = dict(self.meta)
         meta["alcance"] = "total"
-        return SUT(V=self.V, U=self.U + U_imp, Y=self.Y + Y_imp, VA=VA, M=M,
+        return SUT(V=self.V, U=self.U + U_imp, Y=Y_dom + Y_imp, VA=VA, M=M,
                    pais=self.pais, anio=self.anio, unidad=self.unidad,
                    valoracion=self.valoracion, meta=meta)
 

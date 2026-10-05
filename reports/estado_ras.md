@@ -2,61 +2,57 @@
 
 El RAS (Handbook, Cap. 11) es el **único paso de toda la cadena que cambia celdas sin que lo mande una identidad contable**. Ajusta la utilización hasta que la oferta y el uso cierren a la vez por producto y por industria: escala las filas para que den su total, después las columnas, y repite hasta converger. Es también el único paso que no se puede rehacer con aritmética directa entre las hojas del libro, por ser iterativo.
 
-Por eso conviene tenerlo acotado y a la vista, y por eso el pipeline lo usa lo menos posible. Hay tres formas de cerrar el cuadro y cada libro declara cuál usó:
+Por eso conviene tenerlo acotado y a la vista. Este cuadro dice, matriz por matriz, si corrió y cuánto movió.
 
-1. **Cerraba solo** — el cuadro publicado ya cumple las dos identidades y no se toca nada.
-2. **Sin tocar nada** — queda un residuo chico y se anota en una columna propia de demanda final, «discrepancia estadística», como hacen las cuentas nacionales. **Ninguna celda leída se modifica**, así que `Z = D·U` se puede rehacer a mano desde las hojas del libro.
-3. **RAS** — el residuo es demasiado grande para llamarlo discrepancia (más del 2 % de la oferta de algún producto) y ahí sí se ajusta.
-
-La columna «desbalance al entrar» mide la **calidad del cuadro publicado**, no la del pipeline: si el instituto publica un cuadro que cierra solo, no hay nada que hacer.
+**El RAS sólo corre si el SUT entra sin cerrar.** Cuando el cuadro que publica el instituto cumple las identidades por sí solo, el ajuste se omite y el libro lo declara. Así que la columna «desbalance al entrar» mide la **calidad del cuadro publicado**, no la del pipeline.
 
 ## Resumen
 
-- **26 de 35 matrices se arman sin modificar una sola celda leída** (9 cerraban solas y 17 anotan el residuo como discrepancia).
-- **Sólo 9 necesitan el RAS.**
+- **9 de 35 matrices no necesitan RAS**: entran cumpliendo las identidades y el ajuste no se ejecuta.
+- **26 lo necesitan**, y el reporte dice cuánto mueve cada una.
 - **3 más** (las MIP oficiales de INEGI) no pasan siquiera por el SUT: la matriz viene ya construida por el instituto.
 
 ## El cuadro
 
 Ordenado de menor a mayor intervención: arriba las que se pueden cerrar sin discusión, abajo las que hay que mirar.
 
-| # | País | Año | Cómo se cerró | Desbalance al entrar | Discrepancia | Mueve de U | Negativos fijos | fila = columna | Mult. |
-|--:|:--|--:|:--|--:|--:|--:|--:|--:|--:|
-| 1 | Colombia | 2021 | **cerraba solo** | 2.8e-16 | 0.0000 % | 0.0000 % | — | 6.4e-16 | 1.7728 |
-| 2 | Colombia | 2016 | **cerraba solo** | 3.0e-16 | 0.0000 % | 0.0000 % | — | 6.6e-16 | 1.7618 |
-| 3 | Colombia | 2017 | **cerraba solo** | 3.1e-16 | 0.0000 % | 0.0000 % | — | 5.6e-16 | 1.7596 |
-| 4 | Colombia | 2019 | **cerraba solo** | 3.5e-16 | 0.0000 % | 0.0000 % | — | 6.6e-16 | 1.7553 |
-| 5 | Colombia | 2018 | **cerraba solo** | 4.1e-16 | 0.0000 % | 0.0000 % | — | 5.8e-16 | 1.7511 |
-| 6 | Brasil | 2019 | **cerraba solo** | 4.3e-16 | 0.0000 % | 0.0000 % | — | 8.3e-16 | 1.8472 |
-| 7 | Colombia | 2020 | **cerraba solo** | 4.6e-16 | 0.0000 % | 0.0000 % | — | 4.7e-16 | 1.7728 |
-| 8 | Colombia | 2022 | **cerraba solo** | 4.8e-16 | 0.0000 % | 0.0000 % | — | 4.5e-16 | 1.7565 |
-| 9 | Brasil | 2018 | **cerraba solo** | 7.0e-16 | 0.0000 % | 0.0000 % | — | 6.5e-16 | 1.8454 |
-| 10 | México | 2013 | **sin tocar nada** | 2.6e-05 | 0.0002 % | 0.0000 % | — | 1.2e-15 | 1.5174 |
-| 11 | Argentina | 2004 | **sin tocar nada** | 7.6e-05 | 0.0000 % | 0.0000 % | — | 9.3e-16 | 1.7547 |
-| 12 | Brasil | 2021 | **sin tocar nada** | 2.2e-04 | 0.0018 % | 0.0000 % | — | 6.1e-16 | 1.8933 |
-| 13 | Colombia | 2015 | **sin tocar nada** | 2.4e-04 | 0.0005 % | 0.0000 % | — | 6.1e-16 | 1.7550 |
-| 14 | Brasil | 2015 | **sin tocar nada** | 2.9e-04 | 0.0029 % | 0.0000 % | — | 4.3e-16 | 1.8118 |
-| 15 | Brasil | 2017 | **sin tocar nada** | 6.3e-04 | 0.0056 % | 0.0000 % | — | 6.8e-16 | 1.8380 |
-| 16 | Brasil | 2014 | **sin tocar nada** | 8.3e-04 | 0.0076 % | 0.0000 % | — | 6.0e-16 | 1.8401 |
-| 17 | Colombia | 2024 | **sin tocar nada** | 8.6e-04 | 0.0091 % | 0.0000 % | — | 7.1e-16 | 1.7770 |
-| 18 | Brasil | 2010 | **sin tocar nada** | 9.6e-04 | 0.0089 % | 0.0000 % | — | 4.1e-16 | 1.8132 |
-| 19 | Brasil | 2012 | **sin tocar nada** | 1.2e-03 | 0.0099 % | 0.0000 % | — | 5.7e-16 | 1.8336 |
-| 20 | Brasil | 2013 | **sin tocar nada** | 1.3e-03 | 0.0113 % | 0.0000 % | — | 6.3e-16 | 1.8307 |
-| 21 | Brasil | 2011 | **sin tocar nada** | 1.4e-03 | 0.0108 % | 0.0000 % | — | 5.8e-16 | 1.8269 |
-| 22 | Brasil | 2020 | **sin tocar nada** | 2.9e-03 | 0.0299 % | 0.0000 % | — | 5.8e-16 | 1.8479 |
-| 23 | Colombia | 2023 | **sin tocar nada** | 5.2e-03 | 0.0569 % | 0.0000 % | — | 5.0e-16 | 1.7785 |
-| 24 | Brasil | 2016 | **sin tocar nada** | 6.4e-03 | 0.0655 % | 0.0000 % | — | 5.7e-16 | 1.8370 |
-| 25 | Colombia | 2014 | **sin tocar nada** | 1.1e-02 | 0.0479 % | 0.0000 % | — | 6.5e-16 | 1.7445 |
-| 26 | Uruguay | 2016 | **sin tocar nada** | 1.4e-02 | 0.0418 % | 0.0000 % | — | 4.6e-16 | 1.6685 |
-| 27 | Argentina | 2020 | RAS | 3.4e-02 | 0.0000 % | 0.2199 % | 97 | 6.1e-13 | 1.7489 |
-| 28 | Argentina | 1997 | RAS | 4.5e-02 | 0.0000 % | 0.2539 % | 45 | 8.3e-16 | 1.7525 |
-| 29 | Uruguay | 2012 | RAS | 5.5e-02 | 0.0000 % | 0.3556 % | 22 | 8.6e-13 | 1.6508 |
-| 30 | Argentina | 2022 | RAS | 5.7e-02 | 0.0000 % | 0.1941 % | 68 | 6.2e-13 | 1.7626 |
-| 31 | Argentina | 2023 | RAS | 7.7e-02 | 0.0000 % | 0.1256 % | 69 | 6.2e-13 | 1.7730 |
-| 32 | Argentina | 2021 | RAS | 1.3e-01 | 0.0000 % | 0.2165 % | 54 | 6.3e-13 | 1.7577 |
-| 33 | Uruguay | 2017 | RAS | 2.4e-01 | 0.0000 % | 0.9117 % | 14 | 6.6e-13 | 1.6023 |
-| 34 | Argentina | 2019 | RAS | 2.9e-01 | 0.0000 % | 0.1066 % | 83 | 5.6e-13 | 1.7450 |
-| 35 | Argentina | 2018 | RAS | 5.9e-01 | 0.0000 % | 0.1429 % | 99 | 6.0e-13 | 1.7462 |
+| # | País | Año | ¿RAS? | Desbalance al entrar | Mueve de U | Peor celda | Negativos fijos | fila = columna | Mult. |
+|--:|:--|--:|:--:|--:|--:|--:|--:|--:|--:|
+| 1 | Colombia | 2021 | **no** | 5.6e-16 | 0.0000 % | 0 | — | 6.5e-16 | 2.0726 |
+| 2 | Brasil | 2019 | **no** | 1.6e-15 | 0.0000 % | 0 | — | 6.3e-16 | 2.1730 |
+| 3 | Brasil | 2018 | **no** | 3.2e-15 | 0.0000 % | 0 | — | 7.3e-16 | 2.1594 |
+| 4 | Colombia | 2020 | **no** | 6.0e-15 | 0.0000 % | 0 | — | 5.6e-16 | 2.0293 |
+| 5 | Colombia | 2017 | **no** | 8.3e-15 | 0.0000 % | 0 | — | 6.3e-16 | 2.0011 |
+| 6 | Colombia | 2016 | **no** | 1.9e-14 | 0.0000 % | 0 | — | 1.5e-15 | 2.0107 |
+| 7 | Colombia | 2019 | **no** | 2.0e-14 | 0.0000 % | 0 | — | 9.4e-16 | 2.0121 |
+| 8 | Colombia | 2022 | **no** | 2.2e-14 | 0.0000 % | 0 | — | 8.2e-16 | 2.1087 |
+| 9 | Colombia | 2018 | **no** | 3.8e-14 | 0.0000 % | 0 | — | 1.1e-15 | 2.0029 |
+| 10 | Argentina | 2004 | sí | 7.6e-05 | 0.0000 % | 0 | 14 | 8.7e-13 | 1.9764 |
+| 11 | México | 2013 | sí | 2.6e-05 | 0.0002 % | 1 | 30 | 2.2e-12 | 2.0445 |
+| 12 | Colombia | 2015 | sí | 2.4e-04 | 0.0011 % | 1 | 15 | 4.7e-13 | 2.0237 |
+| 13 | Brasil | 2015 | sí | 2.9e-04 | 0.0044 % | 8 | 46 | 4.9e-13 | 2.1768 |
+| 14 | Brasil | 2021 | sí | 2.2e-04 | 0.0065 % | 53 | 27 | 5.2e-13 | 2.2976 |
+| 15 | Brasil | 2010 | sí | 9.6e-04 | 0.0136 % | 16 | 18 | 4.3e-13 | 2.0998 |
+| 16 | Colombia | 2024 | sí | 8.6e-04 | 0.0144 % | 8 | 22 | 6.2e-13 | 2.0349 |
+| 17 | Brasil | 2017 | sí | 6.3e-04 | 0.0265 % | 149 | 37 | 4.9e-13 | 2.0996 |
+| 18 | Brasil | 2014 | sí | 8.3e-04 | 0.0365 % | 156 | 34 | 5.1e-13 | 2.1323 |
+| 19 | Uruguay | 2016 | sí | 1.4e-02 | 0.0433 % | 43 | 20 | 7.0e-13 | 1.9837 |
+| 20 | Brasil | 2012 | sí | 1.2e-03 | 0.0454 % | 150 | 26 | 4.8e-13 | 2.1091 |
+| 21 | Brasil | 2011 | sí | 1.4e-03 | 0.0511 % | 171 | 14 | 4.6e-13 | 2.0757 |
+| 22 | Brasil | 2020 | sí | 2.9e-03 | 0.0522 % | 89 | 38 | 4.9e-13 | 2.1992 |
+| 23 | Brasil | 2013 | sí | 1.3e-03 | 0.0540 % | 212 | 20 | 4.9e-13 | 2.1216 |
+| 24 | Colombia | 2014 | sí | 1.1e-02 | 0.0749 % | 32 | 10 | 7.9e-13 | 1.9920 |
+| 25 | Colombia | 2023 | sí | 5.2e-03 | 0.0870 % | 43 | 33 | 5.9e-13 | 2.0619 |
+| 26 | Argentina | 2019 | sí | 2.9e-01 | 0.0964 % | 834,141 | 84 | 7.0e-13 | 1.9882 |
+| 27 | Brasil | 2016 | sí | 6.4e-03 | 0.1114 % | 156 | 48 | 4.9e-13 | 2.0997 |
+| 28 | Argentina | 2023 | sí | 7.7e-02 | 0.1136 % | 11,840 | 70 | 7.1e-13 | 2.0077 |
+| 29 | Argentina | 2018 | sí | 5.9e-01 | 0.1267 % | 743,229 | 100 | 6.3e-13 | 2.0110 |
+| 30 | Argentina | 2022 | sí | 5.7e-02 | 0.1741 % | 10,411,629 | 68 | 7.5e-13 | 2.0398 |
+| 31 | Argentina | 2021 | sí | 1.3e-01 | 0.1941 % | 7,468,485 | 54 | 6.6e-13 | 2.0291 |
+| 32 | Argentina | 2020 | sí | 3.4e-02 | 0.1992 % | 4,982,694 | 97 | 5.9e-13 | 1.9961 |
+| 33 | Argentina | 1997 | sí | 4.5e-02 | 0.2369 % | 11,809 | 45 | 6.7e-16 | 2.0397 |
+| 34 | Uruguay | 2012 | sí | 5.5e-02 | 0.2884 % | 179 | 22 | 8.8e-13 | 2.0052 |
+| 35 | Uruguay | 2017 | sí | 2.4e-01 | 0.8879 % | 463 | 14 | 7.2e-13 | 1.9717 |
 | — | México | 2008 | no aplica | — | — | — | — | — | — |
 | — | México | 2013 | no aplica | — | — | — | — | — | — |
 | — | México | 2018 | no aplica | — | — | — | — | — | — |
@@ -71,23 +67,34 @@ Es una buena noticia para la auditoría: el RAS no está tapando un error disper
 
 ## Cómo leer cada bloque
 
+### México
+
+- 0 de 1 años **no necesitan** el ajuste.
+- El año que más lo necesita es **2013**: mueve el 0.0002 % de la utilización, y la celda que más cambia lo hace en 1 (millones de pesos corrientes).
+- El que entra **peor** es **2013**: hay un producto desbalanceado en 0.0 % de su propia oferta antes del ajuste.
+- Los productos que obligan al ajuste en 2013:
+
+  | Producto | Desbalance | Sobre su oferta |
+  |:--|--:|--:|
+  | 4611 · Comercio al por menor de abarrotes y aliment | 48 | 0.0 % |
+
 ### Colombia
 
-- 11 de 11 años **no necesitan** el ajuste.
-- El año que más lo necesita es **2021**: mueve el 0.0000 % de la utilización, y la celda que más cambia lo hace en 0 (miles de millones de pesos corrientes).
+- 7 de 11 años **no necesitan** el ajuste.
+- El año que más lo necesita es **2023**: mueve el 0.0870 % de la utilización, y la celda que más cambia lo hace en 43 (miles de millones de pesos corrientes).
 - El que entra **peor** es **2014**: hay un producto desbalanceado en 1.1 % de su propia oferta antes del ajuste.
 - Los productos que obligan al ajuste en 2014:
 
   | Producto | Desbalance | Sobre su oferta |
   |:--|--:|--:|
-  | 01 · Productos de la agricultura y la horticultur | 399 | 1.1 % |
+  | 01 · Productos de la agricultura y la horticultur | 399 | 1.0 % |
   | 84 · Servicios de telecomunicaciones, transmisión | 154 | 0.5 % |
   | 61 + 62 · Servicios de comercio (venta al por mayor y  | 83 | 0.1 % |
 
 ### Brasil
 
-- 12 de 12 años **no necesitan** el ajuste.
-- El año que más lo necesita es **2019**: mueve el 0.0000 % de la utilización, y la celda que más cambia lo hace en 0 (millones de reales corrientes).
+- 2 de 12 años **no necesitan** el ajuste.
+- El año que más lo necesita es **2016**: mueve el 0.1114 % de la utilización, y la celda que más cambia lo hace en 156 (millones de reales corrientes).
 - El que entra **peor** es **2016**: hay un producto desbalanceado en 0.6 % de su propia oferta antes del ajuste.
 - Los productos que obligan al ajuste en 2016:
 
@@ -97,21 +104,10 @@ Es una buena noticia para la auditoría: el RAS no está tapando un error disper
   | 45001 · Comércio e reparação de veículos | -570 | 0.4 % |
   | 49001 · Transporte terrestre de carga | -481 | 0.2 % |
 
-### México
-
-- 1 de 1 años **no necesitan** el ajuste.
-- El año que más lo necesita es **2013**: mueve el 0.0000 % de la utilización, y la celda que más cambia lo hace en 0 (millones de pesos corrientes).
-- El que entra **peor** es **2013**: hay un producto desbalanceado en 0.0 % de su propia oferta antes del ajuste.
-- Los productos que obligan al ajuste en 2013:
-
-  | Producto | Desbalance | Sobre su oferta |
-  |:--|--:|--:|
-  | 4611 · Comercio al por menor de abarrotes y aliment | 48 | 0.0 % |
-
 ### Argentina
 
-- 1 de 8 años **no necesitan** el ajuste.
-- El año que más lo necesita es **1997**: mueve el 0.2539 % de la utilización, y la celda que más cambia lo hace en 11,823 (miles de pesos corrientes de 1997).
+- 0 de 8 años **no necesitan** el ajuste.
+- El año que más lo necesita es **1997**: mueve el 0.2369 % de la utilización, y la celda que más cambia lo hace en 11,809 (miles de pesos corrientes de 1997).
 - El que entra **peor** es **2018**: hay un producto desbalanceado en 59.0 % de su propia oferta antes del ajuste.
 - Los productos que obligan al ajuste en 2018:
 
@@ -123,14 +119,16 @@ Es una buena noticia para la auditoría: el RAS no está tapando un error disper
 
 ### Uruguay
 
-- 1 de 3 años **no necesitan** el ajuste.
-- El año que más lo necesita es **2017**: mueve el 0.9117 % de la utilización, y la celda que más cambia lo hace en 257 (millones de pesos uruguayos corrientes).
+- 0 de 3 años **no necesitan** el ajuste.
+- El año que más lo necesita es **2017**: mueve el 0.8879 % de la utilización, y la celda que más cambia lo hace en 463 (millones de pesos uruguayos corrientes).
 - El que entra **peor** es **2017**: hay un producto desbalanceado en 23.8 % de su propia oferta antes del ajuste.
 - Los productos que obligan al ajuste en 2017:
 
   | Producto | Desbalance | Sobre su oferta |
   |:--|--:|--:|
-  | 49 · Combustibles para calderas (fuel oil y diese | 2,448 | 23.8 % |
-  | 52 · Abonos y plaguicidas | 347 | 6.5 % |
-  | 79 · Servicio de transporte de carga | 2,784 | 4.7 % |
+  | 49 · Combustibles para calderas (fuel oil y diese | 2,448 | 10.1 % |
+  | 79 · Servicio de transporte de carga | 2,784 | 4.1 % |
+  | 22 · Piedra, arena y arcilla; otros minerales | 281 | 3.7 % |
 
+
+  

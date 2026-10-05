@@ -62,7 +62,7 @@ Vers. 2 A.C. de 6 dígitos (~394). Industrias = 60 agrupaciones CIIU Rev. 4 A.C.
 ## Por qué esta fuente es la mejor de las cinco
 
 1. **Trae cada componente ya a precios básicos**, columna por columna, con su
-   puente de impuestos/subvenciones/márgenes/IVA. No hace falta el prorrateo
+   puente de impuestos/subvenciones/márgenes/IVA. No hace falta la proporcionalidad
    proporcional que `valoracion.py` (Cap. 7) aplica a los otros cuatro países.
 2. **Demanda final al máximo detalle**: hogares, ISFLSH e ISFLSH separadas del
    gobierno, y gobierno partido en colectivo e individual. Es el único país que

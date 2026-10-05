@@ -20,7 +20,7 @@ for _s in (sys.stdout, sys.stderr):
 from src.parsers.brasil import parse
 from src.parsers.brasil_mip import parse as parse_mip
 from src.valoracion import (valorar_argentina as valorar, ensamblar_directo,
-                            NOTA_DIRECTO, NOTA_PRORRATEO)
+                            NOTA_DIRECTO, NOTA_PROPORCIONAL)
 from src.balanceo import balancear
 from src.transformacion import transformar
 from src.analisis import calcular
@@ -50,11 +50,11 @@ def main():
     avisar_libros_abiertos(ROOT / "matrices")
     filas = ["# Brasil — MIP reconstruidas desde el IBGE (UN Handbook F74 Rev.1)\n",
              "Industria × industria, Modelo D, precios básicos, millones de reales corrientes.\n",
-             "**2010 y 2015 salen sin prorrateo**: la publicación de la Matriz de Insumo-Produto "
+             "**2010 y 2015 salen sin supuestos de reparto**: la publicación de la Matriz de Insumo-Produto "
              "del IBGE mide el consumo intermedio nacional e importado y el destino de cada "
              "impuesto y margen celda a celda (Tabelas 03-10). Es nivel 67, no 68. El resto de "
              "los años sólo tiene el COU, que publica importaciones, impuestos y márgenes por "
-             "producto, así que dependen del prorrateo del Handbook §8.33.\n",
+             "producto, así que dependen de la proporcionalidad del Handbook §8.33.\n",
              "| Año | Origen | Dim | VBP | VAB | fila=columna | L·f=x | min Z | mult. medio |",
              "|----:|:-------|----:|----:|----:|:---:|:---:|:---:|:---:|"]
     comparacion = []
@@ -67,16 +67,16 @@ def main():
                 sut, rep = ensamblar_directo(d)
                 vab = rep["va_total"]
                 fuente = (f"IBGE — Matriz de Insumo-Produto {anio}, nível 67 "
-                          f"(Tabelas 03-10, nacional/importado medido), sin prorrateo")
-                origen = "MIP n67 · **sin prorrateo**"
+                          f"(Tabelas 03-10, nacional/importado medido), sin supuestos de reparto")
+                origen = "MIP n67 · **medido**"
                 nota = NOTA_DIRECTO
             else:
                 d = parse(RAW, anio)
                 sut = valorar(d)[0]
                 vab = d["VA"].values.sum()
-                fuente = f"IBGE — COU nível 68, {anio} (prorrateo proporcional, Handbook §8.33)"
-                origen = "COU n68 · prorrateo"
-                nota = NOTA_PRORRATEO
+                fuente = f"IBGE — COU nível 68, {anio} (reparto proporcional, Handbook §8.33)"
+                origen = "COU n68 · proporcionalidad"
+                nota = NOTA_PROPORCIONAL
             sutb, iot, an = _pipeline(sut)
             rel = float((iot.balance_fila_columna().abs() / iot.x.replace(0, 1)).max())
             lfx = an.check_Lf_x / max(sut.g.sum(), 1)
@@ -92,11 +92,11 @@ def main():
             filas.append(f"| {anio} | {origen} | {iot.Z.shape[0]}×{iot.Z.shape[0]} | "
                          f"{sut.g.sum():,.0f} | {vab:,.0f} | {rel:.1e} | {lfx:.1e} | "
                          f"{iot.min_valor():.2f} | {an.mult_produccion.mean():.4f} {ok} |")
-            print(f"[OK] Brasil {anio} ({'sin prorrateo' if limpio else 'prorrateo'}): "
+            print(f"[OK] Brasil {anio} ({'sin supuestos de reparto' if limpio else 'proporcionalidad'}): "
                   f"{iot.Z.shape[0]}×{iot.Z.shape[0]} fila=col {rel:.1e} "
                   f"mult {an.mult_produccion.mean():.4f}")
 
-            if limpio:   # control: el mismo año por el camino con prorrateo
+            if limpio:   # control: el mismo año por el camino por proporcionalidad
                 dp = parse(RAW, anio)
                 # Las dos matrices son DOMÉSTICAS, que es el objeto que se
                 # publica: así el control vuelve a medir los dos supuestos
@@ -109,20 +109,20 @@ def main():
                 comparacion.append(
                     f"| {anio} | {an.mult_produccion.mean():.4f} (n67) | "
                     f"{anp.mult_produccion.mean():.4f} (n68) | **{sesgo:+.2f} %** |")
-                print(f"     control por prorrateo: {anp.mult_produccion.mean():.4f} ({sesgo:+.2f} %)")
+                print(f"     control por proporcionalidad: {anp.mult_produccion.mean():.4f} ({sesgo:+.2f} %)")
         except Exception as e:
             print(f"[ERROR] Brasil {anio}: {type(e).__name__}: {e}")
             filas.append(f"| {anio} | ERROR | {type(e).__name__} | | | | | | |")
 
     if comparacion:
-        filas += ["\n## Control: cuánto cambia el multiplicador por prorratear\n",
+        filas += ["\n## Control: cuánto cambia el multiplicador por repartir proporcionalmente\n",
                   "Los dos años donde existe el dato medido permiten cuantificar los supuestos "
                   "que cargan los otros diez. Como la matriz publicada es DOMÉSTICA, acá se "
                   "miden los dos juntos: el reparto de impuestos y márgenes dentro de la fila "
                   "(§7.76) y el corte por origen (§8.33). Ojo: el nivel de agregación también "
                   "difiere (67 vs 68), así que parte de la diferencia es de agregación y no "
                   "sólo de método.\n",
-                  "| Año | Sin prorrateo | Con prorrateo | Diferencia |",
+                  "| Año | Sin proporcionalidad | Con proporcionalidad | Diferencia |",
                   "|----:|----:|----:|----:|"] + comparacion
     (ROOT / "reports" / "brasil_todos.md").write_text("\n".join(filas) + "\n", encoding="utf-8")
     print("[OK] Reporte en reports/brasil_todos.md")

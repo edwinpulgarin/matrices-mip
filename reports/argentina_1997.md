@@ -1,6 +1,6 @@
 # Argentina 1997 — reconstruida desde la MIPAr97 del INDEC
 
-El INDEC publica el COU completo de 1997, con la matriz de importaciones celda a celda y la utilización nacional ya a precios básicos. Es el único año de Argentina que se construye **sin ningún prorrateo**.
+El INDEC publica el COU completo de 1997, con la matriz de importaciones celda a celda y la utilización nacional ya a precios básicos. Es el único año de Argentina que se construye **sin ningún supuesto de reparto**.
 
 - Dimensión: **124 ramas × 195 productos**
 - VBP: 444,242,492 miles de pesos
@@ -8,7 +8,7 @@ El INDEC publica el COU completo de 1997, con la matriz de importaciones celda a
 - Insumo importado: 18,382,947
 - Impuestos y márgenes: 9,928,083
 - Valor agregado: 248,075,322
-- Balance fila = columna: 8.3e-16 · L·f = x: 1.7e-17
+- Balance fila = columna: 5.9e-16 · L·f = x: 3.4e-17
 
 ## Contraste contra la matriz simétrica oficial (cuadro 12)
 

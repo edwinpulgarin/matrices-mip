@@ -49,10 +49,17 @@ def casos():
     from src.parsers.brasil import parse as br
     from src.parsers.brasil_mip import parse as brmip
     from src.parsers.uruguay import parse as uy
-    from src.parsers.mexico import parse_sin_prorrateo as mx
-    from src.parsers.colombia import parse_cou as co
+    from src.parsers.mexico import parse_medido as mx
+    from src.parsers.colombia import parse as co_mupni, parse_cou as co
 
-    for a in range(2014, 2025):
+    # Colombia sale de la MUPNI hasta 2019 (origen medido celda a celda) y del
+    # COU en el resto. Es el mismo corte que publica el libro; si este inventario
+    # usara sólo el COU estaría midiendo el balanceo de una matriz distinta de la
+    # que se entrega. El corte va en 2019 porque la MUPNI 2020 es provisional y
+    # no reconcilia con la vintage actual del COU: ver `colombia_libros.py`.
+    for a in range(2014, 2020):
+        yield "Colombia", a, (lambda a=a: co_mupni(RAW / "colombia", a)), True
+    for a in range(2020, 2025):
         yield "Colombia", a, (lambda a=a: co(RAW / "colombia", a)), False
     yield "México", 2013, (lambda: mx(RAW / "_cepal_staging" / "MEX_COU_2013", 2013,
                                       nivel="RAMA")), True

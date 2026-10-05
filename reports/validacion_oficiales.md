@@ -19,20 +19,20 @@ columnas de `D` suman 1, se cumple `Σᵢ Z[i,j] = Σₚ U[p,j]`. Por eso:
 
 | Caso | Objeto | n | Dif. suma | Máx. dif. columna | Máx. dif. fila | Correlación | Desvío abs. |
 |:--|:--|--:|--:|--:|--:|--:|--:|
-| Argentina 1997 | Z | 124 | +0.0000 % | 6.82e-06 | 5.83e+02 | 0.9798 | 21.99 % |
-| Brasil 2010 | D | 67 | -0.0000 % | 3.00e-06 | 9.29e-04 | 1.0000 | 0.00 % |
-| Brasil 2010 | A | 67 | -0.0080 % | 1.75e-03 | 2.91e-03 | 1.0000 | 0.03 % |
-| Brasil 2010 | L | 67 | -0.0058 % | 3.61e-03 | 5.16e-03 | 1.0000 | 0.01 % |
-| Brasil 2015 | D | 67 | +0.0000 % | 3.00e-06 | 2.83e-04 | 1.0000 | 0.00 % |
-| Brasil 2015 | A | 67 | -0.0037 % | 8.91e-04 | 1.04e-03 | 1.0000 | 0.01 % |
-| Brasil 2015 | L | 67 | -0.0027 % | 1.49e-03 | 1.85e-03 | 1.0000 | 0.01 % |
-| Colombia 2019 | Z | 58 | +3.8388 % | 4.89e+03 | 8.49e+03 | 0.9655 | 25.43 % |
-| Colombia 2021 | Z | 58 | +4.5245 % | 7.87e+03 | 1.03e+04 | 0.9516 | 28.59 % |
-| México 2013 | Z | 262 | +0.0000 % | 1.10e-05 | 4.22e+04 | 0.9998 | 3.21 % |
-| Colombia 2019 | L dom. | 58 | +3.2595 % | 3.61e-01 | 6.80e-01 | 0.9918 | 13.56 % |
-| Colombia 2019 | L total | 58 | -0.0131 % | 1.18e-01 | 9.39e-01 | 0.9906 | 12.18 % |
-| Colombia 2021 | L dom. | 58 | +3.6089 % | 4.56e-01 | 8.54e-01 | 0.9899 | 15.00 % |
-| Colombia 2021 | L total | 58 | +0.0826 % | 7.90e-02 | 1.25e+00 | 0.9887 | 13.12 % |
+| Argentina 1997 | Z | 124 | +0.0000 % | 7.77e-06 | 5.83e+02 | 0.9798 | 21.99 % |
+| Brasil 2010 | D | 67 | -0.0000 % | 3.00e-06 | 9.56e-04 | 1.0000 | 0.00 % |
+| Brasil 2010 | A | 67 | -0.0070 % | 1.75e-03 | 2.97e-03 | 1.0000 | 0.03 % |
+| Brasil 2010 | L | 67 | -0.0032 % | 3.58e-03 | 5.05e-03 | 1.0000 | 0.01 % |
+| Brasil 2015 | D | 67 | +0.0000 % | 3.00e-06 | 2.88e-04 | 1.0000 | 0.00 % |
+| Brasil 2015 | A | 67 | -0.0034 % | 8.91e-04 | 1.05e-03 | 1.0000 | 0.01 % |
+| Brasil 2015 | L | 67 | -0.0018 % | 1.49e-03 | 1.79e-03 | 1.0000 | 0.00 % |
+| Colombia 2019 | Z | 58 | -0.0469 % | 5.97e+02 | 6.38e+03 | 0.9972 | 9.18 % |
+| Colombia 2021 | Z | 58 | +0.0000 % | 6.00e-06 | 6.62e+03 | 0.9961 | 10.54 % |
+| México 2013 | Z | 262 | +0.0000 % | 1.30e-05 | 4.22e+04 | 0.9998 | 3.21 % |
+| Colombia 2019 | L dom. | 58 | +0.1976 % | 5.04e-02 | 3.08e-01 | 0.9997 | 3.86 % |
+| Colombia 2019 | L total | 58 | +0.2821 % | 4.34e-02 | 4.35e-01 | 0.9995 | 4.80 % |
+| Colombia 2021 | L dom. | 58 | +0.2416 % | 4.51e-02 | 2.52e-01 | 0.9997 | 4.24 % |
+| Colombia 2021 | L total | 58 | +0.2529 % | 7.26e-02 | 5.93e-01 | 0.9994 | 5.33 % |
 
 ## Qué dice cada bloque
 
@@ -52,7 +52,7 @@ matriz que se publica es la doméstica, así que el homólogo es el **Cuadro 5
 (Nacional)** del DANE. Contra él, nuestra `Z` sale **+3,8 % en 2019 y +4,5 % en
 2021**, y el espejo lo dice todo: el insumo importado nos da **98.304 donde el
 DANE mide 125.530** (−21,7 %). El COU no publica el corte por celda y el
-prorrateo proporcional se lo reparte a todas las industrias por igual, así que
+reparto proporcional se lo reparte a todas las industrias por igual, así que
 deja en la matriz doméstica insumo que en realidad se importó. El
 multiplicador medio queda **+3,26 % (2019)** y **+3,61 % (2021)** por encima
 del DANE.
@@ -64,7 +64,7 @@ el Cuadro 8. O sea
 que el método y el dato están bien y toda la brecha de la doméstica es el
 supuesto de origen. Es la cuarta medición del §8.33 del proyecto, después de
 México (+5,65 %), Brasil (+1,3/+1,6 %) y Uruguay (−15,8 % de insumo importado).
-Ver `sesgo_prorrateo.md`.
+Ver `sesgo_proporcionalidad.md`.
 
 **Lo que queda no se puede cerrar, y conviene decirlo.** El DANE publica su MIP
 a 68 actividades y el COU trae 61. Del Anexo 2 salen 53 actividades 1:1, tres
@@ -110,7 +110,7 @@ constantes por columna para el `Z` correcto. Sólo el Cuadro 7 lo cumple
 
 **El consumo intermedio total coincide al 0,09 %, y la producción bruta al peso.**
 Lo que se separa es el reparto entre doméstico e importado: el COU no publica ese
-corte por celda, así que el prorrateo (§8.33) le aplica a cada industria la
+corte por celda, así que la proporcionalidad (§8.33) le aplica a cada industria la
 proporción importada del producto, y eso deja **27.226 de más** en la matriz
 doméstica de 2019. Es el mismo fenómeno medido en México, Brasil y Uruguay.
 

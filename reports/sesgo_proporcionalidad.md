@@ -1,4 +1,4 @@
-# Cuánto sesga el prorrateo proporcional
+# Cuánto sesga el supuesto de proporcionalidad
 
 > **Nota de estado (2026-08-12).** Las matrices que se publican son la **versión
 > doméstica**: `Z` lleva sólo insumo de origen nacional y el importado va en fila
@@ -7,8 +7,8 @@
 > el caro y el que mide este documento.
 >
 > Está medido en Argentina 1997, Brasil 2010 y 2015, y los cuatro libros de
-> México; prorrateado en los demás. Cada libro lo declara en la hoja «SUT
-> importado», en rojo cuando sale del prorrateo.
+> México; estimado por proporcionalidad en los demás. Cada libro lo declara en la hoja «SUT
+> importado», en rojo cuando sale de la proporcionalidad.
 >
 > La **versión total** (nacional + importada), donde el §8.33 no interviene
 > porque las dos partes se vuelven a sumar, **ya no se publica**: desde el
@@ -43,7 +43,7 @@ repositorio.
 
 (Ojo con la cifra: son **productos**, no industrias. Colombia tiene 66 productos
 —divisiones CPC— y 61 industrias —CIIU—; el COU es rectangular 66 × 61 y la MIP,
-cuadrada 61 × 61. Lo que gobierna la calidad del prorrateo es el detalle de
+cuadrada 61 × 61. Lo que gobierna la calidad de la proporcionalidad es el detalle de
 **productos**, porque el supuesto se aplica sobre la fila del producto.)
 
 El supuesto es que todos los usuarios de un producto lo importan —y pagan
@@ -53,11 +53,11 @@ detalle no.
 
 Este repositorio usa el dato medido donde existe (`valoracion.ensamblar_directo`,
 y el corte por celda de `valorar_argentina` cuando la fuente lo publica) y el
-prorrateo donde no. Los casos con dato permiten medir el error del segundo camino.
+proporcionalidad donde no. Los casos con dato permiten medir el error del segundo camino.
 
 ## Las mediciones
 
-| País / año | Qué se compara | Prorrateo | Dato medido | Sesgo |
+| País / año | Qué se compara | Proporcionalidad | Dato medido | Sesgo |
 |:---|:---|---:|---:|---:|
 | **México 2013** | multiplicador de producción medio | 1,6032 | 1,5174 | **+5,65 %** |
 | **Uruguay 2017** | multiplicador de producción medio | 1,6689 | 1,6023 | **+4,16 %** |
@@ -84,7 +84,7 @@ celda (diferencia máxima 0,0000), así que no hay ningún empalme de por medio.
 
 ## Lectura
 
-**El sesgo es sistemático y siempre en la misma dirección**: el prorrateo asigna
+**El sesgo es sistemático y siempre en la misma dirección**: la proporcionalidad asigna
 de más al origen doméstico, infla los coeficientes técnicos, y por lo tanto los
 multiplicadores. En Uruguay se ve por el otro lado del mismo fenómeno: subestima
 los insumos importados un 15,8 %.
@@ -96,14 +96,14 @@ la mejor referencia disponible para acotar lo que cargan Argentina y los diez a�
 de Brasil que sólo tienen COU.
 
 **Por eso «mismo método» no equivale a «mismo sesgo».** Comparar países
-reconstruidos todos por prorrateo no cancela el error: cada uno lo carga en la
+reconstruidos todos por proporcionalidad no cancela el error: cada uno lo carga en la
 medida de su apertura comercial.
 
 ### El caso extremo, para ver el mecanismo
 
 México 2013, componentes electrónicos (rama 3344). De la oferta total del
 producto, sólo el **19,7 %** es de origen doméstico, y eso es lo único que ve el
-prorrateo:
+proporcionalidad:
 
 | Industria que los usa como insumo | Usa | Doméstico real | % real | % que asume |
 |:---|---:|---:|---:|---:|
@@ -113,7 +113,7 @@ prorrateo:
 | Fabricación de partes para vehículos | 36.283 | 0 | **0,0 %** | 19,7 % |
 | Operadores de telecomunicaciones | 27.622 | 2.016 | 7,3 % | 19,7 % |
 
-A la fábrica de computadoras el prorrateo le acredita unas 24.900 unidades de
+A la fábrica de computadoras la proporcionalidad le acredita unas 24.900 unidades de
 compras a proveedores mexicanos que en la realidad son cero.
 
 ## Señal secundaria: el dato limpio cierra mejor
@@ -123,12 +123,12 @@ magnitud largo cuando se usa el dato medido:
 
 | Caso | Residuo de márgenes (relativo) | Σ\|desbalance de producto\| |
 |:---|---:|---:|
-| México 2013 · prorrateo | −1,7 · 10⁻⁴ | |
+| México 2013 · proporcionalidad | −1,7 · 10⁻⁴ | |
 | México 2013 · **dato medido** | **1,7 · 10⁻⁶** | |
-| Uruguay 2017 · prorrateo | −4,5 · 10⁻³ | 12.814 |
+| Uruguay 2017 · proporcionalidad | −4,5 · 10⁻³ | 12.814 |
 | Uruguay 2017 · **origen medido** | **2,1 · 10⁻³** | **7.857** |
 
-La matriz medida cuadra casi sola; la prorrateada necesita que el balanceo la
+La matriz medida cuadra casi sola; la estimada por proporcionalidad necesita que el balanceo la
 empuje. Es evidencia independiente de que el supuesto está introduciendo error,
 no sólo de que cambia el resultado.
 
@@ -136,7 +136,7 @@ En Uruguay 2017 esto **sólo se cumple si la demanda final acompaña al cambio**
 Al medir que menos del consumo intermedio es doméstico, esa oferta doméstica
 tiene que reaparecer en la demanda final: si se la sigue repartiendo con la
 proporción de la fila, el desbalance de producto se dispara a 71.420 y el residuo
-sube a 7,0 · 10⁻³, peor que con prorrateo. Por eso, cuando el origen del uso
+sube a 7,0 · 10⁻³, peor que por proporcionalidad. Por eso, cuando el origen del uso
 intermedio es medido, la demanda final doméstica se deriva por residuo de la fila
 (`valoracion.valorar_argentina`, paso 3).
 
@@ -148,15 +148,15 @@ se vuelven a sumar.)
 
 | País | Impuestos y márgenes (§7.76) | Origen (§8.33) |
 |:---|:---|:---|
-| **Colombia 2014–2024** | prorrateo · error medido **+0,09 %** en `Z` | prorrateo · error medido **+3,84 %** en `Z` doméstica (2019) |
+| **Colombia 2014–2024** | proporcionalidad · error medido **+0,09 %** en `Z` | proporcionalidad · error medido **+3,84 %** en `Z` doméstica (2019) |
 | México 2013 | medido (tabulados PBASICOS) | medido (tabulados DOMESTICO) |
 | México 2008/2013/2018 oficiales | medido (los publica INEGI) | medido |
 | Argentina 1997 | medido (cuadros 5-11, celda a celda) | medido (cuadro 4) |
 | Brasil 2010, 2015 | medido (Tabelas 05-10) | medido (Tabelas 03/04) |
-| Brasil otros 10 años | prorrateo | prorrateo |
-| Uruguay 2017 | prorrateo | medido (utilización nacional/importada) |
-| Uruguay 2012, 2016 | prorrateo | prorrateo |
-| Argentina 2004, 2018–2023 | prorrateo | prorrateo |
+| Brasil otros 10 años | proporcionalidad | proporcionalidad |
+| Uruguay 2017 | proporcionalidad | medido (utilización nacional/importada) |
+| Uruguay 2012, 2016 | proporcionalidad | proporcionalidad |
+| Argentina 2004, 2018–2023 | proporcionalidad | proporcionalidad |
 
 Cada libro lleva la nota de método en su portada, así que quien lo abra sabe
 sobre qué supuesto está parado sin leer este repositorio.
@@ -207,7 +207,7 @@ se aísla cada supuesto según en qué versión se mire.
 
 **El dato que cierra el diagnóstico**: la versión con MUPNI da 729.403 en 2019,
 que es **exactamente** la suma del Cuadro 5 (Nacional) del DANE. O sea que la
-distancia contra el instituto **es** el prorrateo del origen, y no la
+distancia contra el instituto **es** la proporcionalidad del origen, y no la
 clasificación, ni el Modelo D, ni el balanceo.
 
 ### En la matriz total: sólo el §7.76

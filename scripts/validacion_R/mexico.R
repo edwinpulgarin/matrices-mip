@@ -4,7 +4,7 @@
 # INEGI publica MIP para 2008, 2013 y 2018, pero el COU completo (con la
 # utilización, no sólo la oferta) sólo existe para 2013. Así que el contraste
 # posible es ese año: nuestra reconstrucción desde el COU contra la matriz
-# publicada, ambas al mismo nivel de rama SCIAN y sin ningún prorrateo.
+# publicada, ambas al mismo nivel de rama SCIAN y sin ningún supuesto de reparto.
 #
 # Es el único caso del arnés donde las dos matrices tienen exactamente la misma
 # clasificación: no hace falta puente ni agregación, se comparan celda a celda.
@@ -34,6 +34,18 @@ validar_mexico <- function() {
     m <- metricas(Z_nos[fi, co, drop = FALSE], Z_ofi[fi, co, drop = FALSE],
                   sprintf("México %d", anio), "Z")
     imprimir(m); res[[length(res) + 1]] <- m
+
+    # INEGI publica la matriz pero no la Leontief, así que se calcula de cada
+    # lado con SU PROPIA producción bruta: acá los dos libros existen y traen su
+    # vector, de modo que no hace falta el supuesto de Argentina.
+    x_nos <- leer_vector_libro(libro)[co]
+    x_ofi <- leer_vector_libro(ofi)[co]
+    L_nos <- leontief(Z_nos[fi, co, drop = FALSE], x_nos)$L
+    L_ofi <- leontief(Z_ofi[fi, co, drop = FALSE], x_ofi)$L
+    guardar_mult("México", anio, "doméstica",
+                 "INEGI, MIP simétrica (L calculada de su Z)",
+                 L_nos, L_ofi,
+                 tryCatch(leer_nombres_libro(ofi), error = function(e) NULL))
   }
   res
 }
