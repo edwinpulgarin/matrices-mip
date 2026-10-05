@@ -5,7 +5,7 @@ independiente del nuestro (Python/R). Edwin pidió explícitamente que sea
 IGUAL al libro publicado (`matrices/Colombia/MIP_Colombia_2021_LIBRO.xlsx`,
 392 productos), no la versión de 66 que se había hecho primero.
 
-Archivo NUEVO y SEPARADO (`output/MIP_Colombia_2021_FORMULAS.xlsx`). No toca
+Archivo NUEVO y SEPARADO (`output/libros_auxiliares/MIP_Colombia_2021_FORMULAS.xlsx`). No toca
 `export_libro.py`, `colombia_libros.py`, ni ningún archivo en `matrices/` — el
 pipeline de los 38 libros publicados queda intacto.
 
@@ -1241,7 +1241,7 @@ def main():
     wb.active = 0
     print(f"[OK] orden final de pestañas ({len(orden)} + {len(restantes)} ocultas/auxiliares)")
 
-    ruta_final = ROOT / "output" / "MIP_Colombia_2021_FORMULAS.xlsx"
+    ruta_final = ROOT / "output" / "libros_auxiliares" / "MIP_Colombia_2021_FORMULAS.xlsx"
     wb.save(ruta_final)
     print("[OK] archivo completo guardado (sin recalcular)")
 

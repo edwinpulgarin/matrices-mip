@@ -1,5 +1,5 @@
 """
-Genera la presentación HTML de resultados desde output/resultados.json.
+Genera la presentación HTML de resultados desde output/datos/resultados.json.
 
 El HTML es autocontenido —datos, estilos y scripts incrustados, sin una sola
 petición a otro host— así que el archivo se puede mandar por correo, abrir sin
@@ -29,9 +29,9 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 PLANTILLA = ROOT / "src" / "presentacion" / "plantilla.html"
-DATOS = ROOT / "output" / "resultados.json"
-SALIDA = ROOT / "output" / "presentacion.html"
-SALIDA_FRAG = ROOT / "output" / "presentacion_fragmento.html"
+DATOS = ROOT / "output" / "datos" / "resultados.json"
+SALIDA = ROOT / "output" / "informes_html" / "presentacion.html"
+SALIDA_FRAG = ROOT / "output" / "informes_html" / "presentacion_fragmento.html"
 
 TITULO = "MIP · Cinco economías reconstruidas desde sus COU"
 

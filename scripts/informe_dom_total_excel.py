@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-El mismo contenido de `output/informe_dom_total.html`, en un libro de Excel.
+El mismo contenido de `output/informes_html/informe_dom_total.html`, en un libro de Excel.
 
 No calcula nada —igual que la página— : lee los dos CSV que ya emiten otros
 scripts y los vuelca a hojas con formato.
@@ -15,7 +15,7 @@ columnas son las mismas, y la hoja «Datos completos» agrega las columnas del C
 que la página no muestra.
 
 Uso:  py -3 scripts/informe_dom_total_excel.py
-Sale: output/informe_dom_total.xlsx
+Sale: output/libros_auxiliares/informe_dom_total.xlsx
 """
 
 import re
@@ -42,7 +42,7 @@ from openpyxl.utils import get_column_letter
 from informe_dom_total_html import (CADENA, OFICIAL, PAISES, PASOS_COEF,
                                     PASOS_MULT, PASOS_RAS, cargar)
 
-SALIDA = ROOT / "output" / "informe_dom_total.xlsx"
+SALIDA = ROOT / "output" / "libros_auxiliares" / "informe_dom_total.xlsx"
 
 # Paleta del HTML, en su versión clara (un libro se imprime y se proyecta).
 DOM, TOT = "00786D", "B0561F"
@@ -208,7 +208,7 @@ def hoja_leeme(wb, d):
 
     f = titulo(ws, 2, f"Los indicadores de las {len(d)} matrices, indicador por indicador",
                "CEPAL · Reconstrucción de MIP desde COU · UN Handbook F74 Rev. 1. "
-               "Mismas cifras que output/informe_dom_total.html.")
+               "Mismas cifras que output/informes_html/informe_dom_total.html.")
 
     c = ws.cell(f, 1, "Todo lo que se publica se deriva de la Z DOMÉSTICA: las celdas llevan sólo "
                       "insumo de origen nacional y el importado va en una fila primaria. Cada "

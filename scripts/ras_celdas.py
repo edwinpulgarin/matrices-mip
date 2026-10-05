@@ -24,7 +24,7 @@ Cuatro salidas, de más agregada a más detallada:
                               le hace al multiplicador medio
   reports/ras_sectores.csv    una fila por sector: multiplicador con y sin RAS
   reports/ras_celdas_top.csv  las celdas que más se mueven, con nombres
-  output/ras_celdas.xlsx      el detalle COMPLETO: una hoja por matriz con
+  output/libros_auxiliares/ras_celdas.xlsx      el detalle COMPLETO: una hoja por matriz con
                               todas las celdas que el ajuste toca
 
 Uso:  py -3 -u scripts/ras_celdas.py
@@ -254,7 +254,7 @@ def main():
 
     # El detalle completo va a Excel y no a CSV: son decenas de miles de filas y
     # el equipo las quiere filtrar por sector, no cargarlas en un script.
-    sal = ROOT / "output" / "ras_celdas.xlsx"
+    sal = ROOT / "output" / "libros_auxiliares" / "ras_celdas.xlsx"
     sal.parent.mkdir(exist_ok=True)
     cols = ["prod_cod", "producto", "ind_cod", "industria", "antes", "despues",
             "delta", "delta_pct"]

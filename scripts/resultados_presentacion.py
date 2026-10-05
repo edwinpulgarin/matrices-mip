@@ -6,7 +6,7 @@ que cualquier cifra que aparezca ahí sale de acá y es reproducible corriendo
 este script.
 
 Uso:  py -3 scripts/resultados_presentacion.py
-Genera: output/resultados.json
+Genera: output/datos/resultados.json
 """
 
 import json
@@ -263,7 +263,7 @@ def main():
         })
     out["comparacion"] = comparacion
 
-    ruta = ROOT / "output" / "resultados.json"
+    ruta = ROOT / "output" / "datos" / "resultados.json"
     ruta.parent.mkdir(exist_ok=True)
     ruta.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     n = sum(len(v["serie"]) for v in out["paises"].values())

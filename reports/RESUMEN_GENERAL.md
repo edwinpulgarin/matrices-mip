@@ -75,8 +75,8 @@ Detalle en `uruguay_validacion.md`.
   cantidad de pestañas cambia por país, según los pasos que la fuente permita
   documentar.
 - `output/presentacion.html` — presentación de resultados (todas las cifras salen
-  de `output/resultados.json`, que genera `scripts/resultados_presentacion.py`).
-- `output/presentacion_mip.pdf` — presentación metodológica (Beamer).
+  de `output/datos/resultados.json`, que genera `scripts/resultados_presentacion.py`).
+- `output/presentacion/presentacion_mip.pdf` — presentación metodológica (Beamer).
 - `reports/validacion_consistencia.md` — **auditoría final** de los 38 libros
   entregados: re-abre cada Excel y re-verifica dimensiones, balances de fila y
   columna, `A = Z·diag(g)⁻¹`, Leontief `L·f = g` y presencia de nombres.

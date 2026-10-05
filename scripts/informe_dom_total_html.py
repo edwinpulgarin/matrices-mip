@@ -26,7 +26,7 @@ Cinco indicadores, y dentro de cada uno los países con todos sus años:
      oficial                       sector por sector, donde hay MIP publicada
 
 Uso:  py -3 scripts/informe_dom_total_html.py
-Sale: output/informe_dom_total.html
+Sale: output/informes_html/informe_dom_total.html
 """
 
 import sys
@@ -42,7 +42,7 @@ for _s in (sys.stdout, sys.stderr):
 
 import pandas as pd
 
-SALIDA = ROOT / "output" / "informe_dom_total.html"
+SALIDA = ROOT / "output" / "informes_html" / "informe_dom_total.html"
 PAISES = ["Argentina", "Brasil", "Colombia", "México", "Uruguay"]
 OFICIAL = "MIP oficial INEGI"
 
@@ -683,7 +683,7 @@ def bloque_celdas(rc, top):
           <th class="n">Δ</th><th class="n">Δ %</th></tr></thead>
         <tbody>{fs}</tbody></table></div>
       <p class="cap">Las {len(g)} celdas que más se movieron, de
-      {num(r.celdas_movidas, 0)}. El resto, en <code>output/ras_celdas.xlsx</code>.</p>
+      {num(r.celdas_movidas, 0)}. El resto, en <code>output/libros_auxiliares/ras_celdas.xlsx</code>.</p>
     </article>""")
     return out
 
@@ -1252,7 +1252,7 @@ PLANTILLA = """<title>Indicadores de las 38 matrices</title>
     versiones lo único que cambia es <code>U</code>, así que todo lo que se mueve
     después es consecuencia directa de estas celdas. El detalle completo —las
     {rc_celdas} celdas que el ajuste toca, con nombre de producto y de industria— está
-    en <code>output/ras_celdas.xlsx</code>, una hoja por matriz.</p>
+    en <code>output/libros_auxiliares/ras_celdas.xlsx</code>, una hoja por matriz.</p>
   </section>
 
   <section class="ind">

@@ -1,5 +1,5 @@
 """
-Página HTML del análisis ambiental: `output/analisis_ambiental.html`.
+Página HTML del análisis ambiental: `output/informes_html/analisis_ambiental.html`.
 
 Autocontenida (sin librerías externas): datos incrustados en JSON, gráficos en SVG
 dibujados por JavaScript, tema claro/oscuro, tooltips, vista de tabla de cada
@@ -29,7 +29,7 @@ for _s in (sys.stdout, sys.stderr):
 from src import ambiental_bm as bm
 
 D = ROOT / "data" / "ambiental"
-SALIDA = ROOT / "output" / "analisis_ambiental.html"
+SALIDA = ROOT / "output" / "informes_html" / "analisis_ambiental.html"
 ISO = {"Argentina": "ARG", "Brasil": "BRA", "Colombia": "COL", "México": "MEX", "Uruguay": "URY"}
 MACRO = {"AGRO": "Agropecuario", "ENER": "Energía y refinación", "MANU": "Manufactura y construcción",
          "RESI": "Agua, saneamiento y residuos", "TRAN": "Transporte",

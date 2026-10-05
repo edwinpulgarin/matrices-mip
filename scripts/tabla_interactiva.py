@@ -14,8 +14,8 @@ por matriz.
 No calcula nada: si un número no está en esos CSV, no aparece.
 
 Emite dos archivos, por la misma razón que la presentación:
-    output/tabla_matrices.html            documento completo, abre en el navegador
-    output/tabla_matrices_fragmento.html  sin <html>/<head>/<body>, para publicar
+    output/informes_html/tabla_matrices.html            documento completo, abre en el navegador
+    output/informes_html/tabla_matrices_fragmento.html  sin <html>/<head>/<body>, para publicar
 
 Uso:  py -3 scripts/tabla_interactiva.py
 """
@@ -661,7 +661,7 @@ def html(filas):
 def main():
     filas = datos()
     frag = html(filas)
-    out = ROOT / "output"
+    out = ROOT / "output" / "informes_html"
     out.mkdir(exist_ok=True)
     (out / "tabla_matrices_fragmento.html").write_text(frag, encoding="utf-8")
     completo = ("<!doctype html>\n<html lang=\"es\">\n<head>\n"
@@ -670,8 +670,8 @@ def main():
                 "<title>Matrices insumo-producto · control de calidad</title>\n"
                 "</head>\n<body>\n" + frag + "\n</body>\n</html>\n")
     (out / "tabla_matrices.html").write_text(completo, encoding="utf-8")
-    print(f"[OK] output/tabla_matrices.html  ({len(filas)} matrices)")
-    print(f"[OK] output/tabla_matrices_fragmento.html  (para publicar)")
+    print(f"[OK] output/informes_html/tabla_matrices.html  ({len(filas)} matrices)")
+    print(f"[OK] output/informes_html/tabla_matrices_fragmento.html  (para publicar)")
 
 
 if __name__ == "__main__":

@@ -14,8 +14,8 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(r"C:\Users\edwin\Documents\MIP_Refactor")
-SOURCE = ROOT / "output" / "Metodologia_MIP_completa_2026.tex"
-OUTPUT = ROOT / "output" / "Metodologia_MIP_completa_2026.docx"
+SOURCE = ROOT / "output" / "metodologia" / "Metodologia_MIP_completa_2026.tex"
+OUTPUT = ROOT / "output" / "metodologia" / "Metodologia_MIP_completa_2026.docx"
 IMAGE_DIR = SOURCE.parent
 BLUE = "1F4E79"
 GRAY_TEXT = "444444"

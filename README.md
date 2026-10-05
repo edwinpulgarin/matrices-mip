@@ -239,7 +239,7 @@ py -3 scripts/estado_ras.py            # dónde interviene el balanceo, y cuánt
 py -3 scripts/ras_celdas.py            # el RAS celda a celda, antes y después de tratar sus causas
 py -3 scripts/agregados_vs_cou.py       # VBP, VAB, consumo intermedio y demanda final contra el COU
 py -3 scripts/comparar_dom_total.py    # Z doméstica vs. Z total, por país y año
-py -3 scripts/informe_dom_total_html.py  # → output/informe_dom_total.html
+py -3 scripts/informe_dom_total_html.py  # → output/informes_html/informe_dom_total.html
 
 # validación contra las MIP que publica cada instituto (necesita R).
 # Emite también reports/multiplicadores_oficiales.csv, el contraste del
@@ -247,4 +247,57 @@ py -3 scripts/informe_dom_total_html.py  # → output/informe_dom_total.html
 "C:/Program Files/R/R-4.5.1/bin/Rscript.exe" scripts/validacion_R/validar_todo.R
 py -3 tests/test_sintetico.py
 py -3 tests/test_demanda_final.py
+```
+
+## Extensión ambiental (GEI)
+
+Acopla a cada MIP una cuenta de emisiones de gases de efecto invernadero y calcula
+la intensidad directa `ε = e/x`, el multiplicador ambiental `m = ε′L` y la huella
+territorial `h = m·f` (cierre `Σh = Σe`). Detalle, fuentes y límites en
+`output/informes_html/analisis_ambiental.html` y `reports/ambiental_resumen.md`.
+
+| País | Fuente de las emisiones | Años | Libros |
+|---|---|---|---|
+| Colombia | DANE, cuenta de emisiones al aire (combustión, 61 actividades = las de la MIP) | 2014-2023 | `AMB_Colombia_AAAA_GEI.xlsx` |
+| Colombia, Argentina, Brasil, México | OCDE, *Greenhouse Gas Footprints* 2025 (alcance 1, ISIC Rev.4) | 2010-2022 según MIP | `AMB_<País>_AAAA_GEI_OCDE.xlsx` |
+| Uruguay | Inventario Nacional de GEI (6 sectores; transporte y otros sin asignar) | 2012, 2016, 2017 | `AMB_Uruguay_AAAA_GEI_INGEI.xlsx` |
+
+```
+py -3 scripts/ambiental_colombia.py 2014 2015 ...   # DANE → matrices_ambientales/
+py -3 scripts/ambiental_oecd.py [País] [año ...]    # OCDE: Argentina, Brasil, Colombia, México
+py -3 scripts/ambiental_uruguay.py                  # inventario nacional
+py -3 scripts/ambiental_comparable.py               # precios constantes + PPA + 6 macrosectores → data/ambiental/*.csv
+py -3 scripts/ambiental_reporte.py                  # reports/ambiental_resumen.md y data/ambiental/libros_qa.csv
+py -3 scripts/ambiental_html.py                     # → output/informes_html/analisis_ambiental.html
+```
+
+Los libros llevan ε, m, h y el cierre como fórmulas vivas de Excel y una hoja
+«0. Verificación» que las contrasta con el motor (`src/ambiental.py`). Las cifras en
+moneda corriente no se comparan entre años ni países: la capa comparable las lleva a
+millones de dólares internacionales de 2021 (deflactor y PPA del Banco Mundial).
+
+## Estructura del repositorio
+
+```
+matrices/                 38 libros MIP por país (Argentina, Brasil, Colombia, Mexico, Uruguay)
+matrices_ambientales/     41 libros de extensión ambiental (GEI)
+src/                      motor: parsers, valoración, balanceo, transformación, análisis, exportadores
+scripts/                  generadores de libros, auditorías, informes y validación (R en validacion_R/)
+tests/                    pruebas del motor (se ejecutan como scripts)
+reports/                  reportes en Markdown/CSV que producen los scripts
+data/
+  ambiental/              resultados de la capa comparable, caché OCDE / Banco Mundial / inventario de Uruguay
+  fuentes_web/            páginas de fuentes guardadas (p. ej. COU del BCU)
+output/
+  informes_html/          informes navegables: análisis ambiental, doméstica vs. total, presentación,
+                          tabla de matrices, panel estructural
+  metodologia/            metodología completa (.tex, .docx, .pdf) y diagrama de flujo
+  presentacion/           presentación Beamer (.tex, .pdf) y compilar_presentacion.bat
+  libros_auxiliares/      Excel de apoyo: libro de fórmulas de Colombia 2021, MIP oficial de Argentina 1997,
+                          informe_dom_total.xlsx, ras_celdas.xlsx
+  datos/                  resultados.json (alimenta la presentación)
+  matrices_finales/       libros con el diseño visual final
+Validación_Colombia/      contraste con el trabajo previo y script en R documentado
+assets/                   logos y marca
+manifest_publicables.csv  inventario de los libros publicables
 ```
