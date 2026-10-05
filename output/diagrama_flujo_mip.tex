@@ -1,0 +1,32 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{azulmetodo}{HTML}{1F4E79}
+\definecolor{grisclaro}{HTML}{F2F5F7}
+\definecolor{verdecontrol}{HTML}{2F6B4F}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=8mm,
+  box/.style={rectangle, rounded corners=2pt, draw=azulmetodo, fill=grisclaro,
+    text=azulmetodo, font=\sffamily\bfseries\small, minimum width=7.8cm,
+    minimum height=11mm, align=center, line width=0.9pt, inner sep=4pt},
+  rasbox/.style={rectangle, rounded corners=2pt, draw=verdecontrol, fill=verdecontrol!12,
+    text=verdecontrol, font=\sffamily\bfseries\small, minimum width=7.8cm,
+    minimum height=11mm, align=center, line width=0.9pt, inner sep=4pt},
+  arr/.style={-{Latex[length=2.6mm]}, azulmetodo, line width=1.0pt}
+]
+\node[box] (cou) {Cuadros de oferta y utilización (COU)\\\footnotesize Capítulos 4 y 6};
+\node[box, below=of cou] (val) {Valoración de las transacciones\\\footnotesize Capítulo 5};
+\node[rasbox, below=of val] (ras) {Balanceo RAS (cuando se requiere)\\\footnotesize Capítulo 11};
+\node[box, below=of ras] (trans) {Transformación COU $\to$ MIP simétrica ($Z=DU$)\\\footnotesize Capítulo 7};
+\node[box, below=of trans] (mip) {MIP: $Z$, $A$, Leontief $L$, $B$, Ghosh $G$\\\footnotesize Capítulos 9--10};
+\node[box, below=of mip] (analisis) {Auditoría y control de calidad\\\footnotesize Capítulo 13};
+
+\foreach \a/\b in {cou/val, val/ras, ras/trans, trans/mip, mip/analisis}
+  \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\end{document}

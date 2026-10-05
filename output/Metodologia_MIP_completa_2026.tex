@@ -1,0 +1,2126 @@
+\documentclass[11pt,oneside]{book}
+
+% Codificacion y tipografia
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Pagina y elementos visuales
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{pdflscape}
+\usepackage[skins,breakable]{tcolorbox}
+
+% Matematicas
+\usepackage{amsmath,amssymb,mathtools}
+
+% Enlaces y marcadores
+\usepackage[hidelinks,unicode]{hyperref}
+
+\definecolor{azulmetodo}{HTML}{1F4E79}
+\definecolor{grisclaro}{HTML}{F2F5F7}
+\definecolor{gristexto}{HTML}{444444}
+\definecolor{verdecontrol}{HTML}{2F6B4F}
+
+% Cajas de resalte: notas/definiciones (azul) y advertencias/hallazgos (verde)
+\newtcolorbox{notabox}[1][Nota]{
+  colback=grisclaro, colframe=azulmetodo, coltitle=white,
+  colbacktitle=azulmetodo, fonttitle=\bfseries,
+  boxrule=0.6pt, arc=1.2mm, left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={#1}, breakable
+}
+\newtcolorbox{advertenciabox}[1][Advertencia]{
+  colback=verdecontrol!8!white, colframe=verdecontrol, coltitle=white,
+  colbacktitle=verdecontrol, fonttitle=\bfseries,
+  boxrule=0.6pt, arc=1.2mm, left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={#1}, breakable
+}
+
+\hypersetup{
+  pdftitle={Metodologia para la construccion de matrices insumo producto},
+  pdfauthor={Proyecto MIP Refactor},
+  pdfsubject={Metodologia reproducible para COU, MIP, Leontief y Ghosh},
+  colorlinks=true,
+  linkcolor=azulmetodo,
+  urlcolor=azulmetodo,
+  citecolor=azulmetodo
+}
+
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{1.5em}{3.2em}}
+\renewcommand{\l@table}{\@dottedtocline{1}{1.5em}{3.2em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{leftmargin=1.2cm,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.3cm,itemsep=0.2em,topsep=0.25em}
+\renewcommand{\arraystretch}{1.22}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{azulmetodo}}
+  {\filleft\Large\chaptertitlename\ \thechapter}
+  {1ex}
+  {\filright\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{azulmetodo}}
+  {\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{azulmetodo}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{gristexto}}
+  {\thesubsubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Metodologia MIP y extension ambiental}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\diag}[1]{\operatorname{diag}\!\left(#1\right)}
+\newcommand{\tr}[1]{\operatorname{tr}\!\left(#1\right)}
+\newcommand{\norma}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ind}[1]{\mathbb{1}_{\{#1\}}}
+\newcommand{\titulo}[1]{\textbf{#1}}
+\newcommand{\nota}[1]{\emph{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{grisclaro},
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.4cm}
+{\rule{3.2cm}{2.4pt}}\\[0.55cm]
+{\large\color{azulmetodo}\textsc{Proyecto de matrices insumo producto}}\\[1.5cm]
+{\Huge\bfseries\color{azulmetodo}Metodologia para la construccion,\par}
+{\Huge\bfseries\color{azulmetodo}auditoria y uso analitico de matrices\par}
+{\Huge\bfseries\color{azulmetodo}insumo producto\par}
+\vspace{0.9cm}
+{\rule{0.4\textwidth}{0.4pt}}\\[0.9cm]
+{\Large\itshape\color{gristexto}Version completa en LaTeX y documento editable}\par
+\vspace{1.6cm}
+\begin{minipage}{0.76\textwidth}
+\centering
+\color{gristexto}Esta metodologia documenta el flujo reproducible desde los cuadros de oferta y utilizacion hasta las matrices \(Z\), \(A\), Leontief, distribucion \(B\) y Ghosh. Incluye las reglas de valoracion, la organizacion de los libros de calculo, los controles de consistencia, las excepciones por pais y el marco para la extension ambiental y de huella de carbono.
+\end{minipage}
+\vfill
+{\rule{0.72\textwidth}{0.5pt}}\\[0.7cm]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{rl}
+\textbf{\color{azulmetodo}Alcance temporal:} & Argentina, Brasil, Colombia, Mexico y Uruguay\\
+\textbf{\color{azulmetodo}Producto asociado:} & 38 libros de matrices finales\\
+\textbf{\color{azulmetodo}Fecha de version:} & Septiembre de 2026
+\end{tabular}
+\renewcommand{\arraystretch}{1.22}
+\vspace{1.6cm}
+\end{titlepage}
+
+\frontmatter
+
+\chapter*{Resumen ejecutivo}
+\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+
+La construccion de una matriz insumo producto no consiste en trasladar una tabla de datos a una hoja de calculo. Es una secuencia de decisiones contables y algebraicas en la que una misma economia se observa desde varios angulos: la oferta de productos, el uso intermedio, la demanda final, la remuneracion de los factores y la distribucion sectorial del valor generado. La calidad de la matriz final depende de que estas representaciones sean compatibles entre si y de que cada transformacion preserve los totales que se pretende conservar.
+
+Esta version establece una metodologia comun para los 38 libros que conforman el producto del proyecto. La estructura parte de los cuadros de oferta y utilizacion (COU), identifica el vector de produccion \(q\), normaliza la oferta para obtener \(D\), organiza la utilizacion intermedia mediante \(U\), construye \(Z=D U\), integra la demanda final y genera la matriz completa. A partir de la matriz de transacciones se calculan la matriz de coeficientes directos \(A\), la inversa de Leontief \(L\), la matriz de distribucion \(B\) y la inversa de Ghosh \(G\). Cada libro conserva las hojas fuente y las hojas transformadas, de modo que el lector puede seguir la trazabilidad desde el dato de origen hasta el resultado analitico.
+
+El proyecto consolida anos heterogeneos: Argentina 1997, 2004 y 2018--2023; Brasil 2010--2021; Colombia 2014--2024; Mexico 2008, 2013 y 2018; y Uruguay 2012, 2016 y 2017. La heterogeneidad es metodologicamente relevante. No todos los anos tienen el mismo nivel de desagregacion, no todas las fuentes ofrecen COU completos y en algunos casos la utilizacion importada se conserva como insumo primario. Por ello, la metodologia distingue entre identidades que deben cumplirse en todos los libros, decisiones de implementacion comunes y excepciones que deben quedar documentadas.
+
+La version final incluye un indice actualizado, las hojas de COU y SUT, la MIP completa, los vectores y diagonales, los coeficientes \(A\), Leontief, distribucion \(B\) y Ghosh. La ultima se incorpora con una auditoria propia: se verifica que la distribucion del producto bruto sea compatible con la suma de consumos intermedios y valor agregado y que la identidad de Ghosh reproduzca el vector de produccion dentro de la tolerancia numerica definida. Sobre esa base se construye, ademas, un panel interactivo de encadenamientos productivos que compara los cinco paises mediante multiplicadores, indices de Rasmussen y participacion del insumo importado (capitulo \ref{chap:resultados-encadenamientos}).
+
+\begin{advertenciabox}[Hallazgo --- Validacion de los 38 libros]
+La validacion ejecutada sobre los 38 libros no encontro errores de formulas del tipo \texttt{\#REF!}, \texttt{\#DIV/0!} o \texttt{\#VALUE!}; los residuos reportados para Ghosh permanecen por debajo de \(1.5\times 10^{-8}\) en las unidades mostradas.
+\end{advertenciabox}
+
+\begin{advertenciabox}[Advertencia --- Frontera de la extension ambiental]
+La metodologia tambien fija una frontera importante para la extension ambiental. Las formulas para emisiones directas, emisiones incorporadas, huella de carbono y escenarios de demanda estan especificadas de manera completa; sin embargo, no se imputan coeficientes de emisiones que no existan en las fuentes del proyecto. Esta separacion evita que un libro parezca ambientalmente completo cuando aun requiere una base de intensidades fisicas o monetarias validada.
+\end{advertenciabox}
+
+\chapter*{Como leer este documento}
+\addcontentsline{toc}{chapter}{Como leer este documento}
+
+Los capitulos 1 a 4 definen el alcance, el lenguaje y los datos. Los capitulos 5 a 10 describen la construccion numerica de las matrices. El capitulo 11 presenta los resultados empiricos de encadenamientos, multiplicadores y la comparacion entre los cinco paises. Los capitulos 12 a 14 documentan los entregables, la auditoria y el tratamiento de paises y anos. El capitulo 15 introduce la extension ambiental y el capitulo 16 explica como reproducir, actualizar y citar los resultados. Los anexos contienen un catalogo de simbolos, un formulario de auditoria, un inventario de libros y un ejemplo numerico compacto.
+
+La notacion emplea indices de productos \(p,r\), industrias \(i,j\), componentes de demanda final \(c\), periodos \(t\) y paises \(s\). Cuando una fuente utiliza otra orientacion, se realiza una normalizacion explicita antes de aplicar las formulas; no se cambia silenciosamente el significado de las filas y columnas.
+
+\tableofcontents
+\listoftables
+\clearpage
+
+\mainmatter
+
+\chapter{Alcance, objetivos y principios de trabajo}
+
+\section{Objeto de la metodologia}
+
+El objeto de esta metodologia es definir una cadena de transformaciones verificable para pasar de los datos economicos de cada pais y ano a un conjunto de matrices comparables. La cadena debe ser suficientemente estricta para impedir que las hojas se conviertan en calculos aislados, pero suficientemente flexible para admitir las diferencias de las fuentes nacionales. La unidad de trabajo es el libro de una combinacion pais--ano; cada libro debe poder abrirse y auditarse sin depender de otro libro.
+
+La metodologia no sustituye las fuentes nacionales ni pretende reconstruir una contabilidad oficial cuando la fuente no la publica. Su funcion es organizar, armonizar, transformar y documentar la informacion disponible. Por esta razon, cada cifra se interpreta primero en su contexto de origen: ano base, unidad monetaria, cobertura institucional, clasificacion de productos, clasificacion de industrias, tratamiento de importaciones y nivel de precios.
+
+\section{Objetivos especificos}
+
+Los objetivos operativos son los siguientes:
+
+\begin{enumerate}
+  \item conservar una copia intacta de cada matriz original y construir los resultados en una carpeta separada;
+  \item proporcionar un indice unico y legible para ubicar las hojas y los bloques analiticos;
+  \item documentar el COU de oferta, valoracion, utilizacion y demanda final;
+  \item construir los objetos \(V\), \(q\), \(D\), \(U\), \(Z\), la MIP completa, los vectores, las diagonales, \(A\), \(L\), \(B\) y \(G\);
+  \item conservar las etiquetas y los codigos de la fuente para que el resultado sea trazable;
+  \item hacer explicita la diferencia entre transacciones domesticas, importadas, supuestos de balanceo y resultados derivados;
+  \item incluir controles de identidades economicas, dimensiones, formulas, errores de hoja y estabilidad numerica;
+  \item dejar listo el marco de integracion para cuentas ambientales y huella de carbono sin inventar coeficientes no observados.
+\end{enumerate}
+
+\section{Principios de diseno}
+
+\subsection{Trazabilidad antes que compactacion}
+
+Una matriz condensada puede ser comoda para estimar multiplicadores, pero una matriz que no conserva el origen de sus filas y columnas no es auditable. El libro final mantiene primero la informacion de origen, luego la transformacion intermedia y finalmente el resultado. Las hojas de resumen no reemplazan a las hojas de trabajo.
+
+\subsection{Identidades contables antes que supuestos mecanicos}
+
+Cuando una fuente presenta totales inconsistentes, el primer paso es localizar la inconsistencia y determinar si es un problema de unidad, signo, cobertura o clasificacion. Solo despues se aplica un ajuste. El balanceo RAS, por ejemplo, es una herramienta para reconciliar margenes conocidos; no es un mecanismo para ocultar una fuente de datos incompleta.
+
+\subsection{Una orientacion canonica}
+
+\begin{notabox}[Definicion --- Convencion de orientacion]
+Las fuentes pueden publicar oferta con productos en filas e industrias en columnas, utilizacion con industrias en filas y productos en columnas, o presentaciones transpuestas. El proyecto normaliza la lectura a una convención: la oferta \(V\) se representa como industrias por productos, la utilizacion intermedia \(U\) como productos por industrias y la matriz \(Z\) como industrias proveedoras por industrias usuarias. Esta convencion hace que las identidades de Leontief y Ghosh sean legibles y evita mezclar denominadores.
+\end{notabox}
+
+\subsection{No confundir calculabilidad con interpretacion}
+
+Es posible invertir una matriz y obtener un resultado incluso cuando la matriz representa una mezcla de precios, coberturas o clasificaciones incompatibles. Por ello, cada resultado numerico se acompana de su interpretacion, su denominador y las condiciones bajo las cuales puede utilizarse.
+
+\subsection{Vision esquematica del flujo}
+
+La figura \ref{fig:flujo-mip} resume la secuencia completa que desarrollan los capitulos siguientes, desde los cuadros de oferta y utilizacion hasta la auditoria final, incluyendo el punto en que se aplica el balanceo RAS cuando la fuente lo requiere.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{diagrama_flujo_mip.png}
+\caption{Flujo general de construccion: de los COU a la MIP y su auditoria}
+\label{fig:flujo-mip}
+\end{figure}
+
+\section{Alcance operativo y marco de referencia}
+
+La metodologia fija los entregables finales del proyecto: indice actualizado, hojas de COU, objetos SUT y MIP, vectores y diagonales, Leontief, distribucion y Ghosh, preservacion del diseno y creacion de una copia de trabajo. El marco conceptual se apoya en el Sistema de Cuentas Nacionales 2008 y en el \emph{Handbook on Supply and Use Tables and Input-Output Tables} de Naciones Unidas (vease el capitulo de referencias metodologicas), que aportan la base teorica sobre MIP, valor agregado, coeficientes, multiplicadores y extension ambiental. Esta version integra ambas capas en una sola especificacion operacional: el marco teorico fija las definiciones y convenciones, y las decisiones de implementacion del proyecto fijan la estructura de produccion, auditoria y entrega.
+
+La diferencia entre una instruccion de contenido y una instruccion de formato se conserva a lo largo del proyecto. Por ejemplo, explicar el modelo de Ghosh es contenido metodologico; crear una hoja llamada ``Ghosh'' al final de cada libro es una regla de implementacion. Ambas son necesarias, pero se auditan de manera distinta.
+
+\begin{table}[H]
+\centering
+\caption{Capas de la metodologia y evidencia esperada}
+\begin{tabularx}{\textwidth}{P{3.3cm}YY}
+\toprule
+\textbf{Capa} & \textbf{Pregunta} & \textbf{Evidencia en el producto}\\
+\midrule
+Conceptual & \emph{Que significa cada objeto?} & Definiciones, indices, ecuaciones y convenciones.\\
+\rowcolor{grisclaro}
+Contable & \emph{Que total debe reconciliarse?} & Balances de oferta, utilizacion, demanda final y valor agregado.\\
+Computacional & \emph{Como se calcula?} & Hojas de formulas, diagonales, inversas y controles.\\
+\rowcolor{grisclaro}
+Documental & \emph{De donde proviene?} & Codigos, denominaciones, fuentes, notas y excepciones.\\
+Ambiental & \emph{Que extension puede estimarse?} & Coeficientes, emisiones directas, huella y escenarios, con fuente explicita.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Marco conceptual y contable}
+
+\section{Sistema de oferta y utilizacion}
+
+El cuadro de oferta responde a la pregunta: \emph{que productos se ofrecen y que industrias los producen?} El cuadro de utilizacion responde a dos preguntas relacionadas: \emph{que productos se usan como insumos intermedios?} y \emph{quien demanda los productos para consumo, formacion de capital, exportacion u otros usos finales?} La matriz insumo producto simetrica combina estas perspectivas con una clasificacion comun de filas y columnas.
+
+Sea \(p=1,\ldots,n\) un indice de productos y \(i=1,\ldots,m\) un indice de industrias. La oferta total de un producto puede escribirse como
+\begin{equation}
+ q_p = \sum_{i=1}^{m} V_{ip} + M_p,
+ \label{eq:oferta-total}
+\end{equation}
+donde \(V_{ip}\) es la produccion domestica de la industria \(i\) del producto \(p\) y \(M_p\) corresponde a importaciones cuando la cuenta las separa en el balance de oferta. En algunas fuentes las importaciones se incluyen como fila de la utilizacion y en otras como componente del origen del producto. La hoja de valoracion documenta cual de estas dos lecturas se aplica.
+
+La utilizacion total del producto se descompone como
+\begin{equation}
+ q_p + M_p = \sum_{j=1}^{m} U_{pj} + \sum_{c=1}^{k} F_{pc} + \Delta_p,
+ \label{eq:utilizacion-total}
+\end{equation}
+donde \(U_{pj}\) es utilizacion intermedia, \(F_{pc}\) es demanda final y \(\Delta_p\) representa ajustes de valoracion, discrepancias estadisticas o cambios de existencias segun la fuente. En un COU plenamente balanceado, los terminos de oferta y utilizacion se igualan por producto.
+
+\section{Valoracion de las transacciones}
+
+Una misma transaccion puede expresarse a precios de comprador, precios de productor o precios basicos. La diferencia no es solo nominal: cambia el lugar donde se registran impuestos, subsidios, margenes de comercio y transporte. La metodologia conserva la valoracion de la fuente y explicita las conversiones. Cuando existen cuadros de valoracion, el total de la oferta se puede representar esquematicamente como
+\begin{equation}
+ \text{Precio comprador} = \text{Precio basico} + \text{Impuestos netos} + \text{Margenes}.
+ \label{eq:valoracion}
+\end{equation}
+
+\begin{advertenciabox}[Advertencia --- Doble contabilizacion de margenes]
+La matriz de impuestos netos y la matriz de margenes no se agregan automaticamente a la matriz de consumos intermedios. Primero se determina si la fuente los muestra como columnas auxiliares, filas de ajuste o componentes ya incluidos. Una suma doble produce un error de cobertura: el mismo margen queda contado una vez dentro del valor de utilizacion y otra vez como ajuste separado.
+\end{advertenciabox}
+
+\section{Produccion, consumo intermedio y valor agregado}
+
+Para cada industria \(j\), el valor de produccion se descompone en consumos intermedios y valor agregado:
+\begin{equation}
+ x_j = \sum_{i=1}^{m} Z_{ij} + VA_j,
+ \label{eq:cuenta-industria}
+\end{equation}
+donde \(Z_{ij}\) es el producto de la industria \(i\) utilizado por la industria \(j\), y \(VA_j\) agrupa remuneracion de asalariados, excedente de explotacion, ingreso mixto, otros impuestos netos de subvenciones y consumo de capital fijo segun el alcance de la fuente.
+
+La igualdad de la ecuacion \eqref{eq:cuenta-industria} es una prueba de columna. La igualdad de la ecuacion \eqref{eq:utilizacion-total} es una prueba de producto. Ninguna de las dos reemplaza a la otra: una matriz puede estar balanceada por industria y desbalanceada por producto si el mapeo de clasificaciones se hizo de forma incorrecta.
+
+\section{Precios corrientes, constantes y unidades}
+
+Los libros se tratan como sistemas contables dentro de cada pais y ano. No se mezclan monedas de diferentes anos en una misma matriz. Las comparaciones temporales requieren deflactores, conversiones cambiarias o paridades que no forman parte de la construccion basica. En cada hoja de resumen se deben conservar la unidad monetaria, el factor de escala, el nivel de precios y la fecha de referencia.
+
+Los valores cero pueden tener tres significados: ausencia economica, redondeo o dato no disponible codificado como cero. Antes de calcular razones, diagonales o inversas, se distingue entre estos casos. Una celda no disponible no se transforma en cero sin una nota; si se transforma, el supuesto queda en la hoja de auditoria.
+
+\chapter{Inventario de fuentes y arquitectura de datos}
+
+\section{Cobertura de paises y anos}
+
+El producto contiene 38 libros finales. La cobertura que se utiliza para organizar el indice general es la siguiente.
+
+\begin{table}[H]
+\centering
+\caption{Inventario de libros por pais y periodo}
+\begin{tabularx}{\textwidth}{P{3.2cm}P{6cm}P{2cm}Y}
+\toprule
+\textbf{Pais} & \textbf{Periodos} & \textbf{Libros} & \textbf{Nota de cobertura}\\
+\midrule
+Argentina & 1997; 2004; 2018--2023 & 8 & Series con diferentes niveles de desagregacion.\\
+\rowcolor{grisclaro}
+Brasil & 2010--2021 & 12 & Secuencia anual para analisis de cambios en la estructura productiva.\\
+Colombia & 2014--2024 & 11 & Secuencia anual con hojas de COU y auditoria.\\
+\rowcolor{grisclaro}
+Mexico & 2008; 2013 oficial; 2013 reconstruido; 2018 oficial & 4 & Se conservan por separado los escenarios oficial y reconstruido.\\
+Uruguay & 2012; 2016; 2017 & 3 & Anos de referencia con distinta disponibilidad de cuadros.\\
+\midrule
+\textbf{Total} & & \textbf{38} & Cada libro es una unidad reproducible.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Capas del repositorio}
+
+La carpeta de trabajo se organiza en capas con finalidades distintas:
+
+\begin{description}[style=multiline,leftmargin=3.3cm,labelwidth=3cm]
+\item[\texttt{matrices/}] Libros originales o de trabajo. Se conservan sin sobreescribir.
+\item[\texttt{salida/}] Copias finales de los libros con el indice y las hojas analiticas consolidadas, ubicadas en \texttt{output/matrices\_finales/}.
+\item[\texttt{reports/}] Informes de validacion, controles cruzados, diagnosticos RAS y agregados.
+\item[\texttt{scripts/} y \texttt{src/}] Rutinas de lectura, transformacion y verificacion.
+\item[\texttt{data/}] Datos intermedios y metadatos, separados de los entregables de lectura.
+\item[\texttt{tmp/}] Archivos temporales de compilacion, render y pruebas; no son evidencia metodologica.
+\end{description}
+
+La regla de preservacion es simple: toda transformacion que pueda alterar una celda original se ejecuta en una copia. La copia debe conservar nombre de pais, ano y variante; por ejemplo, el Mexico 2013 oficial no debe confundirse con el Mexico 2013 reconstruido.
+
+\section{Modelo de datos canonico}
+
+Cada registro de flujo contiene al menos cinco atributos: codigo, denominacion, unidad, valor y fuente. Cuando existen clasificaciones distintas, se agrega el codigo de mapeo y el nivel de agregacion. En términos tabulares, una tabla base puede representarse como
+\begin{equation}
+ r = (\text{codigo},\text{nombre},\text{tipo},\text{unidad},\text{periodo},\text{valor},\text{fuente},\text{nota}).
+\end{equation}
+
+El codigo es la llave estable. La denominacion puede variar por acentos, mayusculas o abreviaturas, pero no debe utilizarse como llave de union sin una tabla de correspondencia. Los codigos de industria y producto pueden coincidir en algunas fuentes y diferir en otras; por eso las hojas incluyen la clase de entidad.
+
+\section{Estructura de un libro final}
+
+La estructura esperada del libro es la siguiente. El orden puede variar una posicion entre archivos debido a hojas auxiliares, pero el indice debe declarar la ubicacion vigente.
+
+\begin{longtable}{P{0.8cm}P{4.2cm}P{9.2cm}}
+\caption{Hojas y funciones del libro final}\label{tab:hojas}\\
+\toprule
+\textbf{No.} & \textbf{Hoja} & \textbf{Funcion}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Hoja} & \textbf{Funcion}\\
+\midrule
+\endhead
+1 & Indice & Navegacion, alcance, estado de validacion y enlaces internos.\\
+\rowcolor{grisclaro}
+2 & Resumen & Pais, ano, unidades, cobertura, version y resultados principales.\\
+3 & Paso a paso & Secuencia de formulas y referencias entre hojas.\\
+\rowcolor{grisclaro}
+4 & Como auditar & Lista de pruebas, tolerancias y lectura de residuos.\\
+5 & Datos fuente & Importacion de los cuadros de origen, sin alterar etiquetas.\\
+\rowcolor{grisclaro}
+6 & COU Oferta & Produccion por industria y producto, incluidos totales.\\
+7 & COU Valoracion & Impuestos, margenes, subsidios y puentes de precio.\\
+\rowcolor{grisclaro}
+8 & COU Utilizacion & Utilizacion intermedia y demanda final por producto.\\
+9 & COU Demanda final & Componentes finales y totales por producto.\\
+\rowcolor{grisclaro}
+10 & V & Matriz de oferta en orientacion canonica.\\
+11 & q & Vector de produccion total por producto.\\
+\rowcolor{grisclaro}
+12 & D & Matriz de participaciones de oferta.\\
+13 & U & Matriz de utilizacion intermedia producto por industria.\\
+\rowcolor{grisclaro}
+14 & Z & Matriz simetrica de transacciones interindustriales.\\
+15 & MIP completa & Z, demanda final, valor agregado y produccion total.\\
+\rowcolor{grisclaro}
+16 & Vectores y diagonales & x, f, v, \(\hat{x}\), \(\hat{q}\) y otros objetos auxiliares.\\
+17 & Balances & Pruebas por producto, industria y componente de demanda final.\\
+\rowcolor{grisclaro}
+18 & A & Coeficientes tecnicos directos.\\
+19 & Leontief & Inversa \(L=(I-A)^{-1}\) y multiplicadores.\\
+\rowcolor{grisclaro}
+20 & B distribucion & Coeficientes de distribucion por unidad de produccion del proveedor.\\
+21 & Ghosh & Inversa \(G=(I-B)^{-1}\), vector de valor agregado y auditoria.\\
+\rowcolor{grisclaro}
+22 & Auditoria COU & Reconciliacion de totales y notas sobre excepciones.\\
+\bottomrule
+\end{longtable}
+
+\chapter{Construccion del COU de oferta}
+
+\section{Lectura de la oferta}
+
+El primer bloque de trabajo identifica las filas que representan productos, las columnas que representan industrias y los totales que no pertenecen a ninguna de las dos dimensiones. Una fila de total no se trata como producto; una columna de total no se trata como industria. Los encabezados se conservan en la hoja fuente y se traducen a la orientacion canonica en la hoja \(V\).
+
+Si la fuente publica la oferta como productos por industrias, se transpone una sola vez y se registra la transposicion en la hoja ``Paso a paso''. Si la fuente contiene productos secundarios, se conservan como produccion de la industria que los genera. La metodologia no fuerza la diagonalidad del cuadro de oferta: una industria puede producir multiples productos.
+
+\section{Clasificacion y homologacion}
+
+La homologacion se realiza en tres niveles. Primero se homologan codigos exactos; luego se usan correspondencias uno a varios o varios a uno; finalmente se agregan categorias residuales. Cada agregacion debe conservar la suma monetaria, salvo que la fuente especifique una conversion de precios o unidad.
+
+\begin{notabox}[Nota --- Categorias no mapeadas]
+Cuando una categoria no tiene correspondencia directa, se registra como ``no mapeada'' y se mantiene visible hasta que el investigador decida. Ocultar la categoria antes de construir \(V\) puede alterar \(q\) y, por tanto, todos los coeficientes posteriores.
+\end{notabox}
+
+\section{Importaciones y oferta total}
+
+Las importaciones pueden aparecer como una columna de la oferta o como una fila de la utilizacion. La metodologia admite ambas presentaciones, pero define una sola variable de trabajo para evitar doble conteo. Si \(M_p\) se incorpora a la oferta, la ecuacion \eqref{eq:oferta-total} se utiliza directamente. Si se conserva en utilizacion, el balance se lee como \(V\mathbf{1}+M=U\mathbf{1}+F\mathbf{1}\), manteniendo las importaciones fuera de \(V\).
+
+En los libros donde la utilizacion importada se conserva como fila primaria, esta fila se mantiene en el COU y se separa en la MIP domestica de acuerdo con la variante del archivo. No se elimina una fila importada solo para hacer cuadrada la matriz; se documenta si se trata de un insumo importado, un bien de ajuste o una categoria de origen mixto.
+
+\section{Controles del cuadro de oferta}
+
+Los controles minimos son:
+
+\begin{enumerate}
+  \item suma de produccion por producto igual al vector \(q\);
+  \item suma de produccion por industria igual a la produccion total de la industria cuando la fuente la publica;
+  \item total de oferta igual al total de utilizacion despues de aplicar la regla de valoracion;
+  \item ausencia de codigos duplicados en la misma clasificacion;
+  \item correspondencia entre unidad monetaria, escala y ano;
+  \item nota explicita para productos con produccion cero o con participacion no definida.
+\end{enumerate}
+
+\chapter{Valoracion y conciliacion de precios}
+
+\section{Por que existe una hoja separada}
+
+La hoja ``COU Valoracion'' se separa porque una conciliacion de precios no es una simple suma de columnas. Los margenes se asignan al producto o al usuario, los impuestos pueden ser netos de subsidios y el valor basico puede diferir del valor de comprador. La hoja permite observar el puente sin contaminar la matriz de transacciones con componentes que no representan insumos fisicos o monetarios entre industrias.
+
+\section{Puente de valoracion}
+
+Para cada producto y uso se identifica el valor publicado, el ajuste requerido y el valor resultante en la base elegida. Una forma general es
+\begin{equation}
+\begin{aligned}
+ T^{\mathrm{pb}}_{p,u} &= T^{\mathrm{pb}}_{p,u} + A^{\mathrm{imp}}_{p,u}\\
+                        &\quad + A^{\mathrm{mar}}_{p,u} + A^{\mathrm{otr}}_{p,u}.
+\end{aligned}
+\end{equation}
+donde los superindices distinguen impuestos, margenes y otros ajustes. El lado derecho no debe confundirse con una igualdad algebraica trivial: la hoja muestra la composicion del valor de comprador que se lleva al valor basico o al precio de productor.
+
+\section{Regla de una sola contabilizacion}
+
+\begin{notabox}[Regla clave --- Una sola contabilizacion]
+Cada ajuste se asigna a una unica etapa. Si un impuesto ya esta incluido en la matriz de utilizacion, no se vuelve a agregar como fila de valoracion. Si un margen se encuentra en una hoja auxiliar, se lo incorpora mediante una referencia, no copiando el valor manualmente. Esta regla reduce discrepancias causadas por pegado de valores.
+\end{notabox}
+
+\section{Tratamiento de redondeos}
+
+El redondeo se aplica solo en la presentacion. Los calculos conservan la precision interna de la fuente o de la formula. Los balances se auditan con valores no redondeados y se muestran con una tolerancia que debe indicarse en la hoja ``Como auditar''. Un residuo de centesimas causado por mostrar millones enteros no equivale a un desbalance contable.
+
+\chapter{Cuadro de utilizacion y demanda final}
+
+\section{Utilizacion intermedia}
+
+La matriz \(U\) tiene filas de productos y columnas de industrias usuarias. Su elemento \(U_{pj}\) indica el consumo intermedio del producto \(p\) por la industria \(j\), expresado en la unidad monetaria y valoracion seleccionadas. El total de la columna \(j\) es el consumo intermedio de esa industria.
+
+La construccion de \(U\) exige distinguir tres zonas: productos transables o manufacturados, servicios y filas de ajuste. No se agregan filas de salarios o excedente de explotacion al bloque de insumos; esas partidas pertenecen al valor agregado y se incorporan al balance de la industria.
+
+\section{Demanda final}
+
+La demanda final se organiza por producto y componente. El vector total de demanda final es
+\begin{equation}
+ f = F\mathbf{1}_k,
+ \qquad f_p=\sum_{c=1}^{k}F_{pc},
+ \label{eq:demanda-final}
+\end{equation}
+donde \(F\) puede contener hogares, gobierno, formacion bruta de capital, variacion de existencias, exportaciones y otros componentes publicados.
+
+Las exportaciones se consideran demanda final desde la perspectiva de la economia domestica, aunque no representen un uso interno. La diferencia entre consumo intermedio y demanda final es funcional: los insumos se transforman dentro del proceso productivo; la demanda final es el vector exogeno que impulsa la solucion de Leontief.
+
+\section{Signos y existencias}
+
+La variacion de existencias puede ser positiva o negativa. Un valor negativo no se corrige automaticamente: puede representar una reduccion de inventarios. Los ajustes estadisticos se conservan como componentes identificables para que el usuario pueda decidir si los incluye en un escenario de demanda.
+
+\section{Controles de utilizacion}
+
+Se verifica que cada fila de producto tenga la misma unidad y que las sumas de demanda final sean compatibles con el cuadro de origen. Se comparan los totales por industria con los insumos publicados. Si existe una categoria ``otros'', se muestra como tal y no se dispersa proporcionalmente sin una nota de metodo.
+
+\chapter{De los COU a la MIP simetrica}
+
+\section{Convencion dimensional}
+
+La conversion se presenta con una convención de dimensiones que se conserva en los libros:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Objeto & Dimension & Interpretacion\\
+\midrule
+\(V\) & \(m\times n\) & industrias por productos\\
+\rowcolor{grisclaro}
+\(q\) & \(n\times 1\) & oferta total por producto\\
+\(D\) & \(m\times n\) & participacion de industrias en producto\\
+\rowcolor{grisclaro}
+\(U\) & \(n\times m\) & productos usados por industrias\\
+\(Z\) & \(m\times m\) & transacciones entre industrias\\
+\rowcolor{grisclaro}
+\(F\) & \(m\times k\) & demanda final por industria o producto mapeado\\
+\(A\) & \(m\times m\) & coeficientes directos\\
+\rowcolor{grisclaro}
+\(L\) & \(m\times m\) & impactos directos e indirectos\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cuando \(m\ne n\), el paso de producto a industria requiere una matriz de asignacion. La transformacion por producto no puede reemplazarse por una division elemento a elemento sobre una matriz de dimensiones distintas.
+
+\section{Vector de produccion \(q\)}
+
+Con \(V\) orientada como industrias por productos, el vector de produccion por producto se calcula como
+\begin{equation}
+ q = V^{\mathsf{T}}\mathbf{1}_m.
+ \label{eq:q}
+\end{equation}
+La hoja \(q\) debe mostrar el codigo y la denominacion del producto, el valor de produccion, la unidad y la referencia a la fila o suma que lo origina.
+
+\section{Matriz de participaciones \(D\)}
+
+La matriz de participaciones de oferta se define como
+\begin{equation}
+ D = V\widehat{q}^{-1},
+ \qquad \widehat{q}=\diag{q}.
+ \label{eq:D}
+\end{equation}
+Por tanto, \(D_{ip}=V_{ip}/q_p\) cuando \(q_p\ne0\). La suma por columna de \(D\) debe ser uno para productos con oferta positiva. Para un producto con \(q_p=0\), el denominador no esta definido; el libro debe mostrar cero, vacio o una marca de no aplicable segun la regla documentada.
+
+\section{Matriz de utilizacion \(U\)}
+
+La matriz \(U\) se extrae del bloque de utilizacion intermedia una vez excluidas demanda final, valor agregado e impuestos o margenes que no sean insumos. La fila de importaciones se conserva segun la variante del libro y se marca para que el usuario pueda obtener una MIP domestica o una MIP total.
+
+\section{Matriz de transacciones \(Z\)}
+
+La transformacion por tecnologia de industria se expresa como
+\begin{equation}
+ Z = D U.
+ \label{eq:Z}
+\end{equation}
+El elemento \(Z_{ij}\) es el producto de la industria \(i\) que se asigna como insumo a la industria \(j\). El producto de \(D\) distribuye el uso de un producto entre las industrias que lo producen. Esta es la razon por la que una matriz de oferta no diagonal requiere una conversion antes de construir la MIP simetrica.
+
+\section{Modelos de tecnologia y eleccion implementada}
+
+La literatura distingue el modelo de tecnologia de industria, el modelo de tecnologia de producto y variantes hibridas. El proyecto implementa el flujo canonico \(D U\) porque coincide con la arquitectura de las hojas y permite mantener visibles tanto la oferta como la utilizacion. Si un estudio posterior requiere otra hipotesis, debe producirse una variante de la matriz y no sobreescribir la version base.
+
+\section{Demanda final y MIP completa}
+
+La demanda final puede trasladarse a la dimension de industrias usando la misma regla de asignacion. Denotemos por \(F^{*}\) la demanda final en la dimension de la MIP. La MIP completa se presenta como
+\begin{equation}
+ \mathcal{M}=
+ \left[
+ \begin{array}{c|c}
+ Z & F^{*}\\
+ \hline
+ VA & 0
+ \end{array}
+ \right],
+ \label{eq:mip-completa}
+\end{equation}
+donde las filas superiores son transacciones intermedias y demanda final, y las filas inferiores son componentes de valor agregado. La fila de produccion total y la columna de produccion total se ubican en el borde segun el diseno del libro.
+
+\chapter{Vectores, diagonales y balances}
+
+\section{Vector de produccion industrial}
+
+Una vez construido \(Z\), la produccion total por industria se calcula por columnas:
+\begin{equation}
+ x = Z^{\mathsf{T}}\mathbf{1}_m + f.
+ \label{eq:x}
+\end{equation}
+La ecuacion se interpreta en la dimension de industrias. Si existe una fila de produccion total de la fuente, se compara con \(x\) y se registra el residuo.
+
+\section{Vector de demanda final}
+
+El vector \(f\) puede ser la suma de todos los componentes de demanda final o un escenario seleccionado. La hoja ``Vectores y diagonales'' debe distinguir al menos \(f^{\mathrm{total}}\), \(f^{\mathrm{hogares}}\), \(f^{\mathrm{gobierno}}\), \(f^{\mathrm{capital}}\), \(f^{\mathrm{exportaciones}}\) y los componentes adicionales disponibles.
+
+\section{Valor agregado}
+
+El vector de valor agregado se construye con las filas pertinentes de la MIP. Por industria,
+\begin{equation}
+ va_j = x_j - \sum_{i=1}^{m}Z_{ij}.
+ \label{eq:va-residual}
+\end{equation}
+Cuando la fuente publica el valor agregado directamente, se compara el dato publicado con el residual. La diferencia puede reflejar filas no incluidas, impuestos netos o redondeo. El libro no reemplaza silenciosamente el valor publicado por el residual: muestra ambos y la regla de seleccion.
+
+\section{Matrices diagonales}
+
+Las diagonales permiten convertir vectores en denominadores de columnas o filas. Se utilizan:
+\begin{equation}
+ \widehat{x}=\diag{x},\qquad \widehat{q}=\diag{q},\qquad \widehat{va}=\diag{va}.
+\end{equation}
+La diagonal se construye con el orden exacto de los codigos de la matriz correspondiente. Reordenar las etiquetas sin reordenar los valores produce una matriz aparentemente valida pero semanticamente incorrecta.
+
+\section{Balance por producto y por industria}
+
+Los residuos principales son
+\begin{align}
+ r^{\mathrm{producto}}_p &= q_p + M_p - \sum_j U_{pj} - \sum_c F_{pc},\\
+ r^{\mathrm{industria}}_j &= x_j - \sum_i Z_{ij} - va_j.
+\end{align}
+La hoja ``Balances'' muestra valor absoluto, valor relativo y estado. El valor relativo se calcula solo cuando el total de referencia es positivo.
+
+\chapter{Matriz de coeficientes directos y Leontief}
+
+\section{Coeficientes tecnicos}
+
+El coeficiente tecnico \(a_{ij}\) mide el insumo directo de la industria \(i\) requerido por unidad de produccion de la industria \(j\):
+\begin{equation}
+ A = Z\widehat{x}^{-1},
+ \qquad a_{ij}=\frac{Z_{ij}}{x_j}.
+ \label{eq:A}
+\end{equation}
+Las columnas de \(A\) son estructuras de costo. Si una industria tiene produccion cero, su columna no tiene coeficientes definidos; el libro la marca como no aplicable o usa cero segun la regla registrada.
+
+\section{Interpretacion de Leontief}
+
+El modelo de demanda supone que los coeficientes directos permanecen constantes ante una variacion en la demanda final. La identidad de equilibrio es
+\begin{equation}
+ x=Ax+f,
+ \qquad (I-A)x=f.
+ \label{eq:leontief-sistema}
+\end{equation}
+Si \(I-A\) es no singular, la solucion es
+\begin{equation}
+ L=(I-A)^{-1},
+ \qquad x=Lf.
+ \label{eq:L}
+\end{equation}
+La entrada \(l_{ij}\) captura el efecto total en la produccion de \(i\) cuando la demanda final del producto de \(j\) aumenta en una unidad monetaria, bajo la hipotesis tecnologica del modelo.
+
+\section{Existencia y estabilidad}
+
+Una condicion suficiente habitual es que el radio espectral de \(A\) sea menor que uno. En la practica se revisan la condicion numerica de \(I-A\), la magnitud de los coeficientes y la presencia de columnas con sumas inusualmente altas. Un multiplicador elevado no es automaticamente un error: puede reflejar una red productiva intensa, pero debe revisarse su origen.
+
+\section{Multiplicadores}
+
+Para una industria final \(j\), el multiplicador de produccion puede expresarse como la suma de la columna correspondiente:
+\begin{equation}
+ \mu_j^{x}=\sum_i l_{ij}.
+\end{equation}
+Si se dispone de un vector de empleo por industria \(e\), el multiplicador de empleo asociado es
+\begin{equation}
+ \mu_j^{e}=e^{\mathsf{T}}L\mathbf{e}_j,
+\end{equation}
+donde \(\mathbf{e}_j\) es el vector canónico. La misma estructura se usa para valor agregado, emisiones, energia o agua, siempre que el vector de intensidad este definido en la misma dimension y unidad.
+
+\section{Encadenamientos}
+
+Los encadenamientos hacia atras se vinculan con las columnas de \(L\), mientras que los encadenamientos hacia adelante requieren interpretar la capacidad de una industria para proveer insumos a otras. El proyecto conserva ambos conceptos separados: los primeros se calculan naturalmente con Leontief y los segundos se analizan con la matriz de distribucion o con medidas de oferta, sin intercambiar denominadores.
+
+Los resultados empiricos de este calculo para los cinco paises del proyecto, con su clasificacion en sectores estrategicos, distribuidores, demandantes e impulsores, se presentan en el capitulo \ref{chap:resultados-encadenamientos}.
+
+\chapter{Matriz de distribucion y modelo de Ghosh}
+
+\section{Razon para incluir Ghosh}
+
+El modelo de Ghosh complementa a Leontief. Leontief fija coeficientes de compra por industria usuaria y pregunta que produccion se necesita para atender una demanda final. Ghosh fija coeficientes de distribucion por industria proveedora y pregunta como se distribuye un cambio en el valor agregado o en la oferta primaria a traves de la red.
+
+\section{Matriz de distribucion \(B\)}
+
+Con la convencion de filas proveedoras y columnas usuarias, la matriz de distribucion es
+\begin{equation}
+ B=\widehat{x}^{-1}Z,
+ \qquad b_{ij}=\frac{Z_{ij}}{x_i}.
+ \label{eq:B}
+\end{equation}
+\begin{advertenciabox}[Advertencia --- Error frecuente entre A y B]
+El denominador es la produccion de la industria proveedora, no la produccion de la industria usuaria. Esta diferencia es la fuente mas frecuente de errores al trasladar una formula entre Leontief y Ghosh.
+\end{advertenciabox}
+
+\section{Inversa de Ghosh}
+
+El sistema de distribucion se escribe como
+\begin{equation}
+ x^{\mathsf{T}}=v^{\mathsf{T}}+x^{\mathsf{T}}B,
+\end{equation}
+por lo que
+\begin{equation}
+ G=(I-B)^{-1},
+ \qquad x^{\mathsf{T}}=v^{\mathsf{T}}G.
+ \label{eq:G}
+\end{equation}
+Aqui \(v\) es el vector de valor agregado o de oferta primaria que inicia el flujo de distribucion. La interpretacion causal exige cuidado: Ghosh es especialmente util como modelo de distribucion y sensibilidad; no debe leerse sin mas como una tecnologia de produccion alternativa.
+
+\section{Auditoria de Ghosh}
+
+La auditoria de cada libro verifica cuatro condiciones:
+
+\begin{enumerate}
+  \item las filas y columnas de \(B\) tienen el mismo orden de codigos que \(Z\);
+  \item los denominadores de \(B\) corresponden al vector \(x\) de las industrias proveedoras;
+  \item el vector de valor agregado satisface la identidad residual documentada;
+  \item la reconstruccion \(\widehat{x}\) a partir de \(v^{\mathsf{T}}G\) reproduce el vector de produccion con un residuo inferior a la tolerancia.
+\end{enumerate}
+
+El control residual recomendado es
+\begin{equation}
+ r^{G}=\norma{x^{\mathsf{T}}-v^{\mathsf{T}}G}_{\infty},
+ \qquad r^{G}\le\varepsilon_G,
+\end{equation}
+con \(\varepsilon_G\) declarado en las unidades internas y en las unidades mostradas. Si la matriz se redondea para el reporte, el control se ejecuta antes del redondeo.
+
+\section{Lectura conjunta de \(A\), \(L\), \(B\) y \(G\)}
+
+\begin{table}[H]
+\centering
+\caption{Diferencias de orientacion entre los objetos analiticos}
+\begin{tabularx}{\textwidth}{P{2.4cm}P{3.0cm}YY}
+\toprule
+\textbf{Objeto} & \textbf{Denominador} & \textbf{Pregunta} & \textbf{Control clave}\\
+\midrule
+\(A\) & Produccion del usuario \(x_j\) & Que insumo directo requiere la industria usuaria? & Suma de columna y condicion de inversion.\\
+\rowcolor{grisclaro}
+\(L\) & Estructura de costos & Que produccion total responde a una demanda final? & \((I-A)L=I\).\\
+\(B\) & Produccion del proveedor \(x_i\) & Como distribuye un proveedor su produccion? & Filas compatibles con \(Z\).\\
+\rowcolor{grisclaro}
+\(G\) & Estructura de distribucion & Que produccion se obtiene desde valor agregado? & \(v^{\mathsf{T}}G=x^{\mathsf{T}}\).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Resultados de encadenamientos productivos y comparacion entre paises}
+\label{chap:resultados-encadenamientos}
+
+\section{El panel estructural de encadenamientos}
+
+Ademas de los 38 libros de matrices, el proyecto genera un panel interactivo que resume, para cada pais y cada ano disponible, la estructura productiva derivada de \(A\), \(L\), \(B\) y \(G\). El panel se distribuye como un archivo HTML autocontenido en \texttt{output/panel\_estructural/\allowbreak Encadenamientos\_MIP.html} y no depende de una conexion externa: los datos de las matrices se incorporan en el propio archivo en el momento de generarlo.
+
+El panel organiza la lectura en dos vistas. La primera muestra, para el pais y el ano seleccionados, el mapa de encadenamientos de Rasmussen, el ranking de sectores mas encadenados, el aporte al valor agregado, a las exportaciones y al insumo importado, y una tabla completa y ordenable con todos los sectores relevantes. La segunda vista compara los cinco paises entre si usando unicamente coeficientes adimensionales: multiplicador medio, su descomposicion en efecto directo e indirecto, la participacion del valor agregado en el valor bruto de produccion y la participacion del insumo importado en el consumo intermedio. Este capitulo documenta la metodologia de ese panel, transcribe sus resultados agregados y desarrolla, pais por pais, el detalle completo de sectores estrategicos, aportes estructurales y evolucion temporal; el archivo interactivo sigue siendo la referencia para explorar cualquier sector de forma individual.
+
+\section{Metodologia del calculo}
+
+Los encadenamientos hacia atras (\(BL\), \emph{backward linkage}) y hacia adelante (\(FL\), \emph{forward linkage}) se calculan sobre la inversa de Leontief \(L=(I-A)^{-1}\) de la matriz domestica de cada libro. La matriz domestica es la que resulta de mantener el insumo importado como fila primaria y no como parte de \(Z\); por eso el encadenamiento mide arrastre entre industrias residentes y no un efecto que incorpore al resto del mundo.
+
+Para la industria \(j\), el indice de Rasmussen hacia atras normalizado es
+\begin{equation}
+ BL_j=\frac{\sum_i l_{ij}/m}{\sum_i\sum_k l_{ik}/m^2},
+ \label{eq:BL}
+\end{equation}
+es decir, la suma de la columna \(j\) de \(L\) dividida por el promedio de esa misma suma en toda la economia. El indice hacia adelante \(FL_i\) se define de manera analoga sobre la suma de filas de \(L\):
+\begin{equation}
+ FL_i=\frac{\sum_j l_{ij}/m}{\sum_i\sum_k l_{ik}/m^2}.
+ \label{eq:FL}
+\end{equation}
+Por construccion, el promedio de la propia economia es siempre \(1.0\) en ambos ejes: un sector con \(BL_j>1\) arrastra a sus proveedores mas que el sector promedio del mismo pais y ano, y un sector con \(FL_i>1\) es empujado por el resto de la economia mas que ese promedio. Esta normalizacion hace que \(1.0\) no sea comparable en nivel entre paises ni entre anos; solo la posicion relativa dentro de cada matriz tiene esa lectura.
+
+\begin{notabox}[Definicion --- Clasificacion de sectores]
+Cada sector con participacion igual o superior a \(0.2\%\) del valor bruto de produccion se clasifica en una de cuatro categorias, siguiendo el criterio de Rasmussen--Hirschman:
+\begin{itemize}
+  \item \textbf{Estrategico}: \(BL>1\) y \(FL>1\) --- arrastra a sus proveedores y es arrastrado por sus clientes;
+  \item \textbf{Demandante}: \(BL>1\) y \(FL\le1\) --- arrastra a sus proveedores, pero no es especialmente demandado como insumo;
+  \item \textbf{Distribuidor}: \(BL\le1\) y \(FL>1\) --- es insumo importante para otras industrias, sin arrastrar demasiado a las suyas;
+  \item \textbf{Impulsor}: \(BL\le1\) y \(FL\le1\) --- ambos encadenamientos por debajo del promedio.
+\end{itemize}
+Los sectores con menos de \(0.2\%\) del VBP se excluyen de los rankings y de los graficos para evitar que una industria residual, con pocos datos o muy fragmentada, domine visualmente la lectura. En cada seccion de pais de este capitulo, la tabla de ``distribucion de sectores por tipo'' agrega, para los sectores relevantes, el numero de sectores de cada categoria y la suma de sus participaciones en el valor agregado y en el valor bruto de produccion; esa suma no llega necesariamente a \(100\%\) porque los sectores por debajo del umbral de relevancia quedan fuera del agregado.
+\end{notabox}
+
+El multiplicador de produccion de cada sector es la suma de su columna en \(L\); el panel lo descompone en un efecto inicial de \(1.0\), un efecto directo (compras a proveedores en la primera vuelta) y un efecto indirecto (las vueltas siguientes de la cadena). El multiplicador medio de un pais y ano es el promedio de esa suma sobre todos los sectores con participacion positiva.
+
+\section{Comparacion entre los cinco paises}
+
+Cada pais entra a la comparacion con su propio ano foco: el ultimo ano disponible en el libro correspondiente. La tabla \ref{tab:comparacion-paises} resume los cinco casos.
+
+\begin{table}[H]
+\centering
+\caption{Comparacion entre paises en su ano foco}
+\label{tab:comparacion-paises}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{2.0cm}P{1.0cm}P{1.2cm}P{1.5cm}P{2.2cm}P{2.0cm}P{2.7cm}}
+\toprule
+\textbf{Pais} & \textbf{Ano foco} & \textbf{Fuente} & \textbf{Sectores} & \textbf{Mult.\ medio} & \textbf{VA / VBP} & \textbf{Insumo importado}\\
+\midrule
+Argentina & 2023 & INDEC & 107 & 1.77 & 50.7\% & 10.0\%\\
+\rowcolor{grisclaro}
+Brasil & 2015 & IBGE & 67 & 1.81 & 46.5\% & 13.1\%\\
+Uruguay & 2017 & BCU & 95 & 1.61 & 56.5\% & 15.7\%\\
+\rowcolor{grisclaro}
+Mexico & 2013 & INEGI & 262 & 1.52 & 56.6\% & 32.5\%\\
+Colombia & 2023 & DANE & 61 & 1.73 & 50.4\% & 14.6\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Tres lecturas se desprenden de la tabla, siempre en terminos de coeficientes y no de niveles monetarios:
+
+\begin{itemize}
+  \item Brasil registra el multiplicador medio mas alto (1.81) y Mexico el mas bajo (1.52); esta diferencia coexiste con niveles de \(VA/VBP\) similares en varios paises, lo que indica que el multiplicador no es un simple espejo de la relacion valor agregado sobre produccion.
+  \item Mexico es, con una diferencia amplia, el caso con mayor dependencia de insumo importado sobre el consumo intermedio total (32.5\%), mas del doble que cualquier otro pais de la muestra; esto es consistente con una estructura manufacturera integrada a cadenas de valor regionales.
+  \item El numero de sectores relevados (columna ``Sectores'') no es comparable entre paises: refleja el nivel de agregacion de la fuente (INEGI publica 262 industrias para Mexico 2013, DANE publica 61 para Colombia), no el tamano de la economia.
+\end{itemize}
+
+La tabla \ref{tab:descomposicion-multiplicador} descompone el multiplicador medio en su efecto directo e indirecto.
+
+\begin{table}[H]
+\centering
+\caption{Descomposicion del multiplicador medio}
+\label{tab:descomposicion-multiplicador}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Pais} & \textbf{Multiplicador medio} & \textbf{Efecto directo} & \textbf{Efecto indirecto}\\
+\midrule
+Argentina & 1.77 & 0.43 & 0.34\\
+\rowcolor{grisclaro}
+Brasil & 1.81 & 0.45 & 0.36\\
+Uruguay & 1.61 & 0.38 & 0.22\\
+\rowcolor{grisclaro}
+Mexico & 1.52 & 0.36 & 0.16\\
+Colombia & 1.73 & 0.42 & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Uruguay y Mexico comparten un patron: el efecto indirecto (las vueltas de la cadena posteriores a la primera compra) es proporcionalmente el mas pequeno de la muestra, lo que sugiere cadenas de proveeduria domestica mas cortas una vez descontado el primer eslabon. Brasil y Argentina muestran el patron opuesto, con el efecto indirecto mas cercano al efecto directo.
+
+\section{Argentina}
+
+\subsection{Ficha y cobertura}
+
+\begin{itemize}
+  \item \textbf{Fuente:} INDEC.
+  \item \textbf{Moneda:} pesos argentinos.
+  \item \textbf{Anios disponibles en el libro:} 2004, 2018, 2019, 2020, 2021, 2022 y 2023 (ano foco: 2023).
+  \item \textbf{Sectores totales / relevantes (\(\ge0.2\%\) del VBP):} 107 / 78.
+\end{itemize}
+
+\subsection{Distribucion de sectores por tipo}
+
+\begin{table}[H]
+\centering
+\caption{Argentina, 2023 --- distribucion de sectores relevantes por tipo}
+\label{tab:tipo-argentina}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tipo} & \textbf{Sectores} & \textbf{VA (\%)} & \textbf{VBP (\%)}\\
+\midrule
+Estrategico & 17 & 20.6\% & 27.8\%\\
+\rowcolor{grisclaro}
+Distribuidor & 10 & 32.4\% & 27.3\%\\
+Demandante & 27 & 14.2\% & 18.6\%\\
+\rowcolor{grisclaro}
+Impulsor & 24 & 29.7\% & 23.2\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los 17 sectores estrategicos son solo el 22\% de los sectores relevantes, pero concentran mas de una cuarta parte del valor bruto de produccion (27.8\%); los sectores Distribuidor, aunque menos numerosos que los Impulsores, aportan la mayor participacion de valor agregado (32.4\%), reflejando el peso del comercio en la economia argentina.
+
+\subsection{Sectores estrategicos}
+
+La figura \ref{fig:mapa-argentina} ubica cada sector relevante en el plano \(BL\)--\(FL\): el tamano de cada punto es proporcional a su participacion en el valor agregado y el color y la forma identifican su tipo. La linea vertical marca \(BL=1\) y la horizontal \(FL=1\); los cuatro cuadrantes resultantes son exactamente las cuatro categorias de la clasificacion. La tabla \ref{tab:clave-argentina} lista los 17 sectores clasificados como \textbf{Estrategico} en 2023, ordenados por arrastre combinado (\(BL+FL\)).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{panel_estructural/graficos/mapa_argentina.png}
+\caption{Argentina, 2023 --- mapa de encadenamientos BL--FL}
+\label{fig:mapa-argentina}
+\end{figure}
+
+\begin{landscape}
+\begin{longtable}{p{12.0cm}P{1.0cm}P{1.0cm}P{1.6cm}P{1.6cm}P{1.6cm}P{1.8cm}}
+\caption{Argentina, 2023 --- sectores estrategicos completos}\label{tab:clave-argentina}\\
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endhead
+Cultivos agrícolas; servicios agrícolas y pecuarios, excepto los veterinarios & 1.05 & 3.20 & 3.7\% & 13.7\% & 10.3\% & 1.86\\
+\rowcolor{grisclaro}
+Generación, captación y distribución de energía eléctrica & 1.32 & 2.33 & 0.9\% & 0.0\% & 15.9\% & 2.35\\
+Fabricación de plásticos en formas primarias y de caucho sintético & 1.17 & 2.38 & 0.8\% & 0.7\% & 23.9\% & 2.07\\
+\rowcolor{grisclaro}
+Fabricación de productos de la refinación del petróleo; fabricación de combustible nuclear & 1.31 & 1.70 & 0.9\% & 2.3\% & 4.5\% & 2.33\\
+Fabricación de envases plásticos y de productos plásticos en formas básicas, excepto muebles & 1.13 & 1.77 & 0.9\% & 0.4\% & 14.9\% & 2.01\\
+\rowcolor{grisclaro}
+Servicio de transporte automotor & 1.13 & 1.74 & 1.8\% & 2.6\% & 7.2\% & 2.01\\
+Elaboración de aluminio primario y semielaborados; produccion de metales no ferrosos n.c.p. & 1.12 & 1.65 & 0.4\% & 1.0\% & 11.2\% & 1.99\\
+\rowcolor{grisclaro}
+Elaboración de aceites y grasas de origen vegetal & 1.16 & 1.27 & 1.7\% & 14.6\% & 20.5\% & 2.07\\
+Hilatura, tejedura y acabado de productos textiles; fabricación de otros productos textiles & 1.17 & 1.25 & 0.4\% & 0.3\% & 10.1\% & 2.07\\
+\rowcolor{grisclaro}
+Servicios de telecomunicaciones & 1.03 & 1.33 & 1.4\% & 0.1\% & 11.7\% & 1.82\\
+Restaurantes, bares y cantinas & 1.15 & 1.18 & 2.2\% & 2.0\% & 3.1\% & 2.04\\
+\rowcolor{grisclaro}
+Fabricación de gases comprimidos y licuados; materias químicas orgánicas básicas n.c.p. & 1.14 & 1.18 & 0.4\% & 1.0\% & 15.0\% & 2.02\\
+Fabricación de vehículos automotores; carrocerías, remolques y semirremolques & 1.16 & 1.15 & 1.8\% & 6.0\% & 16.8\% & 2.05\\
+\rowcolor{grisclaro}
+Fabricación de otros productos elaborados de metal; servicios de trabajo de metales & 1.04 & 1.26 & 0.7\% & 0.4\% & 11.9\% & 1.85\\
+Fabricación de papel y de productos de papel & 1.08 & 1.21 & 0.7\% & 0.3\% & 9.5\% & 1.92\\
+\rowcolor{grisclaro}
+Intermediación monetaria & 1.13 & 1.12 & 0.6\% & 0.1\% & 6.4\% & 2.00\\
+Fabricación de otros productos químicos (excepto plaguicidas de uso agropecuario) & 1.10 & 1.15 & 1.5\% & 1.8\% & 13.1\% & 1.95\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+\subsection{Otros sectores relevantes}
+
+\begin{table}[H]
+\centering
+\caption{Argentina, 2023 --- top 5 por aporte al valor agregado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{VA (\%)} & \textbf{Tipo}\\
+\midrule
+Comercio minorista excepto reparaciones & 10.4\% & Distribuidor\\
+\rowcolor{grisclaro}
+Administracion Publica y Defensa; Planes de Seguridad Social de Afiliacion Obligatoria & 7.4\% & Impulsor\\
+Comercio mayorista & 6.6\% & Distribuidor\\
+\rowcolor{grisclaro}
+Otras actividades empresariales & 4.9\% & Distribuidor\\
+Construccion & 4.7\% & Demandante\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Argentina, 2023 --- top 5 por aporte a las exportaciones}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Exp. (\%)} & \textbf{Tipo}\\
+\midrule
+Elaboracion de aceites y grasas de origen vegetal & 14.6\% & Estrategico\\
+\rowcolor{grisclaro}
+Cultivos agricolas; servicios agricolas y pecuarios & 13.7\% & Estrategico\\
+Comercio minorista excepto reparaciones & 9.3\% & Distribuidor\\
+\rowcolor{grisclaro}
+Extraccion de petroleo crudo y gas natural & 6.4\% & Distribuidor\\
+Fabricacion de vehiculos automotores; carrocerias, remolques y semirremolques & 6.0\% & Estrategico\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Argentina, 2023 --- top 5 por insumo importado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Imp. (\%)} & \textbf{Tipo}\\
+\midrule
+Fabricacion de tubos, valvulas y otros componentes electronicos (equipos de comunicacion) & 49.7\% & Impulsor\\
+\rowcolor{grisclaro}
+Reparacion de efectos personales y enseres domesticos & 27.7\% & Impulsor\\
+Fabricacion de plasticos en formas primarias y de caucho sintetico & 23.9\% & Estrategico\\
+\rowcolor{grisclaro}
+Industrias basicas de hierro y acero & 22.2\% & Distribuidor\\
+Servicios de transmision de radio y television & 22.1\% & Demandante\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evolucion temporal}
+
+La figura \ref{fig:senda-argentina} muestra la senda de los tres indicadores, cada uno indexado a su propio valor de 2004 (\(=100\)) para poder compararlos en un mismo eje pese a tener escalas distintas; el tramo 2004--2018 no se conecta porque supera el criterio de continuidad de la serie.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{panel_estructural/graficos/senda_argentina.png}
+\caption{Argentina --- senda de indicadores estructurales, 2004--2023}
+\label{fig:senda-argentina}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Argentina --- evolucion 2004--2023}
+\label{tab:evolucion-argentina}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{0.9cm}P{0.7cm}P{1.9cm}P{1.7cm}P{1.8cm}P{2.3cm}P{1.9cm}}
+\toprule
+\textbf{Ano} & \textbf{N} & \textbf{Mult.\ medio} & \textbf{Directo} & \textbf{Indirecto} & \textbf{VA/VBP} & \textbf{Insumo imp.}\\
+\midrule
+2004 & 162 & 1.75 & 0.43 & 0.32 & 49.4\% & 10.2\%\\
+\rowcolor{grisclaro}
+2018 & 107 & 1.75 & 0.43 & 0.32 & 52.1\% & 11.4\%\\
+2019 & 107 & 1.74 & 0.43 & 0.32 & 51.5\% & 10.3\%\\
+\rowcolor{grisclaro}
+2020 & 107 & 1.75 & 0.43 & 0.32 & 51.3\% & 10.4\%\\
+2021 & 107 & 1.76 & 0.43 & 0.33 & 50.0\% & 11.1\%\\
+\rowcolor{grisclaro}
+2022 & 107 & 1.76 & 0.43 & 0.33 & 50.3\% & 11.0\%\\
+2023 & 107 & 1.77 & 0.43 & 0.34 & 50.7\% & 10.0\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+El salto de 162 a 107 sectores entre 2004 y 2018 refleja un cambio en el nivel de agregacion de la fuente, no una fusion real de industrias; por eso la serie se lee en dos bloques (2004 aislado, 2018--2023 continuo). Dentro del bloque continuo el multiplicador medio se mueve en un rango muy estrecho (1.74 a 1.77) y la participacion del insumo importado retrocede en el ultimo ano (11.0\% a 10.0\% entre 2022 y 2023).
+
+\section{Brasil}
+
+\subsection{Ficha y cobertura}
+
+\begin{itemize}
+  \item \textbf{Fuente:} IBGE.
+  \item \textbf{Moneda:} reales.
+  \item \textbf{Anios disponibles en el libro:} 2010 a 2021, serie anual continua (ano foco: 2015).
+  \item \textbf{Sectores totales / relevantes (\(\ge0.2\%\) del VBP):} 67 / 62.
+\end{itemize}
+
+\subsection{Distribucion de sectores por tipo}
+
+\begin{table}[H]
+\centering
+\caption{Brasil, 2015 --- distribucion de sectores relevantes por tipo}
+\label{tab:tipo-brasil}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tipo} & \textbf{Sectores} & \textbf{VA (\%)} & \textbf{VBP (\%)}\\
+\midrule
+Estrategico & 11 & 12.8\% & 17.8\%\\
+\rowcolor{grisclaro}
+Distribuidor & 9 & 30.5\% & 27.1\%\\
+Demandante & 20 & 11.8\% & 17.9\%\\
+\rowcolor{grisclaro}
+Impulsor & 22 & 44.2\% & 36.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Brasil es el pais de la muestra con mayor concentracion de valor agregado en sectores \textbf{Impulsor} (44.2\%), un patron consistente con una economia de servicios domesticos de gran escala (administracion publica, actividades inmobiliarias) poco encadenados con el resto de la matriz.
+
+\subsection{Sectores estrategicos}
+
+La figura \ref{fig:mapa-brasil} ubica cada sector relevante en el plano \(BL\)--\(FL\), con el tamano proporcional a su participacion en el valor agregado. La tabla \ref{tab:clave-brasil} lista los 11 sectores clasificados como \textbf{Estrategico} en 2015.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{panel_estructural/graficos/mapa_brasil.png}
+\caption{Brasil, 2015 --- mapa de encadenamientos BL--FL}
+\label{fig:mapa-brasil}
+\end{figure}
+
+\begin{landscape}
+\begin{longtable}{p{12.0cm}P{1.0cm}P{1.0cm}P{1.6cm}P{1.6cm}P{1.6cm}P{1.8cm}}
+\caption{Brasil, 2015 --- sectores estrategicos completos}\label{tab:clave-brasil}\\
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endhead
+Refino de petróleo e coquerias & 1.37 & 2.77 & 1.8\% & 1.9\% & 13.0\% & 2.48\\
+\rowcolor{grisclaro}
+Transporte terrestre & 1.10 & 2.35 & 2.8\% & 0.4\% & 7.2\% & 1.99\\
+Energia elétrica, gás natural e outras utilidades & 1.15 & 2.02 & 1.9\% & 0.0\% & 14.3\% & 2.09\\
+\rowcolor{grisclaro}
+Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros & 1.11 & 1.82 & 1.1\% & 2.5\% & 33.2\% & 2.01\\
+Fabricação de produtos de borracha e de material plástico & 1.12 & 1.20 & 0.7\% & 1.2\% & 22.2\% & 2.02\\
+\rowcolor{grisclaro}
+Outras atividades profissionais, científicas e técnicas & 1.10 & 1.20 & 0.6\% & 0.3\% & 3.3\% & 1.99\\
+Produção de ferro gusa/ferroligas, siderurgia e tubos de aço sem costura & 1.19 & 1.06 & 0.6\% & 4.9\% & 17.3\% & 2.15\\
+\rowcolor{grisclaro}
+Fabricação de defensivos, desinfestantes, tintas e químicos diversos & 1.10 & 1.12 & 0.6\% & 0.9\% & 28.7\% & 2.00\\
+Fabricação de celulose, papel e produtos de papel & 1.12 & 1.00 & 0.6\% & 3.4\% & 16.0\% & 2.03\\
+\rowcolor{grisclaro}
+Fabricação de produtos de metal, exceto máquinas e equipamentos & 1.09 & 1.03 & 0.7\% & 1.0\% & 14.1\% & 1.97\\
+Telecomunicações & 1.00 & 1.00 & 1.3\% & 0.2\% & 10.9\% & 1.81\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+Telecomunicações es un caso limite: con \(BL=1.00\) y \(FL=1.00\) esta apenas por encima del promedio de la economia en ambos ejes, por lo que su clasificacion como Estrategico depende de decimales que no se muestran en la tabla.
+
+\subsection{Otros sectores relevantes}
+
+\begin{table}[H]
+\centering
+\caption{Brasil, 2015 --- top 5 por aporte al valor agregado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{VA (\%)} & \textbf{Tipo}\\
+\midrule
+Comércio por atacado e varejo & 12.2\% & Distribuidor\\
+\rowcolor{grisclaro}
+Administração pública, defesa e seguridade social & 8.7\% & Impulsor\\
+Atividades imobiliárias & 8.3\% & Impulsor\\
+\rowcolor{grisclaro}
+Intermediação financeira, seguros e previdência complementar & 6.4\% & Distribuidor\\
+Construção & 5.9\% & Impulsor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Brasil, 2015 --- top 5 por aporte a las exportaciones}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Exp. (\%)} & \textbf{Tipo}\\
+\midrule
+Agricultura, inclusive o apoio à agricultura e a pós-colheita & 14.1\% & Distribuidor\\
+\rowcolor{grisclaro}
+Abate e produtos de carne, inclusive laticínio e pesca & 6.8\% & Demandante\\
+Extração de minério de ferro, inclusive beneficiamentos e aglomeração & 5.6\% & Impulsor\\
+\rowcolor{grisclaro}
+Outros produtos alimentares & 5.1\% & Demandante\\
+Extração de petróleo e gás, inclusive as atividades de apoio & 5.0\% & Distribuidor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Brasil, 2015 --- top 5 por insumo importado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Imp. (\%)} & \textbf{Tipo}\\
+\midrule
+Fabricação de equipamentos de informática, produtos eletrônicos e ópticos & 48.8\% & Impulsor\\
+\rowcolor{grisclaro}
+Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros & 33.2\% & Estrategico\\
+Manutenção, reparação e instalação de máquinas e equipamentos & 32.0\% & Distribuidor\\
+\rowcolor{grisclaro}
+Fabricação de outros equipamentos de transporte, exceto veículos automotores & 31.0\% & Demandante\\
+Transporte aéreo & 30.5\% & Demandante\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evolucion temporal}
+
+La figura \ref{fig:senda-brasil} muestra la senda de los tres indicadores indexados a 2010 (\(=100\)); la serie es continua ano a ano, sin cortes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{panel_estructural/graficos/senda_brasil.png}
+\caption{Brasil --- senda de indicadores estructurales, 2010--2021}
+\label{fig:senda-brasil}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Brasil --- evolucion 2010--2021}
+\label{tab:evolucion-brasil}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{0.9cm}P{0.7cm}P{1.9cm}P{1.7cm}P{1.8cm}P{2.3cm}P{1.9cm}}
+\toprule
+\textbf{Ano} & \textbf{N} & \textbf{Mult.\ medio} & \textbf{Directo} & \textbf{Indirecto} & \textbf{VA/VBP} & \textbf{Insumo imp.}\\
+\midrule
+2010 & 67 & 1.81 & 0.45 & 0.37 & 46.4\% & 10.9\%\\
+\rowcolor{grisclaro}
+2011 & 68 & 1.83 & 0.45 & 0.38 & 50.0\% & 9.4\%\\
+2012 & 68 & 1.83 & 0.45 & 0.38 & 49.8\% & 10.0\%\\
+\rowcolor{grisclaro}
+2013 & 68 & 1.83 & 0.45 & 0.38 & 50.0\% & 10.7\%\\
+2014 & 68 & 1.84 & 0.46 & 0.38 & 50.3\% & 10.6\%\\
+\rowcolor{grisclaro}
+2015 & 67 & 1.81 & 0.45 & 0.36 & 46.5\% & 13.1\%\\
+2016 & 68 & 1.84 & 0.46 & 0.38 & 51.4\% & 9.7\%\\
+\rowcolor{grisclaro}
+2017 & 68 & 1.84 & 0.46 & 0.38 & 51.5\% & 9.7\%\\
+2018 & 68 & 1.85 & 0.46 & 0.39 & 50.1\% & 10.8\%\\
+\rowcolor{grisclaro}
+2019 & 68 & 1.85 & 0.46 & 0.39 & 49.9\% & 11.1\%\\
+2020 & 68 & 1.85 & 0.46 & 0.39 & 49.6\% & 11.5\%\\
+\rowcolor{grisclaro}
+2021 & 68 & 1.89 & 0.47 & 0.42 & 46.5\% & 12.3\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Dos anos rompen la estabilidad del resto de la serie: 2015 y 2021 son los unicos con \(VA/VBP\) por debajo de 47\%, coincidiendo con los dos periodos de mayor tension macroeconomica de la decada (la recesion de 2015--2016 y el primer ano de recuperacion pos-pandemia). En 2021 el multiplicador medio tambien alcanza su maximo de toda la serie (1.89), impulsado por el efecto indirecto (0.42, el mas alto registrado).
+
+\section{Uruguay}
+
+\subsection{Ficha y cobertura}
+
+\begin{itemize}
+  \item \textbf{Fuente:} BCU.
+  \item \textbf{Moneda:} pesos uruguayos.
+  \item \textbf{Anios disponibles en el libro:} 2012, 2016 y 2017 (ano foco: 2017).
+  \item \textbf{Sectores totales / relevantes (\(\ge0.2\%\) del VBP):} 95 / 80.
+\end{itemize}
+
+\subsection{Distribucion de sectores por tipo}
+
+\begin{table}[H]
+\centering
+\caption{Uruguay, 2017 --- distribucion de sectores relevantes por tipo}
+\label{tab:tipo-uruguay}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tipo} & \textbf{Sectores} & \textbf{VA (\%)} & \textbf{VBP (\%)}\\
+\midrule
+Estrategico & 10 & 8.1\% & 12.2\%\\
+\rowcolor{grisclaro}
+Distribuidor & 18 & 50.1\% & 44.6\%\\
+Demandante & 25 & 13.9\% & 17.7\%\\
+\rowcolor{grisclaro}
+Impulsor & 27 & 26.3\% & 23.6\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Uruguay tiene la mayor concentracion de valor agregado en sectores \textbf{Distribuidor} de los cinco paises (50.1\%) y, en el otro extremo, la menor concentracion en sectores Estrategico (8.1\%): es la economia de la muestra menos dominada por encadenamientos fuertes en ambas direcciones.
+
+\subsection{Sectores estrategicos}
+
+La figura \ref{fig:mapa-uruguay} ubica cada sector relevante en el plano \(BL\)--\(FL\); a diferencia de los demas paises, el grupo Estrategico aparece concentrado cerca del cruce de ambos ejes, sin valores extremos. La tabla \ref{tab:clave-uruguay} lista los 10 sectores clasificados como \textbf{Estrategico} en 2017.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{panel_estructural/graficos/mapa_uruguay.png}
+\caption{Uruguay, 2017 --- mapa de encadenamientos BL--FL}
+\label{fig:mapa-uruguay}
+\end{figure}
+
+\begin{landscape}
+\begin{longtable}{p{12.0cm}P{1.0cm}P{1.0cm}P{1.6cm}P{1.6cm}P{1.6cm}P{1.8cm}}
+\caption{Uruguay, 2017 --- sectores estrategicos completos}\label{tab:clave-uruguay}\\
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endhead
+Otros cultivos de cereales y otros cultivos n.c.p.; servicios agrícolas aplicados; propagación de plantas & 1.24 & 1.85 & 0.6\% & 0.1\% & 24.6\% & 1.99\\
+\rowcolor{grisclaro}
+Silvicultura, extracción de madera y actividades de servicios conexas & 1.20 & 1.78 & 0.7\% & 0.5\% & 9.2\% & 1.93\\
+Cultivo de soja; servicios agrícolas aplicados al cultivo de soja; propagación de plantas & 1.23 & 1.46 & 0.8\% & 5.9\% & 15.2\% & 1.98\\
+\rowcolor{grisclaro}
+Producción de madera y fabricación de madera y corcho, excepto muebles; artículos de paja & 1.40 & 1.08 & 0.2\% & 1.2\% & 5.4\% & 2.25\\
+Cría de ganado vacuno, ovino, caprino, caballar, excepto producción de leche; servicios ganaderos & 1.06 & 1.41 & 1.7\% & 1.7\% & 1.9\% & 1.71\\
+\rowcolor{grisclaro}
+Elaboración de almidones, productos derivados del almidón y aceite de maíz; alimentos para animales & 1.32 & 1.14 & 0.2\% & 0.1\% & 25.5\% & 2.13\\
+Elaboración y conservación de carne y productos cárnicos excepto de aves y cerdos & 1.39 & 1.05 & 1.3\% & 9.6\% & 2.0\% & 2.23\\
+\rowcolor{grisclaro}
+Producción de leche y productos lácteos elaborados en predio; servicios ganaderos & 1.15 & 1.17 & 0.9\% & 0.3\% & 7.3\% & 1.84\\
+Fabricación de sustancias químicas básicas y biocombustibles; plásticos y caucho sintético & 1.01 & 1.29 & 0.6\% & 0.9\% & 44.7\% & 1.62\\
+\rowcolor{grisclaro}
+Fabricación de papel y de los productos de papel & 1.23 & 1.04 & 1.1\% & 8.4\% & 9.7\% & 1.97\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+Los 10 sectores estrategicos de Uruguay son, sin excepcion, agropecuarios, forestales o de primera transformacion de esos insumos (madera, lacteos, carne, papel, aceites): un patron distinto al de los otros cuatro paises, donde energia y refinacion de petroleo dominan la lista.
+
+\subsection{Otros sectores relevantes}
+
+\begin{table}[H]
+\centering
+\caption{Uruguay, 2017 --- top 5 por aporte al valor agregado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{VA (\%)} & \textbf{Tipo}\\
+\midrule
+Actividades inmobiliarias realizadas con bienes propios o arrendados & 11.0\% & Distribuidor\\
+\rowcolor{grisclaro}
+Comercio al por mayor y al por menor, excepto vehiculos y combustibles & 7.7\% & Distribuidor\\
+Administracion publica y defensa; seguridad social de afiliacion obligatoria & 5.1\% & Impulsor\\
+\rowcolor{grisclaro}
+Actividades profesionales, cientificas y tecnicas & 4.7\% & Distribuidor\\
+Construccion de edificios y otras actividades especializadas de construccion & 4.5\% & Distribuidor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Uruguay, 2017 --- top 5 por aporte a las exportaciones}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Exp. (\%)} & \textbf{Tipo}\\
+\midrule
+Elaboracion y conservacion de carne y prod. carnicos excepto aves y cerdos & 9.6\% & Estrategico\\
+\rowcolor{grisclaro}
+Comercio al por mayor y al por menor, excepto vehiculos y combustibles & 8.9\% & Distribuidor\\
+Fabricacion de papel y de los productos de papel & 8.4\% & Estrategico\\
+\rowcolor{grisclaro}
+Compraventa y re-exportaciones & 6.7\% & Distribuidor\\
+Cultivo de soja; servicios agricolas aplicados al cultivo de soja & 5.9\% & Estrategico\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Uruguay, 2017 --- top 5 por insumo importado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Imp. (\%)} & \textbf{Tipo}\\
+\midrule
+Compraventa y re-exportaciones & 63.2\% & Distribuidor\\
+\rowcolor{grisclaro}
+Fabricacion de productos de caucho y plastico & 51.0\% & Distribuidor\\
+Fabricacion de coque y de productos de la refinacion de petroleo & 48.3\% & Distribuidor\\
+\rowcolor{grisclaro}
+Elaboracion de aceites de origen vegetal y animal excepto el de maiz & 47.1\% & Demandante\\
+Actividades de servicios administrativos y de apoyo (excepto agencias de viajes) & 45.0\% & Distribuidor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evolucion temporal}
+
+La figura \ref{fig:senda-uruguay} muestra la senda de los tres indicadores indexados a 2012 (\(=100\)); el tramo 2012--2016 no se conecta porque supera el criterio de continuidad de la serie.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{panel_estructural/graficos/senda_uruguay.png}
+\caption{Uruguay --- senda de indicadores estructurales, 2012--2017}
+\label{fig:senda-uruguay}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Uruguay --- evolucion 2012--2017}
+\label{tab:evolucion-uruguay}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{0.9cm}P{0.7cm}P{1.9cm}P{1.7cm}P{1.8cm}P{2.3cm}P{1.9cm}}
+\toprule
+\textbf{Ano} & \textbf{N} & \textbf{Mult.\ medio} & \textbf{Directo} & \textbf{Indirecto} & \textbf{VA/VBP} & \textbf{Insumo imp.}\\
+\midrule
+2012 & 107 & 1.65 & 0.41 & 0.25 & 53.0\% & 20.3\%\\
+\rowcolor{grisclaro}
+2016 & 95 & 1.67 & 0.41 & 0.26 & 55.6\% & 14.5\%\\
+2017 & 95 & 1.61 & 0.38 & 0.22 & 56.5\% & 15.7\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Uruguay es el unico pais de la muestra con solo tres anos disponibles y, ademas, con un cambio de agregacion entre 2012 (107 sectores) y 2016 (95 sectores), por lo que no admite una lectura de tendencia tan robusta como Argentina, Brasil o Colombia. Aun asi, la participacion del insumo importado retrocede de manera sostenida (20.3\% a 14.5\% a 15.7\%) mientras la relacion \(VA/VBP\) sube en cada corte disponible.
+
+\section{Mexico}
+
+\subsection{Ficha y cobertura}
+
+\begin{itemize}
+  \item \textbf{Fuente:} INEGI.
+  \item \textbf{Moneda:} pesos mexicanos.
+  \item \textbf{Anios disponibles en el libro:} unicamente 2013 (ano foco: 2013).
+  \item \textbf{Sectores totales / relevantes (\(\ge0.2\%\) del VBP):} 262 / 95.
+\end{itemize}
+
+Mexico es, por un margen amplio, el libro con mayor desagregacion sectorial del proyecto (262 industrias, frente a 61--107 en los demas paises); solo 95 de ellas superan el umbral de relevancia de \(0.2\%\) del VBP, lo que deja una cola larga de industrias muy pequenas o muy fragmentadas fuera de los rankings.
+
+\subsection{Distribucion de sectores por tipo}
+
+\begin{table}[H]
+\centering
+\caption{Mexico, 2013 --- distribucion de sectores relevantes por tipo}
+\label{tab:tipo-mexico}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tipo} & \textbf{Sectores} & \textbf{VA (\%)} & \textbf{VBP (\%)}\\
+\midrule
+Estrategico & 19 & 10.5\% & 15.4\%\\
+\rowcolor{grisclaro}
+Distribuidor & 22 & 45.6\% & 38.9\%\\
+Demandante & 24 & 12.3\% & 15.9\%\\
+\rowcolor{grisclaro}
+Impulsor & 30 & 21.9\% & 19.3\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A diferencia de los otros cuatro paises, en Mexico la suma de participaciones de valor agregado de los sectores relevantes (10.5+45.6+12.3+21.9=90.3\%) queda mas lejos de \(100\%\); la diferencia (9.7\%) se reparte entre los 167 sectores por debajo del umbral de relevancia, posible unicamente con un nivel de desagregacion tan alto.
+
+\subsection{Sectores estrategicos}
+
+La figura \ref{fig:mapa-mexico} ubica cada sector relevante en el plano \(BL\)--\(FL\); el eje \(FL\) llega hasta casi 8 en escala logaritmica para acomodar el valor extremo de la fabricacion de derivados del petroleo, muy alejado del resto de la nube de puntos. La tabla \ref{tab:clave-mexico} lista los 19 sectores clasificados como \textbf{Estrategico} en 2013.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{panel_estructural/graficos/mapa_mexico.png}
+\caption{Mexico, 2013 --- mapa de encadenamientos BL--FL}
+\label{fig:mapa-mexico}
+\end{figure}
+
+\begin{landscape}
+\begin{longtable}{p{12.0cm}P{1.0cm}P{1.0cm}P{1.6cm}P{1.6cm}P{1.6cm}P{1.8cm}}
+\caption{Mexico, 2013 --- sectores estrategicos completos}\label{tab:clave-mexico}\\
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endhead
+Fabricación de productos derivados del petróleo y del carbón & 1.13 & 7.97 & 2.1\% & 1.6\% & 36.6\% & 1.72\\
+\rowcolor{grisclaro}
+Generación, transmisión y distribución de energía eléctrica & 1.11 & 4.36 & 1.1\% & 0.1\% & 14.9\% & 1.68\\
+Fabricación de productos químicos básicos & 1.10 & 2.96 & 1.0\% & 0.8\% & 24.2\% & 1.67\\
+\rowcolor{grisclaro}
+Industria básica del hierro y del acero & 1.05 & 2.40 & 0.5\% & 0.9\% & 29.0\% & 1.60\\
+Fabricación de productos farmacéuticos & 1.07 & 2.21 & 0.5\% & 0.4\% & 39.5\% & 1.63\\
+\rowcolor{grisclaro}
+Fabricación de productos de hierro y acero & 1.20 & 2.03 & 0.3\% & 0.2\% & 29.4\% & 1.82\\
+Servicios de administración de negocios & 1.06 & 1.52 & 0.2\% & 0.0\% & 8.9\% & 1.61\\
+\rowcolor{grisclaro}
+Fabricación de cemento y productos de concreto & 1.45 & 1.12 & 0.1\% & 0.1\% & 6.0\% & 2.20\\
+Industrias de metales no ferrosos, excepto aluminio & 1.30 & 1.23 & 0.4\% & 2.8\% & 10.7\% & 1.97\\
+\rowcolor{grisclaro}
+Elaboración de alimentos para animales & 1.05 & 1.46 & 0.3\% & 0.0\% & 42.3\% & 1.59\\
+Captación, tratamiento y suministro de agua & 1.06 & 1.42 & 0.3\% & 0.0\% & 14.3\% & 1.60\\
+\rowcolor{grisclaro}
+Fabricación de productos de plástico & 1.02 & 1.43 & 0.7\% & 1.2\% & 48.7\% & 1.55\\
+Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles & 1.38 & 1.07 & 0.7\% & 0.3\% & 2.3\% & 2.09\\
+\rowcolor{grisclaro}
+Fabricación de resinas y hules sintéticos, y fibras químicas & 1.01 & 1.36 & 0.3\% & 0.6\% & 53.2\% & 1.54\\
+Fabricación de jabones, limpiadores y preparaciones de tocador & 1.08 & 1.27 & 0.4\% & 0.6\% & 36.1\% & 1.63\\
+\rowcolor{grisclaro}
+Fabricación de productos de cartón y papel & 1.13 & 1.21 & 0.3\% & 0.3\% & 36.6\% & 1.72\\
+Impresión e industrias conexas & 1.20 & 1.07 & 0.1\% & 0.1\% & 24.2\% & 1.81\\
+\rowcolor{grisclaro}
+Explotación de bovinos & 1.04 & 1.08 & 0.4\% & 0.1\% & 5.3\% & 1.58\\
+Transporte colectivo foráneo de pasajeros de ruta fija & 1.07 & 1.01 & 0.9\% & 0.0\% & 22.1\% & 1.62\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+La fabricacion de productos derivados del petroleo y del carbon alcanza \(FL=7.97\): el valor de encadenamiento hacia adelante mas alto de toda la muestra, casi el doble que el segundo lugar del mismo pais (generacion de energia electrica, \(FL=4.36\)) y muy por encima de cualquier sector estrategico de los otros cuatro paises. Ambos sectores comparten un \(BL\) apenas por encima de 1.1, es decir, arrastran poco a sus proveedores pero son un insumo critico para casi toda la economia.
+
+\subsection{Otros sectores relevantes}
+
+\begin{table}[H]
+\centering
+\caption{Mexico, 2013 --- top 5 por aporte al valor agregado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{VA (\%)} & \textbf{Tipo}\\
+\midrule
+Alquiler sin intermediacion de bienes raices & 9.0\% & Distribuidor\\
+\rowcolor{grisclaro}
+Comercio al por menor de abarrotes y alimentos & 7.6\% & Distribuidor\\
+Comercio al por mayor de abarrotes y alimentos & 6.8\% & Distribuidor\\
+\rowcolor{grisclaro}
+Extraccion de petroleo y gas & 4.8\% & Distribuidor\\
+Edificacion residencial & 3.3\% & Impulsor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mexico, 2013 --- top 5 por aporte a las exportaciones}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Exp. (\%)} & \textbf{Tipo}\\
+\midrule
+Fabricacion de automoviles y camiones & 11.4\% & Demandante\\
+\rowcolor{grisclaro}
+Extraccion de petroleo y gas & 11.0\% & Distribuidor\\
+Fabricacion de partes para vehiculos automotores & 10.3\% & Distribuidor\\
+\rowcolor{grisclaro}
+Comercio al por mayor de abarrotes y alimentos & 8.4\% & Distribuidor\\
+Fabricacion de computadoras y equipo periferico & 5.8\% & Impulsor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Mexico, 2013 --- top 5 por insumo importado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Imp. (\%)} & \textbf{Tipo}\\
+\midrule
+Fabricacion de equipo de audio y de video & 89.8\% & Impulsor\\
+\rowcolor{grisclaro}
+Fabricacion de componentes electronicos & 88.8\% & Impulsor\\
+Fabricacion de equipo de comunicacion & 86.9\% & Impulsor\\
+\rowcolor{grisclaro}
+Fabricacion de computadoras y equipo periferico & 86.3\% & Impulsor\\
+Fabricacion de equipo no electronico y desechable de uso medico, dental y de laboratorio & 81.5\% & Impulsor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los cinco sectores con mayor insumo importado de Mexico superan todos el \(80\%\) y son, sin excepcion, de la cadena electronica y de computo; ademas, los cinco estan clasificados como \textbf{Impulsor} (\(BL\le1\) y \(FL\le1\)): son eslabones de ensamblaje final con poco arrastre hacia el resto de la economia domestica, coherente con el peso de la manufactura de exportacion (\emph{maquila}) en esta clasificacion.
+
+Al tratarse de un unico ano disponible, el libro de Mexico no admite una tabla de evolucion temporal; el multiplicador medio de 2013 (1.52) y la participacion del insumo importado (32.5\%) deben leerse como una fotografia de ese ano, no como una tendencia.
+
+\section{Colombia}
+
+\subsection{Ficha y cobertura}
+
+\begin{itemize}
+  \item \textbf{Fuente:} DANE.
+  \item \textbf{Moneda:} pesos colombianos.
+  \item \textbf{Anios disponibles en el libro:} 2014 a 2024, serie anual continua (ano foco: 2023).
+  \item \textbf{Sectores totales / relevantes (\(\ge0.2\%\) del VBP):} 61 / 52.
+\end{itemize}
+
+\subsection{Distribucion de sectores por tipo}
+
+\begin{table}[H]
+\centering
+\caption{Colombia, 2023 --- distribucion de sectores relevantes por tipo}
+\label{tab:tipo-colombia}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tipo} & \textbf{Sectores} & \textbf{VA (\%)} & \textbf{VBP (\%)}\\
+\midrule
+Estrategico & 10 & 19.6\% & 23.6\%\\
+\rowcolor{grisclaro}
+Distribuidor & 9 & 39.1\% & 33.7\%\\
+Demandante & 15 & 13.4\% & 17.3\%\\
+\rowcolor{grisclaro}
+Impulsor & 18 & 26.9\% & 24.2\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Colombia y Argentina comparten la mayor concentracion de valor agregado en sectores \textbf{Estrategico} de los cinco paises (19.6\% y 20.6\% respectivamente), muy por encima de Brasil, Mexico y Uruguay (todos por debajo de 13\%): sus matrices de encadenamientos estan relativamente mas concentradas en industrias con arrastre fuerte en ambas direcciones.
+
+\subsection{Sectores estrategicos}
+
+La figura \ref{fig:mapa-colombia} ubica cada sector relevante en el plano \(BL\)--\(FL\). La tabla \ref{tab:clave-colombia} lista los 10 sectores clasificados como \textbf{Estrategico} en 2023.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{panel_estructural/graficos/mapa_colombia.png}
+\caption{Colombia, 2023 --- mapa de encadenamientos BL--FL}
+\label{fig:mapa-colombia}
+\end{figure}
+
+\begin{landscape}
+\begin{longtable}{p{12.0cm}P{1.0cm}P{1.0cm}P{1.6cm}P{1.6cm}P{1.6cm}P{1.8cm}}
+\caption{Colombia, 2023 --- sectores estrategicos completos}\label{tab:clave-colombia}\\
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Sector} & \textbf{BL} & \textbf{FL} & \textbf{VA (\%)} & \textbf{Exp. (\%)} & \textbf{Imp. (\%)} & \textbf{Mult.}\\
+\midrule
+\endhead
+Generación, transmisión, distribución y comercialización de energía eléctrica & 1.18 & 2.57 & 2.7\% & 0.5\% & 3.0\% & 2.05\\
+\rowcolor{grisclaro}
+Coquización, fabricación de productos de la refinación del petróleo y mezcla de combustibles & 1.35 & 2.28 & 2.2\% & 8.8\% & 12.2\% & 2.35\\
+Extracción de petróleo crudo y gas natural y actividades de apoyo & 1.01 & 1.74 & 3.4\% & 19.0\% & 14.3\% & 1.74\\
+\rowcolor{grisclaro}
+Transporte terrestre y transporte por tuberías & 1.02 & 1.68 & 3.7\% & 4.0\% & 15.1\% & 1.77\\
+Ganadería, caza y actividades de servicios conexas & 1.01 & 1.46 & 2.1\% & 0.9\% & 15.1\% & 1.75\\
+\rowcolor{grisclaro}
+Fabricación de productos metalúrgicos básicos; productos elaborados de metal, excepto maquinaria & 1.19 & 1.24 & 0.9\% & 7.5\% & 8.8\% & 2.07\\
+Actividades especializadas para la construcción de edificaciones y obras de ingeniería civil & 1.08 & 1.19 & 1.5\% & 0.0\% & 25.6\% & 1.88\\
+\rowcolor{grisclaro}
+Fabricación de otros productos minerales no metálicos & 1.03 & 1.15 & 1.2\% & 0.7\% & 16.1\% & 1.78\\
+Fabricación de productos de caucho y de plástico & 1.12 & 1.00 & 0.6\% & 1.0\% & 34.3\% & 1.94\\
+\rowcolor{grisclaro}
+Elaboración de productos de molinería, almidones y de panadería; alimentos para animales & 1.10 & 1.00 & 1.3\% & 2.9\% & 33.2\% & 1.91\\
+\bottomrule
+\end{longtable}
+\end{landscape}
+
+\subsection{Otros sectores relevantes}
+
+\begin{table}[H]
+\centering
+\caption{Colombia, 2023 --- top 5 por aporte al valor agregado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{VA (\%)} & \textbf{Tipo}\\
+\midrule
+Comercio al por mayor y en comision o por contrata; comercio de vehiculos automotores y motocicletas & 9.9\% & Distribuidor\\
+\rowcolor{grisclaro}
+Actividades inmobiliarias & 6.8\% & Distribuidor\\
+Agricultura y actividades de servicios conexas & 5.6\% & Distribuidor\\
+\rowcolor{grisclaro}
+Administracion publica y defensa; seguridad social de afiliacion obligatoria & 5.5\% & Impulsor\\
+Actividades de atencion de la salud humana y de servicios sociales & 4.7\% & Impulsor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Colombia, 2023 --- top 5 por aporte a las exportaciones}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Exp. (\%)} & \textbf{Tipo}\\
+\midrule
+Extraccion de petroleo crudo y gas natural y actividades de apoyo & 19.0\% & Estrategico\\
+\rowcolor{grisclaro}
+Extraccion de carbon de piedra y lignito & 13.7\% & Impulsor\\
+Comercio al por mayor y en comision o por contrata; vehiculos automotores y motocicletas & 10.8\% & Distribuidor\\
+\rowcolor{grisclaro}
+Coquizacion, fabricacion de productos de la refinacion del petroleo & 8.8\% & Estrategico\\
+Fabricacion de productos metalurgicos basicos; productos elaborados de metal & 7.5\% & Estrategico\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Colombia, 2023 --- top 5 por insumo importado}
+\begin{tabular}{P{9.5cm}P{1.8cm}P{2.4cm}}
+\toprule
+\textbf{Sector} & \textbf{Imp. (\%)} & \textbf{Tipo}\\
+\midrule
+Fabricacion de aparatos y equipo electrico; productos informaticos, electronicos y opticos & 51.2\% & Impulsor\\
+\rowcolor{grisclaro}
+Mantenimiento y reparacion de vehiculos automotores y motocicletas & 44.3\% & Impulsor\\
+Fabricacion de vehiculos automotores, remolques y semirremolques; otros equipos de transporte & 39.4\% & Impulsor\\
+\rowcolor{grisclaro}
+Fabricacion de sustancias quimicas basicas, abonos, plasticos y productos farmaceuticos & 36.4\% & Distribuidor\\
+Fabricacion de productos de caucho y de plastico & 34.3\% & Estrategico\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evolucion temporal}
+
+Colombia conserva 61 sectores en los once anos disponibles (2014--2024), sin discontinuidad de clasificacion: es la serie mas larga y mas homogenea de la muestra. La figura \ref{fig:senda-colombia} muestra la senda indexada a 2014 (\(=100\)) y la tabla \ref{tab:evolucion-colombia} la serie completa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{panel_estructural/graficos/senda_colombia.png}
+\caption{Colombia --- senda de indicadores estructurales, 2014--2024}
+\label{fig:senda-colombia}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Colombia --- evolucion 2014--2024}
+\label{tab:evolucion-colombia}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{P{0.9cm}P{0.7cm}P{1.9cm}P{1.7cm}P{1.8cm}P{2.3cm}P{1.9cm}}
+\toprule
+\textbf{Ano} & \textbf{N} & \textbf{Mult.\ medio} & \textbf{Directo} & \textbf{Indirecto} & \textbf{VA/VBP} & \textbf{Insumo imp.}\\
+\midrule
+2014 & 61 & 1.74 & 0.43 & 0.31 & 51.8\% & 11.2\%\\
+\rowcolor{grisclaro}
+2015 & 61 & 1.76 & 0.43 & 0.32 & 50.7\% & 11.9\%\\
+2016 & 61 & 1.76 & 0.44 & 0.33 & 51.0\% & 11.2\%\\
+\rowcolor{grisclaro}
+2017 & 61 & 1.76 & 0.44 & 0.32 & 51.7\% & 10.9\%\\
+2018 & 61 & 1.75 & 0.43 & 0.32 & 51.7\% & 11.2\%\\
+\rowcolor{grisclaro}
+2019 & 61 & 1.76 & 0.43 & 0.32 & 51.7\% & 11.5\%\\
+2020 & 61 & 1.73 & 0.43 & 0.30 & 51.9\% & 14.0\%\\
+\rowcolor{grisclaro}
+2021 & 61 & 1.73 & 0.42 & 0.30 & 50.4\% & 15.3\%\\
+2022 & 61 & 1.72 & 0.42 & 0.30 & 49.4\% & 16.7\%\\
+\rowcolor{grisclaro}
+2023 & 61 & 1.73 & 0.42 & 0.31 & 50.4\% & 14.6\%\\
+2024 & 61 & 1.74 & 0.43 & 0.31 & 51.5\% & 13.6\%\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+El multiplicador medio se mueve en un rango estrecho (1.72 a 1.76) durante toda la serie, lo que es consistente con una tecnologia de produccion que cambia lentamente. El movimiento mas visible ocurre en la participacion del insumo importado, que sube de 11.2\% en 2014 a un maximo de 16.7\% en 2022 y retrocede parcialmente hacia 13.6\% en 2024; ese desplazamiento coincide con el periodo de mayor variacion del tipo de cambio y de los precios de importacion en la economia colombiana, y debe leerse junto con esa informacion de contexto, no solo desde la matriz.
+
+\section{Patron transversal de sectores estrategicos}
+
+Con el detalle completo de los cinco paises (tablas \ref{tab:clave-argentina}, \ref{tab:clave-brasil}, \ref{tab:clave-uruguay}, \ref{tab:clave-mexico} y \ref{tab:clave-colombia}) se puede comparar, dentro de cada pais, cuales industrias encabezan la lista de sectores estrategicos. La tabla \ref{tab:sectores-clave-top1} resume el primer lugar de cada pais por arrastre combinado (\(BL+FL\)).
+
+\begin{table}[H]
+\centering
+\caption{Sector estrategico con mayor BL+FL en cada pais, ano foco}
+\label{tab:sectores-clave-top1}
+\begin{tabular}{P{2.0cm}P{7.5cm}P{1.1cm}P{1.1cm}}
+\toprule
+\textbf{Pais} & \textbf{Sector} & \textbf{BL} & \textbf{FL}\\
+\midrule
+Argentina & Cultivos agricolas; servicios agricolas y pecuarios & 1.05 & 3.20\\
+\rowcolor{grisclaro}
+Brasil & Refino de petroleo e coquerias & 1.37 & 2.77\\
+Uruguay & Otros cultivos de cereales y otros cultivos n.c.p. & 1.24 & 1.85\\
+\rowcolor{grisclaro}
+Mexico & Fabricacion de productos derivados del petroleo y del carbon & 1.13 & 7.97\\
+Colombia & Generacion, transmision, distribucion y comercializacion de energia electrica & 1.18 & 2.57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Un patron cualitativo se repite en cuatro de los cinco paises: la generacion y distribucion de energia electrica y el refino o la fabricacion de derivados del petroleo aparecen entre los sectores estrategicos, con encadenamientos hacia adelante (\(FL\)) mucho mayores que hacia atras (\(BL\)). Esto es consistente con su papel de proveedor generalizado de un insumo que casi toda la economia utiliza. El caso de Mexico es el mas extremo: la fabricacion de derivados del petroleo y del carbon alcanza \(FL=7.97\), el valor mas alto de toda la muestra, muy por encima de los sectores estrategicos de los otros cuatro paises. Esta coincidencia cualitativa no implica que los valores sean comparables en magnitud entre paises: cada \(FL\) esta normalizado por el promedio de su propia economia. Uruguay es la excepcion: sus diez sectores estrategicos son, sin excepcion, agropecuarios, forestales o de primera transformacion de esos insumos, sin presencia de energia o petroleo en el listado.
+
+La estabilidad temporal del multiplicador medio observada pais por pais (tablas \ref{tab:evolucion-argentina}, \ref{tab:evolucion-brasil}, \ref{tab:evolucion-uruguay} y \ref{tab:evolucion-colombia}) tambien es transversal: en los cuatro paises con mas de tres anos disponibles, el multiplicador medio se mueve en una banda de no mas de 0.05--0.08 puntos en anos consecutivos sin cambio de agregacion, lo que es consistente con una tecnologia de produccion que cambia lentamente de un ano a otro. Los movimientos mas visibles de cada serie coinciden con episodios macroeconomicos identificables (la recesion brasilena de 2015, la recuperacion pos-pandemia de 2021 en Brasil, o el ciclo cambiario colombiano de 2020--2022) y no con rupturas en la estructura tecnologica subyacente; la unica excepcion real de nivel de agregacion es Argentina entre 2004 y 2018 (162 a 107 sectores) y Uruguay entre 2012 y 2016 (107 a 95 sectores), ambas documentadas en sus respectivas fichas de cobertura.
+
+\section{Limitaciones y reglas de lectura}
+
+\begin{advertenciabox}[Advertencia --- Que no se puede leer en este panel]
+No existe un ranking de sectores entre paises. Cada fuente nacional usa su propia clasificacion de industrias (CIIU en Argentina, Brasil y Colombia con revisiones distintas, SCIAN en Mexico, una clasificacion propia en Uruguay) agregada a un nivel distinto. Un mismo codigo o nombre similar no garantiza que dos sectores de paises distintos cubran la misma actividad. La comparacion entre paises se limita, por eso, a los agregados de la tabla \ref{tab:comparacion-paises} y a los coeficientes homogeneos que alli se muestran; no se debe emparejar un sector estrategico de un pais con el sector de nombre parecido de otro pais para derivar una conclusion cuantitativa.
+\end{advertenciabox}
+
+\begin{advertenciabox}[Advertencia --- Coeficientes, no niveles]
+Todo lo que se presenta en este capitulo es una participacion (share) o un coeficiente adimensional: \(BL\), \(FL\), el multiplicador y sus componentes, \(VA/VBP\) y la participacion del insumo importado. Ninguno de estos numeros esta expresado en una moneda. Los niveles en moneda corriente de cada libro no se comparan entre anos de un mismo pais sin deflactar, ni entre paises sin una conversion cambiaria, y ese paso queda fuera del alcance de este panel.
+\end{advertenciabox}
+
+El panel interactivo conserva, para cada pais, una ficha con la fuente oficial, la moneda de origen y la cobertura sectorial exacta del ano foco; esa ficha es la referencia que se debe citar junto con cualquier numero de este capitulo.
+
+\chapter{Balanceo, RAS y tratamientos especiales}
+
+\section{Cuando se requiere balanceo}
+
+El balanceo se utiliza cuando se conocen los margenes de fila y columna o se puede definir una meta economica razonable, pero la matriz observada no cumple ambas restricciones. No se aplica por defecto. Antes de balancear se verifica que las diferencias no sean consecuencia de unidades, transposicion, importaciones, impuestos o duplicacion de totales.
+
+\section{Algoritmo RAS}
+
+Sea \(X^{(0)}\) la matriz no balanceada, \(r\) el vector objetivo de filas y \(c\) el vector objetivo de columnas. El algoritmo alterna factores diagonales:
+\begin{align}
+ r_i^{(k)} &= \frac{r_i}{\sum_j X_{ij}^{(k)}},\\
+ X_{ij}^{(k+1/2)} &= r_i^{(k)}X_{ij}^{(k)},\\
+ c_j^{(k)} &= \frac{c_j}{\sum_i X_{ij}^{(k+1/2)}},\\
+ X_{ij}^{(k+1)} &= X_{ij}^{(k+1/2)}c_j^{(k)}.
+\end{align}
+La iteracion termina cuando los errores de fila y columna estan por debajo de la tolerancia o cuando se alcanza el maximo de iteraciones. Los factores de fila y columna se conservan para explicar cuanto se modifico la estructura.
+
+\section{Celdas cero y restricciones estructurales}
+
+Un cero estructural representa una relacion que se prohibe mantener; un cero muestral puede ser un valor pequeno no observado. RAS no crea valores en ceros estructurales si se impone una mascara. Si la mascara no existe, se debe advertir que RAS puede redistribuir masa hacia celdas que originalmente eran cero.
+
+\section{Valores negativos}
+
+Las matrices de transacciones intermedias suelen requerir no negatividad, pero algunos componentes contables, ajustes estadisticos o existencias pueden ser negativos. El balanceo multiplicativo no es apropiado para una matriz con muchos negativos. En ese caso se separan componentes, se balancea la parte no negativa y se reintegran los ajustes con una justificacion.
+
+\section{Criterios de aceptacion}
+
+Un balanceo se considera aceptable cuando: (i) alcanza los margenes objetivo; (ii) no altera codigos ni unidades; (iii) preserva los ceros estructurales; (iv) informa numero de iteraciones y tolerancia; (v) no produce coeficientes imposibles sin una nota; y (vi) permite comparar la matriz antes y despues mediante diferencias absolutas y relativas.
+
+\chapter{Diseno final de los libros de matrices}
+
+\section{Indice actualizado}
+
+El indice de cada libro es la portada operativa. Debe indicar pais, ano, variante, unidad, fuente principal, estado de balanceo y fecha de actualizacion. Cada hoja aparece en una tabla con numero, nombre, finalidad y estado. La navegacion se completa con hipervinculos o referencias internas cuando el formato de la hoja lo permite.
+
+\section{Resumen y paso a paso}
+
+La hoja ``Resumen'' responde en una pantalla a las preguntas de alcance. La hoja ``Paso a paso'' responde en orden a las preguntas de calculo:
+
+\begin{enumerate}
+  \item que productos e industrias fueron leidos;
+  \item como se obtuvo \(q\);
+  \item como se calcularon \(D\) y \(U\);
+  \item como se obtuvo \(Z\);
+  \item como se integraron demanda final y valor agregado;
+  \item como se obtuvieron \(A\), \(L\), \(B\) y \(G\);
+  \item que balances y residuos deben revisarse.
+\end{enumerate}
+
+\section{Conservacion del diseno}
+
+La mejora de diseno se interpreta como mejor navegacion, coherencia de colores, claridad de encabezados, congelacion de paneles, unidades visibles y separacion entre fuente y calculo. No se reemplazan los nombres economicos por nombres genericos ni se elimina la informacion original para conseguir una presentacion mas limpia.
+
+\section{Reglas de formato numerico}
+
+Se recomienda mantener una precision interna mayor a la precision mostrada. Las hojas de calculo pueden mostrar separadores de miles, cero como guion visual y porcentajes con dos decimales, pero las formulas deben apuntar a valores numericos. Las celdas de formulas se distinguen de las celdas de entrada mediante una convención constante, sin depender solo del color.
+
+\chapter{Control de calidad y auditoria reproducible}
+
+\section{Niveles de control}
+
+La auditoria se divide en cinco niveles:
+
+\begin{description}[style=multiline,leftmargin=3.5cm,labelwidth=3.2cm]
+\item[Dimensional] Filas, columnas, diagonales y multiplicaciones tienen dimensiones compatibles.
+\item[Contable] Oferta, utilizacion, demanda final, valor agregado y produccion se reconcilian.
+\item[Algebraico] \(A\), \(L\), \(B\) y \(G\) reproducen sus identidades.
+\item[Semantico] Codigos, nombres, unidades y signos conservan su significado.
+\item[Documental] Fuente, excepcion, supuesto, fecha y version quedan registrados.
+\end{description}
+
+\section{Pruebas automatizables}
+
+El conjunto minimo de pruebas incluye:
+
+\begin{enumerate}
+  \item contar exactamente los libros esperados por pais;
+  \item comprobar que cada libro contiene el indice y las hojas analiticas;
+  \item buscar errores de formula \texttt{\#REF!}, \texttt{\#DIV/0!}, \texttt{\#VALUE!} y \texttt{\#N/A};
+  \item comparar dimensiones de etiquetas entre \(Z\), \(A\), \(L\), \(B\) y \(G\);
+  \item comprobar \((I-A)L\approx I\);
+  \item comprobar \(v^{\mathsf{T}}G\approx x^{\mathsf{T}}\);
+  \item verificar que los codigos no cambien de orden entre una hoja y otra;
+  \item revisar que las hojas de fuente no hayan sido modificadas durante la generacion.
+\end{enumerate}
+
+\section{Tolerancias}
+
+Las tolerancias se deben expresar en la escala interna y en la escala mostrada. Para una matriz con magnitudes monetarias grandes, un residuo absoluto pequeno puede ser irrelevante en terminos relativos; para un sector pequeno, un residuo aparentemente pequeno puede ser importante. Se reportan ambos:
+\begin{equation}
+ e_{\mathrm{abs}}=\norma{r}_{\infty},
+ \qquad
+ e_{\mathrm{rel}}=\frac{\norma{r}_{\infty}}{\max(\norma{b}_{\infty},\epsilon_0)}.
+\end{equation}
+
+\section{Resultados de la validacion final}
+
+La validacion ejecutada sobre los 38 libros finales confirma la presencia de Ghosh y la consistencia basica de las hojas. No se detectaron errores de formula de los tipos buscados. Los residuos de la identidad de Ghosh permanecen por debajo de \(1.5\times 10^{-8}\) en las unidades de visualizacion de los libros. Este resultado no elimina la necesidad de revisar excepciones de fuente: una matriz puede ser algebraicamente consistente y aun requerir una nota sobre su origen o cobertura.
+
+\section{Auditoria manual}
+
+La revision humana se concentra en una muestra de hojas de cada pais y en los casos con variantes. Se revisan los encabezados, las unidades, las filas de importacion, la ultima fila y la ultima columna, el total de valor agregado y el paso de \(Z\) a \(A\). La auditoria manual es especialmente importante cuando la fuente combina subtotales y totales en la misma region de la hoja.
+
+\chapter{Diferencias por pais y tratamientos especificos}
+
+\section{Argentina}
+
+Argentina combina un periodo de referencia antiguo con una secuencia reciente. Las comparaciones dentro del pais deben considerar cambios de clasificacion y de nivel de desagregacion. La metodologia conserva los libros por ano y no rellena automaticamente un ano ausente por interpolacion. La interpretacion temporal requiere una tabla de correspondencia si se agregan sectores.
+
+\section{Brasil}
+
+La secuencia 2010--2021 permite estudiar cambios anuales, pero exige que las unidades y los codigos se revisen año por año. Una misma etiqueta puede aparecer con un codigo cambiado o con un subtotal redefinido. La auditoria debe comparar totales, no solo nombres.
+
+\section{Colombia}
+
+La cobertura 2014--2024 facilita una lectura anual. Los libros se estructuran con el mismo flujo COU--SUT--MIP, pero se documenta cualquier diferencia en el tratamiento de impuestos, margenes, importaciones o industrias de servicios. La existencia de una serie anual no implica que todas las clasificaciones sean invariantes.
+
+\section{Mexico}
+
+Mexico requiere separar el 2013 oficial del 2013 reconstruido. El archivo reconstruido se identifica como una variante y su auditoria numerica se ejecuta de manera independiente. El 2008 y el 2018 oficial se tratan como fuentes con cobertura propia; no se mezclan sus hojas para completar un ano.
+
+\section{Uruguay}
+
+Los anos 2012, 2016 y 2017 tienen distinta disponibilidad de cuadros. La metodologia mantiene la trazabilidad a nivel de fuente y permite que una hoja de valoracion o una hoja ambiental quede marcada como no disponible en lugar de ser completada por una regla silenciosa.
+
+\section{Regla de comparabilidad}
+
+La comparabilidad se declara por niveles: comparabilidad de unidades, de clasificacion, de valoracion, de cobertura y de metodo de transformacion. Dos libros pueden ser comparables en metodologia y no ser comparables en cobertura institucional. El resumen de cada libro debe especificar el nivel alcanzado.
+
+\chapter{Extension ambiental y huella de carbono}
+
+\section{Principio de no imputacion no documentada}
+
+\begin{notabox}[Principio --- No imputacion no documentada]
+Una MIP monetaria no se convierte en una MIP ambiental por nombrar una hoja ``emisiones''. Se requiere un vector o matriz de emisiones directas con fuente, unidad, año, cobertura y correspondencia sectorial. Si esa información no esta disponible, se documenta el punto de integracion y se evita presentar una estimacion ambiental como resultado observado.
+\end{notabox}
+
+\section{Coeficientes directos ambientales}
+
+Sea \(e_i\) el impacto ambiental directo de la industria \(i\) y \(x_i\) su produccion. El coeficiente directo es
+\begin{equation}
+ s_i=\frac{e_i}{x_i},
+ \qquad s^{\mathsf{T}}=e^{\mathsf{T}}\widehat{x}^{-1}.
+ \end{equation}
+Para una demanda final \(f\), el impacto total es
+\begin{equation}
+ E=s^{\mathsf{T}}Lf.
+ \label{eq:ambiental-leontief}
+\end{equation}
+Si hay varios contaminantes, \(S\) es una matriz de intensidades y \(E=S L f\). La fila de emisiones puede incluir CO2, CH4, N2O, energia, agua u otros indicadores, pero cada fila conserva su unidad.
+
+\section{Huella de carbono}
+
+La huella de carbono de una demanda final depende de la frontera del sistema. Una frontera domestica puede incluir solo emisiones de las industrias residentes; una frontera de consumo incorpora emisiones asociadas a importaciones. La ecuacion \eqref{eq:ambiental-leontief} se extiende con una matriz de emisiones importadas o con un bloque multirregional si se dispone de la informacion.
+
+\section{Emisiones directas e incorporadas}
+
+Las emisiones directas se asocian al lugar de produccion de la industria. Las emisiones incorporadas siguen las cadenas de suministros y se calculan mediante \(L\). En una economia abierta, deben distinguirse:
+
+\begin{itemize}
+  \item emisiones de produccion domestica destinadas a la demanda interna;
+  \item emisiones de produccion domestica asociadas a exportaciones;
+  \item emisiones incorporadas en importaciones;
+  \item emisiones evitadas o desplazadas, si el escenario las define.
+\end{itemize}
+
+\section{Datos requeridos para completar la extension}
+
+Para que una futura actualizacion ambiental sea reproducible, se requiere al menos:
+
+\begin{enumerate}
+  \item inventario de emisiones por actividad y ano;
+  \item clasificacion sectorial y tabla de correspondencia con la MIP;
+  \item unidad fisica, potencial de calentamiento y regla de agregacion;
+  \item tratamiento de emisiones negativas, captura o absorciones;
+  \item cobertura de importaciones y exportaciones;
+  \item fuente, version, fecha de descarga y licencia de uso.
+\end{enumerate}
+
+\section{Integracion en el libro}
+
+La extension se puede incorporar con hojas ``Emisiones directas'', ``Coeficientes ambientales'', ``Huella Leontief'' y ``Escenarios''. El indice debe indicar si la hoja contiene datos observados, datos armonizados o formulas de escenario. La metodologia actual deja definido el procedimiento, pero no reemplaza una fuente ambiental ausente.
+
+\chapter{Reproducibilidad, actualizacion y mantenimiento}
+
+\section{Flujo reproducible}
+
+El flujo de actualizacion se organiza en etapas que pueden ejecutarse y verificarse por separado:
+
+\begin{enumerate}
+  \item congelar una copia de los originales y registrar fecha;
+  \item leer los libros y construir un inventario de hojas, codigos y dimensiones;
+  \item generar un mapa de clasificaciones y unidades;
+  \item construir COU de oferta, valoracion, utilizacion y demanda final;
+  \item calcular \(V\), \(q\), \(D\), \(U\) y \(Z\);
+  \item integrar MIP completa, vectores, diagonales y balances;
+  \item calcular \(A\), \(L\), \(B\) y \(G\);
+  \item ejecutar auditoria automatica y manual;
+  \item actualizar el indice, los reportes y la copia final;
+  \item conservar un registro de version y de cambios.
+\end{enumerate}
+
+\section{Registro de cambios}
+
+Cada actualizacion debe responder que cambio, por que cambio, que hojas afecto y que pruebas se volvieron a ejecutar. Un ejemplo de registro es:
+
+\begin{table}[H]
+\centering
+\caption{Plantilla minima de control de cambios}
+\begin{tabularx}{\textwidth}{P{2.2cm}P{3.3cm}YY}
+\toprule
+\textbf{Fecha} & \textbf{Libro} & \textbf{Cambio} & \textbf{Evidencia}\\
+\midrule
+AAAA-MM-DD & Pais--ano & Hoja, formula o etiqueta actualizada. & Prueba ejecutada, residuo y responsable.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reversion segura}
+
+La carpeta original funciona como punto de reversion. Los libros finales se generan en una carpeta de salida y no se copian de vuelta sobre los originales. Si una nueva version falla, se conserva la version anterior y se marca la nueva como no entregable hasta corregirla.
+
+\section{Lectura de resultados}
+
+Antes de utilizar un multiplicador, el usuario debe verificar el ano, pais, variante, unidad, demanda final y tratamiento de importaciones. Antes de comparar dos anos, debe revisar clasificacion, precios y cobertura. Antes de interpretar Ghosh, debe revisar la orientacion de filas y columnas y el vector de valor agregado utilizado.
+
+\chapter{Conclusiones metodologicas}
+
+La metodologia final convierte una coleccion heterogenea de hojas en un sistema de libros trazable. Su fortaleza no esta en una sola formula, sino en la continuidad entre fuente, transformacion y auditoria. El cuadro de oferta establece quienes producen; el cuadro de utilizacion muestra quienes usan; la valoracion explica a que precio se registra; \(D\) asigna la oferta; \(U\) conserva la demanda intermedia; \(Z\) crea la red interindustrial; \(A\) y \(L\) describen la propagacion desde la demanda; \(B\) y \(G\) describen la distribucion desde el valor agregado.
+
+Los 38 libros finales incorporan una estructura comun y conservan las excepciones como metadatos, no como errores ocultos. La copia de salida protege los originales y permite futuras revisiones. Las pruebas de formulas, dimensiones y residuos proporcionan una primera garantia de coherencia; la interpretacion economica sigue requiriendo conocimiento de cada fuente nacional.
+
+La extension ambiental queda preparada para ser integrada de forma transparente. El siguiente paso analitico no es llenar una hoja con numeros genericos, sino vincular una base de emisiones debidamente documentada con los codigos de industria y ano de cada libro. Cuando ese insumo este disponible, las ecuaciones y hojas previstas permitiran calcular emisiones directas, incorporadas y huella de carbono con la misma disciplina de trazabilidad aplicada a la MIP monetaria.
+
+\appendix
+
+\chapter{Catalogo de simbolos y objetos}
+
+\begin{longtable}{P{2.2cm}P{4.1cm}P{7.5cm}}
+\caption{Notacion de la metodologia}\label{tab:simbolos}\\
+\toprule
+\textbf{Simbolo} & \textbf{Nombre} & \textbf{Definicion o uso}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Simbolo} & \textbf{Nombre} & \textbf{Definicion o uso}\\
+\midrule
+\endhead
+\(V\) & Oferta & Produccion de industrias por productos.\\
+\rowcolor{grisclaro}
+\(q\) & Produccion por producto & Suma de la oferta por producto.\\
+\(D\) & Participacion de oferta & \(V\widehat{q}^{-1}\).\\
+\rowcolor{grisclaro}
+\(U\) & Utilizacion intermedia & Productos por industrias usuarias.\\
+\(Z\) & Transacciones interindustriales & \(DU\).\\
+\rowcolor{grisclaro}
+\(F\) & Demanda final & Productos o industrias por componente final.\\
+\(f\) & Vector de demanda final & Suma de los componentes de \(F\).\\
+\rowcolor{grisclaro}
+\(VA\) & Valor agregado & Remuneraciones, excedente y otros componentes.\\
+\(x\) & Produccion por industria & Total de cada industria en la dimension simetrica.\\
+\rowcolor{grisclaro}
+\(\widehat{x}\) & Diagonal de produccion & Matriz diagonal con \(x\) en la diagonal.\\
+\(A\) & Coeficientes tecnicos & \(Z\widehat{x}^{-1}\).\\
+\rowcolor{grisclaro}
+\(L\) & Leontief & \((I-A)^{-1}\).\\
+\(B\) & Distribucion & \(\widehat{x}^{-1}Z\).\\
+\rowcolor{grisclaro}
+\(G\) & Ghosh & \((I-B)^{-1}\).\\
+\(e\) & Impacto directo & Emisiones u otra presion ambiental.\\
+\rowcolor{grisclaro}
+\(s\) & Intensidad ambiental & Impacto directo por unidad de produccion.\\
+\(r\) & Residuo & Diferencia entre un total y su reconstruccion.\\
+\rowcolor{grisclaro}
+\(\varepsilon\) & Tolerancia & Umbral de aceptacion de un control.\\
+\bottomrule
+\end{longtable}
+
+\chapter{Formulario de auditoria por libro}
+
+La siguiente lista se puede copiar a la hoja ``Como auditar'' y marcar como ``OK'', ``Revisar'' o ``No aplica''.
+
+\begin{longtable}{P{0.7cm}P{8.5cm}P{2.1cm}P{2.2cm}}
+\caption{Lista de comprobacion}\label{tab:checklist}\\
+\toprule
+\textbf{No.} & \textbf{Control} & \textbf{Estado} & \textbf{Nota}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Control} & \textbf{Estado} & \textbf{Nota}\\
+\midrule
+\endhead
+1 & Pais, ano y variante identificados. & & \\
+\rowcolor{grisclaro}
+2 & Unidad monetaria y escala identificadas. & & \\
+3 & Fuente y fecha registradas. & & \\
+\rowcolor{grisclaro}
+4 & Codigos de productos sin duplicados. & & \\
+5 & Codigos de industrias sin duplicados. & & \\
+\rowcolor{grisclaro}
+6 & Oferta balanceada por producto. & & \\
+7 & Utilizacion balanceada por producto. & & \\
+\rowcolor{grisclaro}
+8 & Demanda final separada de insumos. & & \\
+9 & Valor agregado separado de consumos intermedios. & & \\
+\rowcolor{grisclaro}
+10 & Vector \(q\) reproduce la oferta. & & \\
+11 & Columnas de \(D\) suman uno cuando \(q_p>0\). & & \\
+\rowcolor{grisclaro}
+12 & Multiplicacion \(D U\) tiene dimensiones validas. & & \\
+13 & Etiquetas de \(Z\) coinciden con las de \(A\). & & \\
+\rowcolor{grisclaro}
+14 & \((I-A)L\) se aproxima a la identidad. & & \\
+15 & Denominador de \(B\) es el proveedor correcto. & & \\
+\rowcolor{grisclaro}
+16 & \(v^{\mathsf{T}}G\) reproduce \(x^{\mathsf{T}}\). & & \\
+17 & No hay \texttt{\#REF!}, \texttt{\#DIV/0!}, \texttt{\#VALUE!} o \texttt{\#N/A}. & & \\
+\rowcolor{grisclaro}
+18 & La hoja de excepciones esta completa. & & \\
+19 & El indice apunta a todas las hojas. & & \\
+\rowcolor{grisclaro}
+20 & El archivo final se guardo fuera del original. & & \\
+\bottomrule
+\end{longtable}
+
+\chapter{Ejemplo numerico compacto}
+
+Para ilustrar la diferencia entre Leontief y Ghosh se considera una economia de dos industrias:
+\begin{equation}
+ Z=\begin{bmatrix}20&10\\ 5&15\end{bmatrix},
+ \qquad
+ x=\begin{bmatrix}100\\ 80\end{bmatrix},
+ \qquad
+ f=\begin{bmatrix}75\\ 50\end{bmatrix}.
+\end{equation}
+Los coeficientes tecnicos son
+\begin{equation}
+ A=Z\widehat{x}^{-1}
+ =\begin{bmatrix}0.20&0.125\\0.05&0.1875\end{bmatrix}.
+\end{equation}
+La solucion de demanda se obtiene con \(x=Lf\). Para Ghosh se utiliza
+\begin{equation}
+ B=\widehat{x}^{-1}Z
+ =\begin{bmatrix}0.20&0.10\\0.0625&0.1875\end{bmatrix}.
+\end{equation}
+La primera matriz divide cada columna por la produccion de la industria usuaria; la segunda divide cada fila por la produccion de la industria proveedora. Aunque ambas utilizan los mismos flujos de \(Z\), no son transpuestas mecanicas ni responden a la misma pregunta.
+
+Si el valor agregado residual es
+\begin{equation}
+ v=\begin{bmatrix}75\\ 60\end{bmatrix},
+\end{equation}
+la comprobacion de Ghosh se hace con \(v^{\mathsf{T}}G\). En una hoja real, los valores se calculan con precision completa y el ejemplo solo sirve para revisar la direccion de los denominadores y el orden de los indices.
+
+\chapter{Mapa de entregables y ubicacion}
+
+\begin{table}[H]
+\centering
+\caption{Entregables de la version completa}
+\begin{tabularx}{\textwidth}{P{4.0cm}YY}
+\toprule
+\textbf{Entregable} & \textbf{Contenido} & \textbf{Criterio de uso}\\
+\midrule
+Metodologia LaTeX & Fuente completa, ecuaciones, tablas y bibliografia. & Editar, versionar y recompilar.\\
+\rowcolor{grisclaro}
+Metodologia PDF & Version maquetada para lectura y archivo. & Revisar, imprimir y citar.\\
+Metodologia Word & Documento editable con encabezados, tablas y ecuaciones. & Editar en Word o LibreOffice.\\
+\rowcolor{grisclaro}
+Matrices finales & 38 libros con indice, COU, MIP, Leontief, B y Ghosh. & Analisis por pais y ano.\\
+Reportes & Validacion de consistencia y diagnósticos. & Auditar el proceso.\\
+\rowcolor{grisclaro}
+Panel de encadenamientos & Comparacion interactiva de BL, FL, multiplicadores y participacion importada de los cinco paises (\texttt{output/panel\_estructural/\allowbreak Encadenamientos\_MIP.html}). & Explorar el detalle sector por sector; capitulo \ref{chap:resultados-encadenamientos} resume los resultados.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Referencias metodologicas}
+
+\begin{thebibliography}{99}
+
+\bibitem{SCN2008}
+Naciones Unidas, Comision Europea, Fondo Monetario Internacional, Organizacion para la Cooperacion y el Desarrollo Economicos y Banco Mundial. \emph{Sistema de Cuentas Nacionales 2008}. Naciones Unidas, Nueva York, 2009.
+
+\bibitem{UN2018}
+Naciones Unidas. \emph{Handbook on Supply and Use Tables and Input-Output Tables with Extensions and Applications}. Studies in Methods, Series F, No. 74, Rev. 1. United Nations, New York, 2018.
+
+\bibitem{Leontief1941}
+Leontief, W. \emph{The Structure of American Economy, 1919--1929}. Harvard University Press, Cambridge, 1941.
+
+\bibitem{Leontief1986}
+Leontief, W. \emph{Input-Output Economics}. Second edition. Oxford University Press, New York, 1986.
+
+\bibitem{Ghosh1958}
+Ghosh, A. ``Input-Output Approach in an Allocation System''. \emph{Economica}, 25(97), 58--64, 1958.
+
+\bibitem{MillerBlair2009}
+Miller, R. E. y Blair, P. D. \emph{Input-Output Analysis: Foundations and Extensions}. Second edition. Cambridge University Press, Cambridge, 2009.
+
+\bibitem{Eurostat2008}
+Eurostat. \emph{Manual of Supply, Use and Input-Output Tables}. European Commission, Luxembourg, 2008.
+
+\bibitem{Lenzen2001}
+Lenzen, M. ``Errors in Conventional and Input-Output-Based Life-Cycle Inventories''. \emph{Journal of Industrial Ecology}, 4(4), 127--148, 2001.
+
+\bibitem{Peters2008}
+Peters, G. P. ``From Production-Based to Consumption-Based National Emission Inventories''. \emph{Ecological Economics}, 65(1), 13--23, 2008.
+
+\end{thebibliography}
+
+\backmatter
+
+\chapter*{Nota final de version}
+\addcontentsline{toc}{chapter}{Nota final de version}
+
+Esta metodologia acompaña la version final de los libros de matrices y debe actualizarse cuando cambien las fuentes, las clasificaciones, las unidades, el tratamiento de importaciones o la extension ambiental. El archivo fuente LaTeX es el documento maestro de contenido; el PDF es la salida de lectura; el documento Word es la salida editable para comentarios y ajustes de estilo.
+
+\end{document}
