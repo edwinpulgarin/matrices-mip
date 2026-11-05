@@ -1,0 +1,10 @@
+,valor
+Institución,"Instituto de Hidrología, Meteorología y Estudios Ambientales — IDEAM (Subdirección de Estudios Ambientales)"
+Documento,"Series Históricas del Inventario Nacional de Gases Efecto Invernadero (SINGEI), 1990-2024"
+Publicación,"Datos abiertos de Colombia, conjunto 6rff-a5ep (actualización bienal según la operación estadística del SINGEI)"
+URL,https://www.datos.gov.co/api/views/6rff-a5ep/rows.csv?accessType=DOWNLOAD
+Archivo en el repositorio,data/ambiental/inventarios/col/ideam_ingei_series_1990_2024.csv
+Unidades,"Gg de cada gas (columnas sin sufijo) y Gg CO2eq (columnas _eq), PCG del AR5 (CH4 28, N2O 265)"
+Qué se muestra,"Todas las filas del año, todas las columnas, tal como vienen en el archivo del IDEAM"
+Columna usada,«Emisiones brutas» (Gg CO2eq); la combustión se separa en CO2_eq y el resto (CH4_eq + N2O_eq)
+Reparto dentro de cada categoría,"Balance Energético Colombiano (UPME); COU del DANE; IDEAM, Inventario 1990-2021, pp. 49, 54 y 55"

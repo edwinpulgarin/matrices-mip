@@ -1,0 +1,9 @@
+,valor
+Institución,Instituto Nacional de Ecología y Cambio Climático — INECC (Gobierno de México)
+Documento,"Inventario Nacional de Emisiones de Gases y Compuestos de Efecto Invernadero (INEGyCEI) 1990-2019, IPCC 2006"
+URL,https://www.gob.mx/inecc/acciones-y-programas/inventario-nacional-de-emisiones-de-gases-y-compuestos-de-efecto-invernadero
+Archivo en el repositorio,data/ambiental/inventarios/mex/INEGyCEI_1990-2019_IPCC_2006_IIN.xlsx (entregado por el equipo)
+Unidades,"Gg CO2e, PCG del AR5 (CH4 28, N2O 265), como en la hoja"
+Qué se muestra,"La hoja del año completa, celda por celda (columnas A, B, C… = las del archivo del INECC)"
+Columna usada,«EMISIONES NETAS» de cada subcategoría (total de gases); combustión separada en CO2 y el resto
+Reparto dentro de cada categoría,"SENER, Balance Nacional de Energía 2018 (Cuadros 41 y 42) y 2011 (Cuadro 49); INEGI, MIP por clase; IPCC 2006, Vol. 5, Cuadro 6.9"

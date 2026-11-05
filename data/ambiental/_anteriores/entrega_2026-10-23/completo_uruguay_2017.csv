@@ -1,0 +1,98 @@
+codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
+A.1,Cultivo de arroz; servicios agrícolas aplicados al cultivo de arroz; propagación,0.054343898,0.010625261,0.882844513,0.947813672
+A.2,"Cultivo de hortalizas de hojas y/o que dan frutos, raíces y tubérculos; servicio",0.034388745,0.006723651,0.487092984,0.52820538
+A.3,Cultivo de soja; servicios agrícolas aplicados al cultivo de soja; propagación d,0.037824497,0.007395406,1.587212784,1.632432687
+A.4,Cultivo de trigo; servicios agrícolas aplicados al cultivo de trigo; propagación,0.004602953,0.000899964,0.177796544,0.183299461
+A.5,Cultivo de cebada; servicios agrícolas aplicados al cultivo de cebada; propagaci,0.010815607,0.002114656,0.154997412,0.167927675
+A.6,Otros cultivos de cereales y otros cultivos n.c.p.; servicios agrícolas aplicado,0.064143228,0.012541216,0.000288734,0.076973178
+A.7,"Cultivos de árboles frutales, uvas, y plantas cuyas hojas o frutas se utilizan p",0.043164165,0.008439412,0.503085796,0.554689373
+A.8,Producción de leche y productos lácteos elaborados en predio; servicios ganadero,0.034747936,0.00679388,8.422404344,8.46394616
+A.9,"Cría de ganado vacuno, ovino, caprino, caballar, excepto producción de leche; se",0.024096541,0.00471133,15.526249793,15.555057664
+A.10,Cría de otros animales; elaboración de productos animales n.c.p.; caza ordinaria,0.019166786,0.00374747,0.425574639,0.448488895
+A.11,"Silvicultura, extracción de madera y actividades de servicios conexas",0.115753305,0.022631963,0.00052105,0.138906318
+A.12,"Pesca, explotación de criaderos de peces; actividades de servicios relacionados ",0.020766946,0.004060331,9.348e-05,0.024920757
+B.1,Explotación de minas y canteras,0.066082263,0.005920768,0.000160245,0.072163276
+C.1,Elaboración y conservación de carne y productos cárnicos excepto de carne de ave,0.016368456,0.001466563,0.053735917,0.071570936
+C.2,Elaboración y conservación de carne de aves y cerdos; elaboración de fiambres y ,0.00611703,0.000548067,0.00973803,0.016403127
+C.3,"Elaboración y conservación de pescados, crustáceos y mariscos",0.001173428,0.000105136,0.002486763,0.003765327
+C.4,"Elaboración y conservación de frutas, legumbres y hortalizas",0.001422447,0.000127447,0.002011752,0.003561646
+C.5,Elaboración de aceites de origen vegetal y animal excepto el de maíz,0.001222545,0.000109536,0.004100634,0.005432715
+C.6,Elaboración de productos lácteos,0.028053626,0.002513519,0.024640588,0.055207733
+C.7,Elaboración de productos de molinería de arroz y elaboración de aceite de arroz,0.003853192,0.000345234,0.011293489,0.015491915
+C.8,Elaboración de productos de molinería de trigo y de otros cereales excepto arroz,0.001704881,0.000152752,0.003840936,0.005698569
+C.9,"Elaboración de almidones, productos derivados del almidón y aceite de maíz; elab",0.007092416,0.000635459,0.007081948,0.014809823
+C.10,Elaboración de productos de panadería y confitería; elaboración de productos de ,0.007183517,0.000643621,0.019261942,0.02708908
+C.11,"Elaboración de cacao, chocolates y de otros productos alimenticios n.c.p.; elabo",0.004457646,0.000399391,0.018304472,0.023161509
+C.12,"Destilación, rectificación y mezcla de bebidas alcoholicas; elaboración de produ",0.000839178,7.5188e-05,2.035e-06,0.000916401
+C.13,Elaboración de vinos,0.002652805,0.000237683,0.002856377,0.005746865
+C.14,Elaboración de bebidas malteadas y de malta,0.004224734,0.000378523,0.00828981,0.012893067
+C.15,"Elaboración de bebidas no alcohólicas, producción de aguas minerales y otras agu",0.004201869,0.000376475,0.00730782,0.011886164
+C.16,Fabricación de productos textiles,0.004381435,0.000392563,1.0625e-05,0.004784623
+C.17,Fabricación de prendas de vestir de todo tipo de material; artículos de piel y d,0.002162953,0.000193794,5.245e-06,0.002361992
+C.18,Fabricación de productos de cuero y productos conexos,0.005338371,0.000478302,1.2945e-05,0.005829618
+C.19,"Producción de madera y fabricación de madera y corcho, excepto muebles; fabricac",0.013986182,0.001253119,3.3916e-05,0.015273217
+C.20,Fabricación de papel y de los productos de papel,0.120623227,0.010807471,0.03287684,0.164307538
+C.21,Actividades de impresión y reproducción de grabaciones,0.001124751,0.000100774,2.727e-06,0.001228252
+C.22,Fabricación de coque y de productos de la refinación de petróleo,0.147872927,0.003043101,0.000220583,0.151136611
+C.23,Fabricación de abonos y compuestos de nitrógeno; fabricación de plaguicidas y ot,0.000768061,6.8816e-05,1.7888e-05,0.000854765
+C.24,Fabricación de sustancias químicas básicas y biocombustibles; fabricación de plá,0.011273592,0.001010079,7.8987e-05,0.012362658
+C.25,Fabricación de productos de limpieza y tocador,0.040855437,0.003660522,0.000112729,0.044628688
+C.26,"Fabricación de pinturas, barnices y productos de revestimiento similares, tintas",0.005827817,0.000522155,4.1081e-05,0.006391053
+C.27,"Fabricación de productos farmacéuticos, sustancias químicas medicinales y produc",0.007420638,0.000664866,8.4174e-05,0.008169678
+C.28,Fabricación de productos de caucho y plástico,0.005160201,0.000462338,1.2513e-05,0.005635052
+C.29,"Fabricación de cemento, cal y yeso; artículos de hormigón, cal y yeso; corte, ta",0.051999261,0.004658974,0.481807848,0.538466083
+C.30,Fabricación de vidrio y de productos de vidrio; fabricación de productos refract,0.011875539,0.001064012,0.000199349,0.0131389
+C.31,Fabricación de metales comunes,0.004706207,0.000421662,0.003849679,0.008977548
+C.32,Fabricación de productos elaborados de metal excepto maquinaria y equipo,0.011166722,0.001000504,2.7079e-05,0.012194305
+C.33,"Fabricación de los productos informáticos, electrónicos y ópticos; fabricación d",0.002885299,0.000258514,6.997e-06,0.00315081
+C.34,"Fabricación de vehículos automotores, remolques y semiremolques",0.000894446,8.014e-05,2.169e-06,0.000976755
+C.35,Fabricación de otros tipos de equipo de transporte; reparación e instalación de ,0.005872285,0.000526139,1.424e-05,0.006412664
+C.36,Fabricación de muebles,0.004623129,0.000414218,1.1211e-05,0.005048558
+C.37,Fabricación de instrumentos y suministros médicos y dentales,0.000240517,2.155e-05,5.83e-07,0.00026265
+C.38,"Fabricación de joyas y artículos conexos, instrumentos musicales, artículos de d",0.002563467,0.000229679,6.216e-06,0.002799362
+D.1,"Generación, transmisión y distribución de energía eléctrica",0.178805911,0.003679675,0.000581031,0.183066617
+D.2,"Fabricación de gas, distribución de combustibles gaseosos por tuberías; suminist",0.00454758,0.000889138,0.000331239,0.005767957
+E.1,"Captación, tratamiento y distribución de agua",2.4715e-05,4.832e-06,1.8e-06,3.1347e-05
+E.2,Evacuación de aguas residuales; recogida de desechos y recuperación de materiale,0.001419919,0.000277621,1.321485527,1.323183067
+F.1,Construcción de edificios y otras actividades especializadas de construcción,0.024349052,0.0021816,5.9045e-05,0.026589697
+F.2,Otras construcciones,0.351525399,0.031495597,0.000852427,0.383873423
+G.1,Comercio al por mayor y al por menor de vehículos automotores.No incluye comprav,7.8719e-05,1.5391e-05,5.734e-06,9.9844e-05
+G.2,Mantenimiento y reparación de vehículos automotores y motocilcletas; comercio al,0.001175104,0.000229755,8.5593e-05,0.001490452
+G.3,"Comercio al por mayor de combustibles sólidos, líquidos y gaseosos y de producto",0.00021331,4.1706e-05,1.5537e-05,0.000270553
+G.4,Compraventa y re-exportaciones,4.8284e-05,9.44e-06,3.517e-06,6.1241e-05
+G.5,"Comercio al por mayor y al por menor, excepto comercio de vehículos automotores ",0.005866611,0.001147034,0.000427315,0.00744096
+H.1,Transporte de carga por vía terrestre,1.412132373,0.033491096,0.002041116,1.447664585
+H.2,Transporte de pasajeros por vía terrestre,0.859974011,0.020395731,0.001243018,0.88161276
+H.3,Transporte por vía no terrestre,0.02055957,0.000646412,9.571e-05,0.021301692
+H.4,Almacenamiento y depósito,0.000490887,9.5978e-05,3.5755e-05,0.00062262
+H.5,Actividades complementarias de transporte,0.001386275,0.000271043,0.000100974,0.001758292
+H.6,Actividades postales y de mensajería,0.000139492,2.7273e-05,1.016e-05,0.000176925
+I.1,Alojamiento,0.00082874,0.000162034,6.0364e-05,0.001051138
+I.2,Servicio de alimento y bebida,0.000336987,6.5887e-05,2.4546e-05,0.00042742
+J.1,"Edición y publicación de libros, diarios y revistas; edición de programas inform",2.5528e-05,4.991e-06,1.859e-06,3.2378e-05
+J.2,"Actividades de producción de películas cinematográficas, video y programas de te",9.9409e-05,1.9436e-05,7.241e-06,0.000126086
+J.3,Telecomunicaciones,0.000273361,5.3447e-05,1.9911e-05,0.000346719
+J.4,Actividades de informática y actividades conexas,5.2169e-05,1.02e-05,3.8e-06,6.6169e-05
+K.1,"Servicios financieros, excepto seguros y fondos de pensiones",4.5415e-05,8.88e-06,3.308e-06,5.7603e-05
+K.2,"Seguros, reaseguros y fondos de pensiones, excepto los planes de seguridad socia",9.4391e-05,1.8455e-05,6.875e-06,0.000119721
+K.3,Actividades auxiliares de los servicios financieros y actividades de seguros,4.4007e-05,8.604e-06,3.205e-06,5.5816e-05
+L.1,Actividades inmobiliarias realizadas con bienes propios o arrendados,7.9957e-05,1.5633e-05,5.824e-06,0.000101414
+L.2,Actividades inmobiliarias realizadas a cambio de una retribución o por contrato,0.000122039,2.3861e-05,8.889e-06,0.000154789
+M.1,"Actividades profesionales, científicas y técnicas",0.003056094,0.000597524,0.000222601,0.003876219
+N.1,Actividades del alquiler y arrendamiento,0.000737231,0.000144143,5.3699e-05,0.000935073
+N.2,"Actividades de las agencias de viajes, operadores turísticos y servicios de rese",2.0838e-05,4.074e-06,1.518e-06,2.643e-05
+N.3,Actividades de servicios administrativos y de apoyo excepto actividades de las a,0.000480432,9.3934e-05,3.4994e-05,0.00060936
+O.1,Administración pública y defensa; planes de seguridad social de afiliación oblig,0.00659867,0.001290165,0.000480637,0.008369472
+P.1,"Enseñanza primaria y preescolar; enseñanza secundaria general, profesional y téc",0.000106335,2.079e-05,7.745e-06,0.00013487
+P.2,Enseñanza Superior,0.000182942,3.5769e-05,1.3325e-05,0.000232036
+P.3,Otros tipos de enseñanza,2.9112e-05,5.692e-06,2.12e-06,3.6924e-05
+Q.1,Servicios hospitalarios,0.001144202,0.000223713,8.3342e-05,0.001451257
+Q.2,Actividades de médicos y odontólogos fuera de los servicios hospitalarios; otras,0.000771884,0.000150918,5.6223e-05,0.000979025
+Q.3,Actividades de atención en instituciones residenciales; actividades de asistenci,0.00033363,6.5231e-05,2.4301e-05,0.000423162
+R.1,"Artes, entretenimiento y recreación",0.000102985,2.0135e-05,7.501e-06,0.000130621
+S.1,Actividades de asociaciones u organizaciones,8.1725e-05,1.5979e-05,5.953e-06,0.000103657
+S.2,Reparación de computadoras y artículos de uso personal y doméstico,0.000364501,7.1267e-05,2.655e-05,0.000462318
+S.3,Otras actividades de servicios,0.000317273,6.2033e-05,2.311e-05,0.000402416
+T.1,Actividades de los hogares en calidad de empleadores de personal doméstico,0.0,0.0,0.0,0.0
+HOGARES,Hogares,1.832299764,0.100214362,0.0,1.932514126
+NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,0.256045626,0.256045626

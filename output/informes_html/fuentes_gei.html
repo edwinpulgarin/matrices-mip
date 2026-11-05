@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuentes GEI comparadas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: una columna de lectura, tablas comparativas con la fuente recomendada resaltada */
+:root{--bg:#f6f7f5;--fg:#1d2420;--muted:#5d6a63;--line:#d6dcd8;--accent:#2f6b4f;--soft:#e3eee8;--warn:#9a5b13;
+--display:"Fraunces",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--fg:#e4ebe7;--muted:#9aa8a0;--line:#2e3833;--accent:#7cc6a0;--soft:#1f2c26;--warn:#e0a35a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a17;--fg:#e4ebe7;--muted:#9aa8a0;--line:#2e3833;--accent:#7cc6a0;--soft:#1f2c26;--warn:#e0a35a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 48px}
+main{max-width:980px;margin:0 auto;display:grid;gap:32px}
+h1{font:600 2rem/1.15 var(--display);margin:0;text-wrap:balance}
+h2{font:600 1.25rem/1.3 var(--display);margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:68ch}.lead{color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-family:var(--mono);font-size:.86rem}
+.rec{background:var(--soft)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:9px;background:var(--accent);color:var(--bg);font-weight:600;letter-spacing:.03em}
+.no{color:var(--warn)}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+.note{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header style="display:grid;gap:8px">
+<h1>Fuentes de emisiones GEI: DANE, EDGAR, WRI y Climate TRACE</h1>
+<p class="lead">Contraste para la extensión ambiental de las MIP de Argentina, Brasil, Colombia, México y Uruguay. Unidades: Mt CO₂eq, sin uso del suelo (LULUCF).</p>
+</header>
+
+<section>
+<h2>Las cuatro fuentes en una tabla</h2>
+<div class="wrap"><table>
+<tr><th>Criterio</th><th>DANE (CAEFM-EA)</th><th class="rec">EDGAR (JRC) <span class="tag">base</span></th><th>WRI Climate Watch</th><th>Climate TRACE</th></tr>
+<tr><td>Países</td><td>Solo Colombia</td><td class="rec">Los 5</td><td>Los 5</td><td>Los 5</td></tr>
+<tr><td>Años</td><td>2010–2023</td><td class="rec">1970–2024</td><td>1990–2023</td><td class="no">2015–2024</td></tr>
+<tr><td>Detalle</td><td>61 actividades de la MIP</td><td class="rec">~35 categorías IPCC</td><td>~14 categorías IPCC</td><td>~70 subsectores físicos</td></tr>
+<tr><td>Manufactura por rama</td><td>Sí</td><td class="rec">No (procesos 2.A/2.B/2.C aparte)</td><td class="no">No, un solo bloque</td><td>Sí, pero en México deja 53 de 104 Mt en «otras»</td></tr>
+<tr><td>Cobertura</td><td class="no">Solo combustión y fugitivas: sin agro biológico ni residuos</td><td class="rec">Completa</td><td>Completa</td><td>Completa, sin servicios</td></tr>
+<tr><td>Hogares</td><td>Sí, aparte</td><td class="rec">Sí (1.A.4)</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Naturaleza</td><td>Oficial, cuenta satélite</td><td class="rec">Estimación independiente y homogénea</td><td>Compilación de inventarios y AIE</td><td>Satélite y modelos por instalación</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Totales 2018 por país</h2>
+<div class="wrap"><table>
+<tr><th>País</th><th class="n">EDGAR</th><th class="n">WRI</th><th class="n">Climate TRACE</th><th class="n">DANE</th><th class="n">Rango entre fuentes</th></tr>
+<tr><td>Argentina</td><td class="n">372.5</td><td class="n">384.7</td><td class="n">368.1</td><td class="n">—</td><td class="n">4.5 %</td></tr>
+<tr><td>Brasil</td><td class="n">1,195.9</td><td class="n">1,110.6</td><td class="n">1,107.5</td><td class="n">—</td><td class="n">8.0 %</td></tr>
+<tr><td>Colombia</td><td class="n">195.9</td><td class="n">221.2</td><td class="n">218.3</td><td class="n">130.5*</td><td class="n">12.9 %</td></tr>
+<tr><td>México</td><td class="n">675.1</td><td class="n">688.3</td><td class="n">765.4</td><td class="n">—</td><td class="n">13.4 %</td></tr>
+<tr><td>Uruguay</td><td class="n">38.7</td><td class="n">36.8</td><td class="n">29.2</td><td class="n">—</td><td class="n">32.5 %</td></tr>
+</table></div>
+<p class="note">* El DANE cubre solo combustión, por eso no es comparable con el total. El rango se calcula sin el DANE: (máximo − mínimo) / mínimo.</p>
+</section>
+
+<section>
+<h2>Colombia con el mismo alcance (energía + procesos)</h2>
+<div class="wrap"><table>
+<tr><th>Año</th><th class="n">DANE</th><th class="n">WRI</th><th class="n">EDGAR</th><th class="n">DANE / WRI</th><th class="n">DANE / EDGAR</th></tr>
+<tr><td>2014</td><td class="n">104.4</td><td class="n">124.3</td><td class="n">107.5</td><td class="n">0.84</td><td class="n">0.97</td></tr>
+<tr><td>2016</td><td class="n">112.3</td><td class="n">126.1</td><td class="n">111.0</td><td class="n">0.89</td><td class="n">1.01</td></tr>
+<tr><td>2018</td><td class="n">130.5</td><td class="n">120.7</td><td class="n">108.3</td><td class="n">1.08</td><td class="n">1.20</td></tr>
+<tr><td>2020</td><td class="n">104.6</td><td class="n">108.3</td><td class="n">105.6</td><td class="n">0.97</td><td class="n">0.99</td></tr>
+<tr><td>2022</td><td class="n">121.1</td><td class="n">118.7</td><td class="n">111.4</td><td class="n">1.02</td><td class="n">1.09</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Qué concluimos</h2>
+<ul>
+<li>Con el mismo alcance, las cuatro fuentes coinciden en los totales dentro de un margen de ±5 % a ±15 %. Las diferencias aparecen al bajar a bloques.</li>
+<li><b>DANE</b> no sirve como referencia física: declara 2,7 millones de TJ (el doble del balance de la UPME) y asigna 46 Mt a refinación, cuando el balance da 4,6 Mt.</li>
+<li><b>EDGAR</b> es la base: es la única fuente homogénea para los 5 países y todos los años de las MIP, y coincide entre 3 % y 8 % con los balances energéticos en electricidad, industria, refinación y transporte.</li>
+<li><b>WRI</b> confirma los totales, pero 14 categorías no alcanzan para llegar a las actividades de la MIP.</li>
+<li><b>Climate TRACE</b> tiene buen detalle físico, pero empieza en 2015 y queda fuera de Argentina 2004, Brasil 2010–2014, Colombia 2014, México 2013 y Uruguay 2012.</li>
+<li><b>Método adoptado:</b> la combustión sale del balance energético físico (UPME, EPE, Secretaría de Energía, MIEM) y el resto de EDGAR o del inventario nacional. Así se llega al mismo tamaño que la MIP publicada.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

@@ -39,7 +39,14 @@ def _una_pasada(ruta: Path, timeout: int) -> None:
         salida = next(Path(tmp).glob("*.xlsx"), None)
         if salida is None:
             raise RuntimeError(f"soffice no generó salida: {r.stdout[:500]} {r.stderr[:500]}")
-        shutil.copyfile(salida, ruta)
+        for intento in range(5):                 # el destino puede estar bloqueado un momento (antivirus, indexador)
+            try:
+                shutil.copyfile(salida, ruta)
+                break
+            except OSError:
+                if intento == 4:
+                    raise
+                time.sleep(2 * (intento + 1))
 
 
 def recalc(ruta: str | Path, pasadas: int = 2, timeout: int = 120, reintentos: int = 3) -> None:

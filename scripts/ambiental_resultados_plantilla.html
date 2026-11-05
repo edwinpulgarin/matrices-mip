@@ -1,0 +1,555 @@
+<title>GEI en las MIP de cinco países</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<style>
+/* Layout: columna de informe (máx. 1180px) con una barra de filtros fija sobre el explorador; secciones separadas por filetes, sin tarjetas salvo en las cifras. */
+:root {
+  --bg: #f7f8f6;          /* plano de página, gris con sesgo verde-azulado */
+  --surface: #fcfcfb;     /* superficie de gráficos */
+  --ink: #0f1513;
+  --ink-2: #4b5551;
+  --muted: #858c87;
+  --rule: #dfe3df;
+  --axis: #c3c8c3;
+  --accent: #1f6f5c;      /* verde de cuentas ambientales */
+  --accent-soft: #e2efe9;
+  --good: #0ca30c; --critical: #d03b3b;
+  --neutral-node: #8a918c;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --f-display: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1110; --surface: #171a19; --ink: #eef1ee; --ink-2: #c0c7c2; --muted: #8b928d; --rule: #2a302d; --axis: #3a413d;
+    --accent: #5cc3a5; --accent-soft: #1b2b26; --neutral-node: #7d857f;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1110; --surface: #171a19; --ink: #eef1ee; --ink-2: #c0c7c2; --muted: #8b928d; --rule: #2a302d; --axis: #3a413d;
+  --accent: #5cc3a5; --accent-soft: #1b2b26; --neutral-node: #7d857f;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+.eyebrow { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--accent); font-weight: 700; }
+.lead { color: var(--ink-2); font-size: 1.05rem; }
+.mono { font-family: var(--f-mono); font-size: .86em; }
+header.top { display: grid; gap: 14px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+.formula { font-family: var(--f-mono); font-size: .9rem; color: var(--ink-2); background: var(--accent-soft); padding: 8px 12px;
+  border-radius: 6px; display: inline-block; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+section { padding-block: 34px; border-bottom: 1px solid var(--rule); display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 22px; }
+.grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+.fig { min-width: 0; display: grid; gap: 6px; }
+.fig .chart { width: 100%; height: 360px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+.fig .chart.tall { height: 520px; }
+.fig .chart.small { height: 230px; }
+.fig .cap { font-size: .82rem; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.kpi .v { font-size: 1.45rem; font-weight: 700; font-family: var(--f-display); }
+.kpi .l { font-size: .78rem; color: var(--ink-2); }
+.kpi .u { font-size: .74rem; color: var(--muted); }
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px;
+  border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { font: inherit; font-size: .88rem; border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.seg button:focus-visible, select:focus-visible, input:focus-visible, th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.fl { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+select, input[type="search"] { font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 5px 9px; }
+.pill { display: inline-flex; gap: 6px; align-items: center; font-size: .8rem; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+  border: 1px solid var(--rule); }
+.pill.ok::before { content: "✓"; color: var(--good); font-weight: 800; }
+.note { font-size: .86rem; color: var(--ink-2); border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; max-width: 80ch; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); max-height: 560px; }
+table { border-collapse: collapse; width: 100%; font-size: .84rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align: left; }
+td:nth-child(2) { white-space: normal; min-width: 240px; max-width: 420px; }
+thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+th button { font: inherit; font-weight: 600; color: var(--ink-2); background: none; border: 0; cursor: pointer; padding: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.src { display: grid; gap: 14px; }
+.src article { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 4px 18px; padding-bottom: 14px; border-bottom: 1px dashed var(--rule); }
+.src article h3 { grid-row: span 3; }
+.src p { font-size: .9rem; }
+a { color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--ink-2); }
+footer { padding-top: 24px; font-size: .82rem; color: var(--muted); }
+@media (max-width: 560px) { .src article { grid-template-columns: 1fr; } .src article h3 { grid-row: auto; } .fig .chart.tall { height: 440px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Extensión ambiental de las matrices insumo-producto</span>
+  <h1>Gases de efecto invernadero en las MIP de Argentina, Brasil, Colombia, México y Uruguay</h1>
+  <p class="lead">Cada matriz se acopla al inventario nacional oficial de GEI de su país. Las emisiones de cada categoría IPCC se llevan a las actividades de la MIP y, con la inversa de Leontief, se calcula cuánto emite toda la cadena productiva doméstica por cada millón de demanda final.</p>
+  <span class="formula">e (Gg CO2eq) → ε = e / x → m = ε′·L → h = m·f &nbsp;·&nbsp; Σh = Σe</span>
+  <div class="kpis" id="kpis-top"></div>
+</header>
+
+<section id="panorama">
+  <div class="sec-head">
+    <span class="eyebrow">Panorama</span>
+    <h2>Cuánto emite cada país y de qué fuentes</h2>
+    <p>Inventario sin uso de la tierra (LULUCF), en millones de toneladas de CO2 equivalente (PCG del AR5), último año con MIP de cada país. La composición por fuente sale del puente inventario → MIP de cada libro.</p>
+  </div>
+  <div class="fig"><div class="chart" id="ch-panorama" role="img" aria-label="Emisiones por país y fuente IPCC"></div>
+    <span class="cap">Barras apiladas por fuente IPCC. Pase el cursor para ver el valor de cada fuente.</span></div>
+  <div class="sec-head"><h3>Evolución por fuente, año a año</h3>
+    <p class="cap">Cada panel tiene su propia escala: los niveles de Brasil y Uruguay difieren en más de 30 veces. Sólo años con MIP publicada.</p></div>
+  <div class="grid5" id="multiples"></div>
+</section>
+
+<section id="explorador">
+  <div class="sec-head">
+    <span class="eyebrow">Explorador</span>
+    <h2>Un país, un año: de las fuentes a las actividades</h2>
+  </div>
+  <div class="filters">
+    <label class="fl" for="sel-pais">País</label>
+    <div class="seg" id="seg-pais" role="group" aria-label="País"></div>
+    <label class="fl" for="sel-anio">Año</label>
+    <select id="sel-anio"></select>
+    <span class="pill ok" id="pill-ok">Libro verificado</span>
+  </div>
+  <div class="kpis" id="kpis-pais"></div>
+  <div class="note" id="nota-pais"></div>
+  <div class="grid2">
+    <div class="fig"><h3>Del inventario a las actividades</h3>
+      <div class="chart tall" id="ch-sankey" role="img" aria-label="Flujo de fuentes IPCC a macrosectores"></div>
+      <span class="cap">Izquierda: fuente IPCC del inventario oficial. Derecha: grupo de actividades de la MIP que la recibe (hojas 5 y 6 del libro).</span></div>
+    <div class="fig"><h3>Emisiones directas por actividad</h3>
+      <div class="chart tall" id="ch-treemap" role="img" aria-label="Mapa de árbol de emisiones por actividad"></div>
+      <span class="cap">Área = e de cada actividad (Gg CO2eq). Clic en un grupo para entrar; clic en la ruta superior para volver.</span></div>
+  </div>
+  <div class="legend" id="legend-macro"></div>
+  <div class="grid2">
+    <div class="fig"><h3>Las 15 actividades que más emiten (e)</h3>
+      <div class="chart tall" id="ch-top-e"></div>
+      <span class="cap">Gg CO2eq. Color = grupo de actividades.</span></div>
+    <div class="fig"><h3>Los 15 multiplicadores más altos (m)</h3>
+      <div class="chart tall" id="ch-top-m"></div>
+      <span class="cap" id="cap-m">t CO2eq por millón de demanda final: parte directa (lo que emite la actividad) e indirecta (lo que emiten sus proveedores).</span></div>
+  </div>
+  <div class="grid2">
+    <div class="fig"><h3>Intensidad directa frente a multiplicador</h3>
+      <div class="chart" id="ch-scatter"></div>
+      <span class="cap">Escalas logarítmicas. Por encima de la diagonal, la cadena emite más que la propia actividad. Tamaño = huella h.</span></div>
+    <div class="fig"><h3>Huella de la demanda final, por destino</h3>
+      <div class="chart" id="ch-huella"></div>
+      <span class="cap">h = m·f, separada en consumo final (P.3), formación de capital (P.5) y exportaciones (P.6). Gg CO2eq.</span></div>
+  </div>
+</section>
+
+<section id="comparacion">
+  <div class="sec-head">
+    <span class="eyebrow">Comparación</span>
+    <h2>Estructuras comparables entre países</h2>
+    <p>Las intensidades y los multiplicadores están en moneda corriente de cada país y año: no se comparan entre países. Lo que sí se compara son las proporciones.</p>
+  </div>
+  <div class="grid2">
+    <div class="fig"><h3>De qué actividades salen las emisiones</h3>
+      <div class="chart" id="ch-cmp-macro"></div>
+      <span class="cap">Participación de cada grupo en e (sin hogares), último año de cada país.</span></div>
+    <div class="fig"><h3>Emisiones que viajan en las exportaciones</h3>
+      <div class="chart" id="ch-cmp-export"></div>
+      <span class="cap">Parte de la huella h que provoca la demanda externa (P.6), todos los años con MIP.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="fig"><h3>Combustión frente a otras fuentes</h3>
+      <div class="chart" id="ch-cmp-gas"></div>
+      <span class="cap">Participación en el inventario sin LULUCF, último año. Las fuentes sin combustión son ganado, suelos, procesos, residuos y fugitivas.</span></div>
+    <div class="fig"><h3>Hogares y no asignado</h3>
+      <div class="chart" id="ch-cmp-hog"></div>
+      <span class="cap">Lo que no pasa por la matriz: emisiones directas de los hogares (sobre todo vivienda y vehículos) y categorías que la fuente no permite atribuir (sobre todo refrigerantes).</span></div>
+  </div>
+</section>
+
+<section id="tabla">
+  <div class="sec-head">
+    <span class="eyebrow">Datos</span>
+    <h2 id="tabla-tit">Actividades</h2>
+    <p class="cap">País y año del explorador. Ordene con los encabezados. El mismo cuadro, para todos los países y años, está en <span class="mono">output/datos/ambiental_resultados_actividades.csv</span>.</p>
+  </div>
+  <input type="search" id="buscar" placeholder="Buscar actividad o código" aria-label="Buscar actividad o código">
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="fuentes">
+  <div class="sec-head">
+    <span class="eyebrow">Fuentes y validación</span>
+    <h2>Inventarios oficiales, uno por país</h2>
+    <p>Cada libro <span class="mono">matrices_ambientales/AMB_{País}_{año}_GEI_COMPLETO.xlsx</span> trae la fuente tal como se publica (hoja 7), el puente categoría por categoría con fórmulas que apuntan a esa fuente (hoja 5) y el reparto categoría × actividad (hoja 6). La hoja de correspondencia da el grado de confianza y la justificación de cada categoría. La hoja 0 comprueba con fórmulas de Excel que fuente = puente = reparto = e.</p>
+  </div>
+  <div class="src" id="src"></div>
+  <div class="note">Sin dato oficial, sin libro: Brasil 2021 (el MCTI publica la serie por subcategoría hasta 2020; el NIR 2024 sólo trae años seleccionados) y Argentina 2023 (el INGEI llega a 2022). EDGAR se usó sólo como contraste, nunca como fuente.</div>
+  <div class="fig"><h3>Estado de los libros</h3><div class="tablewrap"><table id="tbl-qa"><thead></thead><tbody></tbody></table></div></div>
+</section>
+<section id="contraste">
+  <div class="sec-head">
+    <span class="eyebrow">Contraste de fuentes</span>
+    <h2>El inventario oficial frente a EDGAR, WRI-Climate Watch y la OCDE</h2>
+    <p>Mismo año y mismo alcance: sin uso de la tierra (LULUCF), PCG del AR5, Mt CO2eq. La diferencia se mide contra el inventario oficial que usan los libros. La OCDE (huellas GEI, alcance S1) no incluye a los hogares ni a Uruguay, y empieza en 2010: se compara con el oficial sin hogares.</p>
+  </div>
+  <div class="filters" style="position:static">
+    <label class="fl">Bloque</label>
+    <div class="seg" id="seg-bloque" role="group" aria-label="Bloque IPCC"></div>
+  </div>
+  <div class="fig"><h3 id="cmp-tit">Cociente fuente / inventario oficial</h3>
+    <div class="chart" id="ch-contraste" role="img" aria-label="Cociente de cada fuente frente al inventario oficial"></div>
+    <span class="cap">1 = igual al oficial. Cada punto es un país-año; la línea gris marca ±10 %.</span></div>
+  <div class="tablewrap" style="max-height:none"><table id="tbl-cmp"><thead></thead><tbody></tbody></table></div>
+  <p class="cap">Fuentes del contraste: EDGAR 2025 (JRC, Comisión Europea; estimación independiente), WRI Climate Watch (compilación de inventarios presentados a la CMNUCC y datos de la AIE), OCDE Greenhouse Gas Footprints 2025 (alcance S1, reparto por actividad ISIC). Datos: <span class="mono">output/datos/ambiental_contraste_fuentes.csv</span>.</p>
+  <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>la fuente da menos que el oficial</span><span><span class="sw" style="background:var(--s8)"></span>la fuente da más que el oficial</span><span>intensidad del fondo = tamaño de la diferencia (tope ±30 %)</span></div>
+</section>
+<footer>Proyecto MIP Refactor · Generado por <span class="mono">scripts/ambiental_resultados.py</span> desde los libros ambientales.</footer>
+</div>
+
+<script>
+const D = /*__DATOS__*/null;
+const NOM = { Mexico: "México" };
+const nom = p => NOM[p] || p;
+const PAISES = Object.keys(D.paises);
+const MACRO = D.macro, FUENTE = D.fuente_ipcc, C = D.act_cols;
+const ci = k => C.indexOf(k);
+const fmt = (v, d = 0) => (v ?? 0).toLocaleString("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d });
+const Mt = v => fmt(v / 1000, 1);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const serie = i => css("--s" + (i + 1));
+const anios = p => Object.keys(D.paises[p]).sort();
+const ultimo = p => D.paises[p][anios(p).at(-1)];
+const charts = {};
+let pais = "Colombia", anio = null;
+try { const s = JSON.parse(localStorage.getItem("gei-mip-sel") || "null"); if (s && D.paises[s.p]) { pais = s.p; anio = s.a; } } catch (e) {}
+
+function base() {
+  return { textStyle: { fontFamily: css("--f-body"), color: css("--ink-2") }, animationDuration: 500,
+    tooltip: { backgroundColor: css("--surface"), borderColor: css("--rule"), textStyle: { color: css("--ink"), fontSize: 12 },
+      extraCssText: "box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:6px;" } };
+}
+const axis = (extra = {}) => Object.assign({ axisLine: { lineStyle: { color: css("--axis") } }, axisTick: { show: false },
+  axisLabel: { color: css("--muted"), fontSize: 11 }, splitLine: { lineStyle: { color: css("--rule") } } }, extra);
+function chart(id) {
+  const el = document.getElementById(id);
+  if (!charts[id]) charts[id] = echarts.init(el, null, { renderer: "canvas" });
+  return charts[id];
+}
+const macroColor = m => m === "Hogares" || m === "No asignada" ? css("--neutral-node") : serie(MACRO.indexOf(m));
+
+/* ── cifras de cabecera ── */
+function kpisTop() {
+  const t = PAISES.map(p => { const u = ultimo(p); return u.sectores + u.hogares + u.no_asignada; });
+  const nAn = PAISES.reduce((a, p) => a + anios(p).length, 0);
+  const ok = PAISES.reduce((a, p) => a + anios(p).filter(y => D.paises[p][y].excel_ok).length, 0);
+  const cel = [
+    [nAn, "libros país-año", "acoplados a la MIP publicada"],
+    [ok + " / " + nAn, "libros con verificación OK", "fuente = puente = reparto = e"],
+    [Mt(t.reduce((a, b) => a + b, 0)), "Mt CO2eq en el último año", "suma de los cinco, sin LULUCF"],
+    ["AR5", "potenciales de calentamiento", "CH4 28 · N2O 265 en los cinco inventarios"],
+  ];
+  document.getElementById("kpis-top").innerHTML = cel.map(([v, l, u]) => `<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span><span class="u">${u}</span></div>`).join("");
+}
+
+/* ── panorama ── */
+function panorama() {
+  const ps = [...PAISES].sort((a, b) => { const f = p => { const u = ultimo(p); return u.sectores + u.hogares + u.no_asignada; }; return f(a) - f(b); });
+  const c = chart("ch-panorama");
+  c.setOption(Object.assign(base(), {
+    grid: { left: 110, right: 24, top: 40, bottom: 30 },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10, type: "scroll" },
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" },
+      valueFormatter: v => Mt(v) + " Mt" }),
+    xAxis: axis({ type: "value", axisLabel: { color: css("--muted"), formatter: v => fmt(v / 1000) } }),
+    yAxis: axis({ type: "category", data: ps.map(p => nom(p) + " " + anios(p).at(-1)), splitLine: { show: false },
+      axisLabel: { color: css("--ink"), fontSize: 12 } }),
+    series: FUENTE.map((f, i) => ({ name: f, type: "bar", stack: "t", barWidth: "58%", data: ps.map(p => ultimo(p).fuente_ipcc[f] || 0),
+      itemStyle: { color: serie(i), borderColor: css("--surface"), borderWidth: 1 }, emphasis: { focus: "series" } })),
+  }), true);
+  const cont = document.getElementById("multiples");
+  if (!cont.children.length) cont.innerHTML = PAISES.map(p => `<div class="fig"><h3>${nom(p)}</h3><div class="chart small" id="mm-${p}"></div></div>`).join("");
+  PAISES.forEach(p => {
+    const ys = anios(p);
+    chart("mm-" + p).setOption(Object.assign(base(), {
+      grid: { left: 38, right: 10, top: 12, bottom: 24 },
+      tooltip: Object.assign(base().tooltip, { trigger: "axis", valueFormatter: v => Mt(v) + " Mt" }),
+      xAxis: axis({ type: "category", data: ys, boundaryGap: false, splitLine: { show: false } }),
+      yAxis: axis({ type: "value", axisLabel: { color: css("--muted"), fontSize: 10, formatter: v => fmt(v / 1000) } }),
+      series: FUENTE.map((f, i) => ({ name: f, type: "line", stack: "t", symbol: "none", lineStyle: { width: 0 },
+        areaStyle: { color: serie(i), opacity: .92 }, data: ys.map(y => D.paises[p][y].fuente_ipcc[f] || 0) })),
+    }), true);
+  });
+}
+
+/* ── explorador ── */
+function selectores() {
+  const seg = document.getElementById("seg-pais");
+  seg.innerHTML = PAISES.map(p => `<button type="button" data-p="${p}" aria-pressed="${p === pais}">${nom(p)}</button>`).join("");
+  seg.onclick = e => { const b = e.target.closest("button"); if (!b) return; pais = b.dataset.p; anio = anios(pais).at(-1); explorar(); };
+  document.getElementById("sel-anio").onchange = e => { anio = e.target.value; explorar(); };
+}
+function explorar() {
+  if (!D.paises[pais][anio]) anio = anios(pais).at(-1);
+  try { localStorage.setItem("gei-mip-sel", JSON.stringify({ p: pais, a: anio })); } catch (e) {}
+  document.querySelectorAll("#seg-pais button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === pais));
+  const sel = document.getElementById("sel-anio");
+  sel.innerHTML = anios(pais).map(y => `<option ${y === anio ? "selected" : ""}>${y}</option>`).join("");
+  const r = D.paises[pais][anio];
+  const pill = document.getElementById("pill-ok");
+  pill.textContent = r.excel_ok ? "Libro verificado en Excel" : "Verificación pendiente";
+  pill.classList.toggle("ok", !!r.excel_ok);
+  const tot = r.sectores + r.hogares + r.no_asignada;
+  const mon = `t CO2eq por millón de ${r.moneda}`;
+  const cel = [
+    [Mt(tot), "Mt CO2eq del inventario", "sin uso de la tierra"],
+    [Mt(r.sectores), "Mt en las actividades de la MIP", fmt(100 * r.sectores / tot, 1) + " % del total"],
+    [Mt(r.hogares), "Mt de los hogares", "emisiones directas: sobre todo vivienda y vehículos"],
+    [Mt(r.no_asignada), "Mt no asignadas", "sin actividad generadora única"],
+    [fmt(r.intensidad_media, 2), "intensidad media ε", mon],
+    [fmt(r.m_medio, 2), "multiplicador medio m", mon],
+    [fmt(100 * r.indirecta_media, 0) + " %", "parte indirecta media de m", "lo que emiten los proveedores"],
+    [r.n, "actividades", "el tamaño de la MIP publicada"],
+  ];
+  document.getElementById("kpis-pais").innerHTML = cel.map(([v, l, u]) => `<div class="kpi"><span class="v">${v}</span><span class="l">${l}</span><span class="u">${u}</span></div>`).join("");
+  const lul = r.excluida_lulucf;
+  document.getElementById("nota-pais").innerHTML = `<b>${nom(pais)} ${anio}.</b> ${D.fuentes[pais]} Uso de la tierra excluido: ${Mt(lul)} Mt (${lul < 0 ? "absorción neta" : "emisión neta"}). Unidad monetaria de la MIP: ${r.unidad.toLowerCase()}.`;
+  document.getElementById("legend-macro").innerHTML = MACRO.map((m, i) => `<span><span class="sw" style="background:${serie(i)}"></span>${m}</span>`).join("")
+    + `<span><span class="sw" style="background:${css("--neutral-node")}"></span>Hogares / no asignada</span>`;
+  sankey(r); treemap(r); topE(r); topM(r); scatter(r); huella(r); tabla(r);
+}
+const filas = r => r.act.map(a => Object.fromEntries(C.map((k, i) => [k, a[i]])));
+
+function sankey(r) {
+  const destinos = [...MACRO, "Hogares", "No asignada"];
+  const usados = new Set(r.flujos.flatMap(f => [f[0], f[1]]));
+  const nodes = [...FUENTE.filter(f => usados.has(f)).map(f => ({ name: f, itemStyle: { color: css("--neutral-node") }, label: { position: "left", width: 150, overflow: "break" } })),
+    ...destinos.filter(d => usados.has(d)).map(d => ({ name: d, itemStyle: { color: macroColor(d) } }))];
+  chart("ch-sankey").setOption(Object.assign(base(), {
+    tooltip: Object.assign(base().tooltip, { trigger: "item", formatter: p => p.dataType === "edge"
+      ? `${p.data.source} → ${p.data.target}<br><b>${fmt(p.data.value)} Gg</b>` : `${p.name}<br><b>${fmt(p.value)} Gg</b>` }),
+    series: [{ type: "sankey", left: 160, right: 150, top: 10, bottom: 10, nodeWidth: 12, nodeGap: 9, draggable: false,
+      label: { color: css("--ink"), fontSize: 11, width: 140, overflow: "break" }, emphasis: { focus: "adjacency" },
+      lineStyle: { color: "target", opacity: .38, curveness: .5 },
+      data: nodes, links: r.flujos.filter(f => f[2] > 0.5).map(f => ({ source: f[0], target: f[1], value: f[2] })) }],
+  }), true);
+}
+function treemap(r) {
+  const fs = filas(r);
+  const data = MACRO.map((m, i) => ({ name: m, itemStyle: { color: serie(i) },
+    children: fs.filter(a => a.macro === m && a.e > 0).map(a => ({ name: a.actividad, value: a.e, codigo: a.codigo })) }))
+    .filter(g => g.children.length);
+  chart("ch-treemap").setOption(Object.assign(base(), {
+    tooltip: Object.assign(base().tooltip, { formatter: p => `${p.data.codigo ? `<span style="font-family:monospace">${p.data.codigo}</span> ` : ""}${p.name}<br><b>${fmt(p.value)} Gg CO2eq</b>` }),
+    series: [{ type: "treemap", roam: false, nodeClick: "zoomToNode", width: "100%", height: "92%", top: 30,
+      breadcrumb: { top: 2, left: 6, itemStyle: { color: css("--accent-soft"), textStyle: { color: css("--ink") } } },
+      label: { show: true, fontSize: 11, overflow: "truncate", color: "#fff" }, upperLabel: { show: true, height: 20, color: "#fff", fontWeight: 600 },
+      levels: [{ itemStyle: { borderColor: css("--surface"), borderWidth: 2, gapWidth: 2 } },
+        { itemStyle: { borderColor: css("--surface"), borderWidth: 1, gapWidth: 1 }, colorSaturation: [0.35, 0.6] }],
+      data }],
+  }), true);
+}
+function barras(id, fs, campo, series, fmtV) {
+  const top = fs.sort((a, b) => b[campo] - a[campo]).slice(0, 15).reverse();
+  const nombre = a => (a.actividad.length > 46 ? a.actividad.slice(0, 44) + "…" : a.actividad);
+  chart(id).setOption(Object.assign(base(), {
+    grid: { left: 8, right: 30, top: series.length > 1 ? 28 : 8, bottom: 24, containLabel: true },
+    legend: series.length > 1 ? { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 } : undefined,
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" },
+      formatter: ps => { const a = top[ps[0].dataIndex]; return `<span style="font-family:monospace">${a.codigo}</span> ${a.actividad}<br>${a.macro}<br>` + ps.map(p => `${p.marker}${p.seriesName}: <b>${fmtV(p.value)}</b>`).join("<br>"); } }),
+    xAxis: axis({ type: "value", axisLabel: { color: css("--muted"), fontSize: 10 } }),
+    yAxis: axis({ type: "category", data: top.map(nombre), splitLine: { show: false }, axisLabel: { color: css("--ink"), fontSize: 11 } }),
+    series: series.map((s, k) => ({ name: s.nombre, type: "bar", stack: "t", barWidth: "62%",
+      data: top.map(a => ({ value: s.valor(a), itemStyle: { color: s.color ? s.color : macroColor(a.macro), opacity: s.op || 1,
+        borderRadius: k === series.length - 1 ? [0, 4, 4, 0] : 0 } })) })),
+  }), true);
+}
+function topE(r) { barras("ch-top-e", filas(r), "e", [{ nombre: "e", valor: a => a.e }], v => fmt(v) + " Gg"); }
+function topM(r) {
+  document.getElementById("cap-m").textContent = `t CO2eq por millón de ${r.moneda} de demanda final: parte directa (lo que emite la actividad) e indirecta (lo que emiten sus proveedores).`;
+  barras("ch-top-m", filas(r).filter(a => a.m > 0), "m", [
+    { nombre: "Directa (ε)", valor: a => a.eps },
+    { nombre: "Indirecta (m − ε)", valor: a => a.m - a.eps, op: .45 }], v => fmt(v, 1));
+}
+function scatter(r) {
+  const fs = filas(r).filter(a => a.eps > 0 && a.m > 0);
+  const hmax = Math.max(...fs.map(a => Math.abs(a.h)), 1);
+  const mn = Math.min(...fs.map(a => a.eps)), mx = Math.max(...fs.map(a => a.m));
+  chart("ch-scatter").setOption(Object.assign(base(), {
+    grid: { left: 54, right: 18, top: 14, bottom: 40 },
+    tooltip: Object.assign(base().tooltip, { trigger: "item", formatter: p => { const a = p.data.a; if (!a) return "";
+      return `<span style="font-family:monospace">${a.codigo}</span> ${a.actividad}<br>ε: <b>${fmt(a.eps, 2)}</b> · m: <b>${fmt(a.m, 2)}</b><br>directa: ${fmt(100 * a.directa, 0)} % · h: ${fmt(a.h)} Gg`; } }),
+    xAxis: axis({ type: "log", name: "ε directa", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: css("--muted") } }),
+    yAxis: axis({ type: "log", name: "m total", nameLocation: "middle", nameGap: 40, nameTextStyle: { color: css("--muted") } }),
+    series: [
+      { type: "line", data: [[mn, mn], [mx, mx]], symbol: "none", lineStyle: { color: css("--axis"), type: "dashed", width: 1 }, silent: true, tooltip: { show: false } },
+      ...MACRO.map((m, i) => ({ name: m, type: "scatter",
+        data: fs.filter(a => a.macro === m).map(a => ({ value: [a.eps, a.m], a })),
+        symbolSize: d => 8 + 22 * Math.sqrt(Math.abs(d.a ? d.a.h : 0) / hmax),
+        itemStyle: { color: serie(i), opacity: .82, borderColor: css("--surface"), borderWidth: 1.5 } }))],
+  }), true);
+}
+function huella(r) {
+  const fs = filas(r);
+  const comp = [["P.3 consumo final", "h_P3"], ["P.5 formación de capital", "h_P5"], ["P.6 exportaciones", "h_P6"], ["Otros", "h_otros"]];
+  const ms = MACRO.filter(m => fs.some(a => a.macro === m));
+  chart("ch-huella").setOption(Object.assign(base(), {
+    grid: { left: 8, right: 20, top: 30, bottom: 24, containLabel: true },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt(v) + " Gg" }),
+    xAxis: axis({ type: "value", axisLabel: { color: css("--muted"), fontSize: 10 } }),
+    yAxis: axis({ type: "category", data: ms, splitLine: { show: false }, axisLabel: { color: css("--ink"), fontSize: 11 } }),
+    series: comp.map(([n, k], i) => ({ name: n, type: "bar", stack: "t", barWidth: "60%",
+      itemStyle: { color: serie(i), borderColor: css("--surface"), borderWidth: 1 },
+      data: ms.map(m => fs.filter(a => a.macro === m).reduce((s, a) => s + a[k], 0)) })),
+  }), true);
+}
+
+/* ── comparación ── */
+function comparacion() {
+  const ps = PAISES;
+  const ult = p => ultimo(p);
+  const lab = ps.map(p => nom(p) + " " + anios(p).at(-1));
+  const pct = (v, t) => t ? 100 * v / t : 0;
+  chart("ch-cmp-macro").setOption(Object.assign(base(), {
+    grid: { left: 8, right: 16, top: 52, bottom: 24, containLabel: true },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt(v, 1) + " %" }),
+    xAxis: axis({ type: "value", max: 100, axisLabel: { color: css("--muted"), formatter: "{value} %" } }),
+    yAxis: axis({ type: "category", data: lab, splitLine: { show: false }, axisLabel: { color: css("--ink") } }),
+    series: MACRO.map((m, i) => ({ name: m, type: "bar", stack: "t", barWidth: "60%", itemStyle: { color: serie(i), borderColor: css("--surface"), borderWidth: 1 },
+      data: ps.map(p => pct(ult(p).macro[m], ult(p).sectores)) })),
+  }), true);
+  const lineas = ps.map((p, i) => ({ name: nom(p), type: "line", symbolSize: 8, lineStyle: { width: 2, color: serie(i) }, itemStyle: { color: serie(i) },
+    data: anios(p).map(y => { const r = D.paises[p][y]; return [Number(y), pct(r.huella["P.6"], r.suma_h)]; }) }));
+  chart("ch-cmp-export").setOption(Object.assign(base(), {
+    grid: { left: 46, right: 18, top: 32, bottom: 30 },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 12, itemHeight: 8 },
+    tooltip: Object.assign(base().tooltip, { trigger: "item", formatter: p => `${p.seriesName} ${p.value[0]}<br><b>${fmt(p.value[1], 1)} %</b> de la huella en exportaciones` }),
+    xAxis: axis({ type: "value", min: v => v.min - 1, max: v => v.max + 1, axisLabel: { color: css("--muted"), formatter: v => String(v) }, splitLine: { show: false } }),
+    yAxis: axis({ type: "value", axisLabel: { color: css("--muted"), formatter: "{value} %" } }),
+    series: lineas,
+  }), true);
+  const gases = Object.keys(ult(ps[0]).gases);
+  chart("ch-cmp-gas").setOption(Object.assign(base(), {
+    grid: { left: 8, right: 16, top: 32, bottom: 24, containLabel: true },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt(v, 1) + " %" }),
+    xAxis: axis({ type: "value", max: 100, axisLabel: { color: css("--muted"), formatter: "{value} %" } }),
+    yAxis: axis({ type: "category", data: lab, splitLine: { show: false }, axisLabel: { color: css("--ink") } }),
+    series: gases.map((g, i) => ({ name: g, type: "bar", stack: "t", barWidth: "60%", itemStyle: { color: serie(i), borderColor: css("--surface"), borderWidth: 1 },
+      data: ps.map(p => { const r = ult(p); const t = Object.values(r.gases).reduce((a, b) => a + b, 0); return pct(r.gases[g], t); }) })),
+  }), true);
+  chart("ch-cmp-hog").setOption(Object.assign(base(), {
+    grid: { left: 8, right: 16, top: 32, bottom: 24, containLabel: true },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    tooltip: Object.assign(base().tooltip, { trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => fmt(v, 1) + " %" }),
+    xAxis: axis({ type: "value", axisLabel: { color: css("--muted"), formatter: "{value} %" } }),
+    yAxis: axis({ type: "category", data: lab, splitLine: { show: false }, axisLabel: { color: css("--ink") } }),
+    series: [["Hogares", "hogares"], ["No asignada", "no_asignada"]].map(([n, k], i) => ({ name: n, type: "bar", barWidth: "34%",
+      itemStyle: { color: serie(i), borderRadius: [0, 4, 4, 0] },
+      data: ps.map(p => { const r = ult(p); return pct(r[k], r.sectores + r.hogares + r.no_asignada); }) })),
+  }), true);
+}
+
+/* ── tabla ── */
+let orden = { k: "e", d: -1 };
+function tabla(r) {
+  document.getElementById("tabla-tit").textContent = `Actividades · ${nom(pais)} ${anio} (${r.n})`;
+  const cols = [["codigo", "Código"], ["actividad", "Actividad"], ["macro", "Grupo"], ["e", "e (Gg)"], ["eps", "ε"], ["m", "m"],
+    ["directa", "Directa"], ["h", "h (Gg)"], ["h_P6", "h exportaciones"], ["comb_CO2", "Comb. CO2"], ["comb_CH4N2O", "Comb. CH4+N2O"], ["no_comb", "Sin comb."]];
+  const t = document.getElementById("tbl");
+  t.tHead.innerHTML = "<tr>" + cols.map(([k, l]) => `<th><button type="button" data-k="${k}">${l}${orden.k === k ? (orden.d < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("") + "</tr>";
+  t.tHead.onclick = e => { const b = e.target.closest("button"); if (!b) return; orden = { k: b.dataset.k, d: orden.k === b.dataset.k ? -orden.d : -1 }; tabla(r); };
+  const q = document.getElementById("buscar").value.trim().toLowerCase();
+  const fs = filas(r).filter(a => !q || (a.codigo + " " + a.actividad).toLowerCase().includes(q))
+    .sort((a, b) => { const x = a[orden.k], y = b[orden.k]; return (typeof x === "string" ? x.localeCompare(y) : x - y) * orden.d; });
+  const f = (k, v) => k === "directa" ? fmt(100 * v, 0) + " %" : ["eps", "m"].includes(k) ? fmt(v, 2) : typeof v === "number" ? fmt(v, 1) : v;
+  t.tBodies[0].innerHTML = fs.map(a => "<tr>" + cols.map(([k]) => k === "macro"
+    ? `<td><span class="sw" style="background:${macroColor(a.macro)}"></span>${a.macro}</td>` : k === "codigo" ? `<td class="mono">${a.codigo}</td>` : `<td>${f(k, a[k])}</td>`).join("") + "</tr>").join("");
+}
+document.getElementById("buscar").addEventListener("input", () => tabla(D.paises[pais][anio]));
+
+/* ── fuentes ── */
+function fuentes() {
+  const urls = { Argentina: "https://inventariogei.ambiente.gob.ar/files/", Brasil: "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/publicacoes/estimativas-anuais-de-emissoes-gee",
+    Colombia: "https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Series-Hist-ricas-del-Inventario-Nacional-de-Gase/6rff-a5ep",
+    Mexico: "https://www.gob.mx/inecc/acciones-y-programas/inventario-nacional-de-emisiones-de-gases-y-compuestos-de-efecto-invernadero",
+    Uruguay: "https://catalogodatos.gub.uy/" };
+  const org = { Argentina: "Ministerio de Ambiente de la Nación · INGEI 1990-2022", Brasil: "MCTI / SIRENE · Estimativas Anuais, 6ª edição (1990-2020)",
+    Colombia: "IDEAM · SINGEI, series históricas 1990-2024", Mexico: "INECC · INEGyCEI 1990-2019", Uruguay: "Ministerio de Ambiente · INGEI 1990-2022" };
+  document.getElementById("src").innerHTML = PAISES.map(p => `<article><h3>${nom(p)}</h3><p><b>${org[p]}</b></p><p>${D.fuentes[p]}</p>
+    <p class="cap">Años con libro: ${anios(p).join(", ")} · <a href="${urls[p]}" target="_blank" rel="noopener">fuente en línea</a></p></article>`).join("");
+  const t = document.getElementById("tbl-qa");
+  t.tHead.innerHTML = "<tr><th>País</th><th>Año</th><th>Actividades</th><th>Inventario sin LULUCF (Mt)</th><th>Sectores (Mt)</th><th>Hogares (Mt)</th><th>No asignada (Mt)</th><th>Cierre Σh − Σe (Gg)</th><th>Verificación</th></tr>";
+  t.tBodies[0].innerHTML = PAISES.flatMap(p => anios(p).map(y => { const r = D.paises[p][y];
+    return `<tr><td>${nom(p)}</td><td>${y}</td><td>${r.n}</td><td>${Mt(r.sectores + r.hogares + r.no_asignada)}</td><td>${Mt(r.sectores)}</td><td>${Mt(r.hogares)}</td><td>${Mt(r.no_asignada)}</td><td class="mono">${r.cierre.toExponential(1)}</td><td>${r.excel_ok ? '<span class="pill ok">OK</span>' : "pendiente"}</td></tr>`; })).join("");
+}
+
+/* ── contraste de fuentes ── */
+const BLOQ = ["Total sin LULUCF", "Energía", "Procesos industriales", "Agropecuario", "Residuos", "Sin hogares (alcance OCDE)"];
+let bloque = BLOQ[0];
+const CC = D.contraste_cols, cc = k => CC.indexOf(k);
+const FUENTES_EXT = ["EDGAR", "WRI", "OCDE"];
+function contraste() {
+  const seg = document.getElementById("seg-bloque");
+  seg.innerHTML = BLOQ.map(b => `<button type="button" aria-pressed="${b === bloque}">${b}</button>`).join("");
+  seg.onclick = e => { const b = e.target.closest("button"); if (!b) return; bloque = b.textContent; contraste(); };
+  const rows = D.contraste.filter(r => r[cc("bloque")] === bloque);
+  const ext = FUENTES_EXT.filter(f => rows.some(r => r[cc(f)] != null));
+  const dif = (v, o) => v == null || !o ? null : 100 * (v / o - 1);
+  const celda = d => {
+    if (d == null) return `<td style="color:var(--muted)">—</td>`;
+    const a = Math.min(Math.abs(d), 30) / 30 * 55;
+    const col = d < 0 ? "var(--s1)" : "var(--s8)";
+    return `<td style="background:color-mix(in srgb, ${col} ${a.toFixed(0)}%, transparent)">${d > 0 ? "+" : ""}${fmt(d, 1)} %</td>`;
+  };
+  const t = document.getElementById("tbl-cmp");
+  t.tHead.innerHTML = "<tr><th>País</th><th>Año</th><th>Oficial (Mt)</th>" + ext.map(f => `<th>${f} (Mt)</th><th>Dif. ${f}</th>`).join("") + "</tr>";
+  t.tBodies[0].innerHTML = rows.map(r => { const o = r[cc("oficial")];
+    return `<tr><td>${nom(r[0])}</td><td>${r[1]}</td><td><b>${fmt(o, 1)}</b></td>` + ext.map(f => { const v = r[cc(f)];
+      return `<td>${v == null ? "—" : fmt(v, 1)}</td>` + celda(dif(v, o)); }).join("") + "</tr>"; }).join("");
+  document.getElementById("cmp-tit").textContent = `Cociente fuente / inventario oficial · ${bloque}`;
+  const ps = PAISES;
+  chart("ch-contraste").setOption(Object.assign(base(), {
+    grid: { left: 8, right: 20, top: 30, bottom: 30, containLabel: true },
+    legend: { top: 0, textStyle: { color: css("--ink-2"), fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    tooltip: Object.assign(base().tooltip, { trigger: "item", formatter: p => `${p.seriesName} · ${nom(p.data.r[0])} ${p.data.r[1]}<br>fuente / oficial: <b>${fmt(p.value[0], 3)}</b>` }),
+    xAxis: axis({ type: "value", scale: true, axisLabel: { color: css("--muted"), formatter: v => fmt(v, 2) } }),
+    yAxis: axis({ type: "category", data: ps.map(nom), splitLine: { show: false }, axisLabel: { color: css("--ink") } }),
+    series: ext.map((f, i) => ({ name: f, type: "scatter", symbolSize: 10,
+      itemStyle: { color: serie({ EDGAR: 6, WRI: 2, OCDE: 3 }[f]), opacity: .85, borderColor: css("--surface"), borderWidth: 1.5 },
+      data: rows.filter(r => r[cc(f)] != null && r[cc("oficial")]).map(r => ({ value: [r[cc(f)] / r[cc("oficial")], nom(r[0])], r })),
+      markLine: i === 0 ? { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: css("--axis"), type: "dashed" },
+        data: [{ xAxis: 0.9 }, { xAxis: 1 }, { xAxis: 1.1 }] } : undefined })),
+  }), true);
+}
+
+function todo() { kpisTop(); panorama(); explorar(); comparacion(); contraste(); }
+if (!anio) anio = anios(pais).at(-1);
+selectores(); fuentes(); todo();
+window.addEventListener("resize", () => Object.values(charts).forEach(c => c.resize()));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", todo);
+new MutationObserver(todo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

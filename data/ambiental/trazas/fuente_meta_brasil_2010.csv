@@ -1,0 +1,10 @@
+,valor
+Institución,"Ministério da Ciência, Tecnologia e Inovação — MCTI (SEPEF, Coordenação-Geral de Ciência do Clima e Sustentabilidade; SIRENE)"
+Documento,"Estimativas Anuais de Emissões de Gases de Efeito Estufa no Brasil, 6ª edição (2022). Anexo: Tabelas 1-10 e 14-16"
+URL,https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/publicacoes/estimativas-anuais-de-emissoes-gee/arquivos/6a-ed-estimativas-anuais.pdf
+Archivo en el repositorio,data/ambiental/inventarios/bra/mcti_estimativas_anuais_6ed.pdf (transcripción: mcti_6ed_anexo_tabelas.csv)
+Unidades,"Gg de cada gas (como en el PDF). El puente convierte a Gg CO2eq con el PCG del AR5 (CH4 28, N2O 265, HFC/PFC/SF6 del AR5)"
+Qué se muestra,"Las tablas del anexo tal como vienen: una fila por tabla, gas y categoría IPCC; una columna por año (1990-2020)"
+Transcripción,El PDF se leyó por coordenadas; cada categoría padre es igual a la suma de sus subcategorías en todos los años y gases (0 discrepancias)
+Contexto,"NIR 2024 (BTR1, 1990-2022): recalcula la serie pero sólo publica años seleccionados por sector; 2021 sin dato por subcategoría"
+Reparto dentro de cada categoría,"Balanço Energético Nacional (EPE); TRU del IBGE; Estimativas Anuais 6ª ed., pp. 23, 27, 50, 52, 53 y 68"

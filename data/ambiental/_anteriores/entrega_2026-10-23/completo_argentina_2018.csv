@@ -1,0 +1,110 @@
+codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
+011/014,"Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinar",2.757945838,0.01802841,13.512915424,16.288889672
+012,Cría de animales,0.655509612,0.004284999,88.623652302,89.283446913
+015,"Caza, repoblación de animales de caza y servicios conexos",0.001423539,9.306e-06,2.03e-06,0.001434875
+016,Construcciones agropecuarias,0.0,0.0,0.000234069,0.000234069
+020,"Silvicultura, extracción de madera y servicios conexos",0.002274369,1.4867e-05,3.243e-06,0.002292479
+050,Pesca,0.343011752,0.002242233,0.000489106,0.345743091
+101,Extracción y aglomeración de carbón de piedra,0.003403682,1.2752e-05,0.04611275,0.049529184
+111,Extracción de petróleo crudo y gas natural.,11.59994414,0.011706729,14.49027691,26.101927779
+112,Actividades de servicios relacionadas con la extracción de petróleo y gas except,0.0,0.0,0.000184543,0.000184543
+132,"Extracción de minerales metalíferos no ferrosos, excepto los minerales de uranio",0.113456282,0.00042506,0.000138583,0.114019925
+141/142,Extracción de piedra arena y arcilla. 142 - Explotación de minas y canteras n.c.,0.090848174,0.00034036,0.000110968,0.091299502
+1511,"Producción, procesamiento y conservación de carne y productos cárnicos",0.247966853,0.002544556,0.129716666,0.380228075
+15120,Elaboración de pescado y productos de pescado,0.62374048,0.006400624,0.014545841,0.644686945
+15130,"Preparación de frutas, hortalizas y legumbres",0.140961949,0.001446506,0.017107874,0.159516329
+15140,Elaboración de aceites y grasas de origen vegetal,0.804116095,0.008251581,0.211236293,1.023603969
+15200,Elaboración de productos lácteos,0.530283883,0.005441603,0.071437774,0.60716326
+1531/2,Elaboración de productos de molinería. 1532 - Elaboración de almidones y product,0.154501993,0.00158545,0.040827496,0.196914939
+15330,Elaboración de alimentos preparados para animales,0.301610463,0.00309503,0.039361661,0.344067154
+1541,Elaboración de productos de panadería,0.259597511,0.002663906,0.059676675,0.321938092
+15420,Elaboración de azúcar,0.179676511,0.001843783,0.012761752,0.194282046
+15430,Elaboración de cacao y chocolate y de productos de confitería,0.031166882,0.000319825,0.01809209,0.049578797
+1544,Elaboración de pastas alimenticias frescas. 15442 - Elaboración de pastas alimen,0.048402444,0.00049669,0.01014604,0.059045174
+1549,"Tostado, torrado y molienda de café. Elaboración y molienda de hierbas aromática",0.266520913,0.002734952,0.045134152,0.314390017
+15510,"Destilación, rectificación y mezcla de bebidas alcohólicas; producción de alcoho",0.008466487,8.688e-05,0.006969956,0.015523323
+1552,Elaboración de vinos. 15529 - Elaboración de sidra y otras bebidas alcohólicas f,0.181310437,0.001860549,0.038857432,0.222028418
+15530,"Elaboración de cerveza, bebidas malteadas y de malta",0.008964949,9.1995e-05,0.022725896,0.03178284
+1554,"Elaboración de soda y aguas. 15542 - Elaboración de bebidas gaseosas, excepto so",0.368112321,0.00377745,0.05093084,0.422820611
+160,Preparación de hojas de tabaco. 16009 - Elaboración de cigarrillos y productos d,0.061235599,0.00062838,0.014469801,0.07633378
+171/2,"Hilatura, tejedura y acabado de productos textiles. 172 - Fabricación de otros p",0.146998468,0.000199177,2.4857e-05,0.147222502
+18,"Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación d",0.034063339,4.6154e-05,5.76e-06,0.034115253
+191,"Curtido y terminación de cueros. 19120 - Fabricación de maletas, bolsos de mano ",0.02093532,2.8367e-05,3.54e-06,0.020967227
+192,"Fabricación de calzado de cuero, excepto el ortopédico. 19202 - Fabricación de c",0.015442082,2.0923e-05,2.611e-06,0.015465616
+201/2,"Aserrado y acepilladura de madera. 202 - Fabricación de productos de madera, cor",0.060756437,0.000188215,5.6871e-05,0.061001523
+210,Fabricación de papel y de productos de papel,0.502777628,0.004194128,1.788748108,2.295719864
+221,Actividades de edición,0.071966924,0.000600342,4.185e-06,0.072571451
+222,Impresión. 22220-Servicios relacionados con la impresión,0.118188015,0.000985914,6.873e-06,0.119180802
+23,Fabricación de productos de la refinación del petróleo. 23300-Fabricación de com,6.79429802,0.008899038,0.188636082,6.99183314
+2411,Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias quími,3.732625655,0.013378883,2.031507202,5.77751174
+2412/2421,Fabricación de abonos y compuestos de nitrógeno. 24210 - Fabricación de plaguici,3.519278562,0.012614181,0.721744533,4.253637276
+24130,Fabricación de plásticos en formas primarias y de caucho sintético,1.522020578,0.005455392,1.642394162,3.169870132
+242,Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas,1.241785801,0.004450944,0.727432405,1.97366915
+251,Fabricación de productos de caucho,0.013584532,5.0894e-05,1.6593e-05,0.013652019
+252,Fabricación de envases plásticos. 25209 - Fabricación de productos plásticos en ,0.012282212,4.6015e-05,1.5002e-05,0.012343229
+261,Fabricación de envases de vidrio. 26102 - Fabricación y elaboración de vidrio pl,0.221393835,0.000261271,0.819681871,1.041336977
+269,Fabricación de productos minerales no metálicos n.c.p.,2.64776733,0.00312468,6.590395535,9.241287545
+27100,Industrias básicas de hierro y acero,7.888249493,0.00655554,6.195120018,14.089925051
+272,Elaboración de aluminio primario y semielaborados de aluminio. 27209 - Producció,1.481780242,0.004789054,0.767763582,2.254332878
+273,Fundición de hierro y acero. 27320 - Fundición de metales no ferrosos,2.919791797,0.002426497,0.000418662,2.922636956
+281,Fabricación de productos metálicos para uso estructural y montaje estructural. 2,0.019958175,7.4773e-05,2.4378e-05,0.020057326
+289,Fabricación de otros productos elaborados de metal; actividades de servicios de ,0.04029741,0.000150973,4.9222e-05,0.040497605
+291,"Fabricación de motores y turbinas, excepto motores para aeronaves, vehículos aut",0.011229494,4.2071e-05,1.3716e-05,0.011285281
+292,Fabricación de maquinaria de uso especial,0.01890593,7.083e-05,2.3093e-05,0.018999853
+29300,Fabricación de aparatos de uso doméstico n.c.p.,0.006129868,2.2965e-05,7.487e-06,0.00616032
+30000,"Fabricación de maquinaria de oficina, contabilidad e informática",5.3432e-05,2e-07,6.5e-08,5.3697e-05
+311/12,"Fabricación de motores, generadores y transformadores eléctricos. 31200 - Fabric",0.016888877,6.3274e-05,2.0629e-05,0.01697278
+31300,Fabricación de hilos y cables aislados,0.003238402,1.2133e-05,3.956e-06,0.003254491
+314/15/19,"Fabricación de acumuladores, pilas y baterías primarias. 31500 - Fabricación de ",0.007009549,2.6261e-05,8.562e-06,0.007044372
+32100/32200,"Fabricación de tubos, válvulas y otros componentes electrónicos. 32200 - Fabrica",0.003372599,1.2635e-05,4.12e-06,0.003389354
+32300,"Fabricación de receptores de radio y televisión, aparatos de grabación y reprodu",8.4992e-05,3.18e-07,1.04e-07,8.5414e-05
+331/332,Fabricación de equipo médico y quirúrgico y de aparatos ortopédicos. 33120 - Fab,0.001259294,4.718e-06,1.538e-06,0.00126555
+341/2,Fabricación de vehículos automotores. 342 - Fabricación de carrocerías para vehí,0.023702813,5.5223e-05,1.4176e-05,0.023772212
+34300,Fabricación de partes; piezas y accesorios para vehículos automotores y sus moto,0.165356645,0.000385247,9.8895e-05,0.165840787
+351/2/3/9,Construcción y reparación de buques y otras embarcaciones. 352 - Fabricación de ,0.014777106,3.4428e-05,8.838e-06,0.014820372
+361/9,"Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",0.029064073,9.0037e-05,2.7206e-05,0.029181316
+37/38,Reciclado. 38 - Reparación y mantenimiento,0.026836051,0.00010054,3.2779e-05,0.02696937
+401,Generación captación y distribución de energía eléctrica,40.667849306,0.508025619,0.041549738,41.217424663
+402,Fabricación de gas ; distribución de combustibles gaseosos por tuberías,1.671537741,0.001622544,6.574127162,8.247287447
+41,"Captación , depuración y distribución de agua",0.008475002,0.000112695,1.6056e-05,0.008603753
+45,Construcción,0.458673694,0.001718405,0.000560256,0.460952355
+502,"Comercios por mayor y menor, mantenimiento y reparación de automotores",0.12657996,0.001683178,0.000239803,0.128502941
+51,Comercio mayorista,0.747288051,0.009936951,0.001415722,0.758640724
+521/5,Comercio minorista excepto reparaciones,0.783227928,0.010414856,0.00148381,0.795126594
+526,Reparación de efectos personales y enseres domésticos,0.000292211,3.886e-06,5.54e-07,0.000296651
+551,Hoteles ; campamentos y otros tipos de hospedaje temporal,0.004206928,5.5941e-05,7.97e-06,0.004270839
+552,"Restaurantes, bares y cantinas",0.101793664,0.001353586,0.000192846,0.103340096
+601,Servicio de transporte ferroviario,0.058094518,0.006301351,7.3761e-05,0.06446963
+602,Servicio de transporte automotor,26.799550913,0.682968581,0.008829503,27.491348997
+603,Transporte por tuberías,0.001224566,1.189e-06,0.702646905,0.70387266
+61,TRANSPORTE POR VÍA ACUÁTICA,0.950575474,0.009564869,1.318e-05,0.960153523
+62,TRANSPORTE POR VÍA AÉREA,1.869131418,0.014224296,0.001959434,1.885315148
+63,ACTIVIDADES DE TRANSPORTE COMPLEMENTARIAS Y AUXILIARES; ACTIVIDADES DE AGENCIAS ,0.540165055,0.007182764,0.001023332,0.548371151
+641,Servicios de correos,0.023515568,0.000312695,4.455e-05,0.023872813
+642,Servicios de transmisión de radio y televisión,0.012306955,0.00016365,2.3315e-05,0.01249392
+643,Servicios de Telecomunicaciones,0.025982181,0.000345494,4.9223e-05,0.026376898
+644,Servicios de Internet,0.004189927,5.5715e-05,7.938e-06,0.00425358
+651 2,Intermediación monetaria,0.002491521,3.3131e-05,4.72e-06,0.002529372
+659,Otros tipos de intermediación financiera,0.001228067,1.633e-05,2.327e-06,0.001246724
+66,"Financiación de planes de seguros y de pensiones, excepto los planes",0.040768822,0.000542117,7.7236e-05,0.041388175
+67,ACTIVIDADES AUXILIARES DE LA INTERMEDIACIÓN,0.097863103,0.00130132,0.0001854,0.099349823
+701 A,Propiedad de la vivienda.,0.0,0.0,0.0,0.0
+701 B,Alquiler de los sectores productores.,0.0,0.0,0.0,0.0
+702,Actividades inmobiliarias realizadas a cambio de una retribución o por contrata,0.0,0.0,0.0,0.0
+71,ALQUILER DE MAQUINARIA Y EQUIPO SIN OPERARIOS Y DE EFECTOS PERSONALES Y ENSERES ,0.038676678,0.000514297,7.3272e-05,0.039264247
+72,Informática y actividades conexas,0.010906551,0.000145028,2.0662e-05,0.011072241
+73 PR,Servicios de Investigación y Desarrollo - PRIVADO,0.016946951,0.00022535,3.2106e-05,0.017204407
+73 PU,Servicios de Investigación y Desarrollo - PUBLICO,0.01547443,0.000205769,2.9316e-05,0.015709515
+74,OTRAS ACTIVIDADES EMPRESARIALES,0.132636177,0.00176371,0.000251277,0.134651164
+75,Administración Pública y Defensa; Planes de Seguridad Social de Afiliación Oblig,0.82556926,0.010977884,0.001564024,0.838111168
+80 PR,Enseñanza Privada - Adultos y otros servicios de enseñanza,0.037119504,0.000493591,7.0322e-05,0.037683417
+80 PU,Enseñanza Pública - Todos los niveles,0.008501964,0.000113054,1.6107e-05,0.008631125
+85 PR,SERVICIOS SOCIALES Y DE SALUD - Privados,0.052101252,0.000692809,9.8705e-05,0.052892766
+85 PU,SERVICIOS SOCIALES Y DE SALUD - Públicos,0.016060342,0.00021356,3.0426e-05,0.016304328
+900,"Eliminación de desperdicios y aguas residuales, saneamiento y servicios similare",0.213564269,0.002839839,18.764079241,18.980483349
+919,Servicios de asociaciones n.c.p.,0.016627705,0.000221104,3.1501e-05,0.01688031
+92,ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS,0.019139442,0.000254504,3.6259e-05,0.019430205
+930,Otras actividades de servicios,0.0003331,4.429e-06,6.31e-07,0.00033816
+950,Servicios de hogares privados que contratan servicio doméstico,0.0,0.0,0.0,0.0
+HOGARES,Hogares,42.114333811,0.602839961,0.0,42.717173772
+NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,5.069524925,5.069524925

@@ -1,0 +1,8 @@
+,valor
+Institución,Ministerio de Ambiente de la Nación / Dirección Nacional de Cambio Climático — Inventario Nacional de GEI (Argentina)
+Documento,Serie del Inventario Nacional de Gases de Efecto Invernadero 1990-2022 (emisiones por categoría IPCC y gas)
+URL,https://inventariogei.ambiente.gob.ar/files/
+Archivo en el repositorio,data/ambiental/inventarios/arg/ingei_emisiones_hasta_2022.xlsx (hoja «Serie INGEI 1990-2022»)
+Unidades,"MtCO2e (PCG del AR5), como en la hoja; el puente lo pasa a Gg (× 1000)"
+Qué se muestra,"Todas las filas del año de la hoja «Serie INGEI 1990-2022», todas las columnas, tal como vienen"
+Columna usada,"«Valor», sumado por «ID Consolidado IBT» (una fila por gas); el sector 4 (uso de la tierra) se muestra y se excluye"

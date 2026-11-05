@@ -1,0 +1,181 @@
+code,categoria,codigo_mip,actividad,regla,peso,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt
+1.A.1.a,Produção de eletricidade e calor como atividade principal,3500,"Energia elétrica, gás natural e outras utilidades",CO2 de combustión del BEN (EPE) por actividad,1.0,46.558,0.2231000000000094,0.0
+1.A.1.b,Refino de petróleo,1991,Refino de petróleo e coquerias,CO2 de combustión del BEN (EPE) por actividad,1.0,17.66,0.05360000000000298,0.0
+1.A.1.c,Produção de combustíveis sólidos e outras indústrias de energia,2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura","coquerías: CO2 del BEN por gas de coquería, coque, carbón y alquitrán (0.38 Mt)",0.021478078807177683,0.37567307641634484,0.0,0.0
+1.A.1.c,Produção de combustíveis sólidos e outras indústrias de energia,0680,"Extração de petróleo e gás, inclusive as atividades de apoio",resto del CO2: autoconsumo de E&P,0.9785219211928223,17.115326923583655,0.0,0.0
+1.A.1.c,Produção de combustíveis sólidos e outras indústrias de energia,0280,Produção florestal; pesca e aquicultura,"CH4+N2O de carvoarias y destilerías, por producción de la MIP",0.42837165205024885,0.0,0.8289205652998342,0.0
+1.A.1.c,Produção de combustíveis sólidos e outras indústrias de energia,1992,Fabricação de biocombustíveis,"CH4+N2O de carvoarias y destilerías, por producción de la MIP",0.5716283479497511,0.0,1.1061294347001662,0.0
+1.A.2.a,Ferro e aço,2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura",CO2 de combustión del BEN (EPE) por actividad,1.0,7.577,0.029749999999999943,0.0
+1.A.2.b,Metais não ferrosos,2492,Metalurgia de metais não-ferrosos e a fundição de metais,CO2 de combustión del BEN (EPE) por actividad,1.0,8.986,0.018850000000000477,0.0
+1.A.2.c,Produtos quimicos,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",CO2 de combustión del BEN (EPE) por actividad,0.7135525488463216,10.493503783334004,0.08198718786244394,0.0
+1.A.2.c,Produtos quimicos,2092,"Fabricação de defensivos, desinfestantes, tintas e químicos diversos",CO2 de combustión del BEN (EPE) por actividad,0.18945695310888272,2.7861539524192294,0.021768603912211047,0.0
+1.A.2.c,Produtos quimicos,2093,"Fabricação de produtos de limpeza, cosméticos/perfumaria e higiene pessoal",CO2 de combustión del BEN (EPE) por actividad,0.07664681638474015,1.1271680817539886,0.008806719202606814,0.0
+1.A.2.c,Produtos quimicos,2100,Fabricação de produtos farmoquímicos e farmacêuticos,CO2 de combustión del BEN (EPE) por actividad,0.02034368166005559,0.2991741824927775,0.0023374890227404323,0.0
+1.A.2.d,"Celulose, papel e impressão",1600,Fabricação de produtos da madeira,CO2 de combustión del BEN (EPE) por actividad,0.0962175080400734,0.4593423833833104,0.04403394255453952,0.0
+1.A.2.d,"Celulose, papel e impressão",1700,"Fabricação de celulose, papel e produtos de papel",CO2 de combustión del BEN (EPE) por actividad,0.8903358583462402,4.250463387744951,0.4074622055721561,0.0
+1.A.2.d,"Celulose, papel e impressão",1800,Impressão e reprodução de gravações,CO2 de combustión del BEN (EPE) por actividad,0.01344663361368634,0.06419422887173859,0.006153851873303543,0.0
+1.A.2.e,"Processamento de alimentos, bebidas e tabaco",1091,"Abate e produtos de carne, inclusive os produtos do laticínio e da pesca",CO2 de combustión del BEN (EPE) por actividad,0.27744889026793235,1.2080124682265774,0.4691522009985602,0.0
+1.A.2.e,"Processamento de alimentos, bebidas e tabaco",1092,Fabricação e refino de açúcar,CO2 de combustión del BEN (EPE) por actividad,0.04026277668138303,0.17530412967074174,0.06808234222938464,0.0
+1.A.2.e,"Processamento de alimentos, bebidas e tabaco",1093,Outros produtos alimentares,CO2 de combustión del BEN (EPE) por actividad,0.573369042612178,2.496448811533423,0.9695383826050624,0.0
+1.A.2.e,"Processamento de alimentos, bebidas e tabaco",1100,Fabricação de bebidas,CO2 de combustión del BEN (EPE) por actividad,0.10254246876685881,0.4464699090109033,0.1733941875613199,0.0
+1.A.2.e,"Processamento de alimentos, bebidas e tabaco",1200,Fabricação de produtos do fumo,CO2 de combustión del BEN (EPE) por actividad,0.0063768216716477985,0.027764681558354515,0.010782886605672845,0.0
+1.A.2.f,Minerais não metálicos,2300,Fabricação de produtos de minerais não-metálicos,CO2 de combustión del BEN (EPE) por actividad,1.0,16.83,0.26365000000000194,0.0
+1.A.2.g,Equipamentos de transporte,2200,Fabricação de produtos de borracha e de material plástico,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.23425376408533882,1.374366833888683,0.020801734250778085,0.0
+1.A.2.g,Equipamentos de transporte,2500,"Fabricação de produtos de metal, exceto máquinas e equipamentos","BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.11686100801963595,0.6856235340512041,0.01037725751214367,0.0
+1.A.2.g,Equipamentos de transporte,2600,"Fabricação de equipamentos de informática, produtos eletrônicos e ópticos","BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.013542619317458834,0.07945454753553098,0.0012025845953903443,0.0
+1.A.2.g,Equipamentos de transporte,2700,Fabricação de máquinas e equipamentos elétricos,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.07512718457184557,0.44077119188301794,0.006671293989979886,0.0
+1.A.2.g,Equipamentos de transporte,2800,Fabricação de máquinas e equipamentos mecânicos,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.06027836337662341,0.35365315793064955,0.005352718667844158,0.0
+1.A.2.g,Equipamentos de transporte,2991,"Fabricação de automóveis, caminhões e ônibus, exceto peças","BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.058776395275438355,0.34484111108099685,0.005219343900458926,0.0
+1.A.2.g,Equipamentos de transporte,2992,Fabricação de peças e acessórios para veículos automotores,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.14580168639798885,0.8554184940970005,0.012947189752141408,0.0
+1.A.2.g,Equipamentos de transporte,3000,"Fabricação de outros equipamentos de transporte, exceto veículos automotores","BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.020553829060342043,0.12058931509702676,0.0018251800205583732,0.0
+1.A.2.g,Equipamentos de transporte,3180,Fabricação de móveis e de produtos de indústrias diversas,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.033888997589980756,0.1988267488604171,0.0030093429859902906,0.0
+1.A.2.g,Equipamentos de transporte,3300,"Manutenção, reparação e instalação de máquinas e equipamentos","BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.03253566473668715,0.1908867450101435,0.0028891670286178184,0.0
+1.A.2.g,Equipamentos de transporte,4180,Construção,"BEN «outras indústrias» por familia de combustible, compras de la MIP, incluida la construcción",0.20838048756866023,1.2225683205653295,0.018504187296097027,0.0
+1.A.2.i,Mineração (exceto combustíveis) e extração,0580,Extração de carvão mineral e de minerais não-metálicos,CO2 de combustión del BEN (EPE) por actividad,0.14271791310411852,0.7880883161609425,0.0026902326620127023,0.0
+1.A.2.i,Mineração (exceto combustíveis) e extração,0791,"Extração de minério de ferro, inclusive beneficiamentos e a aglomeração",CO2 de combustión del BEN (EPE) por actividad,0.47612232653169667,2.629147487108029,0.008974905855122709,0.0
+1.A.2.i,Mineração (exceto combustíveis) e extração,0792,"Extração de minerais metálicos não-ferrosos, inclusive beneficiamentos",CO2 de combustión del BEN (EPE) por actividad,0.3811597603641847,2.1047641967310278,0.007184861482865064,0.0
+1.A.2.l,Têxtil e couro,1300,Fabricação de produtos têxteis,CO2 de combustión del BEN (EPE) por actividad,0.6900537286687308,0.48096744888210535,0.007418077583188882,0.0
+1.A.2.l,Têxtil e couro,1400,Confecção de artefatos do vestuário e acessórios,CO2 de combustión del BEN (EPE) por actividad,0.10724524004774046,0.07474993231327509,0.001152886330513214,0.0
+1.A.2.l,Têxtil e couro,1500,Fabricação de calçados e de artefatos de couro,CO2 de combustión del BEN (EPE) por actividad,0.20270103128352873,0.1412826188046195,0.0021790360862979415,0.0
+1.A.3.a.ii,Aviação doméstica,5100,Transporte aéreo,CO2 de combustión del BEN (EPE) por actividad,1.0,9.733,0.0688999999999993,0.0
+1.A.3.b,Transporte rodoviário,HOGARES,Hogares,dos fondos por combustible del BEN: consumo de las familias (42.2%),0.4219291070789347,76.62949864035488,2.23926215708932,0.0
+1.A.3.b,Transporte rodoviário,4500,Comércio e reparação de veículos automotores e motocicletas,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.004257679590822136,0.7732669942463439,0.022596357124411222,0.0
+1.A.3.b,Transporte rodoviário,4680,"Comércio por atacado e a varejo, exceto veículos automotores","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.06957588912271906,12.636164254800867,0.36925315875209425,0.0
+1.A.3.b,Transporte rodoviário,4900,Transporte terrestre,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.466509102765852,84.72598371702574,2.4758571101989273,0.0
+1.A.3.b,Transporte rodoviário,5280,"Armazenamento, atividades auxiliares dos transportes e correio","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.009156784777229919,1.6630277808861662,0.04859688816971458,0.0
+1.A.3.b,Transporte rodoviário,5500,Alojamento,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.00022221807530363254,0.04035858018241983,0.0011793557692514375,0.0
+1.A.3.b,Transporte rodoviário,5600,Alimentação,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0007247339501379835,0.13162400582221015,0.0038463080201723023,0.0
+1.A.3.b,Transporte rodoviário,6100,Telecomunicações,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.00037878081017664637,0.06879303440185199,0.002010265515769496,0.0
+1.A.3.b,Transporte rodoviário,6280,Desenvolvimento de sistemas e outros serviços de informação,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0007045323069285622,0.12795504398744467,0.0037390938593312617,0.0
+1.A.3.b,Transporte rodoviário,6480,"Intermediação financeira, seguros e previdência complementar","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0025454070443870634,0.46228919118044526,0.01350898426597101,0.0
+1.A.3.b,Transporte rodoviário,6980,"Atividades jurídicas, contábeis, consultoria e sedes de empresas","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.002492377730962333,0.452658166364186,0.013227547093763281,0.0
+1.A.3.b,Transporte rodoviário,7180,"Serviços de arquitetura, engenharia, testes/análises técnicas e P & D","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0013787621490429927,0.2504066452227412,0.007317366477400964,0.0
+1.A.3.b,Transporte rodoviário,7380,"Outras atividades profissionais, científicas e técnicas","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0004469613560084428,0.08117578059418536,0.0023721133086080054,0.0
+1.A.3.b,Transporte rodoviário,7700,Aluguéis não-imobiliários e gestão de ativos de propriedade intelectual,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0022695146953202643,0.4121824504199804,0.012044768391003694,0.0
+1.A.3.b,Transporte rodoviário,7880,Outras atividades administrativas e serviços complementares,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.002232281574641036,0.40542028274158104,0.011847164772934895,0.0
+1.A.3.b,Transporte rodoviário,8000,"Atividades de vigilância, segurança e investigação","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0025360919729276454,0.46059741584720015,0.013459547318721588,0.0
+1.A.3.b,Transporte rodoviário,8400,"Administração pública, defesa e seguridade social","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.00668772912533071,1.2146053005551876,0.03549311601395511,0.0
+1.A.3.b,Transporte rodoviário,8591,Educação pública,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0013856847106928942,0.25166390010191136,0.0073541058965893216,0.0
+1.A.3.b,Transporte rodoviário,8592,Educação privada,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0006224459311829991,0.11304676268366275,0.00330344504597441,0.0
+1.A.3.b,Transporte rodoviário,8692,Saúde privada,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.0012045229763617356,0.2187618493978893,0.006392644340146997,0.0
+1.A.3.b,Transporte rodoviário,9080,"Atividades artísticas, criativas e de espetáculos","diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.00038383122097900165,0.06971027486054333,0.0020370690559797554,0.0
+1.A.3.b,Transporte rodoviário,9480,Organizações associativas e outros serviços pessoais,"diésel y gasolina: transporte terrestre y flotas de comercio y servicios, por compras de cada combustible",0.002355561034058331,0.42780992832257186,0.012501433519954362,0.0
+1.A.3.c,Transporte Ferroviário,4900,Transporte terrestre,CO2 de combustión del BEN (EPE) por actividad,1.0,2.953,0.33155,0.0
+1.A.3.d.ii,Navegação doméstica,5000,Transporte aquaviário,CO2 de combustión del BEN (EPE) por actividad,1.0,3.98,0.03769999999999962,0.0
+1.A.3.e,Outros transportes,4900,Transporte terrestre,CO2 de combustión del BEN (EPE) por actividad,1.0,1.603,0.0,0.0
+1.A.4.a,Comercial / institucional,4680,"Comércio por atacado e a varejo, exceto veículos automotores",CO2 de combustión del BEN (EPE) por actividad,0.524584741601136,1.4342146835375058,0.06701570073954502,0.0
+1.A.4.a,Comercial / institucional,5600,Alimentação,CO2 de combustión del BEN (EPE) por actividad,0.2405086096569023,0.6575505388019709,0.030724974883669223,0.0
+1.A.4.a,Comercial / institucional,8400,"Administração pública, defesa e seguridade social",CO2 de combustión del BEN (EPE) por actividad,0.06472585623646429,0.17696049095049338,0.0082687281342083,0.0
+1.A.4.a,Comercial / institucional,9480,Organizações associativas e outros serviços pessoais,CO2 de combustión del BEN (EPE) por actividad,0.03364729906998595,0.0919917156573416,0.004298442456190699,0.0
+1.A.4.a,Comercial / institucional,5280,"Armazenamento, atividades auxiliares dos transportes e correio",CO2 de combustión del BEN (EPE) por actividad,0.029529357543678306,0.0807332635244165,0.003772375426204898,0.0
+1.A.4.a,Comercial / institucional,7700,Aluguéis não-imobiliários e gestão de ativos de propriedade intelectual,CO2 de combustión del BEN (EPE) por actividad,0.020496418944622896,0.056037209394599,0.002618417520175571,0.0
+1.A.4.a,Comercial / institucional,7880,Outras atividades administrativas e serviços complementares,CO2 de combustión del BEN (EPE) por actividad,0.01979618397440372,0.05412276698601977,0.002528962502730071,0.0
+1.A.4.a,Comercial / institucional,8591,Educação pública,CO2 de combustión del BEN (EPE) por actividad,0.01645353934107689,0.04498397655850421,0.002101939650822569,0.0
+1.A.4.a,Comercial / institucional,7180,"Serviços de arquitetura, engenharia, testes/análises técnicas e P & D",CO2 de combustión del BEN (EPE) por actividad,0.013840978617065557,0.03784123553905723,0.0017681850183301222,0.0
+1.A.4.a,Comercial / institucional,8692,Saúde privada,CO2 de combustión del BEN (EPE) por actividad,0.009005003302448968,0.024619679028895478,0.001150389171887854,0.0
+1.A.4.a,Comercial / institucional,8592,Educação privada,CO2 de combustión del BEN (EPE) por actividad,0.00613758286692925,0.016780151558184568,0.0007840762112502104,0.0
+1.A.4.a,Comercial / institucional,6480,"Intermediação financeira, seguros e previdência complementar",CO2 de combustión del BEN (EPE) por actividad,0.00603245496842328,0.01649273188366925,0.0007706461222160729,0.0
+1.A.4.a,Comercial / institucional,5500,Alojamento,CO2 de combustión del BEN (EPE) por actividad,0.005250968579021295,0.014356148095044222,0.0006708112359699695,0.0
+1.A.4.a,Comercial / institucional,8691,Saúde pública,CO2 de combustión del BEN (EPE) por actividad,0.005001425678787477,0.013673897805804962,0.0006389321304650993,0.0
+1.A.4.a,Comercial / institucional,6100,Telecomunicações,CO2 de combustión del BEN (EPE) por actividad,0.0049895796190538065,0.013641510678493106,0.0006374187963341228,0.0
+1.A.4.b,Residencial,HOGARES,Hogares,combustión directa de los hogares,1.0,18.349,7.976300000000002,0.0
+1.A.4.c,Agricultura / silvicultura / pesca / piscicultura,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",CO2 de combustión del BEN (EPE) por actividad,0.7501820236024147,14.388491212694314,0.80119440120738,0.0
+1.A.4.c,Agricultura / silvicultura / pesca / piscicultura,0192,"Pecuária, inclusive o apoio à pecuária",CO2 de combustión del BEN (EPE) por actividad,0.21215377373559877,4.0691093802487845,0.22658023034961977,0.0
+1.A.4.c,Agricultura / silvicultura / pesca / piscicultura,0280,Produção florestal; pesca e aquicultura,CO2 de combustión del BEN (EPE) por actividad,0.037664202661986466,0.7223994070569004,0.0402253684430016,0.0
+1.B.1,Combustíveis sólidos,0580,Extração de carvão mineral e de minerais não-metálicos,producción de la MIP,1.0,0.0,0.0,1.3383999999999998
+1.B.2,Petróleo e Gás Natural,0680,"Extração de petróleo e gás, inclusive as atividades de apoio",producción de la MIP,1.0,0.0,0.0,18.729850000000003
+2.A.1,Produção de cimento,2300,Fabricação de produtos de minerais não-metálicos,producción de la MIP,1.0,0.0,0.0,20.306
+2.A.2,Produção de cal,2300,Fabricação de produtos de minerais não-metálicos,producción de la MIP,1.0,0.0,0.0,6.071
+2.A.3,Produção de vidro,2300,Fabricação de produtos de minerais não-metálicos,producción de la MIP,1.0,0.0,0.0,0.271
+2.A.4,Outras utilizações de carbonatos em processos,2300,Fabricação de produtos de minerais não-metálicos,producción de la MIP,1.0,0.0,0.0,2.118
+2.B.1,Produção de amônia,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",producción de la MIP,1.0,0.0,0.0,0.793
+2.B.2,Produção de ácido nítrico,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",producción de la MIP,1.0,0.0,0.0,0.17225
+2.B.3,Produção de ácido adípico,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",producción de la MIP,1.0,0.0,0.0,0.1113
+2.B.5,Produção de carbureto,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",producción de la MIP,1.0,0.0,0.0,0.042
+2.B.8,Produção de petroquímica e negro de fumo,2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",producción de la MIP,1.0,0.0,0.0,7.748600000000001
+2.C.1,Produção de ferro e aço,2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura",producción de la MIP,1.0,0.0,0.0,48.7304
+2.C.2,Produção de ferroligas,2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura",producción de la MIP,1.0,0.0,0.0,0.876
+2.C.3,Produção de alumínio,2492,Metalurgia de metais não-ferrosos e a fundição de metais,producción de la MIP,1.0,0.0,0.0,1.337
+2.C.4,Produção de magnésio,2492,Metalurgia de metais não-ferrosos e a fundição de metais,producción de la MIP,1.0,0.0,0.0,0.136
+2.C.7,"Outros não-ferrosos, fora alumínio e magnésio",2492,Metalurgia de metais não-ferrosos e a fundição de metais,producción de la MIP,1.0,0.0,0.0,1.864
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,4900,Transporte terrestre,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.2839064297584047,0.0,0.0,0.229396395244791
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2300,Fabricação de produtos de minerais não-metálicos,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.17397417870382206,0.0,0.0,0.14057113639268823
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.1680940815543909,0.0,0.0,0.13582001789594786
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,0680,"Extração de petróleo e gás, inclusive as atividades de apoio","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.08590054966125528,0.0,0.0,0.06940764412629427
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2700,Fabricação de máquinas e equipamentos elétricos,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.043205931228428994,0.0,0.0,0.03491039243257063
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,1093,Outros produtos alimentares,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.042119391537773235,0.0,0.0,0.034032468362520774
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,1700,"Fabricação de celulose, papel e produtos de papel","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.036814521283395116,0.0,0.0,0.029746133196983257
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,0791,"Extração de minério de ferro, inclusive beneficiamentos e a aglomeração","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.03540841109548767,0.0,0.0,0.02860999616515404
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2992,Fabricação de peças e acessórios para veículos automotores,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.020708168221909753,0.0,0.0,0.016732199923303083
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,3500,"Energia elétrica, gás natural e outras utilidades","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.016042438962035024,0.0,0.0,0.0129622906813243
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,3300,"Manutenção, reparação e instalação de máquinas e equipamentos","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.014508500575226894,0.0,0.0,0.01172286846478333
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2800,Fabricação de máquinas e equipamentos mecânicos,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.013421960884571137,0.0,0.0,0.010844944394733479
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2492,Metalurgia de metais não-ferrosos e a fundição de metais,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.012527163492266393,0.0,0.0,0.010121948101751247
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2991,"Fabricação de automóveis, caminhões e ônibus, exceto peças","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.012079764796114023,0.0,0.0,0.009760449955260132
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,2500,"Fabricação de produtos de metal, exceto máquinas e equipamentos","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.010417998210405215,0.0,0.0,0.008417742554007415
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,0792,"Extração de minerais metálicos não-ferrosos, inclusive beneficiamentos","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.009395372619199795,0.0,0.0,0.007591461076313435
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,1500,Fabricação de calçados e de artefatos de couro,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.008884059823597086,0.0,0.0,0.007178320337466446
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,1091,"Abate e produtos de carne, inclusive os produtos do laticínio e da pesca","compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.006455324044484213,0.0,0.0,0.0052159018279432446
+2.D,Produtos Não Energéticos de Combustíveis e Solventes,1300,Fabricação de produtos têxteis,"compras de la fila 19916 Otros productos de refino (incluye lubricantes), en producción de bienes y transporte, sin refino, química, caucho y construcción (asfalto)",0.00613575354723252,0.0,0.0,0.004957688866163876
+2.G,Fabricação e Uso de Outros Produtos,3500,"Energia elétrica, gás natural e outras utilidades",producción de la MIP,1.0,0.0,0.0,0.29845
+3.G,CALAGEM,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,17.594
+3.H,APLICAÇÃO DE UREIA,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,3.693
+3.A.1.a,Bovinos de corte,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,314.72
+3.A.1.b,Bovinos de leite,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,37.909200000000006
+3.A.2,OVINOS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,2.604
+3.A.3,SUÍNOS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,1.1592
+3.A.4,OUTROS ANIMAIS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,6.8431999999999995
+3.B.1.a,Bovinos de corte,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,7.835499999999999
+3.B.1.b,Bovinos de leite,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,4.6206499999999995
+3.B.2,OVINOS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.0952
+3.B.3,SUÍNOS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,11.440299999999999
+3.B.4,OUTROS ANIMAIS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,1.5910499999999999
+3.C,CULTIVO DE ARROZ,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,11.3064
+3.F,QUEIMA DE RESÍDUOS AGRÍCOLAS,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.46504999999999996
+3.B.5.a.i,Bovinos de corte,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.27294999999999997
+3.B.5.a.ii,Bovinos de leite,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.2385
+3.B.5.b,Suínos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.5591499999999999
+3.B.5.c.vii,Aves,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,1.03085
+3.D.1.a,FERTILIZANTES SINTÉTICOS,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,18.3221
+3.D.1.b,ADUBOS ORGÂNICOS,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,4.47055
+3.D.1.c.i.1,Bovinos de corte,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,37.59025
+3.D.1.c.i.2,Bovino de leite,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,7.77775
+3.D.1.c.ii,Suínos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.39485000000000003
+3.D.1.c.iii,Outros animais,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,2.5492999999999997
+3.D.1.d.i,Soja,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,8.75295
+3.D.1.d.ii,Milho,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,5.247
+3.D.1.d.iii,Cana-de- açúcar,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,4.09955
+3.D.1.d.iv,Arroz,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.5671
+3.D.1.d.v,Feijão,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.3339
+3.D.1.d.vi,Mandioca,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.19875
+3.D.1.d.vii,Trigo,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.17225
+3.D.1.d.ix,Outras culturas temporárias,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.5458999999999999
+3.D.1.e,MINERALIZAÇÃO DE N ASSOCIADA A PERDA DE C DO SOLO,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,1.1077
+3.D.1.f,MANEJO DE SOLOS ORGÂNICOS,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,1.7066000000000001
+3.D.2.a.i,Fertilizantes sintéticos,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,3.7206
+3.D.2.a.ii,Adubos orgânicos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.83475
+3.D.2.a.iii.1.a,Bovinos de corte,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,5.01115
+3.D.2.a.iii.1.b,Bovino de leite,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,1.0361500000000001
+3.D.2.a.iii.2,Suínos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.03975
+3.D.2.a.iii.3,Outros animais,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.45844999999999997
+3.D.2.b.i,Fertilizantes sintéticos,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,2.00605
+3.D.2.b.ii,Adubos orgânicos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,1.06795
+3.D.2.b.iii.1,Bovinos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,6.8052
+3.D.2.b.iii.2,Suínos,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.04505000000000001
+3.D.2.b.iii.3,Outros animais,0192,"Pecuária, inclusive o apoio à pecuária",producción de la MIP,1.0,0.0,0.0,0.51675
+3.D.2.b.iv.1,Soja,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,1.9689499999999998
+3.D.2.b.iv.2,Milho,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,1.17925
+3.D.2.b.iv.4,Arroz,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.12719999999999998
+3.D.2.b.iv.5,Feijão,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.0742
+3.D.2.b.iv.6,Mandioca,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.04505000000000001
+3.D.2.b.iv.7,Trigo,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.03975
+3.D.2.b.iv.9,Outras,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.1166
+3.D.2.b.v,Mineralização de N associada a perda de C do solo,0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",producción de la MIP,1.0,0.0,0.0,0.2491
+5.A.1,Locais Manejados,3680,"Água, esgoto e gestão de resíduos",producción de la MIP,1.0,0.0,0.0,22.111600000000003
+5.A.3,Locais Não Categorizados,3680,"Água, esgoto e gestão de resíduos",producción de la MIP,1.0,0.0,0.0,27.563200000000002
+5.B,TRATAMENTO BIOLÓGICO DE RESÍDUOS SÓLIDOS,3680,"Água, esgoto e gestão de resíduos",producción de la MIP,1.0,0.0,0.0,0.06584999999999999
+5.C,INCINERAÇÃO E QUEIMA A CÉU ABERTO DE RESÍDUOS SÓLIDOS,3680,"Água, esgoto e gestão de resíduos",producción de la MIP,1.0,0.0,0.0,1.4415499999999997
+5.D.1,Águas residuárias domésticas,3680,"Água, esgoto e gestão de resíduos",producción de la MIP,1.0,0.0,0.0,27.4695
+5.D.2,Águas residuárias industriais,1700,"Fabricação de celulose, papel e produtos de papel","celulose (MCTI 2020: 13,8 %)",0.138,0.0,0.0,0.7905744000000001
+5.D.2,Águas residuárias industriais,1100,Fabricação de bebidas,cerveja (Figura 2.5.12: ~1 %),0.01,0.0,0.0,0.057288000000000006
+5.D.2,Águas residuárias industriais,1091,"Abate e produtos de carne, inclusive os produtos do laticínio e da pesca","leche y mataderos: la rama 1091 incluye abate, carnes y lácteos (MCTI 2020)",0.852,0.0,0.0,4.8809376

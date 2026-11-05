@@ -1,0 +1,222 @@
+code,confianza,justificacion
+1.A.1.a.i,A,"IDEAM, Inventario 1990-2021, Tabla 2: electricidad pública. Actividad 058."
+1.A.1.b,A,"IDEAM, Inventario 1990-2021: refinación. Actividad 043."
+1.A.1.c.i,B,Manufactura de combustibles sólidos: la coquización está en la actividad 043 según su nombre.
+1.A.1.c.ii,A,Extracción de petróleo y gas: actividad 018.
+1.A.1.c.iii,B,"Otras industrias de la energía: carbón, petróleo y gas. Reparto por CO2 del BECO (UPME) (autoconsumos). Se conserva."
+1.A.2.a,B,"Hierro y acero: actividad 050, que agrupa toda la metalurgia básica."
+1.A.2.b,B,"Metales no ferrosos: actividad 050, que agrupa toda la metalurgia básica."
+1.A.2.c,B,"Química: actividad 045, que agrupa la química de la MIP de 61 actividades."
+1.A.2.d,B,"Pulpa, papel e imprenta: 041 y 042, por CO2 del BECO (UPME) (rubros 17 y 18)."
+1.A.2.e,B,"Alimentos, bebidas y tabaco: BECO (UPME) rubros 10-12; dentro de alimentos, compras de cada combustible."
+1.A.2.f,A,Minerales no metálicos: actividad 049.
+1.A.2.g.i,B,"Rama nombrada por la categoría; dentro, CO2 del BECO (UPME)."
+1.A.2.g.ii,B,"Rama nombrada por la categoría; dentro, CO2 del BECO (UPME)."
+1.A.2.g.iii,B,"Minería sin combustibles: 019, 020 y 022; el carbón está en 1.A.1.c.iii."
+1.A.2.g.iv,A,Madera: actividad 040.
+1.A.2.g.v,B,"Rama nombrada por la categoría; dentro, CO2 del BECO (UPME)."
+1.A.2.g.vi,B,"Rama nombrada por la categoría; dentro, CO2 del BECO (UPME)."
+1.A.2.g.vii,C,"Corrección. IDEAM, Inventario 1990-2021 p. 54 la clasifica «I_Fuera de ruta»: otras fuentes móviles. Antes se repartía por todo el CO2 del balance (carbón de cemento incluido). Una fuente móvil usa diésel: compras de diésel de industria, minería y construcción, no los hornos."
+1.A.2.g.viii,C,"Otras industrias: caucho y plástico, muebles, otras manufacturas, por CO2 del BECO (UPME)."
+1.A.3.a.i,A,Aviación doméstica (LTO y crucero): actividad 075.
+1.A.3.a.ii,A,Aviación doméstica (LTO y crucero): actividad 075.
+1.A.3.b.i.1,B,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: particulares, camperos, camionetas y motos. Hogares frente a flotas de comercio y servicios por compras de gasolina (330201-330202). Antes 46 % fijo a hogares y 54 % a transporte público (072). Las clases privadas suman 47 % del carretero, igual que el CO2 privado del BECO (46 %): lo confirma."
+1.A.3.b.i.2,A,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55 identifica la clase: automóviles de servicio público. Es transporte de pasajeros: 072. Antes 46 % iba a hogares."
+1.A.3.b.i.3,B,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: particulares, camperos, camionetas y motos. Hogares frente a flotas de comercio y servicios por compras de gasolina (330201-330202). Antes 46 % fijo a hogares y 54 % a transporte público (072). Las clases privadas suman 47 % del carretero, igual que el CO2 privado del BECO (46 %): lo confirma."
+1.A.3.b.ii.1,B,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: particulares, camperos, camionetas y motos. Hogares frente a flotas de comercio y servicios por compras de gasolina (330201-330202). Antes 46 % fijo a hogares y 54 % a transporte público (072). Las clases privadas suman 47 % del carretero, igual que el CO2 privado del BECO (46 %): lo confirma."
+1.A.3.b.iii.1,A,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: buses. 072. Antes 46 % iba a hogares."
+1.A.3.b.iii.2,C,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: camiones y volquetas. Antes 46 % iba a hogares. Son carga y obra: 072, flotas y construcción, por compras de la fila 330205 (el diésel de estación). La parte de flotas es supuesto."
+1.A.3.b.iii.3,A,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: tractocamiones. 072. Antes 46 % iba a hogares."
+1.A.3.b.iv.1,B,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: particulares, camperos, camionetas y motos. Hogares frente a flotas de comercio y servicios por compras de gasolina (330201-330202). Antes 46 % fijo a hogares y 54 % a transporte público (072). Las clases privadas suman 47 % del carretero, igual que el CO2 privado del BECO (46 %): lo confirma."
+1.A.3.b.v.4,B,"Corrección importante. IDEAM, Inventario 1990-2021 p. 55: particulares, camperos, camionetas y motos. Hogares frente a flotas de comercio y servicios por compras de gasolina (330201-330202). Antes 46 % fijo a hogares y 54 % a transporte público (072). Las clases privadas suman 47 % del carretero, igual que el CO2 privado del BECO (46 %): lo confirma."
+1.A.3.c,A,Ferrocarriles: 072 incluye transporte terrestre.
+1.A.3.d,A,Navegación doméstica: actividad 073.
+1.A.3.e.i,A,Tuberías: 072 se llama «Transporte terrestre y transporte por tuberías».
+1.A.4.a.i,C,"Comercial e institucional: servicios, por CO2 del BECO (UPME) (rubro comercial y público) y compras por combustible. Podada al 98 %: antes llegaba a rentas y hogares empleadores con cifras sin contenido."
+1.A.4.b.i,A,"Residencial: fuera de la MIP, en hogares."
+1.A.4.c.i,B,"Agro, silvicultura y pesca: BECO (UPME) rubro agropecuario, compras por combustible."
+1.A.4.c.ii,B,"Agro, silvicultura y pesca: BECO (UPME) rubro agropecuario, compras por combustible."
+1.B.1.a.i.1,A,"IDEAM, Inventario 1990-2021 p. 34: minería de carbón a cielo abierto y subterránea. Actividad 017."
+1.B.1.a.i.2,A,"IDEAM, Inventario 1990-2021 p. 34: minería de carbón a cielo abierto y subterránea. Actividad 017."
+1.B.1.a.ii.1,A,"IDEAM, Inventario 1990-2021 p. 34: minería de carbón a cielo abierto y subterránea. Actividad 017."
+1.B.1.a.ii.2,A,"IDEAM, Inventario 1990-2021 p. 34: minería de carbón a cielo abierto y subterránea. Actividad 017."
+1.B.2.a.ii,A,Producción de petróleo: 018.
+1.B.2.a.iii,A,Transporte de petróleo: 072 incluye tuberías.
+1.B.2.a.iv,A,Refinación y almacenamiento: 043.
+1.B.2.b.ii,A,Producción de gas: 018.
+1.B.2.b.iii,A,Procesamiento de gas: 018.
+1.B.2.b.iv,A,Transmisión de gas: 072 incluye tuberías.
+1.B.2.b.v,A,Distribución de gas: actividad 061.
+1.B.2.c.i.1,B,"Venteo y quema: campos de petróleo y gas, 018. La fuente no separa la quema en refinería."
+1.B.2.c.i.2,B,"Venteo y quema: campos de petróleo y gas, 018. La fuente no separa la quema en refinería."
+1.B.2.c.ii.1,B,"Venteo y quema: campos de petróleo y gas, 018. La fuente no separa la quema en refinería."
+1.B.2.c.ii.2,B,"Venteo y quema: campos de petróleo y gas, 018. La fuente no separa la quema en refinería."
+2.A.1,A,Cemento: 049.
+2.A.2,A,Cal: 049.
+2.A.3,A,Vidrio: 049.
+2.A.4.b,N,"Corrección. «Otros usos de la ceniza de sosa»: detergentes, química, metalurgia. La fuente no dice en qué industrias. Antes en 049 sin evidencia."
+2.B.1,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
+2.B.2,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
+2.B.4.a,0,Sin emisión este año: no genera ninguna asociación.
+2.B.8.b,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
+2.B.8.c,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
+2.B.8.f,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
+2.C.1.a,A,"Acero, sínter, ferroaleaciones y plomo: 050."
+2.C.1.d,A,"Acero, sínter, ferroaleaciones y plomo: 050."
+2.C.2,A,"Acero, sínter, ferroaleaciones y plomo: 050."
+2.C.5,A,"Acero, sínter, ferroaleaciones y plomo: 050."
+2.D.1,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes por toda la economía según combustibles (59 actividades). Ahora compras de la fila 330204, que incluye lubricantes, aunque también aceites livianos."
+2.D.2,N,Corrección. La fila 330207 mezcla ceras con coque de petróleo y betún: el mayor comprador es 049 por el coque. No identifica a quien usa parafinas.
+2.F.1.a,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.1.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.1.c,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.1.d,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.1.e,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.1.f,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.2.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.3,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.4.a,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.4.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.5,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.6,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.G.1,A,"SF6 de equipos eléctricos, aunque el rótulo de IDEAM dice «electrónicos»: código IPCC 2.G.1. Actividad 058."
+3.A.1.a.iv.1,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.2,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.3,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.4,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.5,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.6,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.1.a.iv.7,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.2.a.i,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.3.a.i,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.3.a.ii,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.3.a.iii,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.4.a,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.4.d,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.4.e,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.4.f,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
+3.A.4.h.v.1,0,Sin emisión este año: no genera ninguna asociación.
+3.A.4.h.v.2,0,Sin emisión este año: no genera ninguna asociación.
+3.B.1.a.iv.1,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.2,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.3,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.4,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.5,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.6,A,Estiércol por especie: Ganadería (A0102).
+3.B.1.a.iv.7,A,Estiércol por especie: Ganadería (A0102).
+3.B.2.a.i,A,Estiércol por especie: Ganadería (A0102).
+3.B.3.a.i,A,Estiércol por especie: Ganadería (A0102).
+3.B.3.a.ii,A,Estiércol por especie: Ganadería (A0102).
+3.B.3.a.iii,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.a,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.d,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.e,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.f,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.h.v.1,A,Estiércol por especie: Ganadería (A0102).
+3.B.4.h.v.2,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.a.i,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.a.ii,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.a.iii,0,Sin emisión este año: no genera ninguna asociación.
+3.B.5.a.iv,0,Sin emisión este año: no genera ninguna asociación.
+3.B.5.a.v,0,Sin emisión este año: no genera ninguna asociación.
+3.B.5.a.vi,0,Sin emisión este año: no genera ninguna asociación.
+3.B.5.a.vii,0,Sin emisión este año: no genera ninguna asociación.
+3.B.5.b,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.c.i,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.c.ii,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.c.iii,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.d.i,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.d.ii,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.d.iii,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.d.iv,A,Estiércol por especie: Ganadería (A0102).
+3.B.5.d.v,A,Estiércol por especie: Ganadería (A0102).
+3.C.1.a,A,Arroz: A0101-01.
+3.C.1.b.i,A,Arroz: A0101-01.
+3.C.1.b.ii,A,Arroz: A0101-01.
+3.C.2.b,A,Arroz: A0101-01.
+3.D.1.a,B,Corrección. Fertilizante N: compras de la fila 340200 entre cultivos; antes por producción. Café pasa de 15 % a 23 %.
+3.D.1.b.i,A,"Estiércol aplicado: origen ganadero, A0102."
+3.D.1.c,A,Orina y estiércol en pastoreo: A0102.
+3.D.1.d,C,"Residuos de cosecha: cultivos, por producción."
+3.D.1.e,C,"Mineralización: cultivos, por producción."
+3.D.1.f,C,"Suelos orgánicos: cultivos, por producción."
+3.D.2.a.i,B,Corrección. Indirectas de fertilizante: misma clave que 3.D.1.a.
+3.D.2.a.ii,A,Origen orgánico ganadero: A0102.
+3.D.2.a.iii,A,Origen orgánico ganadero: A0102.
+3.D.2.b.i,B,Corrección. Indirectas de fertilizante: misma clave que 3.D.1.a.
+3.D.2.b.ii,A,Origen orgánico ganadero: A0102.
+3.D.2.b.iii,A,Origen orgánico ganadero: A0102.
+3.D.2.b.iv,B,Corrección. Indirectas de fertilizante: misma clave que 3.D.1.a.
+3.D.2.b.v,C,"Indirectas de residuos y mineralización: cultivos, por producción."
+3.F.1.c,A,"Quema de residuos: maíz, arroz, caña. A0101-01."
+3.F.1.d.i,A,"Quema de residuos: maíz, arroz, caña. A0101-01."
+3.F.4,A,"Quema de residuos: maíz, arroz, caña. A0101-01."
+3.F.5,A,"Quema de residuos: maíz, arroz, caña. A0101-01."
+3.G.2,C,Corrección. Encalado: compras de abonos como aproximación de la enmienda de suelos.
+3.H,B,Corrección. Urea: compras de la fila 340200 entre cultivos.
+4(II).D.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4(IV).A.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4(IV).C.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.A.1.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.A.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.A.1.c,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.A.1.d,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.A.2,0,Sin emisión este año: no genera ninguna asociación.
+4.B.1.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.c,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.d,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.e,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.f,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.g,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.h,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.i,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.j,0,Sin emisión este año: no genera ninguna asociación.
+4.B.1.k,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.1.l,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.B.2.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.C.1,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.C.2.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.C.2.b.ii,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.D.1.b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.D.2.b.i,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.D.2.c.ii.1,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.D.2.c.ii.2,0,Sin emisión este año: no genera ninguna asociación.
+4.E.1,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.E.2.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.F.2.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.G.1.a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+4.G.1.b,0,Sin emisión este año: no genera ninguna asociación.
+4.G.2.a,0,Sin emisión este año: no genera ninguna asociación.
+5.A.1.a.iv,A,"Sitios de eliminación: 063+064+066 incluye recolección, tratamiento y disposición."
+5.A.3.d,A,"Sitios de eliminación: 063+064+066 incluye recolección, tratamiento y disposición."
+5.C.1.a.ii,0,Sin emisión este año: no genera ninguna asociación.
+5.C.1.b.ii.2,A,Incineración de peligrosos y hospitalarios: 063+064+066.
+5.C.1.b.ii.3,A,Incineración de peligrosos y hospitalarios: 063+064+066.
+5.C.1.b.ii.5,A,Incineración de peligrosos y hospitalarios: 063+064+066.
+5.C.2.b.i,A,"Corrección. IDEAM, Inventario 1990-2021 p. 49: residuos «incinerados a cielo abierto por los pobladores» en áreas rurales, dato de la Encuesta de Calidad de Vida. Son hogares, no la empresa de aseo."
+5.D.1.Tratamiento,B,Aguas domésticas: 063+064+066. Incluye descargas sin alcantarillado (ver «Para decidir»).
+5.D.2.a,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.b,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.c,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.d,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.e,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.f,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.g,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.h,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.i,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.j,C,"Otros alimentos: molinería, confitería y frutas, por producción."
+5.D.2.k,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.l,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.m,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.n,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.o,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.p,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.q,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.r,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.s,C,Refinado de alcohol: 036. Parte del alcohol carburante lo produce 030; la fuente no separa.
+5.D.2.t,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.u,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.v,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.w,A,El subcódigo nombra la industria; su actividad en la MIP es única.
+5.D.2.x,A,El subcódigo nombra la industria; su actividad en la MIP es única.

@@ -1,0 +1,112 @@
+code,confianza,justificacion
+1.A.1.a,A,"MCTI, Estimativas Anuais 6ª ed.: electricidad y calor. 3500."
+1.A.1.b,A,Refino: 1991.
+1.A.1.c,B,"NIR 2024 §4.6: autoconsumo de E&P, coquerías, carvoarias y destilerías. CO2 de coquería con el BEN (EPE) a 2491; resto a 0680; CH4+N2O a 0280 y 1992."
+1.A.2.a,A,Hierro y acero: 2491.
+1.A.2.b,A,No ferrosos: 2492.
+1.A.2.c,B,"Química: 2091, 2092, 2093 y 2100, por BEN (EPE) y compras por combustible."
+1.A.2.d,B,"Madera, celulosa, papel e impresión (NIR 2024, Quadro 4.2): 1600, 1700 y 1800."
+1.A.2.e,B,Alimentos y bebidas por BEN (EPE). El bagazo es biogénico: por eso azúcar pesa poco.
+1.A.2.f,A,Minerales no metálicos: 2300.
+1.A.2.g,C,"Corrección. NIR 2024 Quadro 4.2: agrupa maquinaria, construcción y otras. La construcción (4180) quedaba en cero porque el balance no la nombra; compra diésel. Ahora BEN (EPE) «outras indústrias» por compras por combustible, con 4180."
+1.A.2.i,B,"Minería: 0580, 0791 y 0792, por BEN (EPE)."
+1.A.2.l,B,"Textil y cuero: 1300, 1400 y 1500."
+1.A.3.a.ii,A,Aviación: 5100.
+1.A.3.b,C,"Corrección importante. BEN (EPE) da el CO2 por combustible. Antes todo lo no familiar iba a 4900. Ahora dos fondos: gasolina y GNV (familias, 4900, flotas), diésel (4900, flotas, familias). Las flotas son supuesto: la MIP muestra a comercio con 12.606 M R$ de diésel en 2018."
+1.A.3.c,A,Ferrocarril: 4900 incluye transporte terrestre.
+1.A.3.d.ii,A,Navegación: 5000.
+1.A.3.e,A,"Otros (ductos): CNAE 49 incluye el dutoviário, 4900."
+1.A.4.a,C,"Comercial e institucional: servicios por BEN (EPE), podada al 98 %."
+1.A.4.b,A,Residencial: hogares.
+1.A.4.c,B,"Agro, forestal y pesca: 0191, 0192 y 0280, por BEN (EPE)."
+1.A.5,N,No especificado en la fuente.
+1.B.1,A,Carbón: 0580.
+1.B.2,B,Petróleo y gas: 0680. La fuente publica un solo número; incluye algo de refino y transporte no separable.
+1.C,0,Sin emisión este año: no genera ninguna asociación.
+2.A.1,A,"MCTI, Estimativas Anuais 6ª ed. p. 68: cemento. 2300."
+2.A.2,A,"MCTI, Estimativas Anuais 6ª ed. p. 68: cal. 2300."
+2.A.3,A,"MCTI, Estimativas Anuais 6ª ed. p. 68: vidrio. 2300."
+2.A.4,B,"MCTI, Estimativas Anuais 6ª ed. p. 68: cerámica, barrilla y magnesita. Casi todo en 2300."
+2.B.1,A,"Amoníaco, ácidos, carburo, petroquímica y negro de humo: 2091, química orgánica e inorgánica."
+2.B.2,A,"Amoníaco, ácidos, carburo, petroquímica y negro de humo: 2091, química orgánica e inorgánica."
+2.B.3,A,"Amoníaco, ácidos, carburo, petroquímica y negro de humo: 2091, química orgánica e inorgánica."
+2.B.4,0,Sin emisión este año: no genera ninguna asociación.
+2.B.5,A,"Amoníaco, ácidos, carburo, petroquímica y negro de humo: 2091, química orgánica e inorgánica."
+2.B.6,0,Sin emisión este año: no genera ninguna asociación.
+2.B.7,0,Sin emisión este año: no genera ninguna asociación.
+2.B.8,A,"Amoníaco, ácidos, carburo, petroquímica y negro de humo: 2091, química orgánica e inorgánica."
+2.B.9,0,Sin emisión este año: no genera ninguna asociación.
+2.B.10,0,Sin emisión este año: no genera ninguna asociación.
+2.C.1,A,Hierro y acero: 2491.
+2.C.2,A,Ferroaleaciones: 2491 las nombra.
+2.C.3,A,"Aluminio, magnesio y otros: 2492."
+2.C.4,A,"Aluminio, magnesio y otros: 2492."
+2.C.7,A,"Aluminio, magnesio y otros: 2492."
+2.D,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5: industria y transporte. Antes a 65 actividades. La MIP no tiene fila de lubricantes: se usa 19916 sin refino, química, caucho ni construcción (asfalto)."
+2.E,0,Sin emisión este año: no genera ninguna asociación.
+2.F,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.G,A,"MCTI, Estimativas Anuais 6ª ed. p. 23: SF6 de equipos eléctricos (2.G.1). 3500."
+2.H,0,Sin emisión este año: no genera ninguna asociación.
+3.G,B,"MCTI, Estimativas Anuais 6ª ed. p. 27: consumo aparente de caliza. 0191; parte va a pasturas, no separada."
+3.H,B,Urea: 0191.
+3.A.1.a,A,Entérica: 0192 incluye toda la ganadería.
+3.A.1.b,A,Entérica: 0192 incluye toda la ganadería.
+3.A.2,A,Entérica: 0192 incluye toda la ganadería.
+3.A.3,A,Entérica: 0192 incluye toda la ganadería.
+3.A.4,A,Entérica: 0192 incluye toda la ganadería.
+3.B.1.a,A,Estiércol: 0192.
+3.B.1.b,A,Estiércol: 0192.
+3.B.2,A,Estiércol: 0192.
+3.B.3,A,Estiércol: 0192.
+3.B.4,A,Estiércol: 0192.
+3.C,A,Arroz: 0191.
+3.F,A,Quema de residuos: 0191.
+3.B.5.a.i,A,Estiércol: 0192.
+3.B.5.a.ii,A,Estiércol: 0192.
+3.B.5.b,A,Estiércol: 0192.
+3.B.5.c.vii,A,Estiércol: 0192.
+3.D.1.a,A,Fertilizante sintético: 0191.
+3.D.1.b,A,Abono orgánico: 0192.
+3.D.1.c.i.1,A,Pastoreo por especie: 0192.
+3.D.1.c.i.2,A,Pastoreo por especie: 0192.
+3.D.1.c.ii,A,Pastoreo por especie: 0192.
+3.D.1.c.iii,A,Pastoreo por especie: 0192.
+3.D.1.d.i,A,Residuos por cultivo: 0191.
+3.D.1.d.ii,A,Residuos por cultivo: 0191.
+3.D.1.d.iii,A,Residuos por cultivo: 0191.
+3.D.1.d.iv,A,Residuos por cultivo: 0191.
+3.D.1.d.v,A,Residuos por cultivo: 0191.
+3.D.1.d.vi,A,Residuos por cultivo: 0191.
+3.D.1.d.vii,A,Residuos por cultivo: 0191.
+3.D.1.d.viii,0,Sin emisión este año: no genera ninguna asociación.
+3.D.1.d.ix,A,Residuos por cultivo: 0191.
+3.D.1.e,B,Mineralización: 0191.
+3.D.1.f,B,Suelos orgánicos: 0191.
+3.D.2.a.i,A,Fertilizante sintético: 0191.
+3.D.2.a.ii,A,Fertilizante sintético: 0191.
+3.D.2.a.iii.1.a,A,Fertilizante sintético: 0191.
+3.D.2.a.iii.1.b,A,Fertilizante sintético: 0191.
+3.D.2.a.iii.2,A,Fertilizante sintético: 0191.
+3.D.2.a.iii.3,A,Fertilizante sintético: 0191.
+3.D.2.b.i,A,Fertilizante sintético: 0191.
+3.D.2.b.ii,A,Fertilizante sintético: 0191.
+3.D.2.b.iii.1,A,Fertilizante sintético: 0191.
+3.D.2.b.iii.2,A,Fertilizante sintético: 0191.
+3.D.2.b.iii.3,A,Fertilizante sintético: 0191.
+3.D.2.b.iv.1,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.2,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.3,0,Sin emisión este año: no genera ninguna asociación.
+3.D.2.b.iv.4,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.5,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.6,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.7,A,Residuos por cultivo: 0191.
+3.D.2.b.iv.8,0,Sin emisión este año: no genera ninguna asociación.
+3.D.2.b.iv.9,A,Residuos por cultivo: 0191.
+3.D.2.b.v,B,Mineralización: 0191.
+5.A.1,A,Rellenos: 3680 incluye gestión de residuos.
+5.A.3,A,Rellenos: 3680 incluye gestión de residuos.
+5.B,A,Tratamiento biológico: 3680.
+5.C,C,"MCTI, Estimativas Anuais 6ª ed. p. 50: incineración de salud e industriales, y quema a cielo abierto. La fuente no separa: en México y Colombia la quema abierta va a hogares; aquí no se puede. Se mantiene en 3680."
+5.D.1,B,Aguas domésticas: 3680. Incluye descargas sin alcantarillado (ver «Para decidir»).
+5.D.2,B,"Corrección. MCTI, Estimativas Anuais 6ª ed. p. 52: nueve industrias; leche cruda 39,4 %, bovinos 22,5 %, suínos 16,7 %, celulosa 13,8 % en 2020. Antes por producción: 1093 y 2091 recibían 2,7 Mt sin aparecer en la lista. Ahora 1091 (incluye carnes y lácteos), 1700 y 1100, con las proporciones de 2020 en todos los años."
+5.E,0,Sin emisión este año: no genera ninguna asociación.

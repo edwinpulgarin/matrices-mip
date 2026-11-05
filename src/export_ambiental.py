@@ -22,6 +22,7 @@ from openpyxl.utils import get_column_letter as gcl
 from openpyxl.worksheet.formula import ArrayFormula
 
 from . import export_libro as ex
+from . import export_trazas
 
 NUM, COEF = "#,##0.0", "0.0000"
 R0 = 5
@@ -30,7 +31,7 @@ R0 = 5
 def construir(ruta: Path, *, titulo: str, subtitulo: str, keys, codes: dict, names: dict,
               x, f, Y, L, ext, emis_cols: list, e_formula, hog: dict | None,
               unidad_x: str, x_en_millones: float, fuente: str, metodo: list,
-              puente=None, nota_e: str = "", etiqueta_e: str = "e — GEI (Gg CO2eq)") -> Path:
+              puente=None, nota_e: str = "", etiqueta_e: str = "e — GEI (Gg CO2eq)", trazas: dict | None = None) -> Path:
     """`emis_cols`: lista de (encabezado, valores np.array, valor_hogares|None, es_total_dane).
     `e_formula(r, col)`: fórmula de e para la fila r, con `col[encabezado]` = letra de columna.
     `x_en_millones`: cuántos millones de unidad monetaria vale una unidad de x
@@ -213,6 +214,13 @@ def construir(ruta: Path, *, titulo: str, subtitulo: str, keys, codes: dict, nam
     c = w4.cell(r_c, 4, f"=D{rt}-'1. Emisiones'!{CE}{rt}"); c.number_format = "0.00E+00"; c.font = NEG
     w4.freeze_panes = "C5"
 
+    # ── 5-7. Trazabilidad: puente, reparto y fuente oficial ──────────────────
+    chequeos = []
+    if trazas is not None:
+        chequeos = export_trazas.escribir(wb, trazas, keys, rt, CE, tiene_hog, enc, tit, PEGADO, NORM, NEG, NOTA, FT)
+        chequeos.append(export_trazas.escribir_correspondencia(wb, trazas, keys, names, rt, CE, tiene_hog,
+                                                               enc, tit, NORM, NEG, NOTA, FT))
+
     # ── Resumen ──────────────────────────────────────────────────────────────
     ws = wb.create_sheet("Resumen", 0)
     ws.sheet_view.showGridLines = False
@@ -284,8 +292,10 @@ def construir(ruta: Path, *, titulo: str, subtitulo: str, keys, codes: dict, nam
         wmm.row_dimensions[4 + i].height = 15 * max(2, 1 + len(b) // 105)
 
     # ── Puente (si la MIP se agregó) ─────────────────────────────────────────
-    orden = ["Resumen", "Método y límites", "1. Emisiones", "2. Intensidades", "3. Multiplicadores",
-             "4. Huella demanda final"]
+    orden = ["Resumen", "Método y límites"] + ([export_trazas.HC] if trazas is not None else []) + [
+        "1. Emisiones", "2. Intensidades", "3. Multiplicadores", "4. Huella demanda final"]
+    if trazas is not None:
+        orden += [export_trazas.HP, export_trazas.HR, export_trazas.HF]
     if puente is not None:
         wp = wb.create_sheet("Puente MIP → sectores")
         tit(wp, "Qué industrias de la MIP componen cada sector",
@@ -324,6 +334,16 @@ def construir(ruta: Path, *, titulo: str, subtitulo: str, keys, codes: dict, nam
         wv.cell(r, 3, f'=IF(B{r}<0.000001*MAX(1,MAX(ABS(_control_python!{cl}1:{cl}{n}))),"OK","REVISAR")').font = Font(
             name=F, bold=True, color="2E7D32")
         wv[f"C{r}"] = ArrayFormula(f"C{r}", f'=IF(B{r}<0.000001*MAX(1,MAX(ABS(_control_python!{cl}1:{cl}{n}))),"OK","REVISAR")')
+    # controles de trazabilidad: diferencias que tienen que dar 0 (tolerancia 0.01 Gg por redondeo de la fuente)
+    for j, (nombre, rango, tol) in enumerate(chequeos):
+        r = 8 + j
+        wv.cell(r, 1, nombre).font = ex.CELDAB
+        wv[f"B{r}"] = ArrayFormula(f"B{r}", f"=MAX(ABS({rango}))")
+        wv[f"C{r}"] = f'=IF(B{r}<{tol},"OK","REVISAR")'
+        wv.cell(r, 3).font = Font(name=F, bold=True, color="2E7D32")
+    if chequeos:
+        wv.cell(9 + len(chequeos), 1, "Filas 5-7: fórmulas del libro contra el motor en Python. Filas siguientes: la cadena "
+                                      "fuente oficial → puente → reparto → e, celda a celda, con fórmulas del libro.").font = NOTA
     orden += ["0. Verificación", "_control_python"]
     wb._sheets = [wb[s] for s in orden]
     ruta.parent.mkdir(parents=True, exist_ok=True)

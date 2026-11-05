@@ -1,0 +1,40 @@
+code,confianza,justificacion
+1.A.1,B,"Electricidad y refinería: dos ramas, según CO2 del MIEM."
+1.A.2,B,"Corrección importante. El MIEM da el combustible: coque de petróleo → cemento; líquidos y gas según Encuesta Industrial 2013 por subsector. Antes por compras de combustibles: construcción recibía 41 % (0,38 Mt), pero el gasoil industrial del balance son 0,05 Mt. La encuesta no tiene construcción ni minería."
+1.A.3,C,"Corrección. Aéreo y fluvial según consumo del MIEM; carretero por dos fondos de combustible, con el consumo de los hogares. Flotas de comercio y servicios: supuesto."
+1.A.4,B,"Corrección. Residencial, comercial y primarias según CO2 del MIEM. Los servicios incluían transporte de carga y pasajeros, que ya tienen 1.A.3: se quitan."
+1.A.5,N,No especificado.
+4.A.1,A,Sitios de disposición: rama E.2.
+4.A.2,A,Sitios de disposición: rama E.2.
+4.A.3,A,Sitios de disposición: rama E.2.
+4.B,A,Tratamiento biológico: E.2.
+4.C.1,A,Incineración: E.2.
+4.D.1,B,Aguas domésticas: E.2. Incluye descargas sin red (ver «Para decidir»).
+4.D.2,B,"Corrección importante. PNUD URU/18/G31 Producto 2, Tabla 2, con la planilla del inventario 2018 (DINACEA): cárnica 65,8 %, láctea 15,9 %, alimenticia 7,2 %, textil 4,6 %, avícola 3,8 %. Antes por producción: papel recibía 16 %, y no figura entre las ramas emisoras. Proporciones de 2018 en los tres años."
+3.A.1,B,"Corrección importante. El INGEI Uruguay trae una fila por especie sin rótulo; el orden IPCC se verificó con factores implícitos y existencias (vacas lecheras, 34 Gg ≈ 430 mil × 80 kg). Lechero 4,9 % del metano. Antes 35 % por producción. Folleto INGEI p. 8: vacuno no lechero 85,6 % del CH4 del sector."
+3.A.2,B,"Corrección. Estiércol por especie, misma lectura. Porcinos y aves a «otros animales»."
+3.B.1,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3.B.2,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3.B.3,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3.B.5,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3.B.6,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3.C.1,C,"Quema: cultivos, por producción. Mezcla residuos y sabanas sin rótulo; pesa 0,01 Mt."
+3.C.3,B,"Corrección. Urea: compras de la fila Abonos, en cultivos y ganadería con pasturas implantadas, sin soja, que fija nitrógeno; la fila también trae plaguicidas."
+3.C.7,A,Arroz: rama A.1.
+3.C.4,C,"Corrección importante. Folleto INGEI p. 8: orina y heces en pastoreo son la fuente principal. Se aplica 78,5 % a las directas (el texto dice «del sector», lo que no deja lugar a la urea que el propio inventario reporta). Pastoreo por metano entérico; resto por compras de Abonos (incluye plaguicidas: sobreestima soja, confianza C). Antes por producción: soja recibía más que la leche y «Otros cereales» (maíz, sorgo) quedaba fuera por un filtro."
+3.C.5,C,Corrección. Indirectas: mismas fuentes que 3.C.4.
+3.C.6,B,Corrección. N2O del estiércol gestionado por especie.
+2.A.1,A,"Cemento: rama de cemento, cal y yeso."
+2.A.2,A,Cal: misma rama.
+2.A.3,A,Vidrio: rama de vidrio.
+2.A.4,N,Corrección. Otros usos de carbonatos: sin industria identificada. Igual criterio que los demás países.
+2.B.5,B,"Química: entre ramas químicas por producción, cifra mínima y sólo en años tempranos. Carburo: sustancias químicas básicas."
+2.C.1,A,Hierro y acero: metales comunes.
+2.D.1,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."
+2.D.2,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."
+2.G.3,N,N2O de usos de productos: sin actividad generadora única.
+2.F.1,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.4,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.2,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F.3,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.G.1,A,"Corrección. SF6: empresa eléctrica, igual que en los demás países. Antes no asignada."

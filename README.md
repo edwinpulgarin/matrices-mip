@@ -251,45 +251,48 @@ py -3 tests/test_demanda_final.py
 
 ## Extensión ambiental (GEI)
 
-Acopla a cada MIP una cuenta de emisiones de gases de efecto invernadero y calcula
-la intensidad directa `ε = e/x`, el multiplicador ambiental `m = ε′L` y la huella
-territorial `h = m·f` (cierre `Σh = Σe`). Detalle, fuentes y límites en
-`output/informes_html/analisis_ambiental.html` y `reports/ambiental_resumen.md`.
+Acopla a cada MIP una cuenta de emisiones de gases de efecto invernadero, a la misma resolución de la MIP, y calcula la
+intensidad directa `ε = e/x`, el multiplicador ambiental `m = ε′L` y la huella territorial `h = m·f` (cierre `Σh = Σe`).
+Método, fuentes y límites en `reports/metodologia_ambiental/metodologia_ambiental.pdf`.
 
-| País | Fuente de las emisiones | Años | Libros |
+| País | Inventario oficial | Reparto dentro de cada categoría | Años |
 |---|---|---|---|
-| Colombia | DANE, cuenta de emisiones al aire (combustión, 61 actividades = las de la MIP) | 2014-2023 | `AMB_Colombia_AAAA_GEI.xlsx` |
-| Colombia, Argentina, Brasil, México | OCDE, *Greenhouse Gas Footprints* 2025 (alcance 1, ISIC Rev.4) | 2010-2022 según MIP | `AMB_<País>_AAAA_GEI_OCDE.xlsx` |
-| Uruguay | Inventario Nacional de GEI (6 sectores; transporte y otros sin asignar) | 2012, 2016, 2017 | `AMB_Uruguay_AAAA_GEI_INGEI.xlsx` |
+| Argentina | INGEI, serie 1990-2022 | Balance Energético Nacional, COU del INDEC | 1997, 2004, 2018-2022 |
+| Brasil | MCTI, Estimativas Anuais 6ª ed. | Balanço Energético Nacional (EPE), TRU del IBGE | 2010-2020 |
+| Colombia | IDEAM, SINGEI 1990-2024 | Balance Energético Colombiano (UPME), COU del DANE | 2014-2024 |
+| México | INECC, INEGyCEI 1990-2019 | Balance Nacional de Energía (SENER), MIP de INEGI por clase | 2008, 2013, 2018 |
+| Uruguay | INGEI, serie 1990-2022 | Balance y Encuesta Industrial (MIEM), COU del BCU | 2012, 2016, 2017 |
+
+Cada categoría del inventario conserva su valor oficial. Los balances y la MIP sólo reparten dentro de una categoría, y cada
+categoría lleva grado de confianza y justificación con su fuente (hoja «Correspondencia fuente ↔ MIP» de cada libro).
 
 ```
-py -3 scripts/ambiental_colombia.py 2014 2015 ...   # DANE → matrices_ambientales/
-py -3 scripts/ambiental_oecd.py [País] [año ...]    # OCDE: Argentina, Brasil, Colombia, México
-py -3 scripts/ambiental_uruguay.py                  # inventario nacional
-py -3 scripts/ambiental_comparable.py               # precios constantes + PPA + 6 macrosectores → data/ambiental/*.csv
-py -3 scripts/ambiental_reporte.py                  # reports/ambiental_resumen.md y data/ambiental/libros_qa.csv
-py -3 scripts/ambiental_html.py                     # → output/informes_html/analisis_ambiental.html
+py -3 scripts/ambiental_vectores.py [pais ...]        # vectores, trazas y fichas → data/ambiental/
+py -3 tests/test_correspondencia.py                   # cierre, filas en cero, justificación, errores ya corregidos
+py -3 scripts/ambiental_libros.py [pais ...]          # 35 libros → matrices_ambientales/ (fórmulas vivas, requiere LibreOffice)
+py -3 scripts/ambiental_resultados.py                 # → output/informes_html/resultados_ambientales.html
+py -3 scripts/revision_correspondencia_todas.py       # libro de la revisión, con el antes y el después
 ```
 
-Los libros llevan ε, m, h y el cierre como fórmulas vivas de Excel y una hoja
-«0. Verificación» que las contrasta con el motor (`src/ambiental.py`). Las cifras en
-moneda corriente no se comparan entre años ni países: la capa comparable las lleva a
-millones de dólares internacionales de 2021 (deflactor y PPA del Banco Mundial).
+Las reglas de cada país están en `scripts/revision_correspondencia_{arg,bra,col,mex,ury}.py` y las justificaciones en
+`scripts/revision_fichas.py` (México: `EVID` en `revision_correspondencia_libro.py`). La entrega anterior al cambio de
+correspondencia (23 de octubre de 2026) está en `matrices_ambientales/_anteriores/entrega_2026-10-23/` y
+`data/ambiental/_anteriores/entrega_2026-10-23/`. Los libros con OCDE, DANE y EDGAR también están en `_anteriores/` y ya no se usan.
 
 ## Estructura del repositorio
 
 ```
 matrices/                 38 libros MIP por país (Argentina, Brasil, Colombia, Mexico, Uruguay)
-matrices_ambientales/     41 libros de extensión ambiental (GEI)
+matrices_ambientales/     35 libros de extensión ambiental (GEI) y entregas anteriores en _anteriores/
 src/                      motor: parsers, valoración, balanceo, transformación, análisis, exportadores
 scripts/                  generadores de libros, auditorías, informes y validación (R en validacion_R/)
 tests/                    pruebas del motor (se ejecutan como scripts)
 reports/                  reportes en Markdown/CSV que producen los scripts
 data/
-  ambiental/              resultados de la capa comparable, caché OCDE / Banco Mundial / inventario de Uruguay
+  ambiental/              vectores (completo_*), trazas, entregas anteriores; capa comparable, caché OCDE / Banco Mundial
   fuentes_web/            páginas de fuentes guardadas (p. ej. COU del BCU)
 output/
-  informes_html/          informes navegables: análisis ambiental, doméstica vs. total, presentación,
+  informes_html/          informes navegables: resultados ambientales, análisis ambiental (OCDE, anterior), doméstica vs. total, presentación,
                           tabla de matrices, panel estructural
   metodologia/            metodología completa (.tex, .docx, .pdf) y diagrama de flujo
   presentacion/           presentación Beamer (.tex, .pdf) y compilar_presentacion.bat

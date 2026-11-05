@@ -1,0 +1,816 @@
+% =====================================================================================================
+%  Extensión ambiental de las MIP — nota metodológica
+%  Compilar:  latexmk -pdf metodologia_ambiental.tex      (o pdflatex dos veces)
+% =====================================================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,longtable,multirow,array}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\definecolor{azul}{HTML}{1F3864}
+\definecolor{gris}{HTML}{595959}
+\definecolor{fondo}{HTML}{F2F5FA}
+
+\sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
+\captionsetup{font=small,labelfont={bf,color=azul},format=hang}
+\setlist{itemsep=2pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Extensión ambiental de las MIP}
+\fancyhead[R]{\small\color{gris}Nota metodológica}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% notación
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\diag}[1]{\hat{\vect{#1}}}
+\newcommand{\T}{^{\prime}}
+\newcommand{\Gg}{\,\mathrm{Gg\;CO_2eq}}
+
+% recuadro de definición
+\newcommand{\recuadro}[1]{\par\smallskip\noindent\colorbox{fondo}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
+
+\hypersetup{pdftitle={Extensión ambiental de las MIP: emisiones de GEI — nota metodológica},
+            pdfauthor={Equipo del proyecto MIP}}
+
+\begin{document}
+
+% ───────────────────────────────────────── portada ─────────────────────────────────────────
+\begin{titlepage}
+\raggedright
+\vspace*{3cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[0.6cm]
+{\Huge\bfseries\color{azul} Extensión ambiental de las\\[0.2cm] Matrices Insumo-Producto}\\[0.5cm]
+{\Large Emisiones de gases de efecto invernadero acopladas a las MIP de\\ Argentina, Brasil, Colombia, México y Uruguay}\\[0.4cm]
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[1.2cm]
+{\large\bfseries Nota metodológica}\\[0.3cm]
+{\large Fuentes, correspondencia inventario $\leftrightarrow$ MIP, fórmulas y verificación}
+\vfill
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.5cm}@{}}
+\textbf{Cobertura} & 35 matrices ambientales · 5 países · 1997--2024 \\
+\textbf{Fuente de las emisiones} & Inventarios nacionales oficiales de GEI (IPCC 2006, PCG del AR5) \\
+\textbf{Archivos} & \texttt{matrices\_ambientales/}\\ & \texttt{AMB\_<País>\_<Año>\_GEI\_COMPLETO.xlsx} \\
+\textbf{Fecha} & \today
+\end{tabular}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Objeto y alcance}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+Esta nota documenta cómo se construyeron las \textbf{matrices ambientales} que acompañan a las Matrices
+Insumo-Producto (MIP) del proyecto: un vector de emisiones de gases de efecto invernadero (GEI) por actividad
+económica, \emph{exactamente a la misma resolución que la MIP publicada}, y los indicadores que resultan de
+acoplarlo a la inversa de Leontief: intensidades directas, multiplicadores ambientales y huella de la demanda
+final.
+
+Tres principios guían la construcción:
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item \textbf{Fuente oficial.} Las emisiones salen del inventario nacional de GEI que cada país reporta a la
+        CMNUCC, en su última serie publicada. Las bases internacionales (EDGAR, OCDE, WRI Climate Watch) se usan
+        sólo como contraste, nunca como dato.
+  \item \textbf{Conservación.} Cada categoría del inventario conserva su valor oficial. La extensión no estima
+        emisiones: sólo decide \emph{a qué actividad de la MIP} pertenece cada tonelada ya inventariada. Lo que no
+        tiene una actividad generadora única se declara explícitamente como «no asignado».
+  \item \textbf{Trazabilidad.} Cada cifra del libro se puede seguir, con fórmulas vivas de Excel, desde la celda
+        de la fuente oficial hasta el multiplicador. La hoja «Correspondencia fuente $\leftrightarrow$ MIP» resume el
+        emparejamiento entre la clasificación del inventario y la de la MIP.
+\end{enumerate}
+
+\subsection{Cobertura}
+
+\begin{table}[h]
+\centering\small
+\caption{Matrices ambientales generadas.}
+\label{tab:cobertura}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.3cm}L@{}}
+\toprule
+País & MIP de origen & Actividades & Años & Inventario oficial de GEI \\
+\midrule
+Argentina & INDEC: MIP simétrica 1997; COU 2004 y 2018--2022 & 124 (1997), 162 (2004), 107 & 1997, 2004, 2018--2022 & INGEI, serie 1990--2022 (Ministerio de Ambiente, Dirección Nacional de Cambio Climático) \\
+Brasil & IBGE: COU & 67 (2010, 2015), 68 & 2010--2020 & \emph{Estimativas Anuais de Emissões de GEE}, 6.ª ed. (MCTI/SIRENE, 2022) \\
+Colombia & DANE: COU & 61 & 2014--2024 & SINGEI, series históricas 1990--2024 (IDEAM) \\
+México & INEGI: MIP simétrica oficial & 262 (2008, 2013), 263 (2018) & 2008, 2013, 2018 & INEGyCEI 1990--2019 (INECC) \\
+Uruguay & BCU: COU & 107 (2012), 95 & 2012, 2016, 2017 & INGEI, serie 1990--2022 (Ministerio de Ambiente) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En total son 35 libros. No se genera libro para un año sin dato oficial por subcategoría: Brasil 2021 (la
+6.ª edición del MCTI llega a 2020) y Argentina 2023 (el INGEI llega a 2022).
+
+\subsection{Qué miden y qué no}
+
+\begin{itemize}
+  \item \textbf{Gases y métrica.} CO\textsubscript{2} fósil, CH\textsubscript{4}, N\textsubscript{2}O y gases
+        fluorados (HFC, PFC, SF\textsubscript{6}), agregados en CO\textsubscript{2} equivalente con los potenciales
+        de calentamiento global (PCG) a 100 años del Quinto Informe del IPCC (AR5): CH\textsubscript{4}\,=\,28,
+        N\textsubscript{2}O\,=\,265. Es la métrica que usan los cinco inventarios, de modo que las cifras son
+        comparables entre países.
+  \item \textbf{Fuera del alcance.} El uso de la tierra, cambio de uso de la tierra y silvicultura (UTCUTS/LULUCF),
+        el CO\textsubscript{2} de la biomasa (partida informativa en los inventarios) y los combustibles del
+        transporte internacional (\emph{bunkers}), que los inventarios tampoco suman al total nacional.
+  \item \textbf{Huella territorial.} Las MIP del proyecto son \emph{domésticas}: el insumo importado es exógeno.
+        La huella $\vect{h}$ mide lo que se emite \emph{dentro del país} para atender la demanda final; no incluye
+        lo emitido en el exterior para producir las importaciones (eso sería una huella de consumo y exigiría una
+        MIP multirregional).
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Marco conceptual y notación}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+La extensión es una \emph{cuenta satélite} en unidades físicas alineada con las actividades de la MIP, en el
+sentido del Sistema de Contabilidad Ambiental y Económica (SCAE/SEEA, Marco Central, cuentas de flujos físicos
+de emisiones al aire) y del capítulo de extensiones del \emph{Handbook on Supply, Use and Input-Output Tables}
+de Naciones Unidas. El acople con el modelo de Leontief sigue a Leontief (1970) y a Miller y Blair (2009),
+cap.~10.
+
+\begin{table}[h]
+\centering\small
+\caption{Notación.}
+\label{tab:notacion}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+$c \in \mathcal{C}$ & categoría hoja del inventario oficial (código IPCC 2006, p.~ej. \texttt{1.A.2.f}) \\
+$j \in \mathcal{J}$ & actividad (industria) de la MIP; $n = |\mathcal{J}|$ \\
+$g$ & gas (CO\textsubscript{2}, CH\textsubscript{4}, N\textsubscript{2}O, HFC-134a, …) \\
+$Q_{c,g}$ & emisión de la categoría $c$ en el gas $g$ (Gg del gas), tal como la publica el inventario \\
+$\mathrm{PCG}_g$ & potencial de calentamiento global a 100 años (AR5) \\
+$E_c$ & emisión de la categoría $c$ en Gg CO\textsubscript{2}eq \\
+$\mathcal{G}_c \subseteq \mathcal{J}$ & grupo de actividades de la MIP que corresponde a la categoría $c$ \\
+$s_{c,j}$ & participación de la actividad $j$ en la categoría $c$ (matriz de correspondencia $\mat{S}$) \\
+$w_j$ & clave de reparto (peso) de la actividad $j$ \\
+$e_j$ & emisiones atribuidas a la actividad $j$ (Gg CO\textsubscript{2}eq); vector $\vect{e}$ \\
+$e_H$ & emisiones directas de los hogares (combustión en la vivienda y en vehículos propios) \\
+$\mat{Z}$ & consumo intermedio doméstico ($n\times n$) de la MIP \\
+$\vect{x}$, $\vect{f}$, $\mat{Y}$ & producción, demanda final total y demanda final por componente \\
+$\mat{U}$ & matriz de utilización del COU (producto $\times$ actividad, nacional + importado) \\
+$C^{h}_{f}$ & consumo final de los hogares del producto combustible $f$ \\
+$\mat{A}$, $\mat{L}$ & coeficientes técnicos e inversa de Leontief \\
+$\vect{\varepsilon}$, $\vect{m}$, $\vect{h}$ & intensidad directa, multiplicador ambiental y huella de la demanda final \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los vectores son columna; $\vect{v}\T$ es la traspuesta, $\diag{v}$ la matriz diagonal con $\vect{v}$ en la
+diagonal e $\vect{\imath}$ un vector de unos.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Del inventario oficial al vector de emisiones}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\subsection{Lectura del inventario y agregación en CO\texorpdfstring{\textsubscript{2}}{2} equivalente}
+
+De cada inventario se leen las \textbf{categorías hoja}: el nivel más fino del árbol IPCC que publica la fuente
+(una categoría es hoja si ninguna otra la tiene como prefijo). En la lectura se verifica que la suma de las hojas
+reproduzca el total de cada sector del inventario. Cuando la fuente publica por gas, la emisión de la categoría es
+
+\begin{equation}
+  E_c \;=\; \sum_{g} \mathrm{PCG}_g \, Q_{c,g},
+  \qquad \mathrm{PCG}_{\mathrm{CO_2}}=1,\;\; \mathrm{PCG}_{\mathrm{CH_4}}=28,\;\; \mathrm{PCG}_{\mathrm{N_2O}}=265 .
+  \label{eq:pcg}
+\end{equation}
+
+Colombia, Argentina, México y Uruguay publican ya en CO\textsubscript{2}eq con el AR5 y se toma la columna
+oficial (tabla~\ref{tab:fuentes}). Brasil publica en Gg de cada gas y se aplica~\eqref{eq:pcg}, con los PCG del
+AR5 también para los gases fluorados.
+
+Las categorías de combustión (\texttt{1.A}) se separan en dos partes, porque pueden repartirse con claves
+distintas:
+\begin{equation}
+  E_c = E_c^{\mathrm{CO_2}} + E_c^{\mathrm{CH_4+N_2O}}, \qquad c \in \texttt{1.A};
+  \qquad\qquad E_c = E_c^{\mathrm{nc}}, \qquad c \notin \texttt{1.A},
+  \label{eq:partes}
+\end{equation}
+donde «nc» (no combustión) agrupa emisiones fugitivas, procesos industriales y uso de productos, agropecuario y
+residuos. Las tres columnas «Combustión CO2», «Combustión CH4+N2O» y «No combustión» del libro son esta
+descomposición.
+
+\subsection{La matriz de correspondencia}
+\label{sec:correspondencia}
+
+El núcleo de la extensión es una \textbf{matriz de correspondencia} $\mat{S}$, de dimensión
+$|\mathcal{C}| \times (n+1)$, entre las categorías del inventario y las actividades de la MIP (más una columna
+para los hogares). Cada categoría $c$ reparte su valor oficial entre cuatro destinos posibles:
+
+\begin{equation}
+  E_c \;=\; \underbrace{\sum_{j\in\mathcal{J}} s_{c,j}\,E_c}_{\text{sectores de la MIP}}
+        \;+\; \underbrace{s_{c,H}\,E_c}_{\text{hogares}}
+        \;+\; \underbrace{s_{c,\mathrm{NA}}\,E_c}_{\text{no asignada}}
+        \;+\; \underbrace{s_{c,\mathrm{EX}}\,E_c}_{\text{excluida}},
+  \qquad
+  \sum_{j} s_{c,j} + s_{c,H} + s_{c,\mathrm{NA}} + s_{c,\mathrm{EX}} = 1,
+  \label{eq:conservacion}
+\end{equation}
+con $s_{c,\cdot}\ge 0$. Las emisiones de cada actividad y de los hogares son entonces
+
+\begin{equation}
+  e_j = \sum_{c\in\mathcal{C}} s_{c,j}\,E_c ,
+  \qquad
+  e_H = \sum_{c\in\mathcal{C}} s_{c,H}\,E_c ,
+  \qquad\text{es decir}\qquad
+  \vect{e} = \mat{S}\T \vect{E}.
+  \label{eq:vector}
+\end{equation}
+
+La restricción de~\eqref{eq:conservacion} garantiza el cierre contable del vector con el inventario:
+\begin{equation}
+  \sum_{j} e_j + e_H + \mathrm{NA} + \mathrm{EX} \;=\; \sum_{c} E_c .
+  \label{eq:cierre_inventario}
+\end{equation}
+
+La participación $s_{c,j}$ se construye en dos pasos. Primero, una \textbf{concordancia binaria}
+$k_{c,j}\in\{0,1\}$ dice qué actividades pertenecen al grupo $\mathcal{G}_c$ de la categoría (es el «match» de
+clasificaciones, fijado por reglas de prefijo sobre el código IPCC). Después, una \textbf{clave de reparto}
+$w_j$ distribuye la fracción $\alpha_c$ de la categoría que va a sectores:
+
+\begin{equation}
+  s_{c,j} \;=\; \alpha_c\,\frac{k_{c,j}\,w_j}{\sum_{l} k_{c,l}\,w_l},
+  \qquad j\in\mathcal{G}_c .
+  \label{eq:share}
+\end{equation}
+
+Si $|\mathcal{G}_c|=1$ la correspondencia es directa ($s_{c,j}=\alpha_c$) y no interviene clave alguna. Cuando
+las dos partes de~\eqref{eq:partes} tienen destinos distintos (caso de \texttt{1.A.1.c} en Brasil),
+\eqref{eq:share} se aplica a cada parte por separado y las participaciones se suman.
+
+\subsection{Tipos de correspondencia}
+\label{sec:tipos}
+
+Según~\eqref{eq:conservacion} y~\eqref{eq:share}, cada categoría cae en uno de los tipos de la
+tabla~\ref{tab:tipos}, que es la columna «Tipo de correspondencia» de la hoja de correspondencia.
+
+\begin{table}[h]
+\centering\small
+\caption{Tipos de correspondencia entre una categoría del inventario y la MIP.}
+\label{tab:tipos}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.5cm}L@{}}
+\toprule
+Tipo & Condición & Ejemplo \\
+\midrule
+Directa (1 $\to$ 1) & $|\mathcal{G}_c|=1$, $\alpha_c=1$ & \texttt{1.A.1.a.i} Generación de electricidad $\to$ 058 Generación de energía eléctrica (Colombia) \\
+Reparto (1 $\to$ $n$) & $|\mathcal{G}_c|>1$, $\alpha_c=1$ & \texttt{1.A.1.c.iii} Otras industrias de la energía $\to$ 017 carbón (28{,}2\,\%) y 018 petróleo y gas (71{,}8\,\%) (Colombia 2018) \\
+Sectores + hogares & $0<s_{c,H}<1$ & \texttt{1.A.3.b} Transporte terrestre: 46{,}1\,\% a hogares (transporte privado), el resto a 072 Transporte terrestre (Colombia 2018) \\
+Hogares & $s_{c,H}=1$ & \texttt{1.A.4.b} Residencial \\
+No asignada & $s_{c,\mathrm{NA}}=1$ & \texttt{2.F} Refrigeración y aire acondicionado, extintores, aerosoles; \texttt{1.A.5} No especificado \\
+Excluida & $s_{c,\mathrm{EX}}=1$ & Uso de la tierra (LULUCF): sector 4 en Colombia y Argentina, 3.B en Uruguay, 3.B/3.D y quema de biomasa en tierras (3.C.1.a/c/d) en México \\
+Sin emisión en el año & $E_c = 0$ & Categoría que la fuente reporta en cero para ese año \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Por qué hay emisiones «no asignadas».} Los HFC de la refrigeración y el aire acondicionado
+(\texttt{2.F}) se emiten durante el \emph{uso} de equipos que están repartidos en todas las actividades y en los
+hogares, y el inventario no dice en cuáles. Asignarlos a una actividad (p.~ej. la fabricación de equipos)
+inventaría un vínculo que no existe; repartirlos por producción supondría una intensidad uniforme sin respaldo.
+Se dejan fuera del vector $\vect{e}$, con su valor oficial a la vista en las hojas~5 y de correspondencia, de
+modo que~\eqref{eq:cierre_inventario} siga cerrando. Representan entre el 0{,}7\,\% y el 2{,}5\,\% del
+inventario sin LULUCF (tabla~\ref{tab:resultados}).
+
+\subsection{Claves de reparto}
+\label{sec:claves}
+
+Dentro de un grupo $\mathcal{G}_c$ con varias actividades, la clave $w_j$ depende de la naturaleza de la emisión
+y de la información física que publica cada país. Las cuatro claves usadas son:
+
+\paragraph{(W1) Producción.} Para procesos industriales, agropecuario y residuos repartidos entre varias
+actividades:
+\begin{equation}
+  w_j = x_j .
+  \label{eq:w1}
+\end{equation}
+
+\paragraph{(W2) Compras de combustibles valoradas por su contenido de CO\texorpdfstring{\textsubscript{2}}{2}.}
+(Argentina 2004 y 2018--2022, Uruguay.) El balance energético nacional da el CO\textsubscript{2} físico
+$E^{\mathrm{BEN}}_{f}$ de cada combustible $f$; el COU da cuánto compra de ese combustible cada actividad,
+$U_{f,j}$, y los hogares, $C^h_f$. El CO\textsubscript{2} por unidad monetaria del combustible es
+\begin{equation}
+  \phi_f = \frac{E^{\mathrm{BEN}}_{f}}{\sum_{l\in\mathcal{J}} U_{f,l} + C^h_f},
+  \qquad\text{y}\qquad
+  w_j = \sum_{f} \phi_f \, U_{f,j}.
+  \label{eq:w2}
+\end{equation}
+Así, un peso de gas natural y un peso de fueloil no pesan lo mismo: cada compra se convierte en
+CO\textsubscript{2} con la intensidad física de su combustible.
+
+\paragraph{(W3) CO\texorpdfstring{\textsubscript{2}}{2} del balance energético por rubro y combustible.}
+(Colombia con el Balance Energético Colombiano de la UPME; Brasil con el \emph{Balanço Energético Nacional} de la
+EPE.) El balance publica el consumo de cada combustible por rubro $r$ (rama industrial, transporte, centrales,
+etc.), que se convierte en CO\textsubscript{2} con los factores por defecto del IPCC 2006 sobre el poder
+calorífico del balance (la biomasa con factor cero). Cada rubro corresponde a un conjunto de actividades
+$\mathcal{A}_r$; el CO\textsubscript{2} del rubro y combustible se distribuye entre ellas según sus compras de ese
+combustible en el COU:
+\begin{equation}
+  w_j = \sum_{r:\, j\in\mathcal{A}_r} \; \sum_{f} E^{\mathrm{BEN}}_{r,f}\,
+        \frac{U_{f,j}}{\sum_{l\in\mathcal{A}_r} U_{f,l}} .
+  \label{eq:w3}
+\end{equation}
+Si un rubro corresponde a una sola actividad, el término es directo. En Brasil, el CO\textsubscript{2} de las
+centrales autoproductoras se reasigna antes a las ramas industriales en proporción a su consumo final de
+electricidad (la autoproducción queda en la industria dueña de la planta, como manda el IPCC).
+
+\paragraph{(W4) Compras de combustibles fósiles.} (México y Argentina 1997, donde se parte de la MIP simétrica
+oficial y no del COU.) Suma de las compras a las ramas proveedoras de combustibles $\mathcal{F}$:
+\begin{equation}
+  w_j = \sum_{f\in\mathcal{F}} \bigl( Z^{d}_{f,j} + Z^{m}_{f,j} \bigr),
+  \label{eq:w4}
+\end{equation}
+con $\mathcal{F}=\{2111, 2121, 2212/2222, 3241\}$ en México (petróleo y gas, carbón, gas por ductos, derivados
+del petróleo), incluyendo la parte importada $Z^{m}$ porque México importa buena parte de sus gasolinas, diésel y
+gas. En Argentina 1997 se usan las ramas 12, 48 y 94 de la MIP doméstica.
+
+\paragraph{Regla de respaldo.} Si en un grupo todas las claves de combustión son nulas
+($\sum_{l\in\mathcal{G}_c} w_l = 0$), se reparte por producción~\eqref{eq:w1} y el criterio lo declara así.
+
+\subsection{Transporte carretero: la parte de los hogares}
+\label{sec:carretero}
+
+La categoría \texttt{1.A.3.b} (transporte terrestre) mezcla los vehículos de las empresas, que son consumo
+intermedio de la MIP, con los vehículos propios de los hogares, que no pertenecen a ninguna actividad. Se separa
+una fracción $\sigma$ hacia los hogares ($s_{c,H}=\sigma$) y el resto, $1-\sigma$, va al transporte terrestre de
+la MIP. La fracción se estima así:
+
+\begin{itemize}
+  \item \textbf{Colombia}: directamente del balance físico, $\sigma = E^{\mathrm{BECO}}_{\text{privado}} /
+        E^{\mathrm{BECO}}_{\text{carretero}}$ (rubros de transporte privado urbano e interurbano sobre el total
+        carretero y de carga).
+  \item \textbf{Argentina, Brasil y Uruguay}: la participación del consumo de los hogares en el uso total de cada
+        combustible carretero, ponderada por el CO\textsubscript{2} de ese combustible en el transporte del balance:
+        \begin{equation}
+          \sigma = \frac{\sum_f E^{\mathrm{tr}}_f\, \pi_f}{\sum_f E^{\mathrm{tr}}_f},
+          \qquad
+          \pi_f = \frac{C^h_f}{\sum_{l} U_{f,l} + C^h_f}.
+          \label{eq:sigma}
+        \end{equation}
+  \item \textbf{México} (y Argentina 1997, con la rama 48): el consumo privado de derivados del petróleo frente a
+        ese consumo más las compras de las ramas que los usan en vehículos,
+        \begin{equation}
+          \sigma = \frac{C^h_{3241}}{C^h_{3241} + \sum_{j\notin\mathcal{N}} \bigl(Z^d_{3241,j}+Z^m_{3241,j}\bigr)},
+          \label{eq:sigma_mx}
+        \end{equation}
+        donde $\mathcal{N}$ excluye las ramas cuyo derivado no es combustible vehicular (refinación, centrales,
+        aviación, navegación, ferrocarril, ductos, petróleo y gas, química, siderurgia y minerales no metálicos).
+\end{itemize}
+
+Con estos criterios $\sigma$ queda entre el 26\,\% y el 49\,\% según el país y el año (p.~ej. 46{,}1\,\% en
+Colombia 2018, 43{,}3\,\% en México 2018, 39{,}8\,\% en Uruguay 2017, 35{,}2\,\% en Brasil 2018). La combustión residencial
+(\texttt{1.A.4.b}) va entera a los hogares.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Fuentes y reglas por país}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[h]
+\centering\small
+\caption{Fuente oficial de las emisiones y columna utilizada.}
+\label{tab:fuentes}
+\begin{tabularx}{\linewidth}{@{}lL>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+País & Documento y archivo & Columna usada \\
+\midrule
+Argentina & \emph{Serie del Inventario Nacional de GEI 1990--2022}, hoja «Serie INGEI 1990-2022»
+            (\texttt{ingei\_emisiones\_hasta\_2022.xlsx}) & «Valor» (MtCO\textsubscript{2}e, AR5), sumado por «ID Consolidado IBT» \\
+Brasil & \emph{Estimativas Anuais de Emissões de GEE no Brasil}, 6.ª ed., anexo, tablas 1--10 y 14--16 (PDF,
+         transcrito por coordenadas) & Gg de cada gas $\to$ CO\textsubscript{2}eq con~\eqref{eq:pcg} \\
+Colombia & \emph{Series Históricas del INGEI (SINGEI) 1990--2024}, datos abiertos, conjunto \texttt{6rff-a5ep} & «Emisiones brutas» (Gg CO\textsubscript{2}eq, AR5) \\
+México & INEGyCEI 1990--2019, IPCC 2006, una hoja por año & «Emisiones netas» por subcategoría (Gg CO\textsubscript{2}e, AR5) \\
+Uruguay & INGEI serie 1990--2022, datos abiertos, hoja «Datos» & «Gg CO2-eq (GWP)», gases directos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Colombia (61 actividades, 2014--2024)}
+\begin{itemize}
+  \item \textbf{Inventario}: IDEAM, SINGEI, árbol IPCC completo por gas: \texttt{1.A.2} por rama, transporte por
+        modo, fugitivas por segmento, procesos, ganado, suelos, residuos y aguas residuales industriales por rama.
+  \item \textbf{Combustión}: clave (W3) con el CO\textsubscript{2} del BECO de la UPME por división CIIU y
+        combustible. Para 2024, el BECO es del año y las compras que reparten dentro de cada rubro son las del COU
+        2023 (último disponible a ese detalle).
+  \item \textbf{Carretero}: $\sigma$ del transporte privado en el BECO; el resto a 072 Transporte terrestre.
+  \item \textbf{Excluido}: sector 4 (uso de la tierra y quema de biomasa en tierras).
+\end{itemize}
+
+\subsection{Brasil (67--68 actividades, 2010--2020)}
+\begin{itemize}
+  \item \textbf{Inventario}: MCTI, 6.ª edición. El PDF no trae las tablas como objetos y se transcribió por
+        coordenadas; la transcripción se validó con la jerarquía del propio cuadro (cada categoría padre igual a la
+        suma de sus subcategorías en todos los años y gases: cero discrepancias).
+  \item \textbf{Combustión}: clave (W3) con el BEN de la EPE, rama del BEN $\times$ combustible.
+  \item \textbf{\texttt{1.A.1.c}} junta autoconsumo de exploración y producción, coquerías y carvoarias: el
+        CO\textsubscript{2} de coquería (gas de coquería, coque, carbón y alquitrán en el BEN) va a siderurgia, el
+        resto del CO\textsubscript{2} a extracción de petróleo y gas, y el CH\textsubscript{4}+N\textsubscript{2}O
+        (quema de leña y bagazo) a producción forestal y biocombustibles, por producción.
+  \item \textbf{Carretero}: $\sigma$ según~\eqref{eq:sigma}; el resto a 4900 Transporte terrestre.
+  \item \textbf{Excluido}: el uso de la tierra no forma parte de las tablas transcritas, por lo que en Brasil no
+        aparecen categorías excluidas.
+\end{itemize}
+
+\subsection{Argentina (124, 162 y 107 actividades; 1997, 2004, 2018--2022)}
+\begin{itemize}
+  \item \textbf{Inventario}: INGEI, categorías IPCC finas: \texttt{1A2} por rama, procesos, ganadería por especie
+        y aguas residuales industriales por rama.
+  \item \textbf{Combustión}: clave (W2) con el Balance Energético Nacional de la Secretaría de Energía (que
+        publica la industria en una sola fila y sirve sólo para ponderar combustibles). En 1997, clave (W4) sobre la
+        MIP simétrica del INDEC.
+  \item \textbf{Ganado (1997)}: por especie del código IPCC: porcinos y aves a la rama 7 (granja); bovinos, ovinos,
+        caprinos, equinos y camélidos a la rama 6 (cría de ganado).
+  \item \textbf{Excluido}: sector 4 (uso de la tierra).
+\end{itemize}
+
+\subsection{México (262--263 ramas SCIAN; 2008, 2013, 2018)}
+\begin{itemize}
+  \item \textbf{Inventario}: INEGyCEI del INECC: \texttt{1A2} por rama, fugitivas, procesos 2A--2H, ganado por
+        especie, suelos, residuos y aguas residuales.
+  \item \textbf{Combustión}: clave (W4), nacional + importada.
+  \item \textbf{Cemento}: \texttt{1A2f} (minerales no metálicos) es cero en el inventario porque el cemento está
+        dentro de \texttt{1A2m} (industria no especificada), que se reparte entre toda la manufactura y la minería
+        por compras de combustibles.
+  \item \textbf{Carretero}: $\sigma$ según~\eqref{eq:sigma_mx}; el resto a autotransporte.
+  \item \textbf{Excluido}: 3B, 3D y quema de biomasa en tierras forestales, praderas y otras (3C1a/c/d).
+\end{itemize}
+
+\subsection{Uruguay (107 y 95 actividades; 2012, 2016, 2017)}
+\begin{itemize}
+  \item \textbf{Inventario}: INGEI, que publica la combustión sólo a tres dígitos (\texttt{1.A.1} … \texttt{1.A.5}).
+  \item \textbf{Repartos internos de \texttt{1.A}} con el balance del MIEM: \texttt{1.A.1} entre generación eléctrica
+        y refinería según el CO\textsubscript{2} del MIEM por sector; \texttt{1.A.3} entre carretero y
+        aéreo/fluvial según el consumo de combustibles del transporte; \texttt{1.A.4} entre residencial (hogares),
+        comercial y servicios, y actividades primarias. Dentro de cada grupo, clave (W2).
+  \item \textbf{Agropecuario}: la fermentación entérica y el manejo del estiércol van sólo a las actividades de
+        ganado (rumiantes); el N\textsubscript{2}O de suelos (\texttt{3.C.4}, \texttt{3.C.5}) se reparte por
+        producción entre cultivos y ganadería, porque el inventario no separa la orina en pasturas.
+  \item \textbf{Excluido}: 3.B (uso de la tierra).
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Acople con la MIP: intensidades, multiplicadores y huella}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+Con el vector $\vect{e}$ alineado código a código con la MIP (si a una actividad de la MIP le falta su fila en el
+vector, el proceso se detiene), los indicadores son:
+
+\begin{align}
+  \mat{A} &= \mat{Z}\,\diag{x}^{-1}, \qquad \mat{L} = (\mat{I}-\mat{A})^{-1}
+  && \text{coeficientes técnicos e inversa de Leontief} \label{eq:leontief}\\[2pt]
+  \varepsilon_j &= \frac{e_j}{x_j}
+  && \text{intensidad directa} \label{eq:eps}\\[2pt]
+  \vect{m}\T &= \vect{\varepsilon}\T \mat{L}, \qquad m_j = \sum_i \varepsilon_i\,\ell_{ij}
+  && \text{multiplicador ambiental} \label{eq:mult}\\[2pt]
+  h_j &= m_j\, f_j, \qquad \mat{H} = \diag{m}\,\mat{Y}
+  && \text{huella de la demanda final (total y por componente)} \label{eq:huella}\\[2pt]
+  d_j &= \varepsilon_j / m_j
+  && \text{parte directa del multiplicador} \label{eq:directo}
+\end{align}
+
+$m_j$ es la emisión, directa e indirecta, que se genera en toda la economía doméstica por cada unidad monetaria
+adicional de demanda final de la actividad $j$; $\varepsilon_j$ es sólo la que ocurre en la propia actividad. En
+los libros, $\varepsilon$ y $m$ se expresan en toneladas de CO\textsubscript{2}eq por millón de unidades de moneda
+nacional corriente.
+
+\subsection{Identidad de cierre}
+
+Como la MIP cumple por filas $\vect{x} = \mat{Z}\vect{\imath} + \vect{f} = \mat{A}\vect{x} + \vect{f}$, se tiene
+$\vect{x} = \mat{L}\vect{f}$ y, por lo tanto,
+
+\begin{equation}
+  \sum_j h_j \;=\; \vect{m}\T\vect{f} \;=\; \vect{\varepsilon}\T\mat{L}\,\vect{f}
+           \;=\; \vect{\varepsilon}\T\vect{x} \;=\; \sum_j e_j .
+  \label{eq:cierre}
+\end{equation}
+
+Toda la emisión de las industrias queda explicada por la demanda final, sin residuo. Es el principal control de
+la hoja «4. Huella demanda final» y se cumple en los 35 libros con un error menor a $10^{-4}$\,Gg. Sumando los
+hogares y lo no asignado se recupera el inventario completo sin LULUCF:
+
+\begin{equation}
+  \underbrace{\sum_j h_j}_{=\sum_j e_j} \;+\; e_H \;+\; \mathrm{NA} \;=\; \sum_c E_c \;-\; \mathrm{EX}.
+  \label{eq:cierre_total}
+\end{equation}
+
+\recuadro{\small\textbf{Lectura correcta.} La MIP es doméstica, así que $\mat{L}$ sólo mueve producción
+nacional y $\vect{h}$ es una huella \emph{territorial}. Además, $\vect{x}$ y $\vect{f}$ están en moneda corriente
+del año: las intensidades y los multiplicadores no son comparables entre años ni entre países sin
+deflactar y convertir a una moneda común (la capa comparable del proyecto lo hace con deflactores y PPA del
+Banco Mundial).}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{El libro de cada matriz ambiental}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[h]
+\centering\small
+\caption{Hojas del libro \texttt{AMB\_<País>\_<Año>\_GEI\_COMPLETO.xlsx}.}
+\label{tab:hojas}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}L@{}}
+\toprule
+Hoja & Contenido \\
+\midrule
+Resumen & Totales, principales actividades emisoras y multiplicadores. \\
+Método y límites & Cadena de cálculo, fuente, alcance y advertencias, en texto. \\
+\textbf{Correspondencia fuente $\leftrightarrow$ MIP} & El emparejamiento categoría oficial $\leftrightarrow$ actividad de la MIP (sección~\ref{sec:hoja_corr}). \\
+1. Emisiones & $\vect{e}$ por actividad, en sus tres partes~\eqref{eq:partes}, y la fila de hogares. \\
+2. Intensidades & $\vect{\varepsilon}$~\eqref{eq:eps}. \\
+3. Multiplicadores & $\vect{m}$~\eqref{eq:mult} y su parte directa~\eqref{eq:directo}. \\
+4. Huella demanda final & $\vect{h}$ y $\mat{H}$~\eqref{eq:huella}, con el cierre~\eqref{eq:cierre}. \\
+5. Puente inventario $\to$ MIP & Una fila por categoría: valor usado, fórmula que apunta a su celda en la hoja~7 y destinos (sectores, hogares, no asignada, excluida). \\
+6. Reparto por actividad & Una fila por pareja categoría $\times$ actividad, con su peso y su valor: es la matriz $\mat{S}$ aplicada a $\vect{E}$. \\
+7. Fuente oficial & El inventario tal como lo publica el organismo (filas del año), con institución, documento, URL y unidades. \\
+MIP (insumos), L (Leontief) & $\vect{x}$, $\vect{f}$, $\mat{Y}$ y $\mat{L}$ tomados de la MIP publicada (en amarillo: datos pegados). \\
+0. Verificación & Controles con fórmulas del libro (tabla~\ref{tab:controles}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Todo lo que no está en amarillo es fórmula viva: la cadena fuente oficial $\to$ puente $\to$ reparto $\to$
+$\vect{e}$ $\to$ $\vect{\varepsilon}$ $\to$ $\vect{m}$ $\to$ $\vect{h}$ se recalcula en Excel.
+
+\subsection{La hoja de correspondencia}
+\label{sec:hoja_corr}
+
+La hoja «Correspondencia fuente $\leftrightarrow$ MIP» presenta la matriz $\mat{S}$ en forma legible, con dos vistas:
+
+\paragraph{Vista categoría $\to$ MIP} (columnas A--H, con filtro). Una fila por pareja (categoría, actividad):
+\begin{itemize}
+  \item \textbf{Código IPCC} y \textbf{Categoría}: el nombre tal como lo publica la fuente (en portugués para
+        Brasil).
+  \item \textbf{Tipo de correspondencia}: tabla~\ref{tab:tipos}.
+  \item \textbf{Código MIP} y \textbf{Actividad de la MIP}: el homólogo en la clasificación de la MIP publicada
+        (o «—» si la categoría no va a sectores).
+  \item \textbf{Criterio de asignación}: la clave usada (W1--W4, $\sigma$ del carretero, etc.).
+  \item \textbf{Gg CO\textsubscript{2}eq asignados}: fórmula que apunta a la fila de la hoja~6, es decir,
+        $s_{c,j}E_c$.
+  \item \textbf{Participación en la categoría}: $s_{c,j}/(1-s_{c,\mathrm{NA}}-s_{c,\mathrm{EX}})$, también fórmula.
+\end{itemize}
+Al pie, la suma de todas las parejas se compara con el total del inventario de la hoja~5 (tiene que dar cero).
+
+\paragraph{Vista inversa: actividad $\leftarrow$ categorías} (columnas J--N). Cada actividad de la MIP, más los
+hogares, con el número y los códigos de las categorías oficiales que la alimentan y su $e_j$ de la hoja~1. Sirve
+para responder de dónde viene la emisión de una actividad concreta.
+
+\subsection{Controles de verificación}
+
+\begin{table}[h]
+\centering\small
+\caption{Controles de la hoja «0. Verificación». Todos dan «OK» en los 35 libros.}
+\label{tab:controles}
+\begin{tabularx}{\linewidth}{@{}L>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Control & Tolerancia \\
+\midrule
+$\vect{\varepsilon}$, $\vect{m}$ y $\vect{h}$ de las fórmulas del libro = motor en Python & $10^{-6}$ relativa \\
+Fuente oficial (hoja 7) = valor usado (hoja 5), por categoría & 0{,}01 Gg \\
+Valor usado = sectores + hogares + no asignada + excluida~\eqref{eq:conservacion} & 0{,}01 Gg \\
+Puente (hoja 5) = reparto (hoja 6), por categoría & 0{,}01 Gg \\
+Reparto (hoja 6) = $e_j$ (hoja 1), por actividad~\eqref{eq:vector} & 0{,}01 Gg \\
+Hogares: reparto (hoja 6) = hoja 1 & 0{,}01 Gg \\
+Cierre: $\sum e_j + e_H + \mathrm{NA}$ = inventario sin LULUCF~\eqref{eq:cierre_total} & 0{,}05 Gg \\
+Correspondencia: suma de parejas = total del inventario (hoja 5) & 0{,}05 Gg \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las tolerancias absolutas sólo absorben el redondeo con que las fuentes publican sus cifras.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Resultados de la correspondencia}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+La tabla~\ref{tab:resultados} resume, para el último año de cada país, cómo se distribuye el inventario sin
+LULUCF entre los tipos de correspondencia.
+
+\begin{table}[h]
+\centering\small
+\caption{Distribución del inventario oficial (sin LULUCF) por tipo de correspondencia, último año disponible.
+Gg CO\textsubscript{2}eq y porcentaje del inventario sin LULUCF.}
+\label{tab:resultados}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l c S[table-format=4.0] S[table-format=7.0] S[table-format=5.0] S[table-format=5.0] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1]@{}}
+\toprule
+& & & \multicolumn{3}{c}{Gg CO\textsubscript{2}eq} & \multicolumn{4}{c}{\% del inventario sin LULUCF} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-10}
+País & Año & {Categ.} & {Sectores $\sum e_j$} & {Hogares} & {No asig.} & {Directa} & {Reparto} & {Hogares} & {No asig.} \\
+\midrule
+Argentina & 2022 & 161 & 292084  & 51044 & 6388  & 66.7 & 16.8 & 14.6 & 1.8 \\
+Brasil    & 2020 & 111 & 1045980 & 86147 & 27439 & 83.2 &  7.0 &  7.4 & 2.4 \\
+Colombia  & 2024 & 221 & 175874  & 20253 & 4864  & 74.7 & 12.8 & 10.1 & 2.4 \\
+México    & 2018 & 129 & 654612  & 91076 & 19135 & 51.0 & 34.6 & 11.9 & 2.5 \\
+Uruguay   & 2017 &  38 & 34389   &  1933 &   256 &  6.2 & 87.9 &  5.3 & 0.7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+«Categ.»: categorías hoja del inventario, incluidas las excluidas por LULUCF. «Directa»: emisión de categorías
+que van enteras a una sola actividad. «Reparto»: emisión de categorías distribuidas entre varias actividades con
+las claves de la sección~\ref{sec:claves}. Uruguay tiene un reparto alto porque su inventario publica la combustión
+sólo a tres dígitos y la fermentación entérica se reparte entre las dos actividades ganaderas de su MIP.
+\end{minipage}
+\end{table}
+
+En los cuatro países con inventario detallado, entre el 51\,\% y el 83\,\% de las emisiones se asigna sin
+ningún supuesto de reparto: la categoría oficial tiene un único homólogo en la MIP. El reparto se concentra en la
+combustión de categorías amplias (industria no especificada, agro y pesca, comercial e institucional) y en
+categorías no energéticas que la MIP abre en varias actividades.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Contraste con fuentes alternativas}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+Se evaluaron EDGAR (JRC), la OCDE (\emph{Greenhouse Gas Footprints}, alcance 1), WRI Climate Watch y Climate
+TRACE. Ninguna publica a la resolución de las MIP: WRI da unas catorce categorías IPCC, Climate TRACE subsectores
+físicos sin servicios y la OCDE agrupa actividades ISIC sin incluir los hogares. Por eso el dato es el inventario
+oficial y estas bases sólo sirven de control. Los controles de las claves físicas de reparto son:
+
+\begin{itemize}
+  \item \textbf{Brasil}: CO\textsubscript{2} de combustión del BEN frente a EDGAR, total entre 1{,}000 y 1{,}011
+        en todos los años; por bloque, el transporte carretero $\approx 1{,}00$. Las centrales ($\approx 0{,}8$--$0{,}9$)
+        y la industria ($\approx 1{,}10$--$1{,}17$) se compensan: EDGAR, como la AIE, pone en \texttt{1.A.1.a} el
+        calor de cogeneración y los gases siderúrgicos que el BEN deja en la industria.
+  \item \textbf{Colombia}: CO\textsubscript{2} del BECO frente a EDGAR en 2018: electricidad 1{,}03, industria
+        1{,}04, refinación 1{,}06 y transporte carretero 1{,}08.
+  \item \textbf{Argentina}: CO\textsubscript{2} del balance frente a \texttt{1A} del INGEI, entre 0{,}98 y 0{,}99
+        en el total (el balance pone en el agro gasoil que el inventario reasigna, sin efecto en el total).
+  \item \textbf{Uruguay}: CO\textsubscript{2} del MIEM frente a \texttt{1.A} del INGEI, entre 0{,}94 y 0{,}96.
+  \item \textbf{México}: EDGAR frente a \texttt{1A} del INEGyCEI, entre 0{,}91 y 1{,}04 según el año.
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Supuestos y limitaciones}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\begin{enumerate}
+  \item \textbf{Homogeneidad dentro del grupo.} Las claves (W2)--(W4) suponen que, dentro de un grupo, cada unidad
+        monetaria comprada de un mismo combustible emite lo mismo. Si los precios pagados difieren entre
+        compradores (p.~ej. grandes consumidores con tarifas menores), el reparto subestima a quien paga menos.
+        El supuesto sólo opera en la fracción «Reparto» de la tabla~\ref{tab:resultados}.
+  \item \textbf{Procesos y agro por producción.} (W1) supone una intensidad uniforme dentro del grupo.
+  \item \textbf{Fracción de hogares en el carretero.} $\sigma$ es una estimación indirecta en cuatro de los cinco
+        países (sólo Colombia la mide en el balance físico); un error en $\sigma$ traslada emisiones entre los
+        hogares y el transporte terrestre, sin alterar el total.
+  \item \textbf{No asignado.} Los gases fluorados de \texttt{2.F} (0{,}7--2{,}5\,\%) quedan fuera de $\vect{e}$
+        y, por lo tanto, de los multiplicadores.
+  \item \textbf{Alcance.} Sin LULUCF ni CO\textsubscript{2} de biomasa. Para la deforestación (relevante en Brasil y
+        Argentina) haría falta una regla de asignación propia del uso de la tierra.
+  \item \textbf{Métrica.} PCG del AR5. Con los del AR6 (CH\textsubscript{4} fósil 29{,}8, biogénico 27{,}0;
+        N\textsubscript{2}O 273) los totales cambian algunos puntos porcentuales, sobre todo donde pesa el agro.
+  \item \textbf{Años.} Si el inventario no tiene el año de la MIP, no se genera libro; no se extrapola.
+  \item \textbf{Territorial, no de consumo.} Ver sección~5.
+\end{enumerate}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\begingroup
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\refitem}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+
+\subsection*{Marco metodológico}
+
+\refitem{Leontief, W. (1970). Environmental repercussions and the economic structure: an
+input-output approach. \emph{The Review of Economics and Statistics}, 52(3), 262--271.}
+
+\refitem{Miller, R. E. y Blair, P. D. (2009). \emph{Input-Output Analysis: Foundations
+and Extensions} (2.ª ed.). Cambridge University Press.}
+
+\refitem{IPCC (2006). \emph{2006 IPCC Guidelines for National Greenhouse Gas Inventories}. Eggleston, H. S.,
+Buendia, L., Miwa, K., Ngara, T. y Tanabe, K. (eds.). IGES, Japón.}
+
+\refitem{Myhre, G., Shindell, D. et al. (2013). Anthropogenic and Natural Radiative Forcing. En \emph{Climate
+Change 2013: The Physical Science Basis}. Contribución del Grupo de Trabajo I al Quinto Informe de Evaluación del
+IPCC, cap.~8. Cambridge University Press. (PCG a 100 años del AR5.)}
+
+\refitem{Naciones Unidas, Comisión Europea, FAO, FMI, OCDE y Banco Mundial (2014). \emph{System of
+Environmental-Economic Accounting 2012 — Central Framework}. Naciones Unidas, Nueva York.}
+
+\refitem{Naciones Unidas (2018). \emph{Handbook on Supply, Use and Input-Output Tables with Extensions and
+Applications}. Studies in Methods, Series F No.~74, Rev.~1. Naciones Unidas, Nueva York.}
+
+\subsection*{Inventarios oficiales de GEI}
+
+\refitem{Argentina — Ministerio de Ambiente de la Nación, Dirección Nacional de Cambio Climático. \emph{Serie
+del Inventario Nacional de Gases de Efecto Invernadero 1990--2022}.
+\url{https://inventariogei.ambiente.gob.ar/files/}}
+
+\refitem{Brasil — Ministério da Ciência, Tecnologia e Inovação (2022). \emph{Estimativas Anuais de Emissões de
+Gases de Efeito Estufa no Brasil}, 6.ª edição. SIRENE.
+\url{https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/sirene/publicacoes/estimativas-anuais-de-emissoes-gee/arquivos/6a-ed-estimativas-anuais.pdf}}
+
+\refitem{Colombia — Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM). \emph{Series
+Históricas del Inventario Nacional de Gases Efecto Invernadero (SINGEI), 1990--2024}. Datos Abiertos Colombia,
+conjunto \texttt{6rff-a5ep}. \url{https://www.datos.gov.co/api/views/6rff-a5ep/rows.csv?accessType=DOWNLOAD}}
+
+\refitem{México — Instituto Nacional de Ecología y Cambio Climático (INECC). \emph{Inventario Nacional de
+Emisiones de Gases y Compuestos de Efecto Invernadero (INEGyCEI) 1990--2019}.
+\url{https://www.gob.mx/inecc/acciones-y-programas/inventario-nacional-de-emisiones-de-gases-y-compuestos-de-efecto-invernadero}}
+
+\refitem{Uruguay — Ministerio de Ambiente. \emph{Inventario Nacional de Gases de Efecto Invernadero, serie
+1990--2022}. Catálogo de Datos Abiertos. \url{https://catalogodatos.gub.uy/}}
+
+\subsection*{Balances energéticos (claves de reparto)}
+
+\refitem{Argentina — Secretaría de Energía. \emph{Balance Energético Nacional}. Portal de datos abiertos de
+energía, conjunto «balances-energeticos». \url{http://datos.energia.gob.ar/}}
+
+\refitem{Brasil — Empresa de Pesquisa Energética (EPE). \emph{Balanço Energético Nacional}, Anexo IX: Balanços
+Consolidados 1970--2024. \url{https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/}}
+
+\refitem{Colombia — Unidad de Planeación Minero Energética (UPME). \emph{Balance Energético Colombiano (BECO)
+1975--2024}. \url{https://docs.upme.gov.co/DemandayEficiencia/Documents/Beco/BECO_VER_01_1975_2024.xlsx}}
+
+\refitem{Uruguay — Ministerio de Industria, Energía y Minería (MIEM). \emph{Balance Energético Nacional}: emisiones
+de CO\textsubscript{2} por sector y consumo por fuente. Catálogo de Datos Abiertos.
+\url{https://catalogodatos.gub.uy/}}
+
+\subsection*{Matrices insumo-producto y cuadros de oferta y utilización}
+
+\refitem{Argentina — Instituto Nacional de Estadística y Censos (INDEC). Matriz Insumo-Producto Argentina 1997
+(MIPAr97) y cuadros de oferta y utilización 2004 y 2018--2022.}
+
+\refitem{Brasil — Instituto Brasileiro de Geografia e Estatística (IBGE). Sistema de Contas Nacionais: tabelas de
+recursos e usos 2010--2020.}
+
+\refitem{Colombia — Departamento Administrativo Nacional de Estadística (DANE). Cuentas Nacionales: cuadros de
+oferta y utilización 2014--2024.}
+
+\refitem{México — Instituto Nacional de Estadística y Geografía (INEGI). Matriz de Insumo-Producto 2008, 2013 y
+2018 (rama SCIAN).}
+
+\refitem{Uruguay — Banco Central del Uruguay (BCU). Cuadros de oferta y utilización 2012, 2016 y 2017.}
+
+\subsection*{Fuentes de contraste}
+
+\refitem{Comisión Europea, Centro Común de Investigación (JRC). \emph{EDGAR — Emissions Database for Global
+Atmospheric Research: GHG emissions of all world countries}, informe 2025.
+\url{https://edgar.jrc.ec.europa.eu/booklet/}}
+
+\refitem{OCDE. \emph{Greenhouse Gas Footprints} (emisiones de alcance 1 por actividad ISIC Rev.~4).}
+
+\refitem{World Resources Institute. \emph{Climate Watch: Historical GHG Emissions}.
+\url{https://www.climatewatchdata.org/}}
+\endgroup
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\appendix
+\section{Reproducibilidad}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+\begin{table}[h]
+\centering\small
+\caption{Programas y archivos del repositorio.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}L@{}}
+\toprule
+Archivo & Función \\
+\midrule
+\texttt{scripts/ambiental\_col.py} & Colombia: SINGEI + BECO $\to$ vector y trazas \\
+\texttt{scripts/ambiental\_bra\_mcti.py} & Brasil: MCTI 6.ª ed. + BEN \\
+\texttt{scripts/ambiental\_arg.py}, \texttt{ambiental\_arg97.py} & Argentina: INGEI + BEN (1997 sobre la MIP simétrica) \\
+\texttt{scripts/ambiental\_mex.py} & México: INEGyCEI + MIP oficial de INEGI \\
+\texttt{scripts/ambiental\_ury.py} & Uruguay: INGEI + MIEM \\
+\texttt{src/ambiental\_reparto.py} & Motor común de la correspondencia: registra cada categoría y sus destinos, verifica~\eqref{eq:conservacion} y escribe vector, puente y reparto \\
+\texttt{src/ambiental.py} & Extensión: \eqref{eq:eps}--\eqref{eq:directo} y el cierre~\eqref{eq:cierre} \\
+\texttt{src/export\_ambiental.py}, \texttt{src/export\_trazas.py} & Libro Excel con fórmulas vivas, hojas de trazabilidad y de correspondencia \\
+\texttt{scripts/ambiental\_libros.py} & Genera y recalcula los 35 libros y verifica la hoja «0. Verificación» \\
+\texttt{data/ambiental/inventarios/} & Inventarios oficiales tal como se descargaron \\
+\texttt{data/ambiental/trazas/} & Puente, reparto y fuente de cada país y año (CSV) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Orden de ejecución:
+\begin{verbatim}
+py -3 scripts/ambiental_col.py     # idem _bra_mcti, _arg, _arg97, _mex, _ury
+py -3 scripts/ambiental_libros.py  # -> matrices_ambientales/
+\end{verbatim}
+
+\end{document}

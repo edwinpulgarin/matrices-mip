@@ -1,0 +1,686 @@
+code,categoria,codigo_mip,actividad,regla,peso,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt
+3B1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,1.0108315049079326
+3D1c1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.42208900853903675
+3D1bi1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.05421554599065416
+3D2aiii1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.22159672948299428
+3D2biii1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.27857874563576424
+3D2aii1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.011385264658037382
+3D2bii1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.01431290414153271
+3B5ai1,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.02919298630265995
+3A1a,Bovinos Lecheros,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,7.533187232657744
+3A1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,69.24006282159576
+3B1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.9280882395373939
+3D1c1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,2.990739195315885
+3D1bi1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.04061437515421787
+3D2aiii1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,1.57013807754084
+3D2biii1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,1.9738878689084842
+3D2aii1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00852901878238576
+3D2bii1b,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.010722195040713525
+3B5aii1,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.020827884694470722
+3B5aii2,Bovinos de Carne,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0026729118691237426
+3A4a,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.013847272727272724
+3B4a,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00015689280792436364
+3D1c4a,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0005710644000000001
+3D2aiii4a,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00029980881
+3D2biii4a,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00037690250399999997
+3A2,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,1.847636
+3B2,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.02076372763848077
+3D1c2,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.059697300152914266
+3D2aiii2,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.04178811010704
+3D2biii2,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.052533624134564555
+3A4d,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.48084764
+3B4d,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00524205039287984
+3D1c4d,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.01277980567651543
+3D2aiii4d,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.008945863973560801
+3D2biii4d,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.011246228995333578
+3A4b,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0346415552
+3B4b,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0007068670161553091
+3D1c4b,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0021085076899519284
+3D2aiii4b,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00147595538296635
+3D2biii4b,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.001855486767157697
+3A4e,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.9642134879999996
+3B4e,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.020046071580039466
+3D1c4e,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.09550631593925393
+3D2aiii4e,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.06685442115747776
+3D2biii4e,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.08404555802654348
+3A4f,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.017710280000000002
+3B4f,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.00036200986228199526
+3D1c4f,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0017247383429807145
+3D2aiii4f,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0012073168400864999
+3D2biii4f,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0015177697418230288
+3B4g,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.025657347857646597
+3D1bi4g,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.05254436301620216
+3D2aii4g,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.011034316233402463
+3D2bii4g,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.01387171183627738
+3B5ii,Otras Ganaderías,6,"Cría de ganado y producción de leche, lana y pelos",por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0389489683896324
+3A3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.03845281019186401
+3B3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.10463160010802047
+3D1c3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.06100921019306252
+3D1bi3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.03927467906178397
+3D2aiii3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.006100921019306253
+3D2biii3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.006863536146719534
+3D2aii3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0078549358123568
+3D2bii3,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.008836802788901399
+3B5hi,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.004041860175290394
+3B5hii,Otras Ganaderías,7,Producción de granja,por especie del código IPCC (porcinos y aves → granja; resto → cría de ganado),1.0,0.0,0.0,0.0034317680733597675
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.8090069852715648
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.15871933821140297
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.08104552764433662
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.1857208994561566
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.0800759007483524
+3D1e,Mineralización de N por pérdida de materia orgánica de suelos,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.10816197426815832
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.06885999928051385
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.013509665199456953
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.006898327303570244
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.015807948801127406
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.0068157958686439705
+3D2bv,Mineralización de N por pérdida de materia orgánica de suelos,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.009206389568792423
+3D1a,Fertilizantes sintéticos,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.7680351618958611
+3D1a,Fertilizantes sintéticos,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.15068106312861948
+3D1a,Fertilizantes sintéticos,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.07694101049616905
+3D1a,Fertilizantes sintéticos,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.1763151414982816
+3D1a,Fertilizantes sintéticos,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.07602048995234972
+3D1a,Fertilizantes sintéticos,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.10268415592250484
+3D2ai,Fertilizantes sintéticos,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.07792643276829778
+3D2ai,Fertilizantes sintéticos,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.015288411674230246
+3D2ai,Fertilizantes sintéticos,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.007806593732967115
+3D2ai,Fertilizantes sintéticos,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.017889298174947
+3D2ai,Fertilizantes sintéticos,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.007713195818615504
+3D2ai,Fertilizantes sintéticos,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.010418546402370905
+3D2bi,Fertilizantes sintéticos,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.17533447372867006
+3D2bi,Fertilizantes sintéticos,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.03439892626701807
+3D2bi,Fertilizantes sintéticos,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.017564835899176016
+3D2bi,Fertilizantes sintéticos,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.04025092089363076
+3D2bi,Fertilizantes sintéticos,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.01735469059188489
+3D2bi,Fertilizantes sintéticos,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.023441729405334545
+3H,Aplicación de urea,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.21148326689274416
+3H,Aplicación de urea,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.04149096951583721
+3H,Aplicación de urea,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.02118618660321838
+3H,Aplicación de urea,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.048549472702096065
+3H,Aplicación de urea,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.020932715536388244
+3H,Aplicación de urea,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.028274722083049295
+3F,Quema de cultivos de caña de azúcar,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.08011149577466285
+3F,Quema de cultivos de caña de azúcar,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.015717099881667747
+3F,Quema de cultivos de caña de azúcar,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.00802549120543768
+3F,Quema de cultivos de caña de azúcar,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.01839091543449918
+3F,Quema de cultivos de caña de azúcar,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.007929474406578317
+3F,Quema de cultivos de caña de azúcar,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.010710683223154263
+3D1d,Residuos de cosecha,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,1.3402739428306292
+3D1d,Residuos de cosecha,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.26294877189058824
+3D1d,Residuos de cosecha,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.13426733126191923
+3D1d,Residuos de cosecha,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.3076819937427342
+3D1d,Residuos de cosecha,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.13266095988736407
+3D1d,Residuos de cosecha,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.17919088259549162
+3D2biv,Residuos de cosecha,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.11929364615762156
+3D2biv,Residuos de cosecha,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.023404258449767516
+3D2biv,Residuos de cosecha,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.011950720665552514
+3D2biv,Residuos de cosecha,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.027385824433099212
+3D2biv,Residuos de cosecha,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.011807742508453381
+3D2biv,Residuos de cosecha,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.015949227288469207
+3C,Cultivo de Arroz,1,"Cultivo de cereales, oleaginosas y forrajeras",producción de la MIP,0.5686297677962777,0.0,0.0,0.40384962635757066
+3C,Cultivo de Arroz,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales",producción de la MIP,0.1115596553244015,0.0,0.0,0.07923138687224006
+3C,Cultivo de Arroz,3,Cultivo de frutas y nueces,producción de la MIP,0.05696477336330577,0.0,0.0,0.040457260138651016
+3C,Cultivo de Arroz,4,Cultivos industriales,producción de la MIP,0.1305383437415198,0.0,0.0,0.09271034393724539
+3C,Cultivo de Arroz,5,Producción de semillas,producción de la MIP,0.05628324807767742,0.0,0.0,0.03997323037527631
+3C,Cultivo de Arroz,8,Servicios agropecuarios,producción de la MIP,0.07602421169681783,0.0,0.0,0.053993567039016546
+2B1,Producción de amoníaco,50,Fertilizantes y plaguicidas,producción de la MIP,1.0,0.0,0.0,0.138181006
+2B2,Producción de ácido nítrico,50,Fertilizantes y plaguicidas,producción de la MIP,1.0,0.0,0.0,0.07839494999999999
+2B5,Producción de carburo,49,Química básica,producción de la MIP,0.12736430042533736,0.0,0.0,0.011157112717259554
+2B5,Producción de carburo,50,Fertilizantes y plaguicidas,producción de la MIP,0.08179173415533768,0.0,0.0,0.007164955912007581
+2B5,Producción de carburo,51,Materias primas plásticas y caucho sintético,producción de la MIP,0.11337804652933232,0.0,0.0,0.009931916875969513
+2B5,Producción de carburo,52,Pinturas y barnices,producción de la MIP,0.06460887911678705,0.0,0.0,0.005659737810630546
+2B5,Producción de carburo,53,Productos medicinales,producción de la MIP,0.2957108100543722,0.0,0.0,0.02590426696076301
+2B5,Producción de carburo,54,"Jabones, detergentes y cosméticos",producción de la MIP,0.18743363206935826,0.0,0.0,0.016419186169275787
+2B5,Producción de carburo,55,Otros productos químicos,producción de la MIP,0.09824106586950629,0.0,0.0,0.008605917370168753
+2B5,Producción de carburo,56,Fibras sintéticas manufacturadas,producción de la MIP,0.031471531779968795,0.0,0.0,0.002756906183925267
+2B8a,Producción petroquímica y de negro de humo,51,Materias primas plásticas y caucho sintético,producción de la MIP,1.0,0.0,0.0,0.0480569328
+2B8b,Producción petroquímica y de negro de humo,51,Materias primas plásticas y caucho sintético,producción de la MIP,1.0,0.0,0.0,0.326267664
+2B8c,Producción petroquímica y de negro de humo,51,Materias primas plásticas y caucho sintético,producción de la MIP,1.0,0.0,0.0,0.0012329139888
+2B8f,Producción petroquímica y de negro de humo,51,Materias primas plásticas y caucho sintético,producción de la MIP,1.0,0.0,0.0,0.16750175688000002
+2C1,Producción de hierro y acero,65,Industrias básicas de hierro y acero,producción de la MIP,1.0,0.0,0.0,5.161689987685504
+2C2,Otros Industrias de los Metales,65,Industrias básicas de hierro y acero,producción de la MIP,1.0,0.0,0.0,0.06783387306666666
+2C3,Producción de aluminio,66,Metalurgia de no ferrosos,producción de la MIP,1.0,0.0,0.0,0.350655932019799
+2C6,Otros Industrias de los Metales,66,Metalurgia de no ferrosos,producción de la MIP,1.0,0.0,0.0,0.06651583999999999
+2D1,Uso de productos no energéticos de combustibles y de solvente ,1,"Cultivo de cereales, oleaginosas y forrajeras","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.026171443921583132,0.0,0.0,0.0031595539851786906
+2D1,Uso de productos no energéticos de combustibles y de solvente ,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031834418703009775,0.0,0.0,0.0003843218004337655
+2D1,Uso de productos no energéticos de combustibles y de solvente ,3,Cultivo de frutas y nueces,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00207417559279624,0.0,0.0,0.0002504053570684039
+2D1,Uso de productos no energéticos de combustibles y de solvente ,4,Cultivos industriales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004819031024233183,0.0,0.0,0.0005817787021204089
+2D1,Uso de productos no energéticos de combustibles y de solvente ,5,Producción de semillas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008959586703504156,0.0,0.0,0.00010816483018449434
+2D1,Uso de productos no energéticos de combustibles y de solvente ,6,"Cría de ganado y producción de leche, lana y pelos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.007134934293839819,0.0,0.0,0.0008613666922480618
+2D1,Uso de productos no energéticos de combustibles y de solvente ,7,Producción de granja,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011689373073507452,0.0,0.0,0.00014112024307601453
+2D1,Uso de productos no energéticos de combustibles y de solvente ,8,Servicios agropecuarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012321845280286218,0.0,0.0,0.0014875577930179619
+2D1,Uso de productos no energéticos de combustibles y de solvente ,9,Caza,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",4.4773165803623455e-05,0.0,0.0,5.405251420890939e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,10,Silvicultura y extracción de madera,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0013722784472257746,0.0,0.0,0.00016566865205061817
+2D1,Uso de productos no energéticos de combustibles y de solvente ,11,Pesca,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0068451429222933366,0.0,0.0,0.0008263815578556488
+2D1,Uso de productos no energéticos de combustibles y de solvente ,12,"Extracción de petróleo, gas, carbón y uranio","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02410875874595744,0.0,0.0,0.002910535811540874
+2D1,Uso de productos no energéticos de combustibles y de solvente ,13,Extracción de minerales metalíferos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00042340556175949674,0.0,0.0,5.111574027066968e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,14,Extracción de otros minerales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012895138988965424,0.0,0.0,0.0015567688165809938
+2D1,Uso de productos no energéticos de combustibles y de solvente ,15,"Matanza de animales, conservación y procesamiento de carnes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004838142710684675,0.0,0.0,0.0005840859651538215
+2D1,Uso de productos no energéticos de combustibles y de solvente ,16,Elaboración y conservación de pescado y productos de pescado,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00043262275548490274,0.0,0.0,5.222848824340396e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,17,"Elaboración y conservación de frutas, legumbres y hortalizas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002872416485734111,0.0,0.0,0.0003467731846124748
+2D1,Uso de productos no energéticos de combustibles y de solvente ,18,Aceites y subproductos oleaginosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0038181316098072483,0.0,0.0,0.0004609448748738921
+2D1,Uso de productos no energéticos de combustibles y de solvente ,19,Productos lácteos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0029074367196221763,0.0,0.0,0.000351001010936252
+2D1,Uso de productos no energéticos de combustibles y de solvente ,20,Molienda de trigo y de otros cereales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001606057983895948,0.0,0.0,0.00019389174394240067
+2D1,Uso de productos no energéticos de combustibles y de solvente ,21,Alimentos balanceados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0002743736189138975,0.0,0.0,3.3123822425112294e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,22,Productos de panadería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005075798451573203,0.0,0.0,0.0006127770127503853
+2D1,Uso de productos no energéticos de combustibles y de solvente ,23,Azúcar,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0029096042066950397,0.0,0.0,0.00035126268134463325
+2D1,Uso de productos no energéticos de combustibles y de solvente ,24,"Cacao, chocolate y productos de confitería","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006522017019516678,0.0,0.0,7.873721040061993e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,25,Pastas alimenticias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005338311358895758,0.0,0.0,6.444689478601563e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,26,Otros productos alimenticios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011333878488067547,0.0,0.0,0.00013682852597587467
+2D1,Uso de productos no energéticos de combustibles y de solvente ,27,Bebidas alcohólicas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001305649877236533,0.0,0.0,1.5762490160004954e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,28,Producción vitivinícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0010991063582589096,0.0,0.0,0.00013268988462299982
+2D1,Uso de productos no energéticos de combustibles y de solvente ,29,Cerveza y malta,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000786967485015976,0.0,0.0,9.500684260824192e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,30,"Gaseosas, agua mineral y otras bebidas no alcohólicas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0017554177746309612,0.0,0.0,0.00021192324130480224
+2D1,Uso de productos no energéticos de combustibles y de solvente ,31,Productos de tabaco,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001985096173034149,0.0,0.0,2.3965122227362432e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,32,"Fibras, hilados y tejeduría de productos textiles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0016681630129235976,0.0,0.0,0.00020138938880112116
+2D1,Uso de productos no energéticos de combustibles y de solvente ,33,Acabado de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011987937198627268,0.0,0.0,0.00014472466579789484
+2D1,Uso de productos no energéticos de combustibles y de solvente ,34,Fabricación de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006483684870592105,0.0,0.0,7.827444459274939e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,35,Tejidos de punto,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000607969050929963,0.0,0.0,7.339721275932082e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,36,"Prendas de vestir, terminación y teñido de pieles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008872773233740654,0.0,0.0,0.00010711677244193983
+2D1,Uso de productos no energéticos de combustibles y de solvente ,37,Curtido y terminación de cueros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014005121212440589,0.0,0.0,0.0001690771692699199
+2D1,Uso de productos no energéticos de combustibles y de solvente ,38,Marroquinería y talabartería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",6.471608778135664e-05,0.0,0.0,7.81286556704398e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,39,Calzado y sus partes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00048160073330862107,0.0,0.0,5.81413666265223e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,40,Aserraderos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0012359794867633869,0.0,0.0,0.00014921392662564818
+2D1,Uso de productos no energéticos de combustibles y de solvente ,41,Madera y sus productos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0022871051978476014,0.0,0.0,0.0002761113358526978
+2D1,Uso de productos no energéticos de combustibles y de solvente ,42,Celulosa y papel,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0036952632312437605,0.0,0.0,0.0004461115597421059
+2D1,Uso de productos no energéticos de combustibles y de solvente ,43,Papel y cartón ondulado y envases de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0012760967783017115,0.0,0.0,0.00015405709648415026
+2D1,Uso de productos no energéticos de combustibles y de solvente ,44,Productos de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006430883990971789,0.0,0.0,7.763700467875317e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,45,"Edición de libros, folletos, grabaciones y otras ediciones","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",9.141560737142767e-05,0.0,0.0,1.1036171616795267e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,46,Edición de periódicos y revistas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005313741222203323,0.0,0.0,6.41502712082888e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,47,Impresiones y reproducción de grabaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005281542651342298,0.0,0.0,6.376155317199768e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,48,Refinación de petróleo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.3613680196770882,0.0,0.0,0.043626242789962556
+2D1,Uso de productos no energéticos de combustibles y de solvente ,49,Química básica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0100637865369695,0.0,0.0,0.001214953097511259
+2D1,Uso de productos no energéticos de combustibles y de solvente ,50,Fertilizantes y plaguicidas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005955681719451937,0.0,0.0,0.0007190011360294855
+2D1,Uso de productos no energéticos de combustibles y de solvente ,51,Materias primas plásticas y caucho sintético,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009395683561027811,0.0,0.0,0.001134296201908893
+2D1,Uso de productos no energéticos de combustibles y de solvente ,52,Pinturas y barnices,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014395881157773295,0.0,0.0,0.00017379462829214063
+2D1,Uso de productos no energéticos de combustibles y de solvente ,53,Productos medicinales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009741706924907467,0.0,0.0,0.00011760699573649034
+2D1,Uso de productos no energéticos de combustibles y de solvente ,54,"Jabones, detergentes y cosméticos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030940769406219465,0.0,0.0,0.00037353319738425077
+2D1,Uso de productos no energéticos de combustibles y de solvente ,55,Otros productos químicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008935097985989556,0.0,0.0,0.00010786918954178851
+2D1,Uso de productos no energéticos de combustibles y de solvente ,56,Fibras sintéticas manufacturadas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008790685333058682,0.0,0.0,0.00010612576424800222
+2D1,Uso de productos no energéticos de combustibles y de solvente ,57,"Cubiertas, cámaras y recauchutado de cubiertas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006936919379460928,0.0,0.0,8.374612931525734e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,58,Productos de caucho,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00089760746298102,0.0,0.0,0.00010836388107913999
+2D1,Uso de productos no energéticos de combustibles y de solvente ,59,Productos de plástico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0017360002777475215,0.0,0.0,0.0002095790592320022
+2D1,Uso de productos no energéticos de combustibles y de solvente ,60,Vidrio y productos de vidrio,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031378370347354984,0.0,0.0,0.000378816145476933
+2D1,Uso de productos no energéticos de combustibles y de solvente ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002041636689771865,0.0,0.0,0.0002464770900216162
+2D1,Uso de productos no energéticos de combustibles y de solvente ,62,Arcilla y cerámica no refractaria para uso estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006571922416055386,0.0,0.0,0.0007933969452411058
+2D1,Uso de productos no energéticos de combustibles y de solvente ,63,"Cemento, cal y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006847644879348745,0.0,0.0,0.0008266836072346914
+2D1,Uso de productos no energéticos de combustibles y de solvente ,64,"Artículos de hormigón, cemento y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009265483982574281,0.0,0.0,0.00011185778258726292
+2D1,Uso de productos no energéticos de combustibles y de solvente ,65,Industrias básicas de hierro y acero,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.015611788211786737,0.0,0.0,0.0018847369601811676
+2D1,Uso de productos no energéticos de combustibles y de solvente ,66,Metalurgia de no ferrosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003836834571986012,0.0,0.0,0.0004632027945692523
+2D1,Uso de productos no energéticos de combustibles y de solvente ,67,Fundición de metales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002649977229270562,0.0,0.0,0.00031991915082949364
+2D1,Uso de productos no energéticos de combustibles y de solvente ,68,"Estructuras metálicas, tanques, depósitos y generadores de vapor","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005611538921462454,0.0,0.0,6.774544123517174e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,69,"Forja, laminado y tratamiento de metales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005595035796909881,0.0,0.0,6.754620685932219e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,70,Artículos de cuchillería y ferretería y herramientas de mano,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005435119846930245,0.0,0.0,6.561561763174383e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,71,Otros productos metálicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014119421796641078,0.0,0.0,0.0001704570658755523
+2D1,Uso de productos no energéticos de combustibles y de solvente ,72,"Motores, turbinas, bombas y compresores","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005529378286314949,0.0,0.0,6.675355495261539e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,73,"Engranajes, hornos, elevadores y otras maquinarias de uso general","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006664269350262339,0.0,0.0,8.045455515184992e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,74,Tractores y maquinaria agrícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006009363880253136,0.0,0.0,7.254819280561171e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,75,Otra maquinaria de uso especial,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005674319621107229,0.0,0.0,6.850336277113779e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,76,Aparatos de uso doméstico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008449085201713524,0.0,0.0,0.00010200178828564015
+2D1,Uso de productos no energéticos de combustibles y de solvente ,77,Máquinas de oficina e informática,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",2.1937149040164237e-05,0.0,0.0,2.648367697288178e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,78,"Motores, generadores y transformadores eléctricos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000446252434413334,0.0,0.0,5.3873934574300406e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,79,Aparatos de control y distribución de energía eléctrica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",7.074816326986952e-05,0.0,0.0,8.54108935957658e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,80,Hilos y cables aislados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00018556483649892917,0.0,0.0,2.2402360390429613e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,81,Acumuladores y pilas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00048774201905433617,0.0,0.0,5.888277485413611e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,82,Lámparas eléctricas y equipos de iluminación,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012638047621856525,0.0,0.0,1.5257313982429833e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,83,"Tubos y transmisores de radio, TV y telefonía","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00011942195904519738,0.0,0.0,1.4417245290311645e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,84,Receptores de radio y TV,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012915187647315437,0.0,0.0,1.559189195776619e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,85,"Instrumentos médicos, ópticos y de precisión y relojes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00031191198513403414,0.0,0.0,3.765565089217363e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,86,Vehículos automotores,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002911697873713333,0.0,0.0,0.0003515154398088245
+2D1,Uso de productos no energéticos de combustibles y de solvente ,87,Carrocerías y remolques,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001330396964942128,0.0,0.0,1.606124998317733e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,88,Autopartes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00181327272257564,0.0,0.0,0.00021890779408257875
+2D1,Uso de productos no energéticos de combustibles y de solvente ,89,"Buques, locomotoras y aeronaves","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012573324803423136,0.0,0.0,1.5179177201163222e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,90,"Motocicletas, bicicletas y otros tipos de transportes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",6.123536364947168e-05,0.0,0.0,7.392654292681113e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,91,Muebles y colchones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009690930668842642,0.0,0.0,0.00011699399814001547
+2D1,Uso de productos no energéticos de combustibles y de solvente ,92,Otras industrias manufactureras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00030903636833181654,0.0,0.0,3.730849134856891e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,93,Electricidad,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.06565177369110411,0.0,0.0,0.007925826477946575
+2D1,Uso de productos no energéticos de combustibles y de solvente ,94,Gas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.08399577564998265,0.0,0.0,0.010140410612737193
+2D1,Uso de productos no energéticos de combustibles y de solvente ,95,Agua,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011773304304375605,0.0,0.0,0.00014213350491882684
+2D1,Uso de productos no energéticos de combustibles y de solvente ,96,Construcción,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01611421130275261,0.0,0.0,0.0019453921110419077
+2D1,Uso de productos no energéticos de combustibles y de solvente ,97,Comercio mayorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008436176028229478,0.0,0.0,0.0010184594197219603
+2D1,Uso de productos no energéticos de combustibles y de solvente ,98,Comercio minorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013881615375994106,0.0,0.0,0.0016758614203081714
+2D1,Uso de productos no energéticos de combustibles y de solvente ,99,Hoteles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031599246464163013,0.0,0.0,0.00038148267781340864
+2D1,Uso de productos no energéticos de combustibles y de solvente ,100,Restaurantes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0071624066442658955,0.0,0.0,0.000864683298490003
+2D1,Uso de productos no energéticos de combustibles y de solvente ,101,Transporte terrestre de pasajeros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.029846420641918694,0.0,0.0,0.003603216450916758
+2D1,Uso de productos no energéticos de combustibles y de solvente ,102,Transporte terrestre de carga,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09404290740561098,0.0,0.0,0.011353353057686965
+2D1,Uso de productos no energéticos de combustibles y de solvente ,103,Transporte por tuberías,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0003600662179958729,0.0,0.0,4.3469082462770824e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,104,Transporte marítimo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0016239216771895904,0.0,0.0,0.00019604834269579968
+2D1,Uso de productos no energéticos de combustibles y de solvente ,105,Transporte aéreo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011085233655026125,0.0,0.0,0.0013382675513172863
+2D1,Uso de productos no energéticos de combustibles y de solvente ,106,Actividades de transporte complementarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0007881001886180123,0.0,0.0,9.514358852835865e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,107,Correos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0007622163806309412,0.0,0.0,9.201875946190783e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,108,Telecomunicaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009900407015164773,0.0,0.0,0.00011952290646775562
+2D1,Uso de productos no energéticos de combustibles y de solvente ,109,Instituciones Financieras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001089843135558301,0.0,0.0,0.000131571579790947
+2D1,Uso de productos no energéticos de combustibles y de solvente ,110,Seguros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00028659865418632463,0.0,0.0,3.4599692806191775e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,111,Servicios a las empresas y profesionales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01428743732643171,0.0,0.0,0.001724854374790163
+2D1,Uso de productos no energéticos de combustibles y de solvente ,112,Actividades inmobiliarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0004703309078305506,0.0,0.0,5.678081418210249e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,113,Administración pública y defensa y planes de la seguridad social de afiliación obligatoria,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009899701273731304,0.0,0.0,0.0011951438638699392
+2D1,Uso de productos no energéticos de combustibles y de solvente ,114,Enseñanza pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001484395694753451,0.0,0.0,0.00017920403425172017
+2D1,Uso de productos no energéticos de combustibles y de solvente ,115,Enseñanza privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009793009691655627,0.0,0.0,0.00011822634964610083
+2D1,Uso de productos no energéticos de combustibles y de solvente ,116,Salud humana pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001643902920460358,0.0,0.0,0.00019846058318945142
+2D1,Uso de productos no energéticos de combustibles y de solvente ,117,Salud humana privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013014874249006929,0.0,0.0,0.0015712238852109122
+2D1,Uso de productos no energéticos de combustibles y de solvente ,118,Servicios veterinarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",4.1131340258529593e-05,0.0,0.0,4.965591138913236e-06
+2D1,Uso de productos no energéticos de combustibles y de solvente ,119,Servicios sociales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00025457746857407437,0.0,0.0,3.0733927320937193e-05
+2D1,Uso de productos no energéticos de combustibles y de solvente ,120,Servicios de saneamiento,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030276056724842814,0.0,0.0,0.0003655084372382872
+2D1,Uso de productos no energéticos de combustibles y de solvente ,121,Actividad de asociaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004033200585175394,0.0,0.0,0.00048690912966429487
+2D1,Uso de productos no energéticos de combustibles y de solvente ,122,"Servicios de cine, radio y televisión","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0020883208179587206,0.0,0.0,0.0002521130428448279
+2D1,Uso de productos no energéticos de combustibles y de solvente ,123,"Servicios personales, de reparación, actividades deportivas y de esparcimiento","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030448962833248714,0.0,0.0,0.0003675958504720105
+2D2,Uso de productos no energéticos de combustibles y de solvente ,1,"Cultivo de cereales, oleaginosas y forrajeras","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.026171443921583132,0.0,0.0,0.00012077312567507665
+2D2,Uso de productos no energéticos de combustibles y de solvente ,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031834418703009775,0.0,0.0,1.4690600420563417e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,3,Cultivo de frutas y nueces,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00207417559279624,0.0,0.0,9.571679357529452e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,4,Cultivos industriales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004819031024233183,0.0,0.0,2.2238338903488412e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,5,Producción de semillas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008959586703504156,0.0,0.0,4.134572376599683e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,6,"Cría de ganado y producción de leche, lana y pelos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.007134934293839819,0.0,0.0,3.29255167859766e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,7,Producción de granja,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011689373073507452,0.0,0.0,5.3942844250382265e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,8,Servicios agropecuarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012321845280286218,0.0,0.0,5.686150802545548e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,9,Caza,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",4.4773165803623455e-05,0.0,0.0,2.0661432348456233e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,10,Silvicultura y extracción de madera,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0013722784472257746,0.0,0.0,6.33264094501562e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,11,Pesca,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0068451429222933366,0.0,0.0,3.1588219163415047e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,12,"Extracción de petróleo, gas, carbón y uranio","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02410875874595744,0.0,0.0,0.00011125447104179075
+2D2,Uso de productos no energéticos de combustibles y de solvente ,13,Extracción de minerales metalíferos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00042340556175949674,0.0,0.0,1.9538858182652717e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,14,Extracción de otros minerales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012895138988965424,0.0,0.0,5.950708132032229e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,15,"Matanza de animales, conservación y procesamiento de carnes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004838142710684675,0.0,0.0,2.232653343018647e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,16,Elaboración y conservación de pescado y productos de pescado,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00043262275548490274,0.0,0.0,1.9964203188264715e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,17,"Elaboración y conservación de frutas, legumbres y hortalizas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002872416485734111,0.0,0.0,1.3255314390072174e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,18,Aceites y subproductos oleaginosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0038181316098072483,0.0,0.0,1.761949742386776e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,19,Productos lácteos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0029074367196221763,0.0,0.0,1.3416921946812515e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,20,Molienda de trigo y de otros cereales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001606057983895948,0.0,0.0,7.411461259520458e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,21,Alimentos balanceados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0002743736189138975,0.0,0.0,1.266149458864448e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,22,Productos de panadería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005075798451573203,0.0,0.0,2.3423241229256862e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,23,Azúcar,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0029096042066950397,0.0,0.0,1.3426924229813573e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,24,"Cacao, chocolate y productos de confitería","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006522017019516678,0.0,0.0,3.0097092980929765e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,25,Pastas alimenticias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005338311358895758,0.0,0.0,2.4634657169561574e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,26,Otros productos alimenticios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011333878488067547,0.0,0.0,5.230234660062378e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,27,Bebidas alcohólicas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001305649877236533,0.0,0.0,6.02517068540854e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,28,Producción vitivinícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0010991063582589096,0.0,0.0,5.072036175535912e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,29,Cerveza y malta,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000786967485015976,0.0,0.0,3.6316117389171606e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,30,"Gaseosas, agua mineral y otras bebidas no alcohólicas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0017554177746309612,0.0,0.0,8.100710535612815e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,31,Productos de tabaco,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001985096173034149,0.0,0.0,9.160605364431285e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,32,"Fibras, hilados y tejeduría de productos textiles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0016681630129235976,0.0,0.0,7.69805677554489e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,33,Acabado de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011987937198627268,0.0,0.0,5.5320625419552985e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,34,Fabricación de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006483684870592105,0.0,0.0,2.992020195981016e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,35,Tejidos de punto,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000607969050929963,0.0,0.0,2.8055892832862803e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,36,"Prendas de vestir, terminación y teñido de pieles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008872773233740654,0.0,0.0,4.094510643187297e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,37,Curtido y terminación de cueros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014005121212440589,0.0,0.0,6.462930625275383e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,38,Marroquinería y talabartería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",6.471608778135664e-05,0.0,0.0,2.98644745251193e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,39,Calzado y sus partes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00048160073330862107,0.0,0.0,2.222438550328665e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,40,Aserraderos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0012359794867633869,0.0,0.0,5.703663364312442e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,41,Madera y sus productos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0022871051978476014,0.0,0.0,1.055428368107634e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,42,Celulosa y papel,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0036952632312437605,0.0,0.0,1.7052497828040973e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,43,Papel y cartón ondulado y envases de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0012760967783017115,0.0,0.0,5.888792266914033e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,44,Productos de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006430883990971789,0.0,0.0,2.9676542217946243e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,45,"Edición de libros, folletos, grabaciones y otras ediciones","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",9.141560737142767e-05,0.0,0.0,4.218547769398367e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,46,Edición de periódicos y revistas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005313741222203323,0.0,0.0,2.452127358188103e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,47,Impresiones y reproducción de grabaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005281542651342298,0.0,0.0,2.4372687128003737e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,48,Refinación de petróleo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.3613680196770882,0.0,0.0,0.0016676017336369614
+2D2,Uso de productos no energéticos de combustibles y de solvente ,49,Química básica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0100637865369695,0.0,0.0,4.644126475552286e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,50,Fertilizantes y plaguicidas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005955681719451937,0.0,0.0,2.7483630591392116e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,51,Materias primas plásticas y caucho sintético,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009395683561027811,0.0,0.0,4.335817599209565e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,52,Pinturas y barnices,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014395881157773295,0.0,0.0,6.643254264001077e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,53,Productos medicinales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009741706924907467,0.0,0.0,4.49549668813399e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,54,"Jabones, detergentes y cosméticos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030940769406219465,0.0,0.0,1.4278208887432557e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,55,Otros productos químicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008935097985989556,0.0,0.0,4.123271590266022e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,56,Fibras sintéticas manufacturadas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008790685333058682,0.0,0.0,4.05662961386705e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,57,"Cubiertas, cámaras y recauchutado de cubiertas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006936919379460928,0.0,0.0,3.201173915064716e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,58,Productos de caucho,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00089760746298102,0.0,0.0,4.142181045047048e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,59,Productos de plástico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0017360002777475215,0.0,0.0,8.011104788278977e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,60,Vidrio y productos de vidrio,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031378370347354984,0.0,0.0,1.4480148198147114e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002041636689771865,0.0,0.0,9.421522375894551e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,62,Arcilla y cerámica no refractaria para uso estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006571922416055386,0.0,0.0,3.0327390963192155e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,63,"Cemento, cal y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006847644879348745,0.0,0.0,3.159976492202095e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,64,"Artículos de hormigón, cemento y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009265483982574281,0.0,0.0,4.275734517441034e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,65,Industrias básicas de hierro y acero,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.015611788211786737,0.0,0.0,7.204357793036684e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,66,Metalurgia de no ferrosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003836834571986012,0.0,0.0,1.770580581435932e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,67,Fundición de metales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002649977229270562,0.0,0.0,1.2228825964120713e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,68,"Estructuras metálicas, tanques, depósitos y generadores de vapor","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005611538921462454,0.0,0.0,2.589551793256094e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,69,"Forja, laminado y tratamiento de metales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005595035796909881,0.0,0.0,2.5819361112876427e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,70,Artículos de cuchillería y ferretería y herramientas de mano,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005435119846930245,0.0,0.0,2.5081398424145588e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,71,Otros productos metálicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014119421796641078,0.0,0.0,6.515676812538656e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,72,"Motores, turbinas, bombas y compresores","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005529378286314949,0.0,0.0,2.551637199227789e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,73,"Engranajes, hornos, elevadores y otras maquinarias de uso general","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006664269350262339,0.0,0.0,3.0753543525660694e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,74,Tractores y maquinaria agrícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006009363880253136,0.0,0.0,2.7731357173554676e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,75,Otra maquinaria de uso especial,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0005674319621107229,0.0,0.0,2.618523145967416e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,76,Aparatos de uso doméstico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0008449085201713524,0.0,0.0,3.898991710061718e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,77,Máquinas de oficina e informática,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",2.1937149040164237e-05,0.0,0.0,1.012331633638186e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,78,"Motores, generadores y transformadores eléctricos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.000446252434413334,0.0,0.0,2.0593170749652057e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,79,Aparatos de control y distribución de energía eléctrica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",7.074816326986952e-05,0.0,0.0,3.2648090947807097e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,80,Hilos y cables aislados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00018556483649892917,0.0,0.0,8.563243734854866e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,81,Acumuladores y pilas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00048774201905433617,0.0,0.0,2.250778686142193e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,82,Lámparas eléctricas y equipos de iluminación,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012638047621856525,0.0,0.0,5.832068411263082e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,83,"Tubos y transmisores de radio, TV y telefonía","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00011942195904519738,0.0,0.0,5.510954348313627e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,84,Receptores de radio y TV,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012915187647315437,0.0,0.0,5.959959968277022e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,85,"Instrumentos médicos, ópticos y de precisión y relojes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00031191198513403414,0.0,0.0,1.439377418113682e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,86,Vehículos automotores,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002911697873713333,0.0,0.0,1.3436585856076142e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,87,Carrocerías y remolques,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0001330396964942128,0.0,0.0,6.139370847329876e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,88,Autopartes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00181327272257564,0.0,0.0,8.367693240884395e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,89,"Buques, locomotoras y aeronaves","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00012573324803423136,0.0,0.0,5.802200830750054e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,90,"Motocicletas, bicicletas y otros tipos de transportes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",6.123536364947168e-05,0.0,0.0,2.8258227906552963e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,91,Muebles y colchones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009690930668842642,0.0,0.0,4.47206501514949e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,92,Otras industrias manufactureras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00030903636833181654,0.0,0.0,1.4261073352520643e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,93,Electricidad,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.06565177369110411,0.0,0.0,0.00030296264656030404
+2D2,Uso de productos no energéticos de combustibles y de solvente ,94,Gas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.08399577564998265,0.0,0.0,0.0003876145465701631
+2D2,Uso de productos no energéticos de combustibles y de solvente ,95,Agua,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0011773304304375605,0.0,0.0,5.43301609427312e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,96,Construcción,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01611421130275261,0.0,0.0,7.43621052263423e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,97,Comercio mayorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008436176028229478,0.0,0.0,3.8930345254439284e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,98,Comercio minorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013881615375994106,0.0,0.0,6.405936498579702e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,99,Hoteles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0031599246464163013,0.0,0.0,1.4582075700098505e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,100,Restaurantes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0071624066442658955,0.0,0.0,3.305229319313777e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,101,Transporte terrestre de pasajeros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.029846420641918694,0.0,0.0,0.00013773200752461963
+2D2,Uso de productos no energéticos de combustibles y de solvente ,102,Transporte terrestre de carga,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09404290740561098,0.0,0.0,0.00043397895465679015
+2D2,Uso de productos no energéticos de combustibles y de solvente ,103,Transporte por tuberías,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0003600662179958729,0.0,0.0,1.6615943211869443e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,104,Transporte marítimo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0016239216771895904,0.0,0.0,7.493896683474842e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,105,Transporte aéreo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011085233655026125,0.0,0.0,5.1154927537336825e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,106,Actividades de transporte complementarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0007881001886180123,0.0,0.0,3.6368388159898367e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,107,Correos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0007622163806309412,0.0,0.0,3.517393041261524e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,108,Telecomunicaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009900407015164773,0.0,0.0,4.568731875320147e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,109,Instituciones Financieras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001089843135558301,0.0,0.0,5.029289265478947e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,110,Seguros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00028659865418632463,0.0,0.0,1.3225642186217987e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,111,Servicios a las empresas y profesionales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01428743732643171,0.0,0.0,6.5932107871851e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,112,Actividades inmobiliarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0004703309078305506,0.0,0.0,2.1704317885742355e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,113,Administración pública y defensa y planes de la seguridad social de afiliación obligatoria,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009899701273731304,0.0,0.0,4.568406197458834e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,114,Enseñanza pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001484395694753451,0.0,0.0,6.850027393641671e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,115,Enseñanza privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009793009691655627,0.0,0.0,4.519171329527561e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,116,Salud humana pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001643902920460358,0.0,0.0,7.586103946166014e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,117,Salud humana privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013014874249006929,0.0,0.0,6.0059622542429075e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,118,Servicios veterinarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",4.1131340258529593e-05,0.0,0.0,1.898084240637206e-07
+2D2,Uso de productos no energéticos de combustibles y de solvente ,119,Servicios sociales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00025457746857407437,0.0,0.0,1.1747963428484653e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,120,Servicios de saneamiento,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030276056724842814,0.0,0.0,1.3971464527257937e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,121,Actividad de asociaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004033200585175394,0.0,0.0,1.8611974280275606e-05
+2D2,Uso de productos no energéticos de combustibles y de solvente ,122,"Servicios de cine, radio y televisión","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0020883208179587206,0.0,0.0,9.636955200213914e-06
+2D2,Uso de productos no energéticos de combustibles y de solvente ,123,"Servicios personales, de reparación, actividades deportivas y de esparcimiento","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030448962833248714,0.0,0.0,1.4051255352796885e-05
+1B1ai1,Fugitivas producción Combustibles Sólidos,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.19029229113600002
+1B1ai2,Fugitivas producción Combustibles Sólidos,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.0256062744
+1B1bi,Fugitivas producción Combustibles Sólidos,65,Industrias básicas de hierro y acero,producción de la MIP,1.0,0.0,0.0,0.4437203087999999
+1B2ai,Fugitivas producción de Petróleo,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.048444003708384004
+1B2aii,Fugitivas producción de Petróleo,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,5.248816765520002
+1B2aiii,Fugitivas producción de Petróleo,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.07320898994541998
+1B2aiv,Fugitivas producción de Petróleo,48,Refinación de petróleo,producción de la MIP,1.0,0.0,0.0,0.2034904503805835
+1B2bi,Fugitivas producción de Gas Natural,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.06413798885999998
+1B2bii,Fugitivas producción de Gas Natural,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,7.634274373439998
+1B2biii,Fugitivas producción de Gas Natural,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,1.71689610642
+1B2biv,Fugitivas producción de Gas Natural,103,Transporte por tuberías,producción de la MIP,1.0,0.0,0.0,4.194179583660002
+1B2bv,Fugitivas producción de Gas Natural,94,Gas,producción de la MIP,1.0,0.0,0.0,2.0829960664
+1B2bvi1,Fugitivas producción de Gas Natural,12,"Extracción de petróleo, gas, carbón y uranio",producción de la MIP,1.0,0.0,0.0,0.17359478695200006
+5A1,Sitios de eliminación de Residuos Solidos gestionados ,120,Servicios de saneamiento,producción de la MIP,1.0,0.0,0.0,2.631986599344908
+5A3,Sitios de eliminación de Residuos Solidos no categorizados ,120,Servicios de saneamiento,producción de la MIP,1.0,0.0,0.0,5.707880432261202
+5C1,Incineración de Residuos,120,Servicios de saneamiento,producción de la MIP,1.0,0.0,0.0,0.024934989106781862
+5D1,Aguas residuales domésticas,120,Servicios de saneamiento,producción de la MIP,1.0,0.0,0.0,3.82402329809537
+5D2a,Aguas residuales Industriales: Refinerías de petróleo,48,Refinación de petróleo,producción de la MIP,1.0,0.0,0.0,0.011553065380942107
+5D2b,Aguas residuales Industriales: Hierro y Acero,65,Industrias básicas de hierro y acero,producción de la MIP,1.0,0.0,0.0,2.9183700000000007e-05
+5D2c,Aguas residuales Industriales: Productos Quimicos,49,Química básica,producción de la MIP,0.12736430042533736,0.0,0.0,0.05187454266469567
+5D2c,Aguas residuales Industriales: Productos Quimicos,50,Fertilizantes y plaguicidas,producción de la MIP,0.08179173415533768,0.0,0.0,0.033313171657137625
+5D2c,Aguas residuales Industriales: Productos Quimicos,51,Materias primas plásticas y caucho sintético,producción de la MIP,0.11337804652933232,0.0,0.0,0.04617804433647775
+5D2c,Aguas residuales Industriales: Productos Quimicos,52,Pinturas y barnices,producción de la MIP,0.06460887911678705,0.0,0.0,0.02631472119792831
+5D2c,Aguas residuales Industriales: Productos Quimicos,53,Productos medicinales,producción de la MIP,0.2957108100543722,0.0,0.0,0.12044083767075436
+5D2c,Aguas residuales Industriales: Productos Quimicos,54,"Jabones, detergentes y cosméticos",producción de la MIP,0.18743363206935826,0.0,0.0,0.07634033957011813
+5D2c,Aguas residuales Industriales: Productos Quimicos,55,Otros productos químicos,producción de la MIP,0.09824106586950629,0.0,0.0,0.040012863462162596
+5D2c,Aguas residuales Industriales: Productos Quimicos,56,Fibras sintéticas manufacturadas,producción de la MIP,0.031471531779968795,0.0,0.0,0.012818123387725526
+5D2d,Aguas residuales Industriales: Celulosa y Papel,42,Celulosa y papel,producción de la MIP,1.0,0.0,0.0,1.1671357068000001
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,15,"Matanza de animales, conservación y procesamiento de carnes",producción de la MIP,0.2308651635671928,0.0,0.0,0.10212208792555083
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,16,Elaboración y conservación de pescado y productos de pescado,producción de la MIP,0.013202849344865882,0.0,0.0,0.005840216517862706
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,17,"Elaboración y conservación de frutas, legumbres y hortalizas",producción de la MIP,0.04543804612051085,0.0,0.0,0.020099299822398345
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,18,Aceites y subproductos oleaginosos,producción de la MIP,0.13242592667008138,0.0,0.0,0.058577967840906325
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,19,Productos lácteos,producción de la MIP,0.11007622140840888,0.0,0.0,0.048691683870746495
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,20,Molienda de trigo y de otros cereales,producción de la MIP,0.048024729117650274,0.0,0.0,0.021243506528978905
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,21,Alimentos balanceados,producción de la MIP,0.014606410677967759,0.0,0.0,0.006461075081594068
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,22,Productos de panadería,producción de la MIP,0.11080824642492966,0.0,0.0,0.04901549159446606
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,23,Azúcar,producción de la MIP,0.017989910715146665,0.0,0.0,0.00795774994996295
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,24,"Cacao, chocolate y productos de confitería",producción de la MIP,0.02527590934250425,0.0,0.0,0.011180676185137
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,25,Pastas alimenticias,producción de la MIP,0.02245014396313999,0.0,0.0,0.009930712543721583
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,26,Otros productos alimenticios,producción de la MIP,0.051590915027021164,0.0,0.0,0.02282099160887767
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,27,Bebidas alcohólicas,producción de la MIP,0.005177347229296369,0.0,0.0,0.002290174493205544
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,28,Producción vitivinícola,producción de la MIP,0.05260899754671864,0.0,0.0,0.023271335484868087
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,29,Cerveza y malta,producción de la MIP,0.019603531230365064,0.0,0.0,0.008671527176407274
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,30,"Gaseosas, agua mineral y otras bebidas no alcohólicas",producción de la MIP,0.07574674283151515,0.0,0.0,0.0335062051458565
+5D2e,Aguas residuales Industriales: Alimentos y Bebidas,31,Productos de tabaco,producción de la MIP,0.02410890878268527,0.0,0.0,0.010664459134727336
+1B1bii,Transformación de combustibles sólidos ,65,Industrias básicas de hierro y acero,producción de la MIP,1.0,0.0,0.0,0.0011594373140743147
+2A1,Producción de cemento,60,Vidrio y productos de vidrio,producción de la MIP,0.17389266932477238,0.0,0.0,0.5621851074047954
+2A1,Producción de cemento,61,Productos de cerámica refractaria y no refractaria para uso no estructural,producción de la MIP,0.14707525981629266,0.0,0.0,0.4754859480705652
+2A1,Producción de cemento,62,Arcilla y cerámica no refractaria para uso estructural,producción de la MIP,0.23489629662836892,0.0,0.0,0.7594063640622714
+2A1,Producción de cemento,63,"Cemento, cal y yeso",producción de la MIP,0.25671549321029075,0.0,0.0,0.8299465853466118
+2A1,Producción de cemento,64,"Artículos de hormigón, cemento y yeso",producción de la MIP,0.18742028102027528,0.0,0.0,0.6059191064485565
+2A2,Producción de cal,60,Vidrio y productos de vidrio,producción de la MIP,0.17389266932477238,0.0,0.0,0.23321788044172984
+2A2,Producción de cal,61,Productos de cerámica refractaria y no refractaria para uso no estructural,producción de la MIP,0.14707525981629266,0.0,0.0,0.1972514453482261
+2A2,Producción de cal,62,Arcilla y cerámica no refractaria para uso estructural,producción de la MIP,0.23489629662836892,0.0,0.0,0.31503350104405997
+2A2,Producción de cal,63,"Cemento, cal y yeso",producción de la MIP,0.25671549321029075,0.0,0.0,0.34429653323245785
+2A2,Producción de cal,64,"Artículos de hormigón, cemento y yeso",producción de la MIP,0.18742028102027528,0.0,0.0,0.2513605712136548
+2A4a,Otros Industria de los minerales ,60,Vidrio y productos de vidrio,producción de la MIP,0.17389266932477238,0.0,0.0,0.032509189620797574
+2A4a,Otros Industria de los minerales ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,producción de la MIP,0.14707525981629266,0.0,0.0,0.02749568183904343
+2A4a,Otros Industria de los minerales ,62,Arcilla y cerámica no refractaria para uso estructural,producción de la MIP,0.23489629662836892,0.0,0.0,0.043913801990426465
+2A4a,Otros Industria de los minerales ,63,"Cemento, cal y yeso",producción de la MIP,0.25671549321029075,0.0,0.0,0.04799289515639758
+2A4a,Otros Industria de los minerales ,64,"Artículos de hormigón, cemento y yeso",producción de la MIP,0.18742028102027528,0.0,0.0,0.03503817313363491
+2A4b,Otros Industria de los minerales ,60,Vidrio y productos de vidrio,producción de la MIP,0.17389266932477238,0.0,0.0,0.01540846778519838
+2A4b,Otros Industria de los minerales ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,producción de la MIP,0.14707525981629266,0.0,0.0,0.013032202057043177
+2A4b,Otros Industria de los minerales ,62,Arcilla y cerámica no refractaria para uso estructural,producción de la MIP,0.23489629662836892,0.0,0.0,0.020813942494038274
+2A4b,Otros Industria de los minerales ,63,"Cemento, cal y yeso",producción de la MIP,0.25671549321029075,0.0,0.0,0.022747321220909993
+2A4b,Otros Industria de los minerales ,64,"Artículos de hormigón, cemento y yeso",producción de la MIP,0.18742028102027528,0.0,0.0,0.016607136882810167
+2A4d,Otros Industria de los minerales ,60,Vidrio y productos de vidrio,producción de la MIP,0.17389266932477238,0.0,0.0,0.003376489251270143
+2A4d,Otros Industria de los minerales ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,producción de la MIP,0.14707525981629266,0.0,0.0,0.0028557732526953133
+2A4d,Otros Industria de los minerales ,62,Arcilla y cerámica no refractaria para uso estructural,producción de la MIP,0.23489629662836892,0.0,0.0,0.004561002046886539
+2A4d,Otros Industria de los minerales ,63,"Cemento, cal y yeso",producción de la MIP,0.25671549321029075,0.0,0.0,0.004984667305556037
+2A4d,Otros Industria de los minerales ,64,"Artículos de hormigón, cemento y yeso",producción de la MIP,0.18742028102027528,0.0,0.0,0.003639156077091966
+1A1a,Producción de electricidad y calor como actvidad principal,93,Electricidad,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,19.02896641759824,0.024803834758774457,0.0
+1A1b,Refinación del petróleo,48,Refinación de petróleo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,4.948877908526746,0.008806587338137106,0.0
+1A1ciii,Fabricación de combustibles sólidos y otras industrias energéticas,12,"Extracción de petróleo, gas, carbón y uranio","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,5.157281159606664,0.005191674289073411,0.0
+1A2a,Hierro y acero,65,Industrias básicas de hierro y acero,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.8548893184602673,6.765544309105145,0.0032211722781904225,0.0
+1A2a,Hierro y acero,67,Fundición de metales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.1451106815397327,1.1483974878171748,0.0005467684465715198,0.0
+1A2b,Metales no ferrosos,66,Metalurgia de no ferrosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,0.44594625607448873,0.00043287523256574367,0.0
+1A2c,Productos químicos,49,Química básica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.30780279406358196,0.5565683720023173,0.0005946401566215699,0.0
+1A2c,Productos químicos,50,Fertilizantes y plaguicidas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.18215563963588668,0.3293734487096437,0.0003519040768038355,0.0
+1A2c,Productos químicos,51,Materias primas plásticas y caucho sintético,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.2873687395492489,0.5196195571319114,0.0005551638763175427,0.0
+1A2c,Productos químicos,52,Pinturas y barnices,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04403007185309621,0.07961508434312889,8.506111486881355e-05,0.0
+1A2c,Productos químicos,53,Productos medicinales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02979519288709006,0.05387560580505069,5.75609400130698e-05,0.0
+1A2c,Productos químicos,54,"Jabones, detergentes y cosméticos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09463292209871532,0.17111505290437445,0.00018282009359119996,0.0
+1A2c,Productos químicos,55,Otros productos químicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02732816435659067,0.04941472994757006,5.2794920145612045e-05,0.0
+1A2c,Productos químicos,56,Fibras sintéticas manufacturadas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.026886475555790223,0.04861606917666628,5.194162737910221e-05,0.0
+1A2d,"Pulpa, papel e imprenta",42,Celulosa y papel,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.5462008721628335,0.4188974545769324,0.001025362607518265,0.0
+1A2d,"Pulpa, papel e imprenta",43,Papel y cartón ondulado y envases de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.18862125095158033,0.1446591646583428,0.0003540916676738873,0.0
+1A2d,"Pulpa, papel e imprenta",44,Productos de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09505559482063018,0.07290092115009934,0.00017844433711454116,0.0
+1A2d,"Pulpa, papel e imprenta",45,"Edición de libros, folletos, grabaciones y otras ediciones","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013512240225106496,0.01036293298748471,2.536602663369228e-05,0.0
+1A2d,"Pulpa, papel e imprenta",46,Edición de periódicos y revistas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.07854298620664624,0.06023691772324126,0.00014744583035947403,0.0
+1A2d,"Pulpa, papel e imprenta",47,Impresiones y reproducción de grabaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.07806705563320317,0.05987191261993339,0.00014655238357340268,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",15,"Matanza de animales, conservación y procesamiento de carnes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.1559455129999552,0.3098242536677951,0.0010534189860463478,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",16,Elaboración y conservación de pescado y productos de pescado,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013944519947821024,0.02770423080778586,9.419586227107998e-05,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",17,"Elaboración y conservación de frutas, legumbres y hortalizas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09258521073140144,0.18394337396254692,0.0006254172815577474,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",18,Aceites y subproductos oleaginosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.123067988730013,0.24450493653308156,0.0008313298241724395,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",19,Productos lácteos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09371400098535405,0.18618599442177391,0.0006330423107227616,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",20,Molienda de trigo y de otros cereales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.051767289884444845,0.10284849909632943,0.0003496903820532169,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",21,Alimentos balanceados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00884375209947597,0.01757029645247905,5.973994499910948e-05,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",22,Productos de panadería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.16360575550342635,0.3250432161816633,0.0011051642702526207,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",23,Azúcar,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09378386454740896,0.18632479563224696,0.000633514242240929,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",24,"Cacao, chocolate y productos de confitería","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02102210188336991,0.04176559428513536,0.00014200524801600997,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",25,Pastas alimenticias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.017206720702512654,0.03418539781729862,0.00011623217575762367,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",26,Otros productos alimenticios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03653194212724504,0.07257972022966783,0.0002467749196092444,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",27,Bebidas alcohólicas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004208438073856765,0.008361101004170476,2.8428189329194178e-05,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",28,Producción vitivinícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03542696342992789,0.07038440730511324,0.0002393107385851262,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",29,Cerveza y malta,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.025365942160836655,0.05039570518815717,0.00017134808534815957,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",30,"Gaseosas, agua mineral y otras bebidas no alcohólicas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.05658153174967528,0.11241317886285596,0.00038221080336379597,0.0
+1A2e,"Procesamiento de alimentos, bebidas y tabaco",31,Productos de tabaco,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006398464443274959,0.012712128952104941,4.32219164015976e-05,0.0
+1A2f,Minerales no metálicos ,60,Vidrio y productos de vidrio,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.16070383165056637,0.40989859180839144,0.00039788415272129534,0.0
+1A2f,Minerales no metálicos ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10456210289211983,0.2667009136732864,0.00025888370730606274,0.0
+1A2f,Minerales no metálicos ,62,Arcilla y cerámica no refractaria para uso estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.3365799759130493,0.8584963826976367,0.0008333332016022633,0.0
+1A2f,Minerales no metálicos ,63,"Cemento, cal y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.3507010586311358,0.8945142664126893,0.000868295373786248,0.0
+1A2f,Minerales no metálicos ,64,"Artículos de hormigón, cemento y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04745303091312868,0.12103588538340218,0.00011748823164330007,0.0
+1A2gii,Equipo de transporte ,86,Vehículos automotores,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.5771476806642893,0.10453263539424235,0.00010146870444727511,0.0
+1A2gii,Equipo de transporte ,87,Carrocerías y remolques,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.026370714132504643,0.004776247636178822,4.636252189898574e-06,0.0
+1A2gii,Equipo de transporte ,88,Autopartes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.3594212695260519,0.06509816079839129,6.31900842564712e-05,0.0
+1A2gii,Equipo de transporte ,89,"Buques, locomotoras y aeronaves","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.02492245268318278,0.0045139394070904705,4.381632414255568e-06,0.0
+1A2gii,Equipo de transporte ,90,"Motocicletas, bicicletas y otros tipos de transportes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012137882993971113,0.002198405953925656,2.1339690054949e-06,0.0
+1A2giv,Madera y productos de madera ,40,Aserraderos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.2751403784839063,0.02285415558237685,2.2184282922117547e-05,0.0
+1A2giv,Madera y productos de madera ,41,Madera y sus productos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.5091306097774788,0.04229023101487629,4.1050672219942716e-05,0.0
+1A2giv,Madera y productos de madera ,91,Muebles y colchones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.21572901173861495,0.017919232448083203,1.7394006133484277e-05,0.0
+1A2gvi,Textiles y cuero ,32,"Fibras, hilados y tejeduría de productos textiles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.2397681438887976,0.05614075821907036,5.449522995084664e-05,0.0
+1A2gvi,Textiles y cuero ,33,Acabado de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.1723048304573563,0.04034449143156713,3.916196374181459e-05,0.0
+1A2gvi,Textiles y cuero ,34,Fabricación de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09319119743922462,0.02182034860313901,2.118077761072651e-05,0.0
+1A2gvi,Textiles y cuero ,35,Tejidos de punto,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.08738451203748603,0.020460736288066814,1.9861016565377927e-05,0.0
+1A2gvi,Textiles y cuero ,36,"Prendas de vestir, terminación y teñido de pieles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.12753000473687143,0.029860643893252856,2.8985405738435445e-05,0.0
+1A2gvi,Textiles y cuero ,37,Curtido y terminación de cueros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.2012981880085782,0.04713317090266953,4.5751661860901436e-05,0.0
+1A2gvi,Textiles y cuero ,38,Marroquinería y talabartería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00930176255370017,0.0021779707431888004,2.114132766307612e-06,0.0
+1A2gvi,Textiles y cuero ,39,Calzado y sus partes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.06922136087798547,0.016207906611848972,1.573284055744239e-05,0.0
+1A2gviii,Industria no especificada: ,15,"Matanza de animales, conservación y procesamiento de carnes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.024940166659788866,0.15120635603814006,0.0004848307594708905,0.0
+1A2gviii,Industria no especificada: ,16,Elaboración y conservación de pescado y productos de pescado,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0022301292598877567,0.013520748416863891,4.335316910824482e-05,0.0
+1A2gviii,Industria no especificada: ,17,"Elaboración y conservación de frutas, legumbres y hortalizas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0148070344664132,0.08977156231306593,0.00028784514008229717,0.0
+1A2gviii,Industria no especificada: ,18,Aceites y subproductos oleaginosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01968210620726499,0.11932797400085181,0.00038261534618533284,0.0
+1A2gviii,Industria no especificada: ,19,Productos lácteos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01498756044959767,0.090866048827927,0.00029135452118329326,0.0
+1A2gviii,Industria no especificada: ,20,Molienda de trigo y de otros cereales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008279076533891858,0.05019409096688292,0.00016094322938571724,0.0
+1A2gviii,Industria no especificada: ,21,Alimentos balanceados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0014143699745875454,0.008574992014465953,2.7495007483559006e-05,0.0
+1A2gviii,Industria no especificada: ,22,Productos de panadería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.026165259456726365,0.15863380510696118,0.0005086462647665778,0.0
+1A2gviii,Industria no especificada: ,23,Azúcar,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.014998733639820183,0.0909337892485069,0.00029157172527720284,0.0
+1A2gviii,Industria no especificada: ,24,"Cacao, chocolate y productos de confitería","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003362037896598266,0.020383243870875582,6.535719704735332e-05,0.0
+1A2gviii,Industria no especificada: ,25,Pastas alimenticias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0027518488588333294,0.016683811459158242,5.349527091686889e-05,0.0
+1A2gviii,Industria no especificada: ,26,Otros productos alimenticios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005842506831597744,0.03542174277280122,0.00011357690840713012,0.0
+1A2gviii,Industria no especificada: ,27,Bebidas alcohólicas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006730501244971295,0.004080544374240722,1.3083930331068732e-05,0.0
+1A2gviii,Industria no especificada: ,28,Producción vitivinícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005665789000244597,0.034350344185519355,0.00011014155684931015,0.0
+1A2gviii,Industria no especificada: ,29,Cerveza y malta,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0040567427225303545,0.02459507559935653,7.886208949491639e-05,0.0
+1A2gviii,Industria no especificada: ,30,"Gaseosas, agua mineral y otras bebidas no alcohólicas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009049012084775031,0.054862028860857205,0.00017591058878513064,0.0
+1A2gviii,Industria no especificada: ,31,Productos de tabaco,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0010232982438042734,0.006204016223971067,1.9892668380150043e-05,0.0
+1A2gviii,Industria no especificada: ,32,"Fibras, hilados y tejeduría de productos textiles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008599222066378934,0.05213505792310255,0.00016716678048600631,0.0
+1A2gviii,Industria no especificada: ,33,Acabado de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006179667891576845,0.037465870864358576,0.0001201312372134903,0.0
+1A2gviii,Industria no especificada: ,34,Fabricación de productos textiles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003342278037499951,0.02026344449941025,6.497307020392206e-05,0.0
+1A2gviii,Industria no especificada: ,35,Tejidos de punto,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00313402277710844,0.01900084190821165,6.092463871439973e-05,0.0
+1A2gviii,Industria no especificada: ,36,"Prendas de vestir, terminación y teñido de pieles","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004573830422474036,0.027730056529002376,8.891414831619748e-05,0.0
+1A2gviii,Industria no especificada: ,37,Curtido y terminación de cueros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.007219507112872707,0.04377017113879048,0.00014034545816339793,0.0
+1A2gviii,Industria no especificada: ,38,Marroquinería y talabartería,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00033360529264093346,0.002022570311713383,6.485205556199827e-06,0.0
+1A2gviii,Industria no especificada: ,39,Calzado y sus partes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0024826060888339854,0.015051455962237899,4.826125710928299e-05,0.0
+1A2gviii,Industria no especificada: ,40,Aserraderos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0063713569919885355,0.03862803672960168,0.00012385762659182327,0.0
+1A2gviii,Industria no especificada: ,41,Madera y sus productos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011789810308161904,0.07147884292017614,0.0002291910380430577,0.0
+1A2gviii,Industria no especificada: ,42,Celulosa y papel,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01904873137278067,0.11548797156481977,0.00037030269381930483,0.0
+1A2gviii,Industria no especificada: ,43,Papel y cartón ondulado y envases de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.006578157823782016,0.03988182146278731,0.00012787778434398858,0.0
+1A2gviii,Industria no especificada: ,44,Productos de papel y cartón,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003315059684998568,0.020098426039219634,6.444395206711073e-05,0.0
+1A2gviii,Industria no especificada: ,45,"Edición de libros, folletos, grabaciones y otras ediciones","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0004712387830384159,0.002857009745727568,9.160767054576993e-06,0.0
+1A2gviii,Industria no especificada: ,46,Edición de periódicos y revistas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002739183186475013,0.016607022470928996,5.3249053334105386e-05,0.0
+1A2gviii,Industria no especificada: ,47,Impresiones y reproducción de grabaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002722585128676768,0.016506392356013623,5.292639113710253e-05,0.0
+1A2gviii,Industria no especificada: ,49,Química básica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.05187786480672854,0.3145232749832434,0.0010084930440551958,0.0
+1A2gviii,Industria no especificada: ,50,Fertilizantes y plaguicidas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03070097422462534,0.1861327754000566,0.0005968194540504064,0.0
+1A2gviii,Industria no especificada: ,51,Materias primas plásticas y caucho sintético,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04843385735132866,0.2936430689845072,0.0009415423787688609,0.0
+1A2gviii,Industria no especificada: ,52,Pinturas y barnices,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.007420940157397111,0.04499141224209518,0.00014426126743971522,0.0
+1A2gviii,Industria no especificada: ,53,Productos medicinales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005021757496351916,0.03044573287294203,9.762174142807225e-05,0.0
+1A2gviii,Industria no especificada: ,54,"Jabones, detergentes y cosméticos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.015949673081553362,0.09669911109895177,0.0003100577561861168,0.0
+1A2gviii,Industria no especificada: ,55,Otros productos químicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004605958240958698,0.027924839925071377,8.953870527479935e-05,0.0
+1A2gviii,Industria no especificada: ,56,Fibras sintéticas manufacturadas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004531514888472955,0.027473507413377278,8.809154465171443e-05,0.0
+1A2gviii,Industria no especificada: ,57,"Cubiertas, cámaras y recauchutado de cubiertas","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0035759161268062566,0.02167993720363419,6.951493769923186e-05,0.0
+1A2gviii,Industria no especificada: ,58,Productos de caucho,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004627081312086566,0.0280529041299802,8.994933262773496e-05,0.0
+1A2gviii,Industria no especificada: ,59,Productos de plástico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008948916730555853,0.05425517430473946,0.00017396475950228805,0.0
+1A2gviii,Industria no especificada: ,60,Vidrio y productos de vidrio,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01617525221501501,0.0980667442521003,0.0003144429595445743,0.0
+1A2gviii,Industria no especificada: ,61,Productos de cerámica refractaria y no refractaria para uso no estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010524443437602555,0.06380722162916254,0.000204592614574953,0.0
+1A2gviii,Industria no especificada: ,62,Arcilla y cerámica no refractaria para uso estructural,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03387763655041677,0.20539213084859115,0.0006585729951957108,0.0
+1A2gviii,Industria no especificada: ,63,"Cemento, cal y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.035298959689810214,0.21400927826352312,0.0006862031705079198,0.0
+1A2gviii,Industria no especificada: ,64,"Artículos de hormigón, cemento y yeso","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004776269087695118,0.0289573944737266,9.284950661368856e-05,0.0
+1A2gviii,Industria no especificada: ,65,Industrias básicas de hierro y acero,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.08047728707948501,0.48791483589978685,0.0015644588405181856,0.0
+1A2gviii,Industria no especificada: ,66,Metalurgia de no ferrosos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.019778518202872304,0.11991249722128607,0.0003844895718747611,0.0
+1A2gviii,Industria no especificada: ,67,Fundición de metales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013660381203038224,0.08281967366054481,0.00026555448019556125,0.0
+1A2gviii,Industria no especificada: ,68,"Estructuras metálicas, tanques, depósitos y generadores de vapor","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002892695075118193,0.017537728893500453,5.623328702323639e-05,0.0
+1A2gviii,Industria no especificada: ,69,"Forja, laminado y tratamiento de metales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.002884187870983031,0.017486151718620363,5.606790904889933e-05,0.0
+1A2gviii,Industria no especificada: ,70,Artículos de cuchillería y ferretería y herramientas de mano,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00280175271595458,0.01698636679050326,5.446538973278011e-05,0.0
+1A2gviii,Industria no especificada: ,71,Otros productos metálicos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.007278427979613078,0.04412739447558496,0.00014149086544796414,0.0
+1A2gviii,Industria no especificada: ,72,"Motores, turbinas, bombas y compresores","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0028503420471901906,0.017280952461027763,5.540995448595498e-05,0.0
+1A2gviii,Industria no especificada: ,73,"Engranajes, hornos, elevadores y otras maquinarias de uso general","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.003435367623493364,0.02082782473291757,6.678270906045725e-05,0.0
+1A2gviii,Industria no especificada: ,74,Tractores y maquinaria agrícola,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0030977700670515988,0.01878105026611969,6.0219894869280416e-05,0.0
+1A2gviii,Industria no especificada: ,75,Otra maquinaria de uso especial,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0029250579301596737,0.017733937260852806,5.686241303520107e-05,0.0
+1A2gviii,Industria no especificada: ,76,Aparatos de uso doméstico,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004355423261660477,0.026405905356728942,8.466836635749684e-05,0.0
+1A2gviii,Industria no especificada: ,77,Máquinas de oficina e informática,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00011308392203769813,0.0006856011834672404,2.198323874630768e-06,0.0
+1A2gviii,Industria no especificada: ,78,"Motores, generadores y transformadores eléctricos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0023003889616621145,0.013946716439714187,4.471900058147157e-05,0.0
+1A2gviii,Industria no especificada: ,79,Aparatos de control y distribución de energía eléctrica,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0003647000694972881,0.0022110906197131326,7.089680437402242e-06,0.0
+1A2gviii,Industria no especificada: ,80,Hilos y cables aislados,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0009565691268798529,0.005799453305470104,1.8595470615651925e-05,0.0
+1A2gviii,Industria no especificada: ,81,Acumuladores y pilas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0025142638342050072,0.015243389415740171,4.88766759611592e-05,0.0
+1A2gviii,Industria no especificada: ,82,Lámparas eléctricas y equipos de iluminación,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006514793646896059,0.003949765938315979,1.2664600019346816e-05,0.0
+1A2gviii,Industria no especificada: ,83,"Tubos y transmisores de radio, TV y telefonía","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006156088688430214,0.003732291570953864,1.1967286325291324e-05,0.0
+1A2gviii,Industria no especificada: ,84,Receptores de radio y TV,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006657656700682773,0.004036380442822872,1.2942322312916803e-05,0.0
+1A2gviii,Industria no especificada: ,85,"Instrumentos médicos, ópticos y de precisión y relojes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.001607876691038641,0.009748177657633722,3.12567308745645e-05,0.0
+1A2gviii,Industria no especificada: ,86,Vehículos automotores,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.01500952629466499,0.09099922257272329,0.0002917815318561441,0.0
+1A2gviii,Industria no especificada: ,87,Carrocerías y remolques,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006858070134239261,0.004157886387039466,1.3331921141684949e-05,0.0
+1A2gviii,Industria no especificada: ,88,Autopartes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.009347248852501445,0.05667016813673509,0.00018170823883981415,0.0
+1A2gviii,Industria no especificada: ,89,"Buques, locomotoras y aeronaves","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006481429648044699,0.003929538131669808,1.2599741218991759e-05,0.0
+1A2gviii,Industria no especificada: ,90,"Motocicletas, bicicletas y otros tipos de transportes","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00031566248997117206,0.0019137873253839326,6.136401846742563e-06,0.0
+1A2gviii,Industria no especificada: ,91,Muebles y colchones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.004995582818084982,0.030287041963807288,9.711291206393153e-05,0.0
+1A2gviii,Industria no especificada: ,92,Otras industrias manufactureras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0015930531592443823,0.009658306075907718,3.0968565030450914e-05,0.0
+1A2gviii,Industria no especificada: ,13,Extracción de minerales metalíferos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0021826155007050197,0.013232683686355143,4.242951321355408e-05,0.0
+1A2gviii,Industria no especificada: ,14,Extracción de otros minerales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.06647321807512915,0.4030114640522613,0.0012922231532558582,0.0
+1A2gviii,Industria no especificada: ,12,"Extracción de petróleo, gas, carbón y uranio","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.12427836404183508,0.7534704485934811,0.0024159410979939615,0.0
+1A2gviii,Industria no especificada: ,96,Construcción,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.08306723044654246,0.5036170524976139,0.0016148067081473785,0.0
+1A3a,Aviación civil cabotaje,105,Transporte aéreo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,1.30915950165,0.009960598166399937,0.0
+1A3bv3,Transporte terrestre por carretera,HOGARES,Hogares,consumo final de derivados (rama 48) / uso en vehículos (38.8%),0.3879682179627077,13.461910214403236,0.30535391944391915,0.0
+1A3bv3,Transporte terrestre por carretera,101,Transporte terrestre de pasajeros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.14744577519945923,5.116145331829724,0.116048540261949,0.0
+1A3bv3,Transporte terrestre por carretera,102,Transporte terrestre de carga,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.46458600683783297,16.12043157493948,0.365656647989573,0.0
+1A3d,Navegación marítima y fluvial nacional,104,Transporte marítimo,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,0.2066340092009424,0.0019390300389472426,0.0
+1A3ei,Otro tipo de transporte,103,Transporte por tuberías,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",1.0,1.4335122613648261,0.001391494928080439,0.0
+1A4ai1,Comercial/institucional,95,Agua,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012796523582562511,0.02484184341030048,0.0006133990412154701,0.0
+1A4ai1,Comercial/institucional,97,Comercio mayorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09169365090798301,0.17800454184907086,0.004395318555826062,0.0
+1A4ai1,Comercial/institucional,98,Comercio minorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15088068220317002,0.2929041045208538,0.007232438185592539,0.0
+1A4ai1,Comercial/institucional,99,Hoteles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.034345540734862734,0.06667486987951937,0.0016463472771229709,0.0
+1A4ai1,Comercial/institucional,100,Restaurantes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0778489225808827,0.15112782248533368,0.0037316740099507836,0.0
+1A4ai1,Comercial/institucional,106,Actividades de transporte complementarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008565940697994394,0.01662902866615002,0.0004106068165590136,0.0
+1A4ai1,Comercial/institucional,107,Correos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00828460696979884,0.016082876550946364,0.00039712113523132213,0.0
+1A4ai1,Comercial/institucional,108,Telecomunicaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010760852567060388,0.020890002875195986,0.0005158195196303526,0.0
+1A4ai1,Comercial/institucional,109,Instituciones Financieras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011845615321675239,0.02299584875697821,0.0005678174258846508,0.0
+1A4ai1,Comercial/institucional,110,Seguros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00311506977328612,0.0060472733098842,0.0001493203056224402,0.0
+1A4ai1,Comercial/institucional,111,Servicios a las empresas y profesionales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15529160204762377,0.30146700673131216,0.007443874829772458,0.0
+1A4ai1,Comercial/institucional,112,Actividades inmobiliarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005112074230022946,0.00992405059895431,0.0002450463527134339,0.0
+1A4ai1,Comercial/institucional,113,Administración pública y defensa y planes de la seguridad social de afiliación obligatoria,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10760085489554948,0.20888513750501242,0.005157827499090029,0.0
+1A4ai1,Comercial/institucional,114,Enseñanza pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.016134047012364386,0.0313209651722708,0.0007733826225894262,0.0
+1A4ai1,Comercial/institucional,115,Enseñanza privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010644121329384137,0.020663392959718984,0.000510224028885657,0.0
+1A4ai1,Comercial/institucional,116,Salud humana pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.017867747189118464,0.03468659084657684,0.0008564872266887128,0.0
+1A4ai1,Comercial/institucional,117,Salud humana privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.14145998518835992,0.27461574061108845,0.006780858779734188,0.0
+1A4ai1,Comercial/institucional,118,Servicios veterinarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00044706069935273874,0.0008678772649904509,2.1429773686485362e-05,0.0
+1A4ai1,Comercial/institucional,119,Servicios sociales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0027670282666408847,0.005371621633662726,0.0001326369990117065,0.0
+1A4ai1,Comercial/institucional,120,Servicios de saneamiento,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.032907352417830715,0.06388292027416581,0.0015774079805192542,0.0
+1A4ai1,Comercial/institucional,121,Actividad de asociaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04383726528007978,0.08510111926863431,0.002101331374792377,0.0
+1A4ai1,Comercial/institucional,122,"Servicios de cine, radio y televisión","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.022698170287701797,0.044063873156595934,0.0010880326834074147,0.0
+1A4ai1,Comercial/institucional,123,"Servicios personales, de reparación, actividades deportivas y de esparcimiento","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03309528581669504,0.0642477546790752,0.0015864165339698826,0.0
+1A4ai2,Comercial/institucional,95,Agua,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012796523582562511,0.006076874231744984,1.8020971484874242e-05,0.0
+1A4ai2,Comercial/institucional,97,Comercio mayorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09169365090798301,0.04354391884813455,0.00012912949815592644,0.0
+1A4ai2,Comercial/institucional,98,Comercio minorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15088068220317002,0.07165093893141106,0.00021248087060979844,0.0
+1A4ai2,Comercial/institucional,99,Hoteles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.034345540734862734,0.016310174409512556,4.836782476288806e-05,0.0
+1A4ai2,Comercial/institucional,100,Restaurantes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0778489225808827,0.0369692681413511,0.00010963237045645606,0.0
+1A4ai2,Comercial/institucional,106,Actividades de transporte complementarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008565940697994394,0.004067834827361284,1.206316481689074e-05,0.0
+1A4ai2,Comercial/institucional,107,Correos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00828460696979884,0.0039342337229393,1.1666970720827488e-05,0.0
+1A4ai2,Comercial/institucional,108,Telecomunicaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010760852567060388,0.0051101650580697225,1.5154195279113317e-05,0.0
+1A4ai2,Comercial/institucional,109,Instituciones Financieras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011845615321675239,0.0056253023755250976,1.6681835074612624e-05,0.0
+1A4ai2,Comercial/institucional,110,Seguros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00311506977328612,0.0014792992106985505,4.3868620407404e-06,0.0
+1A4ai2,Comercial/institucional,111,Servicios a las empresas y profesionales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15529160204762377,0.0737456176125475,0.0002186926405663892,0.0
+1A4ai2,Comercial/institucional,112,Actividades inmobiliarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005112074230022946,0.0024276462242859517,7.199185257888296e-06,0.0
+1A4ai2,Comercial/institucional,113,Administración pública y defensa y planes de la seguridad social de afiliación obligatoria,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10760085489554948,0.05109800784640577,0.000151531150262022,0.0
+1A4ai2,Comercial/institucional,114,Enseñanza pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.016134047012364386,0.007661813297230356,2.2721108531510708e-05,0.0
+1A4ai2,Comercial/institucional,115,Enseñanza privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010644121329384137,0.005054731170444092,1.498980607668772e-05,0.0
+1A4ai2,Comercial/institucional,116,Salud humana pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.017867747189118464,0.00848512111686701,2.5162627999437186e-05,0.0
+1A4ai2,Comercial/institucional,117,Salud humana privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.14145998518835992,0.06717719334222719,0.00019921397736522427,0.0
+1A4ai2,Comercial/institucional,118,Servicios veterinarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00044706069935273874,0.0002123023199538794,6.295825630346964e-07,0.0
+1A4ai2,Comercial/institucional,119,Servicios sociales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0027670282666408847,0.001314019597867438,3.8967253230342565e-06,0.0
+1A4ai2,Comercial/institucional,120,Servicios de saneamiento,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.032907352417830715,0.015627200673108247,4.634246604074024e-05,0.0
+1A4ai2,Comercial/institucional,121,Actividad de asociaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04383726528007978,0.020817649891545026,6.173474400998128e-05,0.0
+1A4ai2,Comercial/institucional,122,"Servicios de cine, radio y televisión","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.022698170287701797,0.010779015506762605,3.1965172171517436e-05,0.0
+1A4ai2,Comercial/institucional,123,"Servicios personales, de reparación, actividades deportivas y de esparcimiento","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03309528581669504,0.015716447383081814,4.660712717312814e-05,0.0
+1A4ai3,Comercial/institucional,95,Agua,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.012796523582562511,0.015290426246194344,7.323290940862523e-05,0.0
+1A4ai3,Comercial/institucional,97,Comercio mayorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.09169365090798301,0.10956374185589919,0.0005247513347641365,0.0
+1A4ai3,Comercial/institucional,98,Comercio minorista,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15088068220317002,0.1802856790219797,0.0008634713373523647,0.0
+1A4ai3,Comercial/institucional,99,Hoteles,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.034345540734862734,0.04103911145115234,0.00019655524854061772,0.0
+1A4ai3,Comercial/institucional,100,Restaurantes,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0778489225808827,0.09302082721050349,0.00044551968025859827,0.0
+1A4ai3,Comercial/institucional,106,Actividades de transporte complementarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.008565940697994394,0.010235348970124711,4.902181089172506e-05,0.0
+1A4ai3,Comercial/institucional,107,Correos,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00828460696979884,0.00989918637144808,4.741177303280134e-05,0.0
+1A4ai3,Comercial/institucional,108,Telecomunicaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010760852567060388,0.012858025186388872,6.158301792816284e-05,0.0
+1A4ai3,Comercial/institucional,109,Instituciones Financieras,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.011845615321675239,0.014154196352490498,6.779097995988304e-05,0.0
+1A4ai3,Comercial/institucional,110,Seguros,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00311506977328612,0.003722162844687437,1.7827156026928283e-05,0.0
+1A4ai3,Comercial/institucional,111,Servicios a las empresas y profesionales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.15529160204762377,0.18555623896150894,0.0008887144818121432,0.0
+1A4ai3,Comercial/institucional,112,Actividades inmobiliarias,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.005112074230022946,0.006108361655797758,2.9255763611265884e-05,0.0
+1A4ai3,Comercial/institucional,113,Administración pública y defensa y planes de la seguridad social de afiliación obligatoria,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10760085489554948,0.1285710861385678,0.0006157862803921349,0.0
+1A4ai3,Comercial/institucional,114,Enseñanza pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.016134047012364386,0.01927839653508369,9.233313998350614e-05,0.0
+1A4ai3,Comercial/institucional,115,Enseñanza privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.010644121329384137,0.012718544305601227,6.091497960519593e-05,0.0
+1A4ai3,Comercial/institucional,116,Salud humana pública,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.017867747189118464,0.021349975938242487,0.00010225488999371666,0.0
+1A4ai3,Comercial/institucional,117,Salud humana privada,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.14145998518835992,0.16902899106580813,0.0008095578626027217,0.0
+1A4ai3,Comercial/institucional,118,Servicios veterinarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.00044706069935273874,0.0005341879461965757,2.558472657407446e-06,0.0
+1A4ai3,Comercial/institucional,119,Servicios sociales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0027670282666408847,0.0033062918502225753,1.5835357866893325e-05,0.0
+1A4ai3,Comercial/institucional,120,Servicios de saneamiento,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.032907352417830715,0.03932063594115661,0.00018832467606878878,0.0
+1A4ai3,Comercial/institucional,121,Actividad de asociaciones,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04383726528007978,0.05238066942753915,0.00025087520499337716,0.0
+1A4ai3,Comercial/institucional,122,"Servicios de cine, radio y televisión","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.022698170287701797,0.027121795733694436,0.0001298987992868566,0.0
+1A4ai3,Comercial/institucional,123,"Servicios personales, de reparación, actividades deportivas y de esparcimiento","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03309528581669504,0.03954519550657228,0.00018940019548506528,0.0
+1A4b,Residencial,HOGARES,Hogares,combustión directa de los hogares,1.0,15.0523302212261,0.11710861890868429,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,1,"Cultivo de cereales, oleaginosas y forrajeras","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.39634508701968935,3.4813144662085707,0.02110512902420624,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,2,"Cultivo de hortalizas, legumbres, flores y plantas ornamentales","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.04821062028090959,0.423460099053735,0.002567185502453484,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,3,Cultivo de frutas y nueces,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.03141169085986039,0.2759059652304233,0.001672652973828587,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,4,Cultivos industriales,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.07298027867217295,0.6410254805977881,0.003886154384253087,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,5,Producción de semillas,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.013568560383220914,0.11918004560855046,0.0007225173893637409,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,6,"Cría de ganado y producción de leche, lana y pelos","compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10805273725228406,0.9490859597589092,0.00575374095911229,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,7,Producción de granja,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.017702598304880496,0.15549154912370156,0.0009426523338477445,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,8,Servicios agropecuarios,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.1866042567040287,1.6390466782487478,0.009936560444885705,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,9,Caza,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0006780529324157623,0.005955707689538918,3.610589633261975e-05,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,10,Silvicultura y extracción de madera,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.0207820333570668,0.18253990205154638,0.0011066303323811959,0.0
+1A4c,Agricultura/Silvicultura/Pesca/Piscifactorías,11,Pesca,"compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)",0.10366408423347126,0.9105380333636365,0.005520047919289356,0.0

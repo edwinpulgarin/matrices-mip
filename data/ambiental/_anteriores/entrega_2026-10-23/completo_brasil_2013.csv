@@ -1,0 +1,71 @@
+codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
+0191,"Agricultura, inclusive o apoio à agricultura e a pós-colheita",12.554562259,0.64873137,76.10793109,89.311224719
+0192,"Pecuária, inclusive o apoio à pecuária",3.994816036,0.206423962,468.646417136,472.847657134
+0280,Produção florestal; pesca e aquicultura,0.934621705,0.978275013,0.002179824,1.915076542
+0580,Extração de carvão mineral e de minerais não-metálicos,1.29325244,0.004579313,1.755887678,3.053719431
+0680,"Extração de petróleo e gás, inclusive as atividades de apoio",15.25886177,0.0,17.403681669,32.662543439
+0791,"Extração de minério de ferro, inclusive beneficiamentos e a aglomeração",3.144296203,0.011133725,0.007507098,3.162937026
+0792,"Extração de minerais metálicos não-ferrosos, inclusive beneficiamentos",3.173451357,0.011236962,0.007576707,3.192265026
+1091,"Abate e produtos de carne, inclusive os produtos do laticínio e da pesca",1.157917582,0.444620527,1.676582478,3.279120587
+1092,Fabricação e refino de açúcar,0.209682871,0.080514633,0.423403419,0.713600923
+1093,Outros produtos alimentares,2.567488256,0.985871533,1.807412762,5.360772551
+1100,Fabricação de bebidas,0.47302308,0.181632764,0.50436277,1.159018614
+1200,Fabricação de produtos do fumo,0.030888211,0.011860544,0.122546923,0.165295678
+1300,Fabricação de produtos têxteis,0.737150447,0.009760688,0.002577057,0.749488192
+1400,Confecção de artefatos do vestuário e acessórios,0.095433922,0.001263651,0.000333634,0.097031207
+1500,Fabricação de calçados e de artefatos de couro,0.179415631,0.002375662,0.000627232,0.182418525
+1600,Fabricação de produtos da madeira,0.377404815,0.032711225,0.001172247,0.411288287
+1700,"Fabricação de celulose, papel e produtos de papel",4.027174001,0.349051711,0.545708007,4.921933719
+1800,Impressão e reprodução de gravações,0.075421185,0.006537064,0.000234264,0.082192513
+1991,Refino de petróleo e coquerias,18.362,0.0617,0.046179675,18.469879675
+1992,Fabricação de biocombustíveis,0.0,1.032169655,0.259344299,1.291513954
+2091,"Fabricação de químicos orgânicos e inorgânicos, resinas e elastômeros",10.247459742,0.078745561,8.972358635,19.298563938
+2092,"Fabricação de defensivos, desinfestantes, tintas e químicos diversos",3.007172078,0.023108308,0.007604843,3.037885229
+2093,"Fabricação de produtos de limpeza, cosméticos/perfumaria e higiene pessoal",1.065278905,0.008186027,0.002693986,1.076158918
+2100,Fabricação de produtos farmoquímicos e farmacêuticos,0.268089274,0.002060105,0.000677971,0.27082735
+2200,Fabricação de produtos de borracha e de material plástico,2.180354836,0.028779039,0.006548331,2.215682206
+2300,Fabricação de produtos de minerais não-metálicos,21.753,0.33435,34.083337143,56.170687143
+2491,"Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura",8.06813823,0.0271,45.05554683,53.15078506
+2492,Metalurgia de metais não-ferrosos e a fundição de metais,9.578,0.01885,4.059186711,13.656036711
+2500,"Fabricação de produtos de metal, exceto máquinas e equipamentos",1.011928377,0.013356691,0.003039158,1.028324226
+2600,"Fabricação de equipamentos de informática, produtos eletrônicos e ópticos",0.119055991,0.001571449,0.000357565,0.120985005
+2700,Fabricação de máquinas e equipamentos elétricos,0.805332663,0.010629784,0.002418682,0.818381129
+2800,Fabricação de máquinas e equipamentos mecânicos,0.765162664,0.01009957,0.002298038,0.777560272
+2991,"Fabricação de automóveis, caminhões e ônibus, exceto peças",0.759721892,0.010027756,0.002281698,0.772031346
+2992,Fabricação de peças e acessórios para veículos automotores,1.621387021,0.021401086,0.004869565,1.647657672
+3000,"Fabricação de outros equipamentos de transporte, exceto veículos automotores",0.18214931,0.002404234,0.000547055,0.185100599
+3180,Fabricação de móveis e de produtos de indústrias diversas,0.264227816,0.003487608,0.000793564,0.268508988
+3300,"Manutenção, reparação e instalação de máquinas e equipamentos",0.245679429,0.003242783,0.000737857,0.249660069
+3500,"Energia elétrica, gás natural e outras utilidades",55.296,0.2636,0.406683875,55.966283875
+3680,"Água, esgoto e gestão de resíduos",0.0,0.0,74.0802,74.0802
+4180,Construção,0.0,0.0,0.0,0.0
+4500,Comércio e reparação de veículos automotores e motocicletas,0.018429087,0.000868688,3.6926e-05,0.019334701
+4680,"Comércio por atacado e a varejo, exceto veículos automotores",1.492323029,0.070343328,0.002990144,1.565656501
+4900,Transporte terrestre,127.830328297,3.688075723,0.293991126,131.812395146
+5000,Transporte aquaviário,4.158,0.04035,0.009701347,4.208051347
+5100,Transporte aéreo,10.187,0.0742,0.02559163,10.28679163
+5280,"Armazenamento, atividades auxiliares dos transportes e correio",0.079241006,0.003735167,0.000158774,0.083134947
+5500,Alojamento,0.018392111,0.000866945,3.6852e-05,0.019295908
+5600,Alimentação,0.505744639,0.023839183,0.001013353,0.530597175
+5800,Edição e edição integrada à impressão,0.001978722,9.3271e-05,3.965e-06,0.002075958
+5980,"Atividades de televisão, rádio, cinema e gravação/edição de som e imagem",0.005756125,0.000271325,1.1533e-05,0.006038983
+6100,Telecomunicações,0.023244401,0.001095667,4.6574e-05,0.024386642
+6280,Desenvolvimento de sistemas e outros serviços de informação,0.005442626,0.000256548,1.0905e-05,0.005710079
+6480,"Intermediação financeira, seguros e previdência complementar",0.024689011,0.001163761,4.9469e-05,0.025902241
+6800,Atividades imobiliárias,0.005509859,0.000259717,1.104e-05,0.005780616
+6980,"Atividades jurídicas, contábeis, consultoria e sedes de empresas",0.011027233,0.000519788,2.2095e-05,0.011569116
+7180,"Serviços de arquitetura, engenharia, testes/análises técnicas e P & D",0.05629647,0.002653635,0.0001128,0.059062905
+7380,"Outras atividades profissionais, científicas e técnicas",0.007288544,0.000343559,1.4604e-05,0.007646707
+7700,Aluguéis não-imobiliários e gestão de ativos de propriedade intelectual,0.058035373,0.002735602,0.000116285,0.06088726
+7880,Outras atividades administrativas e serviços complementares,0.06978692,0.003289532,0.000139831,0.073216283
+8000,"Atividades de vigilância, segurança e investigação",0.00208844,9.8442e-05,4.185e-06,0.002191067
+8400,"Administração pública, defesa e seguridade social",0.213949419,0.01008489,0.000428687,0.224462996
+8591,Educação pública,0.059615169,0.002810068,0.00011945,0.062544687
+8592,Educação privada,0.025008858,0.001178837,5.011e-05,0.026237805
+8691,Saúde pública,0.022083739,0.001040957,4.4249e-05,0.023168945
+8692,Saúde privada,0.021545738,0.001015597,4.3171e-05,0.022604506
+9080,"Atividades artísticas, criativas e de espetáculos",0.010767572,0.000507549,2.1575e-05,0.011296696
+9480,Organizações associativas e outros serviços pessoais,0.090755909,0.004277943,0.000181846,0.095215698
+9700,Serviços domésticos,0.0,0.0,0.0,0.0
+HOGARES,Hogares,84.869671703,8.919474277,0.0,93.78914598
+NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,17.1725214,17.1725214

@@ -1,0 +1,10 @@
+,valor
+Institución,Ministerio de Ambiente de Uruguay — Inventario Nacional de Gases de Efecto Invernadero (INGEI)
+Documento,"INGEI, serie 1990-2022, datos abiertos (por sector, categoría, subcategoría y gas)"
+URL,https://catalogodatos.gub.uy/ (conjunto «Inventario Nacional de Gases de Efecto Invernadero»)
+Archivo en el repositorio,data/ambiental/uruguay_ingei.xlsx (hoja «Datos»)
+Unidades,"Gg de cada gas y Gg CO2-eq con PCG del AR5 (CH4 28, N2O 265) y con GTP; se usa la columna GWP"
+Qué se muestra,"Todas las filas del año de la hoja «Datos», todas las columnas tal como vienen; la última columna es la de GWP pasada a número (el archivo la trae como texto con coma decimal)"
+Columna usada,"«Gg CO2 - eq (GWP)», gases directos, sumada por subcategoría"
+Repartos internos de 1.A,"Balance Energético Nacional del MIEM (catalogodatos.gub.uy): CO2 por sector (generación, refinería, residencial, comercial, primarias) y consumo del transporte por combustible"
+Reparto dentro de cada categoría,"Balance y Encuesta Industrial 2013 del MIEM; COU del BCU; Folleto INGEI 1990-2022, p. 8; PNUD URU/18/G31, Producto 2 (DINACEA 2018)"

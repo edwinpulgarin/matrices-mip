@@ -1,0 +1,130 @@
+code,confianza,justificacion
+1A1a,A,Informe INEGYCEI 1990-2022 p. 48-49: quema para generar electricidad y calor de servicio público. Rama única en la MIP.
+1A1b,A,Informe INEGYCEI 1990-2022 p. 48: combustibles de la refinación. SCIAN 324110.
+1A1c,B,Informe INEGYCEI 1990-2022 p. 48: incluye «todas aquellas actividades dentro de las cadenas de producción de petróleo y gas». Se mantiene en 2111; la fracción de combustibles sólidos no se publica aparte.
+1A2a,B,"BNE 2018 Cuadro 42 (p. 90): la rama es «Industria básica del hierro y del acero». En 2018 concilia 1,08 sin el gas, que el inventario descuenta como gas a proceso (Informe INEGYCEI 1990-2022 p. 52). 3312 no aparece en el balance."
+1A2b,C,El BNE 2018 no publica esta rama. Se conserva el grupo con las compras de combustibles de la MIP como clave.
+1A2c,B,"BNE 2018: química + Pemex Petroquímica + fertilizantes concilia 1,00 en 2018 y en 2013, 1,05 en 2008. Pemex y fertilizantes van directo; «química» por compras de combustibles."
+1A2d,B,"BNE 2018: «Fabricación de pulpa, papel y cartón» concilia 1,00 en 2018 y 2013, 1,07 en 2008. Antes también recibían cartón e imprenta, que el balance no incluye aquí."
+1A2e,B,"BNE 2018: azúcar + cerveza + refrescos + tabaco concilia 1,00 en 2018, 0,99 en 2013, 1,08 en 2008. Panaderías, lácteos y carnes no están en esta categoría: pasan a 1A2m."
+1A2f,0,Sin emisión este año: no genera ninguna asociación.
+1A2g,B,"BNE 2018: «Automóviles y camiones» concilia 1,00 en los tres años. Autopartes y demás equipo de transporte pasan a 1A2m."
+1A2h,0,Sin emisión este año: no genera ninguna asociación.
+1A2i,B,"Corrección importante. Informe INEGYCEI 1990-2022 p. 52: esta categoría incluye combustibles alternos con datos de la Cámara Nacional del Cemento. BNE 2018: cemento + minería concilia 1,03 en 2018, 1,05 en 2013 y 1,10 en 2008; sólo minería daría 0,13. Carbón (combustible) y servicios a la minería (2131, incluye perforación petrolera, SCIAN 213111) salen."
+1A2j,0,Sin emisión este año: no genera ninguna asociación.
+1A2k,B,"BNE 2018: «Construcción» concilia 1,00 en los tres años. Dentro de la construcción, por compras de combustibles."
+1A2l,0,Sin emisión este año: no genera ninguna asociación.
+1A2m,C,"Corrección importante. Es el resto de 1A2: vidrio y hule van directo por el BNE 2018; lo demás entre las ramas sin rama propia en el balance. Salen química, acero, minería, cemento y las demás nombradas, para no contar dos veces. Clave sin la fila de petróleo y gas (materia prima). En 2013 cierra con el balance (vidrio + hule + otras ramas = 0,98 del inventario); en 2018 el carbón de «otras ramas» (180 PJ) excede lo que cabe y en 2008 el balance se queda corto."
+1A3a,A,"Informe INEGYCEI 1990-2022 p. 54-56: aviación civil. SCIAN 4811 y 4812, por compras de combustibles."
+1A3b,B,"Corrección importante. BNE 2018 Cuadro 41 (p. 89) da el combustible y cierra 1,000 con el CO2 del inventario en 2008, 2013 y 2018. En 2018: gasolina 118,5 Mt y diésel 38,8 Mt. Diésel a carga y pasajeros; gasolina a hogares y taxis; flotas de comercio y servicios en ambos (24 % diésel, supuesto). Ver hoja Autotransporte."
+1A3c,A,Informe INEGYCEI 1990-2022 p. 54-56: ferrocarriles. Rama única.
+1A3d,A,"Informe INEGYCEI 1990-2022 p. 54-56: navegación. SCIAN 4831, 4832 y 4872."
+1A3e,0,Sin emisión este año: no genera ninguna asociación.
+1A4a,C,"Informe INEGYCEI 1990-2022 p. 59: en este sector sólo se queman gas licuado y gas seco (edificios), no gasolina. La MIP no separa el gas licuado: se usa la clase 324110 + gas por ducto, excluyendo transporte y almacenamiento. 4311 y 4611 son TODO el comercio, no sólo abarrotes: la MIP 2008 llama «Comercio» a la 4311."
+1A4b,A,"Informe INEGYCEI 1990-2022 p. 57-59: residencial. Fuera de la MIP, en hogares."
+1A4c,B,"Informe INEGYCEI 1990-2022 p. 59: diésel y gas licuado de agro, silvicultura y pesca. Se mantiene el grupo; clave: compras de la clase 324110."
+1B1ai,A,Respuesta al equipo. Padre: «Minería carbonífera y manejo del carbón». Informe INEGYCEI 1990-2022 p. 60-62: extracción y manejo de carbón. No aplica a otras minerías.
+1B1aii,A,Respuesta al equipo. Padre: «Minería carbonífera y manejo del carbón». Informe INEGYCEI 1990-2022 p. 60-62: extracción y manejo de carbón. No aplica a otras minerías.
+1B1b,0,Sin emisión este año: no genera ninguna asociación.
+1B2ai,A,Informe INEGYCEI 1990-2022 p. 62-63: venteo y quema en extracción y procesamiento. SCIAN 2111.
+1B2aii,A,Informe INEGYCEI 1990-2022 p. 62-63: venteo y quema en extracción y procesamiento. SCIAN 2111.
+1B2aiii,A,Informe INEGYCEI 1990-2022 p. 62-63: venteo y quema en extracción y procesamiento. SCIAN 2111.
+1B2bi,A,Informe INEGYCEI 1990-2022 p. 62-63: venteo y quema en extracción y procesamiento. SCIAN 2111.
+1B2bii,A,Informe INEGYCEI 1990-2022 p. 62-63: venteo y quema en extracción y procesamiento. SCIAN 2111.
+1B2biii,C,"Informe INEGYCEI 1990-2022 p. 63: fugas en equipos, almacenamiento y tuberías. Se mantiene; la producción lleva casi todo a extracción y la fuente no separa etapas."
+2A1,A,Informe INEGYCEI 1990-2022 p. 75-76: producción de cemento por clínker. SCIAN 3273.
+2A2,A,Informe INEGYCEI 1990-2022 p. 75: producción de cal. SCIAN 327410.
+2A3,A,Informe INEGYCEI 1990-2022 p. 75: consumo de carbonatos en vidrio. SCIAN 3272.
+2A4,N,"Corrección importante. Informe INEGYCEI 1990-2022 p. 75: es la caliza y dolomita que resta tras descontar cemento, cal, vidrio y cerámica, «masa disponible para otros procesos». Antes el 78 % iba justo a esas ramas. La fuente no identifica a los emisores: se declara no asignada."
+2A5,0,Sin emisión este año: no genera ninguna asociación.
+2B1,B,"Informe INEGYCEI 1990-2022 p. 80: factor proporcionado por un centro de trabajo de Pemex. El amoniaco es una base inorgánica (SCIAN 325180, rama 3251). Antes en 3253."
+2B2,B,"SCIAN 2018 clase 325180: «fabricación de ácidos, bases y sales inorgánicas». Ácido nítrico → 3251. La clase de fertilizantes (325310) no lo menciona. Antes en 3253. Falta confirmar plantas integradas con ANIQ."
+2B3,0,Sin emisión este año: no genera ninguna asociación.
+2B4,B,"SCIAN 325190 (químicos básicos orgánicos), rama 3251. Antes llegaba a farmacéutica, jabones y otras."
+2B5,0,Sin emisión este año: no genera ninguna asociación.
+2B6,B,"SCIAN 325130 (pigmentos sintéticos), rama 3251. Antes llegaba a farmacéutica, jabones y otras."
+2B7,B,"SCIAN 325180 (sales inorgánicas), rama 3251. Antes llegaba a farmacéutica, jabones y otras."
+2B8,B,"Informe INEGYCEI 1990-2022 p. 80: negro de humo (SCIAN 325180), metanol, etileno y óxido de etileno: químicos básicos (325110, 325190). Rama 3251. Antes 26 % a resinas."
+2B9,A,"Informe INEGYCEI 1990-2022 p. 80: HCFC-22, un único fabricante. Rama 3251."
+2B10,0,Sin emisión este año: no genera ninguna asociación.
+2C1,A,"Informe INEGYCEI 1990-2022 p. 83: acero, hierro esponja, pellets y sínter. SCIAN 3311."
+2C2,A,SCIAN 331112: «desbastes primarios y ferroaleaciones». Rama 3311.
+2C3,0,Sin emisión este año: no genera ninguna asociación.
+2C4,0,Sin emisión este año: no genera ninguna asociación.
+2C5,A,Informe INEGYCEI 1990-2022 p. 83: plomo minero-metalúrgico. Rama 3314.
+2C6,0,Sin emisión este año: no genera ninguna asociación.
+2C7,0,Sin emisión este año: no genera ninguna asociación.
+2D1,C,"Respuesta al equipo. Antes se repartía por toda la economía según combustibles: de ahí Banca central. Ahora: fila propia de lubricantes (clase 324191) en industria y transporte, los usos que da IPCC 2006 Vol. 3 Cap. 5.2, más hogares. Informe INEGYCEI 1990-2022 p. 87: la actividad medida es la producción de lubricantes."
+2D2,N,"Respuesta al equipo. La MIP no tiene fila de parafinas; Informe INEGYCEI 1990-2022 p. 87 mide su producción; IPCC Cap. 5.3: velas, cartón, alimentos, detergentes. No hay forma de identificar emisores: no asignada. Desaparecen Tala y Tabaco."
+2D3,0,Sin emisión este año: no genera ninguna asociación.
+2D4,0,Sin emisión este año: no genera ninguna asociación.
+2E1,A,Informe INEGYCEI 1990-2022 p. 88-89: semiconductores. Rama 3344.
+2E2,0,Sin emisión este año: no genera ninguna asociación.
+2E3,0,Sin emisión este año: no genera ninguna asociación.
+2E4,0,Sin emisión este año: no genera ninguna asociación.
+2E5,0,Sin emisión este año: no genera ninguna asociación.
+2F1,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
+2F2,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
+2F3,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
+2F4,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
+2F5,0,Sin emisión este año: no genera ninguna asociación.
+2F6,0,Sin emisión este año: no genera ninguna asociación.
+2G1,A,Informe INEGYCEI 1990-2022 p. 94: «únicamente» el SF6 de los equipos de la CFE. Rama 2211.
+2G2,0,Sin emisión este año: no genera ninguna asociación.
+2G3,0,Sin emisión este año: no genera ninguna asociación.
+2G4,0,Sin emisión este año: no genera ninguna asociación.
+2H1,A,Informe INEGYCEI 1990-2022 p. 95-97: carbonatos en pulpa y papel. Rama 3221.
+2H2,0,Sin emisión este año: no genera ninguna asociación.
+2H3,0,Sin emisión este año: no genera ninguna asociación.
+3A1a,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1b,0,Sin emisión este año: no genera ninguna asociación.
+3A1c,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1d,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1e,0,Sin emisión este año: no genera ninguna asociación.
+3A1f,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1g,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1h,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A1i,0,Sin emisión este año: no genera ninguna asociación.
+3A2a,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2b,0,Sin emisión este año: no genera ninguna asociación.
+3A2c,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2d,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2e,0,Sin emisión este año: no genera ninguna asociación.
+3A2f,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2g,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2h,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2i,A,"Una especie, una rama SCIAN (1121, 1122, 1123, 1124, 1129). Valor por especie del propio inventario."
+3A2g·2,0,Sin emisión este año: no genera ninguna asociación.
+3B1a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B1b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B2a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B2b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B3a,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B3b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B4a,0,Sin emisión este año: no genera ninguna asociación.
+3B4b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B5a,0,Sin emisión este año: no genera ninguna asociación.
+3B5b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3B6a,0,Sin emisión este año: no genera ninguna asociación.
+3B6b,E,"Uso de la tierra: fuera del alcance, igual en los cinco países."
+3C1a,E,Quema de biomasa en tierras no agrícolas: fuera del alcance.
+3C1b,B,"Informe INEGYCEI 1990-2022 p. 118-120: maíz, sorgo, trigo, cebada, avena, arroz, leguminosas, oleaginosas y caña. Caña 53,3 % (SCIAN 111930, rama 1119), resto en 1111. Fig. 43, participaciones de 2022. Antes 13 % a invernaderos."
+3C1c,E,Quema de biomasa en tierras no agrícolas: fuera del alcance.
+3C1d,0,Sin emisión este año: no genera ninguna asociación.
+3C2,C,Informe INEGYCEI 1990-2022 p. 120: cal en suelos agrícolas. La fila de cal casi no llega a cultivos en la MIP; se usa la de fertilizantes (enmienda de suelo).
+3C3,B,"Urea: fertilizante. Compras de la clase 325310 de la MIP, en lugar de la producción."
+3C4,C,"Informe INEGYCEI 1990-2022 p. 112-114: tres fuentes de N. Fertilizante sintético 53 % (clase 325310), residuos 29,5 % (producción de cultivos de campo), pastoreo 17,5 % (entérica por especie). Participaciones leídas de la Fig. 38, edición posterior: aproximadas."
+3C5,C,Informe INEGYCEI 1990-2022 p. 115-118: mismas fuentes de N que 3C4. Mismas participaciones (supuesto).
+3C6,B,"Se cambia la producción por la gestión de estiércol (3A2) por especie, del mismo inventario."
+3C7,A,"Informe INEGYCEI 1990-2022 p. 110-111: arroz. SCIAN 11116, rama 1111."
+3D1,E,Productos de madera: fuera del alcance.
+3D2,0,Sin emisión este año: no genera ninguna asociación.
+4A1,C,Corrección. SCIAN 5622 incluye rellenos sanitarios. Antes 46 % a recolección y 33 % a remediación. ALERTA: Informe INEGYCEI 1990-2022 p. 165-166 habla de sitios municipales y la MIP sólo trae clases privadas (562221): la rama queda con intensidad muy alta. Decisión pendiente.
+4A2,C,Corrección. SCIAN 5622 incluye rellenos sanitarios. Antes 46 % a recolección y 33 % a remediación. ALERTA: Informe INEGYCEI 1990-2022 p. 165-166 habla de sitios municipales y la MIP sólo trae clases privadas (562221): la rama queda con intensidad muy alta. Decisión pendiente.
+4A3,C,Corrección. SCIAN 5622 incluye rellenos sanitarios. Antes 46 % a recolección y 33 % a remediación. ALERTA: Informe INEGYCEI 1990-2022 p. 165-166 habla de sitios municipales y la MIP sólo trae clases privadas (562221): la rama queda con intensidad muy alta. Decisión pendiente.
+4B,C,"Informe INEGYCEI 1990-2022 p. 169: composteo de residuos. SCIAN 5622 (tratamiento biológico). Incluye una parte de bagazo de tequila, no separada."
+4C1,B,Informe INEGYCEI 1990-2022 p. 171: incineración de residuos peligrosos e infecciosos. SCIAN 5622 (incineración).
+4C2,A,"Corrección. Informe INEGYCEI 1990-2022 p. 171: «quema de residuos en traspatio en las viviendas». Va a hogares, no a una rama de residuos."
+4D1,A,Informe INEGYCEI 1990-2022 p. 172-175: aguas residuales municipales. SCIAN 2213.
+4D2,C,"Informe INEGYCEI 1990-2022 p. 174 y Tabla 54 (p. 178-179) e IPCC Vol. 5 Cuadro 6.9: carga orgánica por giro. Clave: producción por clase × kg DQO/t. Antes por producción: refinación 20 %, panaderías 10 %. El inventario calcula por giro pero no publica el resultado."
+4E,0,Sin emisión este año: no genera ninguna asociación.
