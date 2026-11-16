@@ -35,6 +35,7 @@ import revision_correspondencia_libro as rl
 import revision_correspondencia_mex as rm
 import revision_correspondencia_ury as ru
 import revision_fichas as rf
+from src import ambiental_relevancia as relevancia
 
 PAISES = ("argentina", "brasil", "colombia", "mexico", "uruguay")
 TABLA = {"argentina": rf.ARG, "brasil": rf.BRA, "colombia": rf.COL, "mexico": rl.EVID, "uruguay": rf.URY}
@@ -62,6 +63,8 @@ def ficha(pais: str, code: str, total: float, no_asignada: float) -> tuple[str, 
 
 def _escribir(pais: str, anio: int, R, fuente: pd.DataFrame, meta: dict) -> dict:
     meta = {**meta, "Reparto dentro de cada categoría": REPARTO_META[pais]}
+    fuera = relevancia.depurar(R, pais, anio)                      # lista cerrada de actividades por categoría
+    fuera.to_csv(rc.VIGENTE / f"excluidas_{pais}_{anio}.csv", index=False, encoding="utf-8")
     R.guardar(pais, anio, fuente, meta)
     p = R.puente()
     filas = [(c, *ficha(pais, c, t, n)) for c, t, n in zip(p.code, p.total_Mt, p.no_asignada_Mt)]

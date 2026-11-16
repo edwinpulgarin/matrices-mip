@@ -188,6 +188,7 @@ URY = [
     ("2.B", "B", "Química: entre ramas químicas por producción, cifra mínima y sólo en años tempranos. Carburo: sustancias químicas básicas."),
     ("2.A.4", "N", "Corrección. Otros usos de carbonatos: sin industria identificada. Igual criterio que los demás países."),
     ("2.C", "A", "Hierro y acero: metales comunes."),
+    ("2.D.2", "N", "Corrección (auditoría 2026-11-16). Cera de parafina: la MIP no tiene fila de parafinas y se repartía por compras de combustible entre 94 ramas. Sin evidencia de quién la usa: no asignada (cifra ≈ 0,3 Gg)."),
     ("2.D", "C", "Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."),
     ("2.F", "N", "Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países."),
     ("2.G.1", "A", "Corrección. SF6: empresa eléctrica, igual que en los demás países. Antes no asignada."),

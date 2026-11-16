@@ -20,7 +20,7 @@ code,categoria,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt,sectores_Mt,hogare
 1A3c,Ferrocarriles,1.92679643152503,0.20352679731279966,0.0,2.1303232288378298,2.1303232288378298,0.0,0.0,0.0,4821 · directo,"[(31, 'AC', 1.0)]"
 1A3d,Navegación marítima y fluvial,2.0954054010496503,0.02087657794199993,0.0,2.1162819789916503,2.1162819789916503,0.0,0.0,0.0,"3 actividades (4831, 4832, 4872) · compras de combustibles","[(32, 'AC', 1.0)]"
 1A3e,Otro transporte,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,"[(33, 'AC', 1.0)]"
-1A4a,Comercial/institucional,5.1936166220054805,0.014605314125499369,0.0,5.20822193613098,5.20822193613098,0.0,0.0,0.0,"58 actividades (4611, 4311, 9314…) · compras de la clase 324110 y gas por ducto, sin servicios de transporte y almacenamiento","[(35, 'AC', 1.0)]"
+1A4a,Comercial/institucional,5.1936166220054805,0.014605314125499369,0.0,5.20822193613098,5.20822193613098,0.0,0.0,0.0,"58 actividades (4611, 4311, 9314…) · compras de la clase 324110 y gas por ducto, sin servicios de transporte y almacenamiento | lista cerrada: fuera 3 actividades sin el proceso (186.0 Gg, repartidos entre las que quedan)","[(35, 'AC', 1.0)]"
 1A4b,Residencial,18.77305165944411,2.4653006571494984,0.0,21.23835231659361,0.0,21.23835231659361,0.0,0.0,hogares · combustión directa de los hogares,"[(36, 'AC', 1.0)]"
 1A4c,Agropecuario/silvicultura/pesca/piscifactorías,8.81087776254804,0.05173388785449973,0.0,8.86261165040254,8.86261165040254,0.0,0.0,0.0,"19 actividades (1111, 1112, 1113…) · compras de la clase 324110 (el inventario: diésel y gas licuado)","[(37, 'AC', 1.0)]"
 1B1ai,Minas subterráneas,0.0,0.0,4.184061456834,4.184061456834,4.184061456834,0.0,0.0,0.0,2121 · directo,"[(41, 'AC', 1.0)]"

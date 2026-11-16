@@ -32,8 +32,9 @@ for _s in (sys.stdout, sys.stderr):
 ANIO = 1997
 r_ = lambda a, b: [str(i) for i in range(a, b + 1)]
 G = {
-    "CULT": r_(1, 5) + ["8"], "CRIA": ["6", "7"], "AGRO": r_(1, 11), "CARBON": ["12"], "OILGAS": ["12"],
-    "MINERIA": ["13", "14"], "FOOD": r_(15, 31), "TEXT": r_(32, 39), "WOOD": ["40", "41", "91"], "PAPER": r_(42, 47),
+    # arroz = cultivo de cereales (1); los servicios agropecuarios (8) no tienen el proceso agrícola
+    "CULT": r_(1, 5), "ARROZ": ["1"], "CRIA": ["6", "7"], "AGRO": r_(1, 11), "CARBON": ["12"], "OILGAS": ["12"],
+    "MINERIA": ["13", "14"], "FOOD": r_(15, 31), "TEXT": r_(32, 39), "WOOD": ["40", "41"], "PAPER": r_(42, 47),
     "PULP": ["42"], "REFIN": ["48"], "CHEM": r_(49, 56), "ABONOS": ["50"], "PLASTPRIM": ["51"], "MINNM": r_(60, 64),
     "STEEL": ["65", "67"], "STEEL_BAS": ["65"], "NONFE": ["66"], "TEQ": r_(86, 90),
     "MANUF": [c for c in r_(15, 92) if c != "48"], "ELEC": ["93"], "GASDIST": ["94"], "CONSTR": ["96"],

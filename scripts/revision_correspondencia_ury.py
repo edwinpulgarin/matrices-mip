@@ -189,6 +189,8 @@ def calcular(anio: int) -> dict:
                 R.asignar(code, acts, x[acts], frac=s / sum(EFLUENTES.values()), regla=f"metano emitido por rama, DINACEA 2018 ({gr_}: {s:.1%}); dentro por producción")
         elif code == "2.D.1":
             R.asignar(code, list(w_lub.index), w_lub, regla="compras de la fila «Otros aceites» (incluye lubricantes), en producción de bienes y transporte")
+        elif code == "2.D.2":
+            R.no_asignada(code, "la MIP no tiene fila de parafinas: las compras de combustible no indican quién usa cera de parafina")
         elif code == "2.G.1":
             R.asignar(code, G["ELEC"], regla="SF6 de equipos eléctricos: empresa eléctrica (mismo criterio en todos los países)")
         elif code.startswith("2.A.4"):

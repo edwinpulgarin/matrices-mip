@@ -79,7 +79,8 @@ def grupos(nombres: dict) -> dict:
         return keys[i:f + 1]
 
     G = {
-        "CULT": rx(r"^cultivos agricolas|^servicios agricolas"),
+        "CULT": rx(r"^cultivos agricolas"),                       # el proceso ocurre en el campo del productor, no en el contratista
+        "ARROZ": rx(r"^cultivos agricolas"),
         "CRIA": rx(r"^cria de animales"),
         "AGRO": rx(r"^(cultivos agricolas|cria de animales|servicios agricolas|caza|silvicultura|pesca)"),
         "CARBON": rx(r"^extraccion y aglomeracion de carbon"),
@@ -87,7 +88,7 @@ def grupos(nombres: dict) -> dict:
         "MINERIA": rx(r"^extraccion de (minerales|piedra)"),
         "FOOD": tramo(r"carne", r"tabaco"),
         "TEXT": tramo(r"^(hilatura|preparacion de fibras textiles)", r"calzado"),
-        "WOOD": rx(r"^aserrado|productos de madera|^fabricacion de muebles"),
+        "WOOD": rx(r"^aserrado|productos de madera"),                 # INGEI 1A2giv: sólo la división 20 (muebles = div. 36, en 1A2gviii)
         "PAPER": rx(r"papel|^edicion|^actividades de edicion|^impresion"),
         "PULP": rx(r"^fabricacion de (papel|pasta)"),
         "REFIN": rx(r"refinacion del petroleo"),
@@ -99,7 +100,8 @@ def grupos(nombres: dict) -> dict:
         "STEEL": rx(r"^industrias basicas de hierro|^fundicion"),
         "STEEL_BAS": rx(r"^industrias basicas de hierro"),
         "NONFE": rx(r"aluminio|metales preciosos y metales no ferros"),
-        "TEQ": rx(r"^fabricacion de vehiculos|carrocerias|^fabricacion de partes|buques|locomotoras|equipo de transporte"),
+        "TEQ": [k for k in rx(r"^fabricacion de vehiculos|carrocerias|^fabricacion de partes|buques|locomotoras|equipo de transporte")
+                if not _n(nombres[k]).startswith("alquiler")],                 # INGEI 1A2gii: divisiones 34 y 35, no el alquiler (711)
         "MANUF": tramo(r"carne", r"reciclad|reciclamiento|^reparacion, mantenimiento e instalacion"),
         "ELEC": rx(r"^generacion"),
         "GASDIST": rx(r"^fabricacion de gas"),
@@ -136,7 +138,7 @@ MAPA = [
     ("2A", "MINNM", "x"), ("2B1", "ABONOS", "x"), ("2B2", "ABONOS", "x"), ("2B8", "PLASTPRIM", "x"), ("2B", "CHEM", "x"),
     ("2C1", "STEEL_BAS", "x"), ("2C2", "STEEL_BAS", "x"), ("2C", "NONFE", "x"), ("2D", "TODAS", "comb"),
     ("2F", None, None), ("2G", None, None),
-    ("3A", "CRIA", "x"), ("3B", "CRIA", "x"), ("3", "CULT", "x"),          # 3D con estiércol: ver _grupo_agro
+    ("3A", "CRIA", "x"), ("3B", "CRIA", "x"), ("3C", "ARROZ", "x"), ("3", "CULT", "x"),          # 3D con estiércol: ver _grupo_agro
     ("5D2a", "REFIN", "x"), ("5D2b", "STEEL_BAS", "x"), ("5D2c", "CHEM", "x"), ("5D2d", "PULP", "x"),
     ("5D2e", "FOOD", "x"), ("5", "WASTE", "x"),
 ]

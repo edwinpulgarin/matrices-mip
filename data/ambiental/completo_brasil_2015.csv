@@ -39,32 +39,32 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 3500,"Energia elétrica, gás natural e outras utilidades",65.319,0.3066,0.295397897,65.920997897
 3680,"Água, esgoto e gestão de resíduos",0.0,0.0,76.47775,76.47775
 4180,Construção,1.714356557,0.023949508,0.0,1.738306065
-4580,Comércio por atacado e varejo,15.899959469,0.467656977,0.0,16.367616446
-4900,Transporte terrestre,94.436397695,2.954809753,0.200633514,97.591840962
+4580,Comércio por atacado e varejo,14.958571047,0.439968424,0.0,15.398539471
+4900,Transporte terrestre,92.973006228,2.911767805,0.200633514,96.085407547
 5000,Transporte aquaviário,4.189,0.04035,0.0,4.22935
 5100,Transporte aéreo,10.407,0.0742,0.0,10.4812
-5280,"Armazenamento, atividades auxiliares dos transportes e correio",2.086099051,0.065546725,0.0,2.151645776
-5500,Alojamento,0.096248583,0.003333113,0.0,0.099581696
-5600,Alimentação,1.481276994,0.066221011,0.0,1.547498005
+5280,"Armazenamento, atividades auxiliares dos transportes e correio",2.157670921,0.06765183,0.0,2.225322751
+5500,Alojamento,0.081306902,0.002893641,0.0,0.084200543
+5600,Alimentação,1.419273637,0.064397339,0.0,1.483670976
 5800,Edição e edição integrada à impressão,0.0,0.0,0.0,0.0
-5980,"Atividades de televisão, rádio, cinema e gravação/edição de som e imagem",0.068457766,0.002013512,0.0,0.070471278
-6100,Telecomunicações,0.162583967,0.00523199,0.0,0.167815957
-6280,Desenvolvimento de sistemas e outros serviços de informação,0.198527521,0.005839183,0.0,0.204366704
-6480,"Intermediação financeira, seguros e previdência complementar",0.920322504,0.027631402,0.0,0.947953906
+5980,"Atividades de televisão, rádio, cinema e gravação/edição de som e imagem",0.052660363,0.001548871,0.0,0.054209234
+6100,Telecomunicações,0.131897098,0.004329414,0.0,0.136226512
+6280,Desenvolvimento de sistemas e outros serviços de informação,0.119847722,0.003525017,0.0,0.123372739
+6480,"Intermediação financeira, seguros e previdência complementar",0.576845366,0.017528893,0.0,0.594374259
 6800,Atividades imobiliárias,0.0,0.0,0.0,0.0
-6980,"Atividades jurídicas, contábeis, consultoria e sedes de empresas",0.757314035,0.022274471,0.0,0.779588506
-7180,"Serviços de arquitetura, engenharia, testes/análises técnicas e P & D",0.576247117,0.019025155,0.0,0.595272272
-7380,"Outras atividades profissionais, científicas e técnicas",0.147078924,0.004609141,0.0,0.151688065
-7700,Aluguéis não imobiliários e gestão de ativos de propriedade intelectual,0.832411264,0.026942202,0.0,0.859353466
-7880,Outras atividades administrativas e serviços complementares,0.76700734,0.024214681,0.0,0.791222021
-8000,"Atividades de vigilância, segurança e investigação",0.580517642,0.017074454,0.0,0.597592096
-8400,"Administração pública, defesa e seguridade social",1.985558595,0.064813575,0.0,2.05037217
-8591,Educação pública,0.474463763,0.015919943,0.0,0.490383706
-8592,Educação privada,0.152435913,0.005041927,0.0,0.15747784
+6980,"Atividades jurídicas, contábeis, consultoria e sedes de empresas",0.458508332,0.01348586,0.0,0.471994192
+7180,"Serviços de arquitetura, engenharia, testes/análises técnicas e P & D",0.395356681,0.013704722,0.0,0.409061403
+7380,"Outras atividades profissionais, científicas e técnicas",0.096051928,0.003108311,0.0,0.099160239
+7700,Aluguéis não imobiliários e gestão de ativos de propriedade intelectual,0.495264998,0.0170259,0.0,0.512290898
+7880,Outras atividades administrativas e serviços complementares,0.501165696,0.016395624,0.0,0.51756132
+8000,"Atividades de vigilância, segurança e investigação",0.458151044,0.013475351,0.0,0.471626395
+8400,"Administração pública, defesa e seguridade social",1.686000066,0.056002821,0.0,1.742002887
+8591,Educação pública,0.428412146,0.014565452,0.0,0.442977598
+8592,Educação privada,0.134764813,0.004522176,0.0,0.139286989
 8691,Saúde pública,0.029678415,0.00139321,0.0,0.031071625
-8692,Saúde privada,0.359946259,0.011361514,0.0,0.371307773
-9080,"Atividades artísticas, criativas e de espetáculos",0.126450535,0.003985811,0.0,0.130436346
-9480,Organizações associativas e outros serviços pessoais,0.808119777,0.027194024,0.0,0.835313801
+8692,Saúde privada,0.237575457,0.007762287,0.0,0.245337744
+9080,"Atividades artísticas, criativas e de espetáculos",0.08057815,0.002636591,0.0,0.083214741
+9480,Organizações associativas e outros serviços pessoais,0.644200248,0.022372746,0.0,0.666572994
 9700,Serviços domésticos,0.0,0.0,0.0,0.0
-HOGARES,Hogares,83.46489687,9.748066226,0.0,93.212963096
+HOGARES,Hogares,88.295212741,9.890137715,0.0,98.185350456
 NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,19.9290256,19.9290256

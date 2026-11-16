@@ -1,0 +1,34 @@
+﻿pais,anio,prueba,code,clave,act,nombre,sector,Mt,detalle
+argentina,1997,B1x,1B1ai1,1B1a,12,"Extracción de petróleo, gas, carbón y uranio",B06,0.190292291136,"MIP 1997, rama 12: «Extracción de petróleo, gas, carbón y uranio» (incluye el carbón)"
+argentina,1997,B1x,1B1ai2,1B1a,12,"Extracción de petróleo, gas, carbón y uranio",B06,0.0256062744,"MIP 1997, rama 12: «Extracción de petróleo, gas, carbón y uranio» (incluye el carbón)"
+argentina,1997,B1x,1B1bi,1B1b,10,Silvicultura y extracción de madera,A02,0.4437203087999999,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2004,B1x,1A2d,1A2d,2211/19,"Edición de libros, folletos, partituras y otras publicacione",J58T60,0.00864797542890062,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2004,B1x,1A2d,1A2d,22120,"Edicion de periodicos, revistas y publicaciones periodicas",J58T60,0.0471192896154717,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2004,B1x,1B1bi,1B1b,20,"Silvicultura, extracción de madera y servicios conexos",A02,0.679861944,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2018,B1x,1A2d,1A2d,221,Actividades de edición,J58T60,0.06912802254033351,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2018,B1x,1B1bi,1B1b,020,"Silvicultura, extracción de madera y servicios conexos",A02,0.3745676382719999,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2019,B1x,1A2d,1A2d,221,Actividades de edición,J58T60,0.0596679551065109,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2019,B1x,1B1bi,1B1b,020,"Silvicultura, extracción de madera y servicios conexos",A02,0.343236600816,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2020,B1x,1A2d,1A2d,221,Actividades de edición,J58T60,0.054427528223029195,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2020,B1x,1B1bi,1B1b,020,"Silvicultura, extracción de madera y servicios conexos",A02,0.317468799648,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2021,B1x,1A2d,1A2d,221,Actividades de edición,J58T60,0.057469172674065,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2021,B1x,1B1bi,1B1b,020,"Silvicultura, extracción de madera y servicios conexos",A02,0.3706390067279999,"INGEI, Descripción: producción de carbón vegetal"
+argentina,2022,B1x,1A2d,1A2d,221,Actividades de edición,J58T60,0.04468361298907132,INGEI remite a las divisiones 21 y 22 de la CIIU Rev. 3; la 22 incluye la edición
+argentina,2022,B1x,1B1bi,1B1b,020,"Silvicultura, extracción de madera y servicios conexos",A02,0.392423351928,"INGEI, Descripción: producción de carbón vegetal"
+brasil,2010,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.43918025791906545,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2011,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.4542344004551501,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2012,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.4276858578666646,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2013,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.4101160401707443,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2014,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.4617002009322166,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2015,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.469734705416835,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2016,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.5250503290302551,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2017,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.5033763259378499,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2018,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.5625910745412156,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2019,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.5095401033380033,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+brasil,2020,B1x,1.A.2.d,1A2d,1600,Fabricação de produtos da madeira,C16,0.4721927492385692,ficha: NIR 2024 Quadro 4.2 incluye madera en 1A2d (documento no archivado en el repo)
+mexico,2008,B1x,1A2c,1A2c,3261,Fabricación de productos de plástico,C22,0.03311418360086542,BNE 2011 p. 149: «Industria química» incluye plásticos (3261)
+mexico,2008,B1x,1A2i,1A2i,3273,Fabricación de cemento y productos de concreto,C23,9.696053418260947,"INEGyCEI reporta el cemento en 1A2i (Informe 1990-2022 p. 52; BNE cemento+minería = 1,03)"
+mexico,2013,B1x,1A2c,1A2c,3261,Fabricación de productos de plástico,C22,0.041087100613911874,BNE 2011 p. 149: «Industria química» incluye plásticos (3261)
+mexico,2013,B1x,1A2i,1A2i,3273,Fabricación de cemento y productos de concreto,C23,10.3146726751749,"INEGyCEI reporta el cemento en 1A2i (Informe 1990-2022 p. 52; BNE cemento+minería = 1,03)"
+mexico,2018,B1x,1A2c,1A2c,3261,Fabricación de productos de plástico,C22,0.16527881189034122,BNE 2011 p. 149: «Industria química» incluye plásticos (3261)
+mexico,2018,B1x,1A2i,1A2i,3273,Fabricación de cemento y productos de concreto,C23,11.400736987795094,"INEGyCEI reporta el cemento en 1A2i (Informe 1990-2022 p. 52; BNE cemento+minería = 1,03)"

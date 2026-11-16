@@ -1,7 +1,7 @@
 codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
-11,Cultivos agrícolas,3.418428935,0.020690429,8.287341104,11.726460468
+11,Cultivos agrícolas,3.418428935,0.020690429,9.071791452,12.510910816
 12,Cría de animales,0.391232575,0.00236798,94.119672708,94.513273263
-14,"Servicios agrícolas y pecuarios, excepto los veterinarios",5.369456856,0.032499246,0.784450348,6.18640645
+14,"Servicios agrícolas y pecuarios, excepto los veterinarios",5.369456856,0.032499246,0.0,5.401956102
 15,"Caza, repoblación de animales de caza y servicios conexos",0.002116745,1.2812e-05,0.0,0.002129557
 16,Construcciones agropecuarias,0.0,0.0,0.0,0.0
 20,"Silvicultura, extracción de madera y servicios conexos",0.092579284,0.000560347,0.679861944,0.773001575
@@ -40,29 +40,29 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 184/9,Fabricación de suéteres y artículos similares de punto; 18900. Servicios industr,0.011787582,1.1442e-05,0.0,0.011799024
 191,Curtido y terminacion de cueros; fabricacion de articulos de marroquineria y tal,0.015498554,1.5044e-05,0.0,0.015513598
 192,Fabricacion de calzado y de sus partes,0.018630074,1.8084e-05,0.0,0.018648158
-20100,Aserrado y cepillado de madera,0.106366383,0.000321964,0.000496389,0.107184736
-202,"Fabricacion de productos de madera, corcho, paja y materiales trenzables",0.086025158,0.000260393,0.000401461,0.086687012
-21010,"Fabricacion de pasta de madera, papel y carton",0.335208186,0.001739636,0.470070091,0.807017913
-2102/09,Fabricación de papel y cartón ondulado y de envases de papel y cartón; 21091. Fa,0.227304679,0.001179647,1.068270419,1.296754745
+20100,Aserrado y cepillado de madera,0.110826491,0.000326294,0.000496389,0.111649174
+202,"Fabricacion de productos de madera, corcho, paja y materiales trenzables",0.089632327,0.000263894,0.000401461,0.090297682
+21010,"Fabricacion de pasta de madera, papel y carton",0.335208186,0.001739636,0.470073287,0.807021109
+2102/09,Fabricación de papel y cartón ondulado y de envases de papel y cartón; 21091. Fa,0.227304679,0.001179647,1.06827219,1.296756516
 2211/19,"Edición de libros, folletos, partituras y otras publicaciones; 22120. Edición de",0.008602531,4.5445e-05,0.0,0.008647976
 22120,"Edicion de periodicos, revistas y publicaciones periodicas",0.04687168,0.00024761,0.0,0.04711929
 222,Impresion y servicios conexos,0.105474101,0.000547381,0.0,0.106021482
 23,"FABRICACION DE COQUE, PRODUCTOS DE LA REFINACION DEL PETROLEO Y COMBUSTIBLE NUCL",3.986479235,0.005532599,0.207135875,4.199147709
-2411,"Fabricacion de sustancias quimicas basicas, excepto abonos y compuestos de nitro",2.783000681,0.010405565,2.977471195,5.770877441
+2411,"Fabricacion de sustancias quimicas basicas, excepto abonos y compuestos de nitro",2.783000681,0.010405565,2.977607263,5.771013509
 2412/2421,Fabricación de abonos y compuestos de nitrógeno; 24130. Fabricación de plásticos,0.024313764,9.0909e-05,0.406425783,0.430830456
 24130,Fabricacion de plasticos en formas primarias y de caucho sintetico,0.648368511,0.002424233,0.0,0.650792744
-24220,Fabricacion de pinturas; barnices y productos de revestimiento similares; tintas,0.192702286,0.000720509,0.001370871,0.194793666
-2423,"Fabricacion de productos farmaceuticos, sustancias quimicas medicinales y produc",0.022463141,8.3989e-05,0.000335448,0.022882578
-2424,"Fabricacion de jabones y detergentes, preparados para limpiar y pulir, perfumes ",0.215766793,0.000806746,0.02574241,0.242315949
+24220,Fabricacion de pinturas; barnices y productos de revestimiento similares; tintas,0.192702286,0.000720509,0.001381635,0.19480443
+2423,"Fabricacion de productos farmaceuticos, sustancias quimicas medicinales y produc",0.022463141,8.3989e-05,0.000343358,0.022890488
+2424,"Fabricacion de jabones y detergentes, preparados para limpiar y pulir, perfumes ",0.215766793,0.000806746,0.025822425,0.242395964
 24290,Fabricacion de productos quimicos n.c.p.,0.091950077,0.000343799,0.000496253,0.092790129
 25110,Fabricacion de cubiertas y camaras de caucho; recauchutado y renovacion de cubie,0.0,0.0,0.0,0.0
 25190,Fabricacion de productos de caucho n.c.p.,0.0,0.0,0.0,0.0
 252,Fabricacion de productos de plastico,0.041817922,0.000180383,0.000317265,0.04231557
 261,Fabricacion de vidrio y productos de vidrio,0.300807846,0.000355188,0.000116017,0.301279051
 2691/92/93,Fabricación de productos de cerámica no refractaria para uso no estructural; 269,0.328196672,0.000387528,0.113765435,0.442349635
-2694,Elaboracion de cemento; 26942. Elaboración de cal y yeso,0.754855889,0.000891319,4.367146538,5.122893746
+2694,Elaboracion de cemento; 26942. Elaboración de cal y yeso,0.754855889,0.000891319,4.367181144,5.122928352
 2695/96/99,"Fabricación de mosaicos; 26959. Fabricación de artículos de cemento, fibrocement",1.070119241,0.001263576,0.00051025,1.071893067
-27100,Industrias basicas de hierro y acero,10.456056474,0.009865095,5.922624337,16.388545906
+27100,Industrias basicas de hierro y acero,10.456056474,0.009865095,5.922705455,16.388627024
 272,Fabricacion de productos primarios de metales preciosos y metales no ferrosos,1.345395928,0.002065754,0.580060957,1.927522639
 273,Fundicion de metales,1.057809574,0.000998024,0.000217544,1.059025142
 281,"Fabricacion de productos metalicos para uso estructural, tanques, depositos y ge",0.014181609,6.1173e-05,0.0,0.014242782
@@ -80,14 +80,14 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 32200,Fabricacion de transmisores de radio y television y de aparatos para telefonia y,0.0,0.0,0.0,0.0
 32300,"Fabricacion de receptores de radio y television, aparatos de grabacion y reprodu",0.0,0.0,0.0,0.0
 331/332,Fabricación de equipo médico y quirúrgico de aparatos ortopédicos; 33120. Fabric,0.0,0.0,0.0,0.0
-34100,Fabricacion de vehiculos automotores,0.031948367,8.1532e-05,0.000114658,0.032144557
-34200,Fabricacion de carrocerias para vehiculos automotores; fabricacion de remolques ,0.003972842,3.856e-06,0.0,0.003976698
-34300,Fabricacion de partes; piezas y accesorios para vehiculos automotores y sus moto,0.03861814,9.8553e-05,0.0,0.038716693
-351,Construccion y reparacion de buques y embarcaciones n.c.p.,0.006838089,6.638e-06,0.0,0.006844727
-352/353,Fabricación y reparación de locomotoras y de material rodante para ferrocarriles,0.006783796,6.585e-06,6.7411e-05,0.006857792
-359,Fabricacion de equipo de transporte n.c.p.,0.001690782,1.641e-06,0.0,0.001692423
-361,Fabricacion de muebles y colchones,0.02096037,6.3446e-05,0.0,0.021023816
-36999,Industrias manufactureras n.c.p.,0.019167278,8.2679e-05,0.000263084,0.019513041
+34100,Fabricacion de vehiculos automotores,0.039305008,8.8673e-05,0.000114658,0.039508339
+34200,Fabricacion de carrocerias para vehiculos automotores; fabricacion de remolques ,0.005708856,5.542e-06,0.0,0.005714398
+34300,Fabricacion de partes; piezas y accesorios para vehiculos automotores y sus moto,0.047510608,0.000107185,0.0,0.047617793
+351,Construccion y reparacion de buques y embarcaciones n.c.p.,0.009826131,9.538e-06,0.0,0.009835669
+352/353,Fabricación y reparación de locomotoras y de material rodante para ferrocarriles,0.009748113,9.462e-06,6.9934e-05,0.009827509
+359,Fabricacion de equipo de transporte n.c.p.,0.002429604,2.358e-06,0.0,0.002431962
+361,Fabricacion de muebles y colchones,0.012893093,5.5615e-05,0.0,0.012948708
+36999,Industrias manufactureras n.c.p.,0.019167278,8.2679e-05,0.000267487,0.019517444
 37000,RECICLAMIENTO,0.0,0.0,0.0,0.0
 38,"Reparacion, mantenimiento e instalacion de maquinas y equipos",0.0,0.0,0.0,0.0
 401,"Generacion, transporte y distribucion de energia electrica",24.37020839,0.03297154,0.0,24.40317993
@@ -137,7 +137,7 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 701 A,Servicios inmobiliarios con bienes propios y arrendados,0.0,0.0,0.0,0.0
 701 B,Alquiler de los sectores productores.,0.0,0.0,0.0,0.0
 702,Actividades inmobiliarias realizadas a cambio de una retribución o por contrata,0.0,0.0,0.0,0.0
-711,Alquiler de equipo de transporte,0.037556263,0.000272382,0.0,0.037828645
+711,Alquiler de equipo de transporte,0.012879958,0.000248429,0.0,0.013128387
 712,Alquiler de otros tipos de maquinaria y equipo,0.04544709,0.001089112,0.0,0.046536202
 713,Alquiler de efectos personales y enseres domésticos n.c.p,0.05774973,0.001383937,0.0,0.059133667
 72,Informática y actividades conexas,0.005013638,9.6703e-05,0.0,0.005110341
@@ -159,7 +159,7 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 922,Servicios de Agencias de Noticias,4.9782e-05,9.6e-07,0.0,5.0742e-05
 923,"Servicios de bibliotecas, archivos y museos y servicios culturales n.c.p.",7.1236e-05,1.374e-06,0.0,7.261e-05
 924,Servicios para la práctica deportiva y de entretenimiento n.c.p.,0.225903998,0.00462229,0.0,0.230526288
-930,Otras actividades de servicios,0.000428019,8.256e-06,0.000362374,0.000798649
+930,Otras actividades de servicios,0.000428019,8.256e-06,0.0,0.000436275
 950,Servicios de hogares privados que contratan servicio doméstico,0.0,0.0,0.0,0.0
 HOGARES,Hogares,25.394120416,0.361198359,0.048418607,25.803737382
 NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,0.717210374,0.717210374

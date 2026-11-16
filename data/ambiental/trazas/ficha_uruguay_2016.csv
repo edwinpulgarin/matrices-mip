@@ -31,7 +31,7 @@ code,confianza,justificacion
 2.B.5,B,"Química: entre ramas químicas por producción, cifra mínima y sólo en años tempranos. Carburo: sustancias químicas básicas."
 2.C.1,A,Hierro y acero: metales comunes.
 2.D.1,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."
-2.D.2,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."
+2.D.2,N,"Corrección (auditoría 2026-11-16). Cera de parafina: la MIP no tiene fila de parafinas y se repartía por compras de combustible entre 94 ramas. Sin evidencia de quién la usa: no asignada (cifra ≈ 0,3 Gg)."
 2.G.3,N,N2O de usos de productos: sin actividad generadora única.
 2.F.1,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
 2.F.4,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.

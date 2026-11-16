@@ -108,6 +108,43 @@ def test_errores_corregidos() -> None:
     assert v.loc["4180", "total_Mt"] > 0
     assert set(_destino(r, "5.D.2").index) == {"1091", "1100", "1700"}
 
+    # Auditoría 2026-11-16
+    # Brasil 2010 y 2015: hogares e industrias con la misma base de precios (antes hogares a básicos, industrias a comprador)
+    for y in (2010, 2015):
+        _, p, _, _ = leer("brasil", y)
+        s = p.loc["1.A.3.b", "hogares_Mt"] / p.loc["1.A.3.b", "total_Mt"]
+        assert s > 0.345, (y, s)
+    # Argentina: 1A2giv es la división 20 (sin muebles); 1A2gii, divisiones 34-35 (sin alquiler de equipo de transporte)
+    for y in (1997, 2004, 2018):
+        v, _, r, _ = leer("argentina", y)
+        nombres = v.actividad.str.lower()
+        assert not any("mueble" in nombres.get(k, "") for k in _destino(r, "1A2giv").index), y
+        if (r.code == "1A2gii").any():
+            assert not any(nombres.get(k, "").startswith("alquiler") for k in _destino(r, "1A2gii").index), y
+    # Colombia: aguas residuales de textiles a la industria textil
+    _, _, r, _ = leer("colombia", 2018)
+    assert list(_destino(r, "5.D.2.v").index) == ["037"]
+
+    # Relevancia (pedido del equipo, 2026-11-16): cada pareja dentro de la lista cerrada de su categoría
+    sys.path.insert(0, str(D.parents[1]))
+    from src import ambiental_relevancia as rel
+    for pais, anio in casos():
+        _, _, r, _ = leer(pais, anio)
+        for c, a, n in r[r.codigo_mip != "HOGARES"][["code", "codigo_mip", "actividad"]].drop_duplicates().itertuples(index=False):
+            ok = rel.lista(pais, c)
+            sec = rel.sector(pais, anio, a, n)
+            assert ok is None or (sec & ok) or rel.es_excepcion(pais, c, sec), (pais, anio, c, a, n)
+    # Argentina: arroz al cultivo de cereales (1997) y nada del proceso agrícola a servicios agropecuarios
+    v, _, r, _ = leer("argentina", 1997)
+    assert list(_destino(r, "3C").index) == ["1"]
+    for y in (1997, 2004):
+        v, _, r, _ = leer("argentina", y)
+        agro = r[r.code.str.match(r"^3[CDFH]")]
+        assert not agro.actividad.str.lower().str.contains("servicios agr").any(), y
+    # Uruguay: la cera de parafina no tiene fila en la MIP → no asignada
+    _, p, _, f = leer("uruguay", 2017)
+    assert abs(p.loc["2.D.2", "no_asignada_Mt"] - p.loc["2.D.2", "total_Mt"]) < 1e-12 and f.loc["2.D.2", "confianza"] in ("N", "0")
+
 
 if __name__ == "__main__":
     test_estructura()

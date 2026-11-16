@@ -31,20 +31,20 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 18,"Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación d",0.01369704,1.3296e-05,0.0,0.013710336
 191,"Curtido y terminación de cueros. 19120 - Fabricación de maletas, bolsos de mano ",0.008382781,8.137e-06,0.0,0.008390918
 192,"Fabricación de calzado de cuero, excepto el ortopédico. 19202 - Fabricación de c",0.0132801,1.2891e-05,0.0,0.013292991
-201/2,"Aserrado y acepilladura de madera. 202 - Fabricación de productos de madera, cor",0.090556125,0.000414808,0.000774673,0.091745606
-210,Fabricación de papel y de productos de papel,0.597471058,0.00138643,1.878044161,2.476901649
+201/2,"Aserrado y acepilladura de madera. 202 - Fabricación de productos de madera, cor",0.093420968,0.000417589,0.000774673,0.09461323
+210,Fabricación de papel y de productos de papel,0.597471058,0.00138643,1.878054977,2.476912465
 221,Actividades de edición,0.04459346,9.0153e-05,0.0,0.044683613
 222,Impresión. 22220-Servicios relacionados con la impresión,0.073475439,0.000148543,0.0,0.073623982
 23,Fabricación de productos de la refinación del petróleo. 23300-Fabricación de com,5.473849398,0.007908659,0.194415436,5.676173493
-2411,Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias quími,1.390788315,0.006700102,2.431405938,3.828894355
+2411,Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias quími,1.390788315,0.006700102,2.431440137,3.828928554
 2412/2421,Fabricación de abonos y compuestos de nitrógeno. 24210 - Fabricación de plaguici,0.048916923,0.000235657,1.022322706,1.071475286
 24130,Fabricación de plásticos en formas primarias y de caucho sintético,0.749880674,0.003612539,0.0,0.753493213
-242,Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas,1.914971566,0.009225347,0.004441072,1.928637985
+242,Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas,1.914971566,0.009225347,0.004534453,1.928731366
 251,Fabricación de productos de caucho,0.069606056,0.000355555,0.000682451,0.070644062
 252,Fabricación de envases plásticos. 25209 - Fabricación de productos plásticos en ,0.020080093,0.000102571,0.0,0.020182664
 261,Fabricación de envases de vidrio. 26102 - Fabricación y elaboración de vidrio pl,0.326339261,0.000456521,0.000201253,0.326997035
-269,Fabricación de productos minerales no metálicos n.c.p.,3.431553727,0.004800454,8.09084993,11.527204111
-27100,Industrias básicas de hierro y acero,7.496481369,0.009395708,5.33517092,12.841047997
+269,Fabricación de productos minerales no metálicos n.c.p.,3.431553727,0.004800454,8.09087828,11.527232461
+27100,Industrias básicas de hierro y acero,7.496481369,0.009395708,5.335174133,12.84105121
 272,Elaboración de aluminio primario y semielaborados de aluminio. 27209 - Producció,2.19457955,0.010470713,0.70183444,2.906884703
 273,Fundición de hierro y acero. 27320 - Fundición de metales no ferrosos,4.18888012,0.005250129,0.000248514,4.194378763
 281,Fabricación de productos metálicos para uso estructural y montaje estructural. 2,0.026962497,0.000137727,0.000251183,0.027351407
@@ -62,7 +62,7 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 341/2,Fabricación de vehículos automotores. 342 - Fabricación de carrocerías para vehí,0.034228437,0.000128075,0.000224767,0.034581279
 34300,Fabricación de partes; piezas y accesorios para vehículos automotores y sus moto,0.240710942,0.000900688,0.000610709,0.242222339
 351/2/3/9,Construcción y reparación de buques y otras embarcaciones. 352 - Fabricación de ,0.006414103,6.226e-06,0.0,0.006420329
-361/9,"Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",0.002864844,2.781e-06,4.1652e-05,0.002909277
+361/9,"Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",0.0,0.0,4.3115e-05,4.3115e-05
 37/38,Reciclado. 38 - Reparación y mantenimiento,0.048263003,0.000246532,0.000455055,0.04896459
 401,Generación captación y distribución de energía eléctrica,39.22891718,0.422629536,0.0,39.651546716
 402,Fabricación de gas ; distribución de combustibles gaseosos por tuberías,0.0,0.0,3.366729946,3.366729946
@@ -104,7 +104,7 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 900,"Eliminación de desperdicios y aguas residuales, saneamiento y servicios similare",0.831486347,0.01777542,19.856326979,20.705588746
 919,Servicios de asociaciones n.c.p.,0.009716476,0.000121823,0.0,0.009838299
 92,ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS,0.05790672,0.001196792,0.0,0.059103512
-930,Otras actividades de servicios,0.000290437,3.641e-06,0.000171423,0.000465501
+930,Otras actividades de servicios,0.000290437,3.641e-06,0.0,0.000294078
 950,Servicios de hogares privados que contratan servicio doméstico,0.0,0.0,0.0,0.0
 HOGARES,Hogares,49.329111634,0.697226914,0.074959528,50.101298076
 NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,6.863061898,6.863061898

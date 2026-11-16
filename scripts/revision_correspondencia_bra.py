@@ -37,7 +37,11 @@ def calcular(anio: int, W: pd.DataFrame) -> dict:
     def hh(prods) -> float:
         return float(Y.loc[[p for p in prods if p in Y.index], hog].sum())
 
-    gasol, dies = fila(["19912"]), fila(["19915"])
+    # Misma base de precios para hogares e industrias: en los años con MIP (2010, 2015) no hay Y a precios de comprador y
+    # la demanda de los hogares viene a precios básicos; las compras de las industrias se toman entonces también a básicos.
+    Ub = U if "Y_pc" in d else d["U_dom"].add(d["U_imp"], fill_value=0).astype(float)
+    fila_b = lambda prods: Ub.loc[[p for p in prods if p in Ub.index]].sum(axis=0).reindex(keys).fillna(0.0)
+    gasol, dies = fila_b(["19912"]), fila_b(["19915"])
     rod = B0.loc["rodoviario"]
     Gq = float(rod[["gasolina", "gas natural"]].sum())
     Dq = float(rod["diésel"])
