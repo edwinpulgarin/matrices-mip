@@ -62,3 +62,10 @@ No son errores. Son lugares donde la fuente no basta y se eligió una opción po
   - Los alimentos de Colombia son 4 veces más intensivos. Se debe a las aguas industriales del IDEAM por tipo de industria, cada letra en su rama.
   - Colombia, construcción: maquinaria fuera de ruta y volquetas, según la clase de vehículo del IDEAM.
 - **Comercio en México (4311 + 4611, unos 19 Mt de flotas propias):** viene de las compras de la clase 324110. Las dos ramas son todo el comercio, no sólo abarrotes.
+
+## 5. Actualización 2026-11-27: cierre de lo no asignado
+
+Se volvió a correr la auditoría después de asignar los gases fluorados (`src/ambiental_hfc.py`, Eurostat EEEA/2017/01) y las demás categorías sin emisor evidente (`src/ambiental_cierre.py`: parafina, ceniza de sosa, otros carbonatos, 1.A.5, 2.G.3 y fugas de gas no residenciales). Lo no asignado es cero en los 35 país-año. El punto 3 de la sección anterior (México 2A4) quedó resuelto: va a los compradores de caliza y dolomita según el IPCC 2006, Vol. 3, §2.5.1.
+
+- **A y B1:** los mismos 33 hallazgos B1x que antes (excepciones documentadas: cemento en 1A2i y plásticos en 1A2c en México, papel en 1A2d en Argentina y Brasil, minas de carbón en Argentina). Ninguno viene de 2.F ni del cierre.
+- **E1, 2F a hogares:** Argentina 35 %, Colombia 30 %, México 32 %, Uruguay 35 %, **Brasil 1 %**. Lo de Brasil es esperado: su inventario es 97 % HFC-143a (marcador de R-404A/507A, que son refrigerantes comerciales e industriales). La diferencia viene del inventario, no del método.

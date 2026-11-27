@@ -13,6 +13,8 @@ import ambiental_col as ao
 import ambiental_colombia as ac
 from ambiental_oecd import leer_libro
 from src.ambiental_reparto import Reparto
+from src import ambiental_hfc as hfc
+from src import ambiental_cierre as cierre
 from src.parsers import colombia as co
 
 PAIS = "colombia"
@@ -59,6 +61,7 @@ def calcular(anio: int, D: pd.DataFrame) -> dict:
     usos_lub = [k for k in keys if k not in ("043", "045", "HOGARES") and k not in ao.SERV] + ["071", "076"]
     usos_lub = list(dict.fromkeys(usos_lub))
     cult = ao.CULT
+    pend_2f = []
 
     for _, r in E.iterrows():
         code = r["code"]
@@ -91,15 +94,19 @@ def calcular(anio: int, D: pd.DataFrame) -> dict:
             w = rc.poda(fila(LUB)[usos_lub])
             R.asignar(code, list(w.index), w, regla="compras de la fila 330204 (incluye aceites lubricantes), en industria y transporte, sin refinación ni química")
         elif code == "2.D.2":
-            R.no_asignada(code, "la fila 330207 mezcla ceras con coque de petróleo y betún: sus compradores no identifican el uso de parafinas")
+            cierre.parafina(R, code)
         elif code == "2.A.4.b":
-            R.no_asignada(code, "otros usos de ceniza de sosa: la fuente no dice en qué industrias")
+            cierre.sosa(R, PAIS, anio, code)
         elif code.startswith("5.C.2"):
             R.hogares(code, 1.0, "quema a cielo abierto por pobladores rurales (IDEAM, p. 49; Encuesta de Calidad de Vida)")
         elif code.startswith(("3.D.1.a", "3.D.2.a.i", "3.D.2.b.i", "3.H", "3.G")) and code not in ("3.D.2.a.ii", "3.D.2.a.iii", "3.D.2.b.ii", "3.D.2.b.iii", "3.D.2.b.iv", "3.D.2.b.v"):
             R.asignar(code, cult, fila(FERT)[cult], regla="compras de la fila 340200 Abonos y plaguicidas, entre cultivos")
+        elif code.startswith("2.F"):
+            pend_2f.append(code)                                     # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif code.startswith("1.A.5"):
+            cierre.no_especificado(R, PAIS, anio, code)
         elif g is None:
-            R.no_asignada(code, "sin actividad generadora única (refrigerantes, extintores, aerosoles…)" if code.startswith("2.F") else "sin actividad generadora única")
+            raise KeyError(f"colombia {anio} {code}: categoría sin regla")
         elif g == "HOGARES":
             R.hogares(code)
         else:
@@ -109,6 +116,7 @@ def calcular(anio: int, D: pd.DataFrame) -> dict:
             if len(acts) > 1 and w.sum() <= 0:
                 w, regla = x[acts], "producción de la MIP (el balance no tiene CO2 en el grupo)"
             R.asignar(code, acts, w, regla=regla)
+    hfc.repartir(R, PAIS, anio, pend_2f)
     R.verificar()
     return dict(R=R, m=m, keys=keys, x=x, E=E, aux=dict(s_hog=s_hog_priv, s_priv_beco=s_priv, h=h))
 

@@ -96,8 +96,9 @@ Cuatro principios guían la construcción:
         CMNUCC, en su última serie publicada. Las bases internacionales (EDGAR, OCDE, WRI Climate Watch) se usan
         sólo como contraste, nunca como dato.
   \item \textbf{Conservación.} Cada categoría del inventario conserva su valor oficial. La extensión no estima
-        emisiones: sólo decide \emph{a qué actividad de la MIP} pertenece cada tonelada ya inventariada. Lo que la
-        fuente no permite atribuir se declara explícitamente como «no asignado».
+        emisiones: sólo decide \emph{a qué actividad de la MIP} pertenece cada tonelada ya inventariada. Ninguna
+        tonelada queda sin dueño: lo que el inventario no atribuye a un emisor se asigna con la regla que dan el IPCC y
+        el manual de cuentas de emisiones de Eurostat (sección~\ref{sec:cierre}). Sólo el uso de la tierra queda fuera del alcance.
   \item \textbf{Trazabilidad.} Cada cifra del libro se puede seguir, con fórmulas vivas de Excel, desde la celda
         de la fuente oficial hasta el multiplicador. La hoja «Correspondencia fuente $\leftrightarrow$ MIP» resume el
         emparejamiento entre la clasificación del inventario y la de la MIP.
@@ -288,21 +289,86 @@ Directa (1 $\to$ 1) & $|\mathcal{G}_c|=1$, $\alpha_c=1$ & \texttt{1.A.1.a.i} Gen
 Reparto (1 $\to$ $n$) & $|\mathcal{G}_c|>1$, $\alpha_c=1$ & \texttt{1.A.1.c.iii} Otras industrias de la energía $\to$ 017 carbón (28{,}2\,\%) y 018 petróleo y gas (71{,}8\,\%) (Colombia 2018) \\
 Sectores + hogares & $0<s_{c,H}<1$ & \texttt{1.A.3.b.i.1} Automóviles particulares: 80{,}4\,\% a hogares, el resto a flotas de comercio y servicios (Colombia 2018) \\
 Hogares & $s_{c,H}=1$ & \texttt{1.A.4.b} Residencial \\
-No asignada & $s_{c,\mathrm{NA}}=1$ & \texttt{2.F} Refrigeración y aire acondicionado, extintores, aerosoles; \texttt{1.A.5} No especificado; \texttt{2A4} en México, residuo de un balance de caliza y dolomita \\
+No asignada & $s_{c,\mathrm{NA}}=1$ & Ninguna desde el 27 de noviembre de 2026 (sección~\ref{sec:cierre}). La columna se conserva en los libros como control y vale cero \\
 Excluida & $s_{c,\mathrm{EX}}=1$ & Uso de la tierra (LULUCF): sector 4 en Colombia y Argentina, 3.B en Uruguay, 3.B/3.D y quema de biomasa en tierras (3.C.1.a/c/d) en México \\
 Sin emisión en el año & $E_c = 0$ & La fuente la reporta en cero. Queda en la hoja~5 y no genera ninguna asociación con actividades \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Por qué hay emisiones «no asignadas».} La regla es que, sin evidencia de quién emite, la categoría no se
-reparte. Los HFC de la refrigeración y el aire acondicionado
-(\texttt{2.F}) se emiten durante el \emph{uso} de equipos que están repartidos en todas las actividades y en los
-hogares, y el inventario no dice en cuáles. Asignarlos a una actividad (p.~ej. la fabricación de equipos)
-inventaría un vínculo que no existe; repartirlos por producción supondría una intensidad uniforme sin respaldo.
-Se dejan fuera del vector $\vect{e}$, con su valor oficial a la vista en las hojas~5 y de correspondencia, de
-modo que~\eqref{eq:cierre_inventario} siga cerrando. Lo no asignado representa entre el 0{,}1\,\% y el 3{,}4\,\% del
-inventario sin LULUCF, según el país y el año (tabla~\ref{tab:resultados}).
+\subsection{Cierre: categorías sin emisor evidente}
+\label{sec:cierre}
+
+Hasta la versión del 16 de noviembre de 2026, las categorías cuyo emisor el inventario no identifica quedaban como «no
+asignadas»: entre el 0{,}7\,\% y el 3{,}4\,\% del inventario sin LULUCF, sobre todo gases fluorados (\texttt{2.F}). Los
+manuales de cuentas de emisiones no admiten ese residuo: toda emisión de un territorio pertenece a una industria o a los
+hogares, y sólo el uso de la tierra queda fuera (SEEA-CF; Eurostat 2015, §269). Ahora cada una se asigna con la regla
+de la literatura. Como no hay dato del propio país, todas llevan confianza~C, salvo \texttt{1.A.5} (B).
+
+\paragraph{Gases fluorados (\texttt{2.F}).} Se sigue la nota técnica de Eurostat EEEA/2017/01, que es la referencia de
+las cuentas europeas para este problema. Las emisiones de \texttt{2.F} son, casi todas, fugas de los equipos en uso
+(\emph{from stocks}): pertenecen a quien usa el equipo, no a quien lo fabrica. Por eso se descartan dos atajos: repartir
+por la producción del fabricante (como GTAP) y usar la base de la OCDE (SEEA Air), que no cubre los gases~F. El método
+tiene tres pasos:
+\begin{enumerate}
+  \item \textbf{Aplicación.} Cada categoría se lleva a su aplicación (subcategoría IPCC). Cuando el inventario no la separa
+        (México \texttt{2F1}, Uruguay \texttt{2.F.1}, Brasil \texttt{2.F} sólo por gas, Argentina \texttt{2F1e}\,=\,d+e y
+        \texttt{2F1f}\,=\,a+b+c+f), se usa la matriz gas $\to$ aplicación que publica el IDEAM para Colombia el mismo año. Es la
+        salida que Eurostat admite cuando falta información propia: usar la estructura de una economía parecida (Eurostat
+        2015, §289). Las mezclas se reconocen por su componente marcador: R-404A y R-507A $\to$ HFC-143a; R-410A y R-407C $\to$
+        HFC-32.
+  \item \textbf{Lista cerrada de sectores por aplicación}, la columna «from stocks» de las tablas de Eurostat (pp.~20--24),
+        contrastada con los ejemplos de Bélgica, Países Bajos, Noruega, Portugal, Suecia y Suiza (tabla~\ref{tab:hfc}).
+  \item \textbf{Clave de la MIP dentro de la lista}, como pide la nota: compras de electricidad, que es la mejor señal
+        disponible del parque de equipos, o producción. Las claves se podan al 98\,\% como en el resto de la correspondencia.
+\end{enumerate}
+
+\begin{table}[h]
+\centering\small
+\caption{Asignación de los gases fluorados por aplicación (Eurostat EEEA/2017/01, columna «from stocks»).}
+\label{tab:hfc}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.6cm}L@{}}
+\toprule
+Aplicación & Destino & Clave \\
+\midrule
+\texttt{2.F.1.a} Refrigeración comercial & Comercio (G), alojamiento y comidas (I) & compras de electricidad \\
+\texttt{2.F.1.b} Refrigeración doméstica & Hogares & --- \\
+\texttt{2.F.1.c} Refrigeración industrial & Pesca, alimentos y bebidas, refinación, química, farmacéutica & compras de electricidad \\
+\texttt{2.F.1.d} Transporte refrigerado & Transporte terrestre, comercio, alimentos & producción \\
+\texttt{2.F.1.e} Aire acondicionado móvil & El reparto de \texttt{1.A.3.b} del país (hogares y flotas; Uruguay: \texttt{1.A.3}) & el de \texttt{1.A.3.b} \\
+\texttt{2.F.1.f} Aire acondicionado estacionario & Servicios y hogares & electricidad comprada y consumida \\
+\texttt{2.F.2} Espumas & Plásticos (C22) & producción \\
+\texttt{2.F.3} Protección contra incendios & Administración pública 50\,\%, hogares 50\,\% & --- \\
+\texttt{2.F.4} Aerosoles & Hogares (inhaladores y cuidado personal) & --- \\
+\texttt{2.F.5} Solventes & Metalurgia y fabricación de equipo (C24--C28) & producción \\
+\texttt{2.F.6} Otras aplicaciones & Electrónica, equipo eléctrico y salud (IPCC 2006, Vol.~3, §7.7) & producción \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El resultado es que entre el 30\,\% y el 35\,\% de los gases~F va a los hogares (aire acondicionado de los autos,
+refrigeradores, aerosoles). Brasil es la excepción, con 1\,\%: su inventario es 97\,\% HFC-143a, el marcador de los
+refrigerantes R-404A y R-507A, que se usan en refrigeración comercial e industrial. La diferencia viene del inventario,
+no del método.
+
+\paragraph{Otras categorías.} Las reglas son:
+\begin{itemize}
+  \item \texttt{2.D.2} \textbf{Cera de parafina} $\to$ hogares. El Tier~1 del IPCC supone que se emite el 20\,\% de la cera,
+        «mainly through the burning of candles»; el cartón, los recubrimientos y los alimentos no emiten (IPCC 2006, Vol.~3,
+        §5.3.2.2).
+  \item \texttt{2.A.4.b} \textbf{Otros usos de la ceniza de sosa} $\to$ papel, química, minerales no metálicos y electricidad,
+        por sus compras a la química (IPCC 2006, Vol.~3, §2.5.1: jabones y detergentes, química, pulpa y papel,
+        desulfuración).
+  \item \texttt{2.A.4.d} \textbf{Otros usos de carbonatos} (y \texttt{2A4} sin desagregar en México) $\to$ compradores de caliza
+        y dolomita en metalurgia, electricidad, química y minerales no metálicos, sin cemento, cal, vidrio ni cerámica, que ya
+        tienen categoría propia (IPCC 2006, Vol.~3, §2.5.1 y Cuadro~2.7: fundentes, desulfuración).
+  \item \texttt{1.A.5} \textbf{No especificado} $\to$ administración pública y defensa: es «mainly … the military» (Eurostat
+        2015, §262).
+  \item \texttt{2.G.3} \textbf{N\textsubscript{2}O de usos de productos} $\to$ salud (anestesia y analgesia; IPCC 2006, Vol.~3,
+        §8.4.1).
+  \item \texttt{1.B.2.b} \textbf{Fugas de gas tras el medidor, parte no residencial} $\to$ usuarios no residenciales por sus
+        compras de gas por red (IPCC 2006, Vol.~2, Cuadro~4.2.4).
+\end{itemize}
 
 \subsection{Grado de confianza de cada asociación}
 \label{sec:confianza}
@@ -321,8 +387,8 @@ Grado & Significado & AR & BR & CO & MX & UY \\
 \midrule
 A & Definición o dato directo: una sola rama posible, o el inventario identifica al emisor & 64\,\% & 68\,\% & 67\,\% & 52\,\% & 6\,\% \\
 B & Fuente oficial con un supuesto menor o de un año vecino & 15\,\% & 13\,\% & 25\,\% & 31\,\% & 63\,\% \\
-C & Grupo conocido, reparto por clave aproximada & 19\,\% & 16\,\% & 7\,\% & 14\,\% & 31\,\% \\
-N & No asignada por falta de evidencia & 2\,\% & 2\,\% & 2\,\% & 3\,\% & 1\,\% \\
+C & Grupo conocido, reparto por clave aproximada & 20\,\% & 18\,\% & 8\,\% & 17\,\% & 31\,\% \\
+N & No asignada por falta de evidencia (ya no se usa, sección~\ref{sec:cierre}) & 0\,\% & 0\,\% & 0\,\% & 0\,\% & 0\,\% \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
@@ -390,8 +456,8 @@ con $\mathcal{F}$ las clases de petróleo y gas, carbón, gas por ductos y deriv
 
 \paragraph{(W5) Compras del producto específico.} Cuando el combustible o insumo que causa la emisión tiene fila propia en
 la MIP o el COU, se usan sus compradores: lubricantes en \texttt{2.D.1}; fertilizantes en el N\textsubscript{2}O de suelos;
-diésel en la maquinaria móvil de Colombia. Si la fila mezcla productos sin relación con el uso, la categoría queda como no
-asignada; así ocurre con las parafinas en Colombia, México y Argentina 1997.
+diésel en la maquinaria móvil de Colombia. Si la fila mezcla productos sin relación con el uso, no se usa: así ocurre con las
+parafinas, que se asignan con la regla del IPCC (sección~\ref{sec:cierre}).
 
 \paragraph{(W6) Carga orgánica.} Para aguas residuales industriales donde no hay una participación oficial por rama (México y
 Argentina): la producción de cada rama por los kilogramos de DQO por tonelada del Cuadro~6.9 del Vol.~5 del IPCC 2006 y, en
@@ -486,7 +552,7 @@ Uruguay & INGEI serie 1990--2022, datos abiertos, hoja «Datos» & «Gg CO2-eq (
   \item \textbf{Maquinaria móvil} (\texttt{1.A.2.g.vii}): por compras de diésel en industria, minería y construcción, no por
         todo el CO\textsubscript{2} del balance, que incluye los hornos.
   \item \textbf{Suelos y lubricantes}: fertilizantes por compras de la fila 340200 entre cultivos; \texttt{2.D.1} por la fila
-        330204 en industria y transporte. \texttt{2.D.2} queda como no asignada.
+        330204 en industria y transporte. \texttt{2.D.2} (parafinas) va a hogares (sección~\ref{sec:cierre}).
   \item \textbf{Quema a cielo abierto} (\texttt{5.C.2}): a hogares, porque la hacen los pobladores rurales (IDEAM, p.~49).
   \item \textbf{Excluido}: sector 4 (uso de la tierra y quema de biomasa en tierras).
 \end{itemize}
@@ -518,8 +584,8 @@ Uruguay & INGEI serie 1990--2022, datos abiertos, hoja «Datos» & «Gg CO2-eq (
         MIP simétrica del INDEC. El gas de materia prima no cuenta en la clave (W2).
   \item \textbf{Carretero}: dos fondos más el gas natural comprimido (sección~\ref{sec:carretero}).
   \item \textbf{Gas}: \texttt{1B2bv} a distribución; \texttt{1B2biv} y \texttt{1A3ei} a transporte por tuberías, según la
-        definición del INGEI. Las fugas tras el medidor (\texttt{1B2bvi}) van a hogares en su parte residencial; el resto no
-        se asigna.
+        definición del INGEI. Las fugas tras el medidor (\texttt{1B2bvi}) van a hogares en su parte residencial; el resto, a
+        los usuarios no residenciales por sus compras de gas por red (sección~\ref{sec:cierre}).
   \item \textbf{Procesos}: la columna «Descripción» del INGEI cita el código ISIC. Cemento y cal a D2694, cerámica a D2691--D2693,
         carbón vegetal (\texttt{1B1bi}) a silvicultura, química básica a 2411.
   \item \textbf{Ganado (1997)}: por especie del código IPCC: porcinos y aves a la rama 7 (granja); bovinos, ovinos,
@@ -597,7 +663,7 @@ $\vect{x} = \mat{L}\vect{f}$ y, por lo tanto,
 
 Toda la emisión de las industrias queda explicada por la demanda final, sin residuo. Es el principal control de
 la hoja «4. Huella demanda final» y se cumple en los 35 libros con un error menor a $10^{-4}$\,Gg. Sumando los
-hogares y lo no asignado se recupera el inventario completo sin LULUCF:
+hogares (y lo no asignado, que desde el cierre de la sección~\ref{sec:cierre} es cero) se recupera el inventario completo sin LULUCF:
 
 \begin{equation}
   \underbrace{\sum_j h_j}_{=\sum_j e_j} \;+\; e_H \;+\; \mathrm{NA} \;=\; \sum_c E_c \;-\; \mathrm{EX}.
@@ -703,17 +769,17 @@ LULUCF entre los tipos de correspondencia.
 Gg CO\textsubscript{2}eq y porcentaje del inventario sin LULUCF.}
 \label{tab:resultados}
 \setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{@{}l c S[table-format=4.0] S[table-format=7.0] S[table-format=5.0] S[table-format=5.0] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1]@{}}
+\begin{tabular}{@{}l c S[table-format=4.0] S[table-format=7.0] S[table-format=6.0] S[table-format=1.0] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=1.1]@{}}
 \toprule
 & & & \multicolumn{3}{c}{Gg CO\textsubscript{2}eq} & \multicolumn{4}{c}{\% del inventario sin LULUCF} \\
 \cmidrule(lr){4-6}\cmidrule(l){7-10}
 País & Año & {Categ.} & {Sectores $\sum e_j$} & {Hogares} & {No asig.} & {Directa} & {Reparto} & {Hogares} & {No asig.} \\
 \midrule
-Argentina & 2022 & 161 & 292552  & 50101 & 6863  & 64.8 & 18.9 & 14.3 & 2.0 \\
-Brasil    & 2020 & 111 & 1038756 & 93372 & 27439 & 73.4 & 16.2 &  8.1 & 2.4 \\
-Colombia  & 2024 & 220 & 177901  & 18103 & 4987  & 71.0 & 17.5 &  9.0 & 2.5 \\
-México    & 2018 & 129 & 625081  & 114020 & 25722 & 56.1 & 25.6 & 14.9 & 3.4 \\
-Uruguay   & 2017 &  38 & 34105   &  2216 &   256 &  6.2 & 87.1 &  6.1 & 0.7 \\
+Argentina & 2022 & 161 & 297319  & 52197 & 0 & 64.8 & 20.3 & 14.9 & 0.0 \\
+Brasil    & 2020 & 111 & 1065921 & 93645 & 0 & 73.5 & 18.5 &  8.1 & 0.0 \\
+Colombia  & 2024 & 220 & 181559  & 19432 & 0 & 71.0 & 19.3 &  9.7 & 0.0 \\
+México    & 2018 & 129 & 644634  & 120188 & 0 & 56.1 & 28.2 & 15.7 & 0.0 \\
+Uruguay   & 2017 &  38 & 34279   &  2298 & 0 &  6.2 & 87.5 &  6.3 & 0.0 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
@@ -778,6 +844,33 @@ El orden de los multiplicadores cambia poco en conjunto: la correlación de rang
 en Brasil, 0,994 en Colombia, 0,943 en México y 0,963 en Uruguay. Sí cambia mucho el resultado de ramas concretas, como
 autotransporte, comercio, residuos y cemento.
 
+\subsection*{Cierre de lo no asignado (27 de noviembre de 2026)}
+
+Lo que quedaba como no asignado se asignó con las reglas de la sección~\ref{sec:cierre}. El inventario no cambia: las mismas
+toneladas entran ahora al vector $\vect{e}$ y a los multiplicadores. La mayor parte va a comercio, por la refrigeración comercial y
+el aire acondicionado (México 4,5~Mt en comercio al por menor; Brasil 9,1~Mt en comercio).
+
+\begin{table}[h]
+\centering\small
+\caption{Efecto del cierre en el año de referencia. Mt CO\textsubscript{2}eq.}
+\label{tab:cierre}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{No asignada} & \multicolumn{2}{c}{Sectores} & \multicolumn{2}{c}{Hogares} & Gases F \\
+País & Antes & Ahora & Antes & Ahora & Antes & Ahora & a hogares \\
+\midrule
+Argentina 2018 & 5,6 & 0 & 292,5 & 296,3 & 45,7 & 47,5 & 35\,\% \\
+Brasil 2018 & 24,8 & 0 & 1.031,4 & 1.056,0 & 96,8 & 96,9 & 1\,\% \\
+Colombia 2018 & 3,4 & 0 & 158,0 & 160,4 & 17,3 & 18,3 & 30\,\% \\
+México 2018 & 25,7 & 0 & 625,1 & 644,6 & 114,0 & 120,2 & 32\,\% \\
+Uruguay 2017 & 0,3 & 0 & 34,1 & 34,3 & 2,2 & 2,3 & 35\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los gases~F son 5,1~Mt en Argentina, 23,7 en Brasil, 3,3 en Colombia, 19,1 en México y 0,2 en Uruguay. El resto de lo que
+antes no se asignaba es menor, salvo en México: 6,6~Mt de \texttt{2A4} (otros usos de caliza y dolomita).
+
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 \section{Contraste con fuentes alternativas}
 % ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -805,7 +898,7 @@ oficial y estas bases sólo sirven de control. Los controles de las claves físi
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 
 \begin{enumerate}
-  \item \textbf{Asociaciones con clave aproximada.} Entre 7\,\% (Colombia) y 31\,\% (Uruguay) de las emisiones tienen confianza~C
+  \item \textbf{Asociaciones con clave aproximada.} Entre 8\,\% (Colombia) y 31\,\% (Uruguay) de las emisiones tienen confianza~C
         (tabla~\ref{tab:confianza}). Mejorarlas exige datos que las fuentes públicas no traen; más revisión no las resuelve.
   \item \textbf{Flotas propias.} Es el supuesto que más pesa: comercio recibe 19,3~Mt de autotransporte en México 2018 y 13,3~Mt
         en Brasil 2018. En México, la clave cambia mucho entre años, porque comercio compra bastante más combustible en 2018
@@ -827,8 +920,10 @@ oficial y estas bases sólo sirven de control. Los controles de las claves físi
         y sustituye a las toneladas en (W6).
   \item \textbf{Fracción de hogares en el carretero.} $\sigma$ es una estimación indirecta en cuatro de los cinco
         países; un error en $\sigma$ traslada emisiones entre los hogares y las empresas, sin alterar el total.
-  \item \textbf{No asignado.} Lo no asignado (0{,}1--3{,}4\,\%), sobre todo gases fluorados de \texttt{2.F}, queda fuera de
-        $\vect{e}$ y, por lo tanto, de los multiplicadores.
+  \item \textbf{Gases fluorados con estructura prestada.} En México, Uruguay, Brasil y parte de Argentina, la aplicación de cada
+        gas (refrigeración comercial, aire acondicionado, etc.) sale de la matriz de Colombia, porque el inventario propio no la
+        publica. Si el parque de equipos difiere, cambia el reparto entre comercio, industria y hogares, no el total. Pesa entre
+        0{,}5\,\% (Uruguay) y 2{,}5\,\% (México) del inventario sin LULUCF.
   \item \textbf{Alcance.} Sin LULUCF ni CO\textsubscript{2} de biomasa. Para la deforestación (relevante en Brasil y
         Argentina) haría falta una regla de asignación propia del uso de la tierra.
   \item \textbf{Métrica.} PCG del AR5. Con los del AR6 (CH\textsubscript{4} fósil 29{,}8, biogénico 27{,}0;
@@ -906,7 +1001,15 @@ p.~9). \url{https://www.gub.uy/ministerio-ambiente/sites/ministerio-ambiente/fil
 \refitem{Uruguay — MIEM. \emph{Encuesta Industrial 2013}: consumo de energía por subsector.}
 
 \refitem{IPCC (2006). \emph{2006 IPCC Guidelines}, Vol.~3, Cap.~5 (lubricantes y parafinas) y Vol.~5, Cap.~6, Cuadro~6.9 (agua residual
-y DQO por industria).}
+y DQO por industria). Para el cierre: Vol.~2, Cuadro~4.2.4 (fugas tras el medidor); Vol.~3, §2.5.1 y Cuadro~2.7 (otros usos de
+carbonatos y de la ceniza de sosa), §5.3.2.2 (cera de parafina), Cap.~7 (gases fluorados, mezclas en el Cuadro~7.8) y §8.4.1
+(N\textsubscript{2}O de usos médicos).}
+
+\refitem{Eurostat (2017). \emph{Allocating emissions of fluorinated gases to NACE industries in air emissions accounts}. Technical
+Note EEEA/2017/01, cap.~4 (pp.~17--24) y cap.~5 (ejemplos de Bélgica, Países Bajos, Noruega, Portugal, Suecia y Suiza).}
+
+\refitem{Eurostat (2015). \emph{Manual for air emissions accounts}, edición 2015. Luxemburgo: Oficina de Publicaciones de la Unión
+Europea. §262 (\texttt{1.A.5}), §269 (alcance), §289--294 (gases fluorados y claves de reparto).}
 
 \refitem{INEGI. \emph{Sistema de Clasificación Industrial de América del Norte (SCIAN) 2018}: definición de cada clase.}
 

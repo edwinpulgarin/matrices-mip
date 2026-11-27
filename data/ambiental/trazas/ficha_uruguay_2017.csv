@@ -3,7 +3,7 @@ code,confianza,justificacion
 1.A.2,B,"Corrección importante. El MIEM da el combustible: coque de petróleo → cemento; líquidos y gas según Encuesta Industrial 2013 por subsector. Antes por compras de combustibles: construcción recibía 41 % (0,38 Mt), pero el gasoil industrial del balance son 0,05 Mt. La encuesta no tiene construcción ni minería."
 1.A.3,C,"Corrección. Aéreo y fluvial según consumo del MIEM; carretero por dos fondos de combustible, con el consumo de los hogares. Flotas de comercio y servicios: supuesto."
 1.A.4,B,"Corrección. Residencial, comercial y primarias según CO2 del MIEM. Los servicios incluían transporte de carga y pasajeros, que ya tienen 1.A.3: se quitan."
-1.A.5,N,No especificado.
+1.A.5,B,"Cierre (2026-11-27). Eurostat 2015, §262: 1.A.5 es «mainly … the military» → administración pública y defensa."
 4.A.1,A,Sitios de disposición: rama E.2.
 4.A.2,A,Sitios de disposición: rama E.2.
 4.A.3,A,Sitios de disposición: rama E.2.
@@ -26,14 +26,14 @@ code,confianza,justificacion
 3.C.6,B,Corrección. N2O del estiércol gestionado por especie.
 2.A.1,A,"Cemento: rama de cemento, cal y yeso."
 2.A.2,A,Cal: misma rama.
-2.A.4,N,Corrección. Otros usos de carbonatos: sin industria identificada. Igual criterio que los demás países.
+2.A.4,C,"Cierre (2026-11-27). Otros usos de caliza y dolomita (IPCC 2006, Vol. 3, §2.5.1 y Cuadro 2.7: fundentes en metalurgia, desulfuración en centrales, química, dolomita calcinada fuera de la industria de la cal). Clave: compras a canteras en metalurgia, electricidad, química y minerales no metálicos, sin cemento, cal, vidrio ni cerámica (ya en 2A1-2A4a)."
 2.B.5,B,"Química: entre ramas químicas por producción, cifra mínima y sólo en años tempranos. Carburo: sustancias químicas básicas."
 2.C.1,A,Hierro y acero: metales comunes.
 2.D.1,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes a 94 ramas. Ahora fila «Otros aceites», que incluye lubricantes."
-2.D.2,N,"Corrección (auditoría 2026-11-16). Cera de parafina: la MIP no tiene fila de parafinas y se repartía por compras de combustible entre 94 ramas. Sin evidencia de quién la usa: no asignada (cifra ≈ 0,3 Gg)."
-2.G.3,N,N2O de usos de productos: sin actividad generadora única.
-2.F.1,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.4,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.2,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.3,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.D.2,C,"Cierre (2026-11-27). IPCC 2006, Vol. 3, §5.3.2.2: el Tier 1 supone que el 20 % de la cera se emite, «mainly through the burning of candles»; cartón, recubrimientos y alimentos no emiten. Velas → hogares."
+2.G.3,C,"Cierre (2026-11-27). N2O de usos de productos: anestesia y analgesia (IPCC 2006, Vol. 3, §8.4.1) → salud, por producción."
+2.F.1,C,"INGEI publica 2.F.1 sólo por gas. La aplicación se obtiene por gas con la matriz gas → aplicación de IDEAM del mismo año (R-404A y R-507A → HFC-143a; R-410A y R-407C → HFC-32), como admite el manual de Eurostat 2015 (§289) cuando falta dato propio. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.4,B,"Aerosoles (inhaladores dosificadores): hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24)."
+2.F.2,C,"Gases fluorados por aplicación. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.3,C,"Gases fluorados por aplicación. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
 2.G.1,A,"Corrección. SF6: empresa eléctrica, igual que en los demás países. Antes no asignada."

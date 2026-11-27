@@ -101,12 +101,12 @@ code,confianza,justificacion
 2C3,A,Aluminio: 272.
 2C6,A,Zinc: 272.
 2D1,C,"Corrección. INGEI, columna Descripción: lubricantes. Antes a 103 ramas, 33 % a electricidad y 32 % a distribución de gas. Ahora derivados líquidos en industria y transporte, sin refinación, química, aviación ni centrales, que compran esa fila como combustible. La fila no separa lubricantes."
-2D2,B,"Corrección. INGEI, columna Descripción: ceras. Se usa la fila propia «Vaselina, cera de parafina…» en 2004 y 2018-2022. En 1997, no asignada."
-2F1f,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2F1e,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2F2,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2F3,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2F4,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2D2,C,"Cierre (2026-11-27). IPCC 2006, Vol. 3, §5.3.2.2: el Tier 1 supone que el 20 % de la cera se emite, «mainly through the burning of candles»; cartón, recubrimientos y alimentos no emiten. Velas → hogares."
+2F1f,C,"INGEI, Descripción: refrigeración doméstica, comercial, industrial y A/C estacionario; se separan con las proporciones de IDEAM del mismo año. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F1e,C,"INGEI, Descripción: transporte refrigerado + A/C móvil; se separan con las proporciones de IDEAM del mismo año. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F2,C,"Gases fluorados por aplicación. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F3,C,"Gases fluorados por aplicación. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F4,B,"Aerosoles (inhaladores dosificadores y cuidado personal): hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24)."
 1B1ai1,A,Carbón: 101.
 1B1ai2,A,Carbón: 101.
 1B1bi,A,"Corrección. INGEI, columna Descripción: «producción de carbón vegetal y biocarbón». Estaba en siderurgia (27100); va a silvicultura (020)."
@@ -119,7 +119,7 @@ code,confianza,justificacion
 1B2biii,A,"INGEI, columna Descripción: campos y procesamiento de gas. 111."
 1B2biv,A,"Corrección. INGEI, columna Descripción: sistemas de transporte de gas a los distribuidores. Un filtro por nombre lo mandaba 87 % a la distribuidora. Ahora gasoductos."
 1B2bv,A,"Corrección. INGEI, columna Descripción: distribución. El filtro «fabricación de gas» atrapaba «gases comprimidos»: 49 % iba a química básica (2411). Ahora sólo 402."
-1B2bvi1,C,"Corrección. INGEI, columna Descripción: fugas «más allá de los medidores» (artefactos domésticos, centrales). Estaba en extracción. La parte residencial del gas a hogares; el resto no asignada."
+1B2bvi1,C,"Corrección. INGEI, columna Descripción: fugas «más allá de los medidores» (artefactos domésticos, centrales). La parte residencial del gas a hogares; el resto (cierre 2026-11-27) a industria, comercio y centrales por sus compras de gas por red (IPCC 2006, Vol. 2, Cuadro 4.2.4)."
 5A1,A,Rellenos: 900.
 5A3,A,Rellenos: 900.
 5B,A,Tratamiento biológico: 900.
@@ -134,8 +134,8 @@ code,confianza,justificacion
 2A1,A,"Corrección. INGEI, columna Descripción: ISIC D2694. Antes 11 % iba a envases de vidrio. Ahora sólo la rama con cemento."
 2A2,A,"Corrección. INGEI, columna Descripción: ISIC D2694. Antes 11 % iba a envases de vidrio."
 2A4a,A,"Corrección. INGEI, columna Descripción: ISIC D2691-D2693, cerámica."
-2A4b,N,"Corrección. INGEI, columna Descripción: usos de ceniza de sosa no declarados en otra parte. Sin industria identificada."
-2A4d,N,"Corrección. INGEI, columna Descripción: «todos los demás usos» de carbonatos. Residual, igual que en México."
+2A4b,C,"Cierre (2026-11-27). Otros usos de la ceniza de sosa (IPCC 2006, Vol. 3, §2.5.1: jabones y detergentes, química, pulpa y papel, desulfuración). Lista: papel, química, minerales no metálicos y electricidad; clave: compras a la química (Eurostat 2015, §294)."
+2A4d,C,"Cierre (2026-11-27). Otros usos de caliza y dolomita (IPCC 2006, Vol. 3, §2.5.1 y Cuadro 2.7: fundentes en metalurgia, desulfuración en centrales, química, dolomita calcinada fuera de la industria de la cal). Clave: compras a canteras en metalurgia, electricidad, química y minerales no metálicos, sin cemento, cal, vidrio ni cerámica (ya en 2A1-2A4a)."
 1A1a,A,Electricidad: rama 401.
 1A1b,A,Refinación: rama 23.
 1A1ciii,B,"INGEI, columna Descripción: uso propio de energía en las industrias energéticas. Rama 111, sin separar carbón vegetal."

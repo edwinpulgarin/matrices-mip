@@ -10,6 +10,8 @@ import pandas as pd
 import revision_comun as rc
 import ambiental_ury as au
 from src.ambiental_reparto import Reparto
+from src import ambiental_hfc as hfc
+from src import ambiental_cierre as cierre
 
 PAIS = "uruguay"
 ANIOS = [2012, 2016, 2017]
@@ -132,6 +134,7 @@ def calcular(anio: int) -> dict:
     assert all(mapa_efl.values()), {k: v for k, v in mapa_efl.items() if not v}
 
     R = Reparto(keys, {k: " ".join(str(d["ind_name"][k]).split()) for k in keys})
+    pend_2f = []
     txt = {"comb": "compras de combustibles de la MIP ponderadas por CO2 del balance del MIEM", "x": "producción de la MIP"}
 
     def poner(code, g, clave, frac=1.0, regla=""):
@@ -190,15 +193,22 @@ def calcular(anio: int) -> dict:
         elif code == "2.D.1":
             R.asignar(code, list(w_lub.index), w_lub, regla="compras de la fila «Otros aceites» (incluye lubricantes), en producción de bienes y transporte")
         elif code == "2.D.2":
-            R.no_asignada(code, "la MIP no tiene fila de parafinas: las compras de combustible no indican quién usa cera de parafina")
+            cierre.parafina(R, code)
         elif code == "2.G.1":
             R.asignar(code, G["ELEC"], regla="SF6 de equipos eléctricos: empresa eléctrica (mismo criterio en todos los países)")
         elif code.startswith("2.A.4"):
-            R.no_asignada(code, "otros usos de carbonatos: la fuente no dice en qué industrias")
+            cierre.carbonatos(R, "uruguay", anio, code)
+        elif code.startswith("2.F"):
+            pend_2f.append(code)                                     # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif code.startswith("1.A.5"):
+            cierre.no_especificado(R, "uruguay", anio, code)
+        elif code.startswith("2.G.3"):
+            cierre.n2o_productos(R, "uruguay", anio, code)
         elif g is None:
-            R.no_asignada(code, "sin actividad generadora única (refrigerantes 2.F, 1.A.5, otros usos de productos)")
+            raise KeyError(f"uruguay {anio} {code}: categoría sin regla")
         else:
             poner(code, g, clave)
+    hfc.repartir(R, "uruguay", anio, pend_2f, hfc.gases_uruguay(F))
     R.verificar()
     return dict(R=R, aux=dict(s_hog=fon["s_hog"], sin_flotas=fon["s_hog_sin_flotas"], s_noruta=s_noruta, precio_g=fon["precio_g"], precio_d=fon["precio_d"], leche_ent=w_ent[leche[0]] / w_ent.sum()),
                 w_gr=w_gr)

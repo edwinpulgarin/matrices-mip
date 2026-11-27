@@ -1,3 +1,4 @@
 code,categoria,codigo_mip,actividad,regla,Mt,sector
 1.A.4.a.i,Estacionaria,089,Actividades inmobiliarias,CO2 de combustión del balance energético UPME por actividad,0.02956467072267492,L
+2.A.4.b,Otros usos de la ceniza de sosa,058,Generación de energía eléctrica; transmisión de energía eléctrica y distribución y comercialización de energía eléctrica,"otros usos de la sosa (detergentes, química, papel, desulfuración: IPCC 2006, Vol. 3, §2.5.1); compras a la química (Eurostat 2015, §294)",0.0027751239562514114,D
 2.D.1,Uso de lubricantes,071,Mantenimiento y reparación de vehículos automotores y motocicletas,"compras de la fila 330204 (incluye aceites lubricantes), en industria y transporte, sin refinación ni química",0.005209991138298636,G

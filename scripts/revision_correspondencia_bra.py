@@ -11,6 +11,8 @@ import ambiental_bra as ab
 import ambiental_bra_mcti as am
 from ambiental_oecd import leer_libro
 from src.ambiental_reparto import Reparto
+from src import ambiental_hfc as hfc
+from src import ambiental_cierre as cierre
 
 PAIS = "brasil"
 ANIOS = am.ANIOS
@@ -67,6 +69,7 @@ def calcular(anio: int, W: pd.DataFrame) -> dict:
     w_lub = rc.poda(r_otros[usos])
 
     R = Reparto(keys, m["names"])
+    pend_2f = []
     txt = {"comb": "CO2 de combustión del BEN (EPE) por actividad", "x": "producción de la MIP"}
     for _, r in E.iterrows():
         code = r["code"]
@@ -95,8 +98,12 @@ def calcular(anio: int, W: pd.DataFrame) -> dict:
             R.asignar(code, ["1700"], frac=S_CELULOSE, regla="celulose (MCTI 2020: 13,8 %)")
             R.asignar(code, ["1100"], frac=S_CERVEJA, regla="cerveja (Figura 2.5.12: ~1 %)")
             R.asignar(code, ["1091"], frac=1 - S_CELULOSE - S_CERVEJA, regla="leche y mataderos: la rama 1091 incluye abate, carnes y lácteos (MCTI 2020)")
+        elif code.startswith("2.F"):
+            pend_2f.append(code)                                     # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif code.startswith("1.A.5"):
+            cierre.no_especificado(R, "brasil", anio, code)
         elif g is None:
-            R.no_asignada(code, "sin actividad generadora única" + (" (refrigerantes, espumas, aerosoles…)" if code.startswith("2.F") else ""))
+            raise KeyError(f"brasil {anio} {code}: categoría sin regla")
         elif g == "HOGARES":
             R.hogares(code)
         else:
@@ -106,6 +113,7 @@ def calcular(anio: int, W: pd.DataFrame) -> dict:
             if len(acts) > 1 and w.sum() <= 0:
                 w, regla = x[acts], "producción de la MIP (el balance no tiene CO2 en el grupo)"
             R.asignar(code, acts, w, regla=regla)
+    hfc.repartir(R, "brasil", anio, pend_2f, hfc.gases_brasil(anio))
     R.verificar()
     return dict(R=R, aux=dict(s_hog=fon["s_hog"], sin_flotas=fon["s_hog_sin_flotas"], s_antes=k["s_hog_rod"], precio_g=fon["precio_g"], precio_d=fon["precio_d"], Gq=Gq / 1e3, Dq=Dq / 1e3))
 

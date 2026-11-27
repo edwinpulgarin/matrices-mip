@@ -19,7 +19,7 @@ code,confianza,justificacion
 1.A.4.a,C,"Comercial e institucional: servicios por BEN (EPE), podada al 98 %."
 1.A.4.b,A,Residencial: hogares.
 1.A.4.c,B,"Agro, forestal y pesca: 0191, 0192 y 0280, por BEN (EPE)."
-1.A.5,N,No especificado en la fuente.
+1.A.5,B,"Cierre (2026-11-27). Eurostat 2015, §262: 1.A.5 es «mainly … the military» → administración pública y defensa."
 1.B.1,A,Carbón: 0580.
 1.B.2,B,Petróleo y gas: 0680. La fuente publica un solo número; incluye algo de refino y transporte no separable.
 1.C,0,Sin emisión este año: no genera ninguna asociación.
@@ -44,7 +44,7 @@ code,confianza,justificacion
 2.C.7,A,"Aluminio, magnesio y otros: 2492."
 2.D,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5: industria y transporte. Antes a 65 actividades. La MIP no tiene fila de lubricantes: se usa 19916 sin refino, química, caucho ni construcción (asfalto)."
 2.E,0,Sin emisión este año: no genera ninguna asociación.
-2.F,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.F,C,"MCTI publica 2.F sólo por gas (Anexo; p. 71: Tier 2a con Comex Stat y ELETROS). La aplicación se obtiene por gas con la matriz gas → aplicación de IDEAM del mismo año (R-404A y R-507A → HFC-143a; R-410A y R-407C → HFC-32), como admite el manual de Eurostat 2015 (§289) cuando falta dato propio. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
 2.G,A,"MCTI, Estimativas Anuais 6ª ed. p. 23: SF6 de equipos eléctricos (2.G.1). 3500."
 2.H,0,Sin emisión este año: no genera ninguna asociación.
 3.G,B,"MCTI, Estimativas Anuais 6ª ed. p. 27: consumo aparente de caliza. 0191; parte va a pasturas, no separada."

@@ -141,9 +141,14 @@ def test_errores_corregidos() -> None:
         v, _, r, _ = leer("argentina", y)
         agro = r[r.code.str.match(r"^3[CDFH]")]
         assert not agro.actividad.str.lower().str.contains("servicios agr").any(), y
-    # Uruguay: la cera de parafina no tiene fila en la MIP → no asignada
+    # Cierre (2026-11-27): la cera de parafina va a hogares (velas, IPCC 2006 Vol. 3 §5.3.2.2)
     _, p, _, f = leer("uruguay", 2017)
-    assert abs(p.loc["2.D.2", "no_asignada_Mt"] - p.loc["2.D.2", "total_Mt"]) < 1e-12 and f.loc["2.D.2", "confianza"] in ("N", "0")
+    assert abs(p.loc["2.D.2", "hogares_Mt"] - p.loc["2.D.2", "total_Mt"]) < 1e-12 and f.loc["2.D.2", "confianza"] == "C"
+    # Cierre: ninguna categoría queda sin asignar en ningún país-año (sólo el uso de la tierra queda excluido)
+    for pais, anio in casos():
+        _, p, _, f = leer(pais, anio)
+        assert p["no_asignada_Mt"].abs().max() < 1e-9, (pais, anio)
+        assert not (f["confianza"] == "N").any(), (pais, anio)
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 2123,Minería de minerales no metálicos,0.890997487,0.00255707,0.000574224,0.894128781
 2131,Servicios relacionados con la minería,0.0,0.0,0.00053866,0.00053866
 2211,"Generación, transmisión y distribución de energía eléctrica",121.572397149,0.355436193,0.139666285,122.067499627
-2221,"Captación, tratamiento y suministro de agua",0.0,0.0,7.728085486,7.728085486
+2221,"Captación, tratamiento y suministro de agua",0.0,0.0,7.731026855,7.731026855
 2222,Suministro de gas por ductos al consumidor final,0.0,0.0,0.012011688,0.012011688
 2361,Edificación residencial,0.172077764,0.00057398,0.002592414,0.175244158
 2362,Edificación no residencial,0.208309016,0.000694833,0.002115321,0.21111917
@@ -36,16 +36,16 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 2382,Instalaciones y equipamiento en construcciones,0.06211294,0.000207183,0.000970902,0.063291025
 2383,Trabajos de acabados en edificaciones,0.008006116,2.6705e-05,0.000128272,0.008161093
 2389,Otros trabajos especializados para la construcción,0.018059909,6.024e-05,0.000271542,0.018391691
-3111,Elaboración de alimentos para animales,0.269407726,0.001085764,0.149752797,0.420246287
-3112,Molienda de granos y de semillas y obtención de aceites y grasas,0.747853728,0.003013992,0.12390296,0.87477068
-3113,"Elaboración de azúcares, chocolates, dulces y similares",0.687998866,0.029566746,0.186506569,0.904072181
-3114,"Conservación de frutas, verduras y alimentos preparados",0.415873494,0.001676049,0.640897687,1.05844723
-3115,Elaboración de productos lácteos,1.617265328,0.006517885,0.281120191,1.904903404
-3116,"Matanza, empacado y procesamiento de carne de ganado, aves y otros animales come",2.51465051,0.010134517,1.576458153,4.10124318
+3111,Elaboración de alimentos para animales,0.269407726,0.001085764,0.179441642,0.449935132
+3112,Molienda de granos y de semillas y obtención de aceites y grasas,0.747853728,0.003013992,0.231010245,0.981877965
+3113,"Elaboración de azúcares, chocolates, dulces y similares",0.687998866,0.029566746,0.222278384,0.939843996
+3114,"Conservación de frutas, verduras y alimentos preparados",0.415873494,0.001676049,0.685230548,1.102780091
+3115,Elaboración de productos lácteos,1.617265328,0.006517885,0.353766131,1.977549344
+3116,"Matanza, empacado y procesamiento de carne de ganado, aves y otros animales come",2.51465051,0.010134517,1.91908733,4.443872357
 3117,Preparación y envasado de pescados y mariscos,0.234871052,0.000946575,0.033015912,0.268833539
-3118,Elaboración de productos de panadería y tortillas,3.057099997,0.012320691,0.708830981,3.778251669
-3119,Otras industrias alimentarias,0.878869793,0.003542012,0.263972813,1.146384618
-3121,Industria de las bebidas,1.632347991,0.070150142,2.405027274,4.107525407
+3118,Elaboración de productos de panadería y tortillas,3.057099997,0.012320691,0.827522612,3.8969433
+3119,Otras industrias alimentarias,0.878869793,0.003542012,0.309242324,1.191654129
+3121,Industria de las bebidas,1.632347991,0.070150142,2.632681802,4.335179935
 3122,Industria del tabaco,0.012001395,0.00051576,0.0,0.012517155
 3131,"Preparación e hilado de fibras textiles, y fabricación de hilos",0.096512538,0.000388964,0.0,0.096901502
 3132,Fabricación de telas,0.420046773,0.001692868,0.00020436,0.421944001
@@ -64,23 +64,23 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 3221,"Fabricación de pulpa, papel y cartón",2.408025236,0.004358595,0.747687824,3.160071655
 3222,Fabricación de productos de cartón y papel,0.593524862,0.002392017,0.0,0.595916879
 3231,Impresión e industrias conexas,0.357530048,0.001440914,0.000112701,0.359083663
-3241,Fabricación de productos derivados del petróleo y del carbón,12.963255251,0.0265103,0.044537117,13.034302668
-3251,Fabricación de productos químicos básicos,10.156184194,0.013669996,13.140789755,23.310643945
-3252,"Fabricación de resinas y hules sintéticos, y fibras químicas",0.025994672,3.4988e-05,0.013714168,0.039743828
-3253,"Fabricación de fertilizantes, pesticidas y otros agroquímicos",0.227810536,0.000306628,0.0,0.228117164
-3254,Fabricación de productos farmacéuticos,0.020820589,2.8024e-05,0.001193014,0.022041627
-3255,"Fabricación de pinturas, recubrimientos y adhesivos",0.013142973,1.769e-05,0.003718699,0.016879362
-3256,"Fabricación de jabones, limpiadores y preparaciones de tocador",0.019864899,2.6738e-05,0.024641438,0.044533075
-3259,Fabricación de otros productos químicos,0.034232144,4.6076e-05,0.000838338,0.035116558
-3261,Fabricación de productos de plástico,0.033069673,4.4511e-05,0.000628757,0.033742941
-3262,Fabricación de productos de hule,0.40972776,0.00165128,0.001015241,0.412394281
+3241,Fabricación de productos derivados del petróleo y del carbón,12.963255251,0.0265103,0.079464087,13.069229638
+3251,Fabricación de productos químicos básicos,10.156184194,0.013669996,14.792939219,24.962793409
+3252,"Fabricación de resinas y hules sintéticos, y fibras químicas",0.025994672,3.4988e-05,0.104736951,0.130766611
+3253,"Fabricación de fertilizantes, pesticidas y otros agroquímicos",0.227810536,0.000306628,1.141899799,1.370016963
+3254,Fabricación de productos farmacéuticos,0.020820589,2.8024e-05,0.049942797,0.07079141
+3255,"Fabricación de pinturas, recubrimientos y adhesivos",0.013142973,1.769e-05,0.196626202,0.209786865
+3256,"Fabricación de jabones, limpiadores y preparaciones de tocador",0.019864899,2.6738e-05,0.436007568,0.455899205
+3259,Fabricación de otros productos químicos,0.034232144,4.6076e-05,0.108976746,0.143254966
+3261,Fabricación de productos de plástico,0.033069673,4.4511e-05,0.179158826,0.21227301
+3262,Fabricación de productos de hule,0.40972776,0.00165128,0.036511385,0.447890425
 3271,Fabricación de productos a base de arcillas y minerales refractarios,2.23314658,0.009000003,0.000460402,2.242606985
 3272,Fabricación de vidrio y productos de vidrio,2.97067786,0.011972394,0.263553258,3.246203512
 3273,Fabricación de cemento y productos de concreto,9.668306382,0.027747036,18.512871013,28.208924431
 3274,"Fabricación de cal, yeso y productos de yeso",0.321764512,0.001296772,2.782014135,3.105075419
-3279,Fabricación de otros productos a base de minerales no metálicos,0.191407344,0.000771408,0.0,0.192178752
-3311,Industria básica del hierro y del acero,2.362105713,0.003723038,18.410174582,20.776003333
-3312,Fabricación de productos de hierro y acero,1.109648412,0.004472093,0.000408064,1.114528569
+3279,Fabricación de otros productos a base de minerales no metálicos,0.191407344,0.000771408,1.485713043,1.677891795
+3311,Industria básica del hierro y del acero,2.362105713,0.003723038,21.472290873,23.838119624
+3312,Fabricación de productos de hierro y acero,1.109648412,0.004472093,0.420190166,1.534310671
 3313,Industria básica del aluminio,0.252040294,0.000590119,0.000249307,0.25287972
 3314,"Industrias de metales no ferrosos, excepto aluminio",1.648958368,0.004290824,0.059766342,1.713015534
 3315,Moldeo por fundición de piezas metálicas,0.217222333,0.000875447,0.0,0.21809778
@@ -122,50 +122,50 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 3379,"Fabricación de colchones, persianas y cortineros",0.060962861,0.000245692,0.0,0.061208553
 3391,"Fabricación de equipo no electrónico y material desechable de uso médico, dental",0.07430167,0.00029945,0.000161487,0.074762607
 3399,Otras industrias manufactureras,0.55890815,0.002252506,0.000120641,0.561281297
-4311,Comercio,3.93422182,0.066279374,0.0,4.000501194
+4311,Comercio,3.93422182,0.066279374,1.303555808,5.304057002
 4811,Transporte aéreo regular,5.634682728,0.042213747,0.001395967,5.678292442
 4812,Transporte aéreo no regular,0.20740258,0.001553812,0.0,0.208956392
 4821,Transporte por ferrocarril,1.88198381,0.198793257,0.000250928,2.081027995
 4831,Transporte marítimo,1.73641353,0.017215937,0.0,1.753629467
 4832,Transporte por aguas interiores,0.236601354,0.00234582,0.0,0.238947174
-4841,Autotransporte de carga general,18.733588835,0.392280255,0.009718332,19.135587422
-4851,Transporte colectivo urbano y suburbano de pasajeros de ruta fija,4.950595945,0.10366519,0.004368046,5.058629181
-4852,Transporte colectivo foráneo de pasajeros de ruta fija,14.387841395,0.301280558,0.005467255,14.694589208
-4853,Servicio de taxis y limusinas,10.302930017,0.215742752,0.004982794,10.523655563
-4854,Transporte escolar y de personal,0.269449023,0.005642247,0.0,0.27509127
+4841,Autotransporte de carga general,18.733588835,0.392280255,0.052355973,19.178225063
+4851,Transporte colectivo urbano y suburbano de pasajeros de ruta fija,4.950595945,0.10366519,0.014493815,5.06875495
+4852,Transporte colectivo foráneo de pasajeros de ruta fija,14.387841395,0.301280558,0.034043583,14.723165536
+4853,Servicio de taxis y limusinas,10.302930017,0.215742752,0.024122001,10.54279477
+4854,Transporte escolar y de personal,0.269449023,0.005642247,0.000422885,0.275514155
 4855,Alquiler de autobuses con chofer,0.011269667,0.000235986,0.0,0.011505653
-4859,Otro transporte terrestre de pasajeros,0.113854119,0.002384099,0.000180432,0.11641865
+4859,Otro transporte terrestre de pasajeros,0.113854119,0.002384099,0.000359119,0.116597337
 4862,Transporte de gas natural por ductos,0.0,0.0,0.035524541,0.035524541
 4869,Transporte por ductos de otros productos,0.0,0.0,0.0,0.0
-4871,Transporte turístico por tierra,0.095739274,0.002004775,0.0,0.097744049
+4871,Transporte turístico por tierra,0.095739274,0.002004775,0.000150257,0.097894306
 4872,Transporte turístico por agua,1.028665982,0.010198866,0.0,1.038864848
 4879,Otro transporte turístico,0.0,0.0,0.0,0.0
-4881,Servicios relacionados con el transporte aéreo,0.041764443,0.000874545,0.0,0.042638988
+4881,Servicios relacionados con el transporte aéreo,0.041764443,0.000874545,0.005280042,0.04791903
 4882,Servicios relacionados con el transporte por ferrocarril,0.0,0.0,0.0,0.0
-4883,Servicios relacionados con el transporte por agua,0.115380855,0.002416068,0.0,0.117796923
-4884,Servicios relacionados con el transporte por carretera,0.057578292,0.001205686,0.0,0.058783978
-4885,Servicios de intermediación para el transporte de carga,0.05176738,0.001084006,0.0,0.052851386
+4883,Servicios relacionados con el transporte por agua,0.115380855,0.002416068,0.000181084,0.117978007
+4884,Servicios relacionados con el transporte por carretera,0.057578292,0.001205686,0.001676881,0.060460859
+4885,Servicios de intermediación para el transporte de carga,0.05176738,0.001084006,0.001633928,0.054485314
 4889,Otros servicios relacionados con el transporte,0.0,0.0,0.0,0.0
 4911,Servicios postales,0.0,0.0,0.0,0.0
-4921,Servicios de mensajería y paquetería foránea,0.749157315,0.01568731,0.000120546,0.764965171
-4931,Servicios de almacenamiento,0.098497483,0.002062532,0.000157326,0.100717341
-5111,"Edición de periódicos, revistas, libros y similares, y edición de estas publicac",0.097469001,0.001642049,0.0,0.09911105
+4921,Servicios de mensajería y paquetería foránea,0.749157315,0.01568731,0.007240031,0.772084656
+4931,Servicios de almacenamiento,0.098497483,0.002062532,0.008703902,0.109263917
+5111,"Edición de periódicos, revistas, libros y similares, y edición de estas publicac",0.097469001,0.001642049,0.002099147,0.101210197
 5112,Edición de software y edición de software integrada con la reproducción,0.0,0.0,0.0,0.0
-5121,Industria fílmica y del video,0.0,0.0,0.0,0.0
+5121,Industria fílmica y del video,0.0,0.0,0.004638682,0.004638682
 5122,Industria del sonido,0.0,0.0,0.0,0.0
-5151,Transmisión de programas de radio y televisión,0.041051872,0.000691596,0.0,0.041743468
+5151,Transmisión de programas de radio y televisión,0.041051872,0.000691596,0.005703164,0.047446632
 5152,Producción de programación de canales para sistemas de televisión por cable o sa,0.0,0.0,0.0,0.0
-5171,Operadores de telecomunicaciones alámbricas,1.213904346,0.020450504,0.0,1.23435485
-5172,"Operadores de telecomunicaciones inalámbricas, excepto servicios de satélite",0.026212556,0.000548889,0.0,0.026761445
+5171,Operadores de telecomunicaciones alámbricas,1.213904346,0.020450504,0.022424417,1.256779267
+5172,"Operadores de telecomunicaciones inalámbricas, excepto servicios de satélite",0.026212556,0.000548889,0.01259306,0.039354505
 5174,Servicios de telecomunicaciones por satélite,0.0,0.0,0.0,0.0
 5179,Otros servicios de telecomunicaciones,0.0,0.0,0.0,0.0
 5182,"Procesamiento electrónico de información, hospedaje y otros servicios relacionad",0.0,0.0,0.0,0.0
 5191,Otros servicios de información,0.0,0.0,0.0,0.0
 5211,Banca central,0.0,0.0,0.0,0.0
-5221,Banca múltiple,0.0,0.0,0.0,0.0
+5221,Banca múltiple,0.0,0.0,0.015923038,0.015923038
 5222,Instituciones financieras de fomento económico,0.0,0.0,0.0,0.0
-5223,Uniones de crédito e instituciones de ahorro,0.035289039,0.00059451,0.0,0.035883549
-5224,Otras instituciones de intermediación crediticia y financiera no bursátil,0.0,0.0,0.0,0.0
+5223,Uniones de crédito e instituciones de ahorro,0.035289039,0.00059451,0.001539682,0.037423231
+5224,Otras instituciones de intermediación crediticia y financiera no bursátil,0.0,0.0,0.011978412,0.011978412
 5225,Servicios relacionados con la intermediación crediticia no bursátil,0.0,0.0,0.0,0.0
 5231,"Casas de bolsa, casas de cambio y centros cambiarios",0.0,0.0,0.0,0.0
 5232,Bolsa de valores,0.0,0.0,0.0,0.0
@@ -175,91 +175,91 @@ codigo,actividad,comb_CO2_Mt,comb_CH4N2O_Mt,no_comb_Mt,total_Mt
 5311,Alquiler sin intermediación de bienes raíces,0.0,0.0,0.0,0.0
 5312,Inmobiliarias y corredores de bienes raíces,0.0,0.0,0.0,0.0
 5313,Servicios relacionados con los servicios inmobiliarios,0.0,0.0,0.0,0.0
-5321,"Alquiler de automóviles, camiones y otros transportes terrestres",0.274401191,0.004622805,0.0,0.279023996
-5322,Alquiler de artículos para el hogar y personales,0.044712236,0.000753262,0.0,0.045465498
+5321,"Alquiler de automóviles, camiones y otros transportes terrestres",0.274401191,0.004622805,0.000333598,0.279357594
+5322,Alquiler de artículos para el hogar y personales,0.044712236,0.000753262,0.001352126,0.046817624
 5323,Centros generales de alquiler,0.0,0.0,0.0,0.0
-5324,"Alquiler de maquinaria y equipo agropecuario, pesquero, industrial, comercial y ",0.64570248,0.010878074,0.0,0.656580554
+5324,"Alquiler de maquinaria y equipo agropecuario, pesquero, industrial, comercial y ",0.64570248,0.010878074,0.000785001,0.657365555
 5331,"Servicios de alquiler de marcas registradas, patentes y franquicias",0.075152013,0.001266077,0.0,0.07641809
-5411,Servicios legales,0.329857307,0.005557067,0.0,0.335414374
-5412,"Servicios de contabilidad, auditoría y servicios relacionados",0.590072814,0.009940888,0.0,0.600013702
+5411,Servicios legales,0.329857307,0.005557067,0.008121563,0.343535937
+5412,"Servicios de contabilidad, auditoría y servicios relacionados",0.590072814,0.009940888,0.01400171,0.614015412
 5413,"Servicios de arquitectura, ingeniería y actividades relacionadas",0.060936728,0.001026594,0.0,0.061963322
 5414,Diseño especializado,0.0,0.0,0.0,0.0
 5415,Servicios de diseño de sistemas de cómputo y servicios relacionados,0.0,0.0,0.0,0.0
-5416,"Servicios de consultoría administrativa, científica y técnica",0.057126332,0.000962401,0.0,0.058088733
-5417,Servicios de investigación científica y desarrollo,0.087557188,0.001475066,0.0,0.089032254
-5418,Servicios de publicidad y actividades relacionadas,0.092617711,0.00156032,0.0,0.094178031
-5419,"Otros servicios profesionales, científicos y técnicos",0.075201077,0.001266904,0.0,0.076467981
-5511,Corporativos,0.376741351,0.006346917,0.0,0.383088268
-5611,Servicios de administración de negocios,0.0,0.0,0.0,0.0
+5416,"Servicios de consultoría administrativa, científica y técnica",0.057126332,0.000962401,0.001296066,0.059384799
+5417,Servicios de investigación científica y desarrollo,0.087557188,0.001475066,0.001949976,0.09098223
+5418,Servicios de publicidad y actividades relacionadas,0.092617711,0.00156032,0.001918965,0.096096996
+5419,"Otros servicios profesionales, científicos y técnicos",0.075201077,0.001266904,0.001435912,0.077903893
+5511,Corporativos,0.376741351,0.006346917,0.002430603,0.385518871
+5611,Servicios de administración de negocios,0.0,0.0,0.017898281,0.017898281
 5612,Servicios combinados de apoyo en instalaciones,0.0,0.0,0.0,0.0
-5613,Servicios de empleo,0.09908407,0.001669258,0.0,0.100753328
-5614,"Servicio de apoyo secretarial, fotocopiado, cobranza, investigación crediticia y",0.062002357,0.001044546,0.0,0.063046903
-5615,Agencias de viajes y servicios de reservaciones,0.056426861,0.000950617,0.0,0.057377478
-5616,"Servicios de investigación, protección y seguridad",0.213000988,0.003588403,0.0,0.216589391
+5613,Servicios de empleo,0.09908407,0.001669258,0.007376034,0.108129362
+5614,"Servicio de apoyo secretarial, fotocopiado, cobranza, investigación crediticia y",0.062002357,0.001044546,0.006428022,0.069474925
+5615,Agencias de viajes y servicios de reservaciones,0.056426861,0.000950617,0.001391715,0.058769193
+5616,"Servicios de investigación, protección y seguridad",0.213000988,0.003588403,0.001785488,0.218374879
 5617,Servicios de limpieza,0.040043417,0.000674607,0.0,0.040718024
 5619,Otros servicios de apoyo a los negocios,0.0,0.0,0.0,0.0
-5621,Manejo de desechos y servicios de remediación,0.101615548,0.001711905,16.181160012,16.284487465
-6111,"Escuelas de educación básica, media y para necesidades especiales",0.217249719,0.003659981,0.0,0.2209097
+5621,Manejo de desechos y servicios de remediación,0.101615548,0.001711905,16.181283549,16.284611002
+6111,"Escuelas de educación básica, media y para necesidades especiales",0.217249719,0.003659981,0.058570803,0.279480503
 6112,Escuelas de educación postbachillerato,0.0,0.0,0.0,0.0
-6113,Escuelas de educación superior,0.171908972,0.00289613,0.0,0.174805102
+6113,Escuelas de educación superior,0.171908972,0.00289613,0.045667679,0.220472781
 6114,"Escuelas comerciales, de computación y de capacitación para ejecutivos",0.0,0.0,0.0,0.0
 6115,Escuelas de oficios,0.0,0.0,0.0,0.0
-6116,Otros servicios educativos,0.038072327,0.0006414,0.0,0.038713727
+6116,Otros servicios educativos,0.038072327,0.0006414,0.001423144,0.040136871
 6117,Servicios de apoyo a la educación,0.0,0.0,0.0,0.0
-6211,Consultorios médicos,0.419423296,0.007065975,0.0,0.426489271
-6212,Consultorios dentales,0.046233637,0.000778893,0.0,0.04701253
+6211,Consultorios médicos,0.419423296,0.007065975,0.01634656,0.442835831
+6212,Consultorios dentales,0.046233637,0.000778893,0.002398455,0.049410985
 6213,Otros consultorios para el cuidado de la salud,0.0,0.0,0.0,0.0
 6214,Centros para la atención de pacientes que no requieren hospitalización,0.0,0.0,0.0,0.0
-6215,Laboratorios médicos y de diagnóstico,0.0,0.0,0.0,0.0
+6215,Laboratorios médicos y de diagnóstico,0.0,0.0,0.001283288,0.001283288
 6216,Servicios de enfermería a domicilio,0.0,0.0,0.0,0.0
 6219,"Servicios de ambulancias, de bancos de órganos y otros servicios auxiliares al t",0.0,0.0,0.0,0.0
-6221,Hospitales generales,0.567239231,0.009556213,0.0,0.576795444
+6221,Hospitales generales,0.567239231,0.009556213,0.043358146,0.62015359
 6222,Hospitales psiquiátricos y para el tratamiento por adicción,0.0,0.0,0.0,0.0
-6223,Hospitales de otras especialidades médicas,0.180303439,0.003037551,0.0,0.18334099
+6223,Hospitales de otras especialidades médicas,0.180303439,0.003037551,0.012989726,0.196330716
 6231,"Residencias con cuidados de enfermeras para enfermos convalecientes, en rehabili",0.0,0.0,0.0,0.0
 6232,"Residencias para el cuidado de personas con problemas de retardo mental, trastor",0.0,0.0,0.0,0.0
 6233,Asilos y otras residencias para el cuidado de ancianos,0.0,0.0,0.0,0.0
 6239,Orfanatos y otras residencias de asistencia social,0.0,0.0,0.0,0.0
-6241,Servicios de orientación y trabajo social,0.067682064,0.001140232,0.0,0.068822296
+6241,Servicios de orientación y trabajo social,0.067682064,0.001140232,0.002296884,0.07111918
 6242,"Servicios comunitarios de alimentación, refugio y emergencia",0.0,0.0,0.0,0.0
 6243,"Servicios de capacitación para el trabajo para personas desempleadas, subemplead",0.0,0.0,0.0,0.0
-6244,Guarderías,0.02590819,0.000542516,0.0,0.026450706
+6244,Guarderías,0.02590819,0.000542516,0.010817962,0.037268668
 7111,Compañías y grupos de espectáculos artísticos y culturales,0.0,0.0,0.0,0.0
 7112,Deportistas y equipos deportivos profesionales,0.055748475,0.000939188,0.0,0.056687663
 7113,"Promotores de espectáculos artísticos, culturales, deportivos y similares",0.0,0.0,0.0,0.0
 7114,"Agentes y representantes de artistas, deportistas y similares",0.0,0.0,0.0,0.0
 7115,"Artistas, escritores y técnicos independientes",0.0,0.0,0.0,0.0
 7121,"Museos, sitios históricos, zoológicos y similares",0.0,0.0,0.0,0.0
-7131,Parques con instalaciones recreativas y casas de juegos electrónicos,0.0,0.0,0.0,0.0
-7132,"Casinos, loterías y otros juegos de azar",0.049771543,0.000838495,0.0,0.050610038
-7139,Otros servicios recreativos,0.114214953,0.001924166,0.0,0.116139119
-7211,"Hoteles, moteles y similares",0.85804333,0.014455355,0.0,0.872498685
+7131,Parques con instalaciones recreativas y casas de juegos electrónicos,0.0,0.0,0.002506684,0.002506684
+7132,"Casinos, loterías y otros juegos de azar",0.049771543,0.000838495,0.009381304,0.059991342
+7139,Otros servicios recreativos,0.114214953,0.001924166,0.008323633,0.124462752
+7211,"Hoteles, moteles y similares",0.85804333,0.014455355,0.287036952,1.159535637
 7212,Campamentos y albergues recreativos,0.0,0.0,0.0,0.0
 7213,"Pensiones y casas de huéspedes, y departamentos y casas amueblados con servicios",0.0,0.0,0.0,0.0
-7221,Restaurantes con servicio completo,0.182613925,0.003076475,0.0,0.1856904
-7222,"Restaurantes de autoservicio, comida para llevar y otros restaurantes con servic",0.804544111,0.01355406,0.0,0.818098171
-7223,Servicios de preparación de alimentos por encargo,0.051305514,0.000864338,0.0,0.052169852
-7224,"Centros nocturnos, bares, cantinas y similares",0.0,0.0,0.0,0.0
-8111,Reparación y mantenimiento de automóviles y camiones,0.98267331,0.016554982,0.0,0.999228292
+7221,Restaurantes con servicio completo,0.182613925,0.003076475,0.090252406,0.275942806
+7222,"Restaurantes de autoservicio, comida para llevar y otros restaurantes con servic",0.804544111,0.01355406,0.168423222,0.986521393
+7223,Servicios de preparación de alimentos por encargo,0.051305514,0.000864338,0.005308446,0.057478298
+7224,"Centros nocturnos, bares, cantinas y similares",0.0,0.0,0.005904723,0.005904723
+8111,Reparación y mantenimiento de automóviles y camiones,0.98267331,0.016554982,0.04112326,1.040351552
 8112,Reparación y mantenimiento de equipo electrónico y de equipo de precisión,0.035321884,0.000595064,0.0,0.035916948
-8113,"Reparación y mantenimiento de maquinaria y equipo agropecuario, industrial, come",0.182073406,0.003067369,0.0,0.185140775
-8114,Reparación y mantenimiento de artículos para el hogar y personales,0.141959839,0.002391581,0.0,0.14435142
-8121,"Salones y clínicas de belleza, baños públicos y bolerías",0.042460952,0.000715335,0.0,0.043176287
-8122,Lavanderías y tintorerías,0.150282129,0.002531785,0.0,0.152813914
+8113,"Reparación y mantenimiento de maquinaria y equipo agropecuario, industrial, come",0.182073406,0.003067369,0.001571786,0.186712561
+8114,Reparación y mantenimiento de artículos para el hogar y personales,0.141959839,0.002391581,0.002987096,0.147338516
+8121,"Salones y clínicas de belleza, baños públicos y bolerías",0.042460952,0.000715335,0.003867289,0.047043576
+8122,Lavanderías y tintorerías,0.150282129,0.002531785,0.004210667,0.157024581
 8123,Servicios funerarios y administración de cementerios,0.0,0.0,0.0,0.0
-8124,Estacionamientos y pensiones para vehículos automotores,0.0,0.0,0.0,0.0
+8124,Estacionamientos y pensiones para vehículos automotores,0.0,0.0,0.026108099,0.026108099
 8129,Servicios de revelado e impresión de fotografías y otros servicios personales,0.0,0.0,0.0,0.0
-8131,"Asociaciones y organizaciones comerciales, laborales, profesionales y recreativa",0.546493925,0.009206719,0.0,0.555700644
-8132,"Asociaciones y organizaciones religiosas, políticas y civiles",0.058912924,0.000992499,0.0,0.059905423
+8131,"Asociaciones y organizaciones comerciales, laborales, profesionales y recreativa",0.546493925,0.009206719,0.003235702,0.558936346
+8132,"Asociaciones y organizaciones religiosas, políticas y civiles",0.058912924,0.000992499,0.005896045,0.065801468
 8141,Hogares con empleados domésticos,0.0,0.0,0.0,0.0
-9311,Órganos legislativos,0.219912981,0.003704848,0.0,0.223617829
-9312,Administración pública en general,1.619538122,0.027284169,0.0,1.646822291
-9313,Regulación y fomento del desarrollo económico,0.555837645,0.009364132,0.0,0.565201777
-9314,Impartición de justicia y mantenimiento de la seguridad y el orden público,3.066263839,0.051656987,0.0,3.117920826
-9315,Regulación y fomento de actividades para mejorar y preservar el medio ambiente,0.026879083,0.000562846,0.0,0.027441929
-9316,Actividades administrativas de instituciones de bienestar social,0.423164353,0.007129,0.0,0.430293353
-9317,Relaciones exteriores,0.0,0.0,0.0,0.0
-9318,Actividades de seguridad nacional,0.884305336,0.014897788,0.0,0.899203124
+9311,Órganos legislativos,0.219912981,0.003704848,0.006010355,0.229628184
+9312,Administración pública en general,1.619538122,0.027284169,0.069136942,1.715959233
+9313,Regulación y fomento del desarrollo económico,0.555837645,0.009364132,0.00848404,0.573685817
+9314,Impartición de justicia y mantenimiento de la seguridad y el orden público,3.066263839,0.051656987,0.020155958,3.138076784
+9315,Regulación y fomento de actividades para mejorar y preservar el medio ambiente,0.026879083,0.000562846,1.011e-06,0.02744294
+9316,Actividades administrativas de instituciones de bienestar social,0.423164353,0.007129,0.03059556,0.460888913
+9317,Relaciones exteriores,0.0,0.0,7.1e-07,7.1e-07
+9318,Actividades de seguridad nacional,0.884305336,0.014897788,0.00778389,0.906987014
 9321,Organismos internacionales y extraterritoriales,0.0,0.0,0.0,0.0
-HOGARES,Hogares,108.663454933,4.365365789,2.008041378,115.0368621
-NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,14.532077366,14.532077366
+HOGARES,Hogares,108.663454933,4.365365789,4.07237609,117.101196812
+NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,0.0,0.0

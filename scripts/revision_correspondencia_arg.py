@@ -13,6 +13,8 @@ import ambiental_arg97 as a97
 from ambiental_oecd import leer_libro
 from src import energia_arg as ea
 from src.ambiental_reparto import Reparto
+from src import ambiental_hfc as hfc
+from src import ambiental_cierre as cierre
 
 PAIS = "argentina"
 ANIOS = [1997, 2004, 2018, 2019, 2020, 2021, 2022]
@@ -99,6 +101,7 @@ def calcular(anio: int, I: pd.DataFrame) -> dict:
         R.asignar(code, [cod[k] for k in acts], w, frac=frac, regla=regla)
 
     gr = _gas_residencial(anio)
+    pend_2f = []
     for _, r in E.iterrows():
         code, v = _cat(R, r)
         if abs(v) < 1e-12:
@@ -123,7 +126,7 @@ def calcular(anio: int, I: pd.DataFrame) -> dict:
             poner(code, G["GASDIST"], regla="distribución de gas por redes")
         elif code.startswith("1B2bvi"):
             R.hogares(code, gr, f"fugas tras el medidor: parte residencial del gas distribuido en el balance ({gr:.1%})")
-            R.no_asignada(code, "fugas tras el medidor en comercios, industria y centrales: sin dato por usuario", frac=1 - gr)
+            cierre.fugas_usuarios(R, "argentina", anio, code, frac=1 - gr)
         elif code == "1B1bi":
             poner(code, silv, x[silv], regla="producción de carbón vegetal (la define así el INGEI), no coque siderúrgico")
         elif code in ("2A1", "2A2"):
@@ -133,9 +136,9 @@ def calcular(anio: int, I: pd.DataFrame) -> dict:
         elif code == "2A4a":
             poner(code, cera, x[cera], regla="ladrillos y cerámica: el INGEI remite a ISIC D2691-D2693")
         elif code == "2A4b":
-            R.no_asignada(code, "usos de ceniza de sosa no incluidos en otra parte: la fuente no dice en qué industrias")
+            cierre.sosa(R, "argentina", anio, code)
         elif code == "2A4d":
-            R.no_asignada(code, "otros usos de carbonatos: residual, la fuente no dice en qué industrias")
+            cierre.carbonatos(R, "argentina", anio, code)
         elif code.startswith(BASICA):
             poner(code, basica, regla="sustancias químicas básicas (CIIU 2411): metanol, etileno, EDC/VCM, negro de humo, carburo, sosa, HCFC-22")
         elif code == "1A2gviii":
@@ -147,17 +150,17 @@ def calcular(anio: int, I: pd.DataFrame) -> dict:
             w = rc.poda(liq[usos_lub])
             poner(code, list(w.index), w, regla="compras de derivados líquidos (la fila incluye lubricantes), en industria y transporte")
         elif code == "2D2":
-            if vas is not None and vas.sum() > 0:
-                w = rc.poda(vas)
-                poner(code, list(w.index), w, regla="compras de la fila «Vaselina, cera de parafina…»")
-            else:
-                R.no_asignada(code, "la MIP no tiene fila de parafinas")
+            cierre.parafina(R, code)
         elif code in ("5D2c", "5D2e"):
             acts = G["CHEM"] if code == "5D2c" else G["FOOD"]
             w = rc.poda(pd.Series({k: x[k] * rc.dqo_nombre(nom[k]) for k in acts}))
             poner(code, list(w.index), w, regla="carga orgánica: producción × kg DQO/t (IPCC 2006, Vol. 5, Cuadro 6.9)")
+        elif code.startswith("2F"):
+            pend_2f.append(code)                                     # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif code.startswith("1A5"):
+            cierre.no_especificado(R, "argentina", anio, code)
         elif g is None:
-            R.no_asignada(code, "sin actividad generadora única (refrigerantes 2.F, 1A5 no especificado)")
+            raise KeyError(f"argentina {anio} {code}: categoría sin regla")
         elif g == "HOGARES":
             R.hogares(code)
         else:
@@ -167,6 +170,7 @@ def calcular(anio: int, I: pd.DataFrame) -> dict:
             if len(acts) > 1 and w.sum() <= 0:
                 w, regla = x[acts], "producción de la MIP (sin compras de combustibles en el grupo)"
             poner(code, acts, w, regla=regla)
+    hfc.repartir(R, "argentina", anio, pend_2f)
     R.verificar()
     return dict(R=R, aux=dict(s_hog=fon["s_hog"], sin_flotas=fon["s_hog_sin_flotas"], s_gnc=s_gas, precio_g=fon["precio_g"], precio_d=fon["precio_d"], phi=phi, h=h,
                               v_ruta=float(liq[G["ROAD"]].sum()), flota=float(flota.sum())))
@@ -195,6 +199,7 @@ def calcular97(I: pd.DataFrame) -> dict:
     R = Reparto(keys, m["names"])
     txt = {"comb": "compras de combustibles de la MIP 1997 (ramas 12, 48 y 94)", "x": "producción de la MIP"}
     fijo = {"2A1": ["63"], "2A2": ["63"], "2A3": ["60"], "2A4a": ["61", "62"], "1A3ei": ["103"], "1B2biv": ["103"], "1B2bv": ["94"], "1B1bi": ["10"]}
+    pend_2f = []
     for _, r in E.iterrows():
         code, v = _cat(R, r)
         if abs(v) < 1e-12:
@@ -214,9 +219,9 @@ def calcular97(I: pd.DataFrame) -> dict:
             R.asignar(code, acts, x[acts], regla="rama definida por la categoría (ver ficha)")
         elif code.startswith("1B2bvi"):
             R.hogares(code, gr, f"fugas tras el medidor: parte residencial del gas distribuido en el balance ({gr:.1%})")
-            R.no_asignada(code, "fugas tras el medidor en comercios, industria y centrales: sin dato por usuario", frac=1 - gr)
+            cierre.fugas_usuarios(R, "argentina", anio, code, frac=1 - gr)
         elif code in ("2A4b", "2A4d"):
-            R.no_asignada(code, "usos de carbonatos no identificados: la fuente no dice en qué industrias")
+            cierre.carbonatos(R, "argentina", anio, code)
         elif code.startswith(BASICA):
             R.asignar(code, ["49"], regla="Química básica (CIIU 2411)")
         elif code == "1A2gviii":
@@ -228,13 +233,17 @@ def calcular97(I: pd.DataFrame) -> dict:
             w = rc.poda(liq[usos_lub])
             R.asignar(code, list(w.index), w, regla="compras de la rama 48 (incluye lubricantes), en industria y transporte")
         elif code == "2D2":
-            R.no_asignada(code, "la MIP 1997 no tiene fila de parafinas")
+            cierre.parafina(R, code)
         elif code in ("5D2c", "5D2e"):
             acts = G["CHEM"] if code == "5D2c" else G["FOOD"]
             w = rc.poda(pd.Series({k: x[k] * rc.dqo_nombre(m["names"][k]) for k in acts}))
             R.asignar(code, list(w.index), w, regla="carga orgánica: producción × kg DQO/t (IPCC 2006, Vol. 5, Cuadro 6.9)")
+        elif code.startswith("2F"):
+            pend_2f.append(code)                                     # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif code.startswith("1A5"):
+            cierre.no_especificado(R, "argentina", anio, code)
         elif g is None:
-            R.no_asignada(code, "sin actividad generadora única (refrigerantes 2.F, 1A5 no especificado)")
+            raise KeyError(f"argentina {anio} {code}: categoría sin regla")
         elif g == "HOGARES":
             R.hogares(code)
         else:
@@ -244,6 +253,7 @@ def calcular97(I: pd.DataFrame) -> dict:
             if len(acts) > 1 and w.sum() <= 0:
                 w, regla = x[acts], "producción de la MIP (sin compras de combustibles en el grupo)"
             R.asignar(code, acts, w, regla=regla)
+    hfc.repartir(R, "argentina", anio, pend_2f)
     R.verificar()
     return dict(R=R, aux=dict(s_hog=fon["s_hog"], sin_flotas=fon["s_hog_sin_flotas"], precio_g=fon["precio_g"], precio_d=fon["precio_d"], phi=phi, h=h,
                               v_ruta=float(liq[G["ROAD"]].sum()), flota=float(flota.sum())))

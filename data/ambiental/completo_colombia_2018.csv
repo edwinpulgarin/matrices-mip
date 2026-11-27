@@ -9,56 +9,56 @@ A03,Pesca y acuicultura,0.035978528,0.00674707,0.0,0.042725598
 019,Extracción de minerales metalíferos,0.110856303,0.002735275,0.0,0.113591578
 020,Extracción de otras minas y canteras,0.069434058,0.005935579,0.0,0.075369637
 022,Actividades de apoyo para otras actividades de explotación de minas y canteras,0.000441137,1.445e-06,0.0,0.000442582
-023,"Procesamiento y conservación de carne y productos cárnicos de bovinos, bufalinos",0.629448912,0.037136602,0.272444673,0.939030187
-026,Elaboración de aceites y grasas de origen vegetal y animal,0.678701725,0.03569093,0.019097518,0.733490173
-027,Elaboración de productos lácteos,0.13849377,0.008904817,0.172896222,0.320294809
-028,"Elaboración de productos de molinería, almidones y productos derivados del almid",0.423047142,0.022246807,1.817726221,2.26302017
-029,Elaboración de productos de café,0.140099963,0.007367446,0.700809741,0.84827715
-030,Elaboración de azúcar y elaboración de panela,1.40410054,0.073837523,0.460247738,1.938185801
-033,"Elaboración de cacao, chocolate y productos de confitería",0.029518135,0.001552272,0.097683646,0.128754053
-034,"Procesamiento y conservación de frutas, legumbres, hortalizas y tubérculos; elab",0.052365938,0.002753771,0.298627261,0.35374697
-036,Elaboración de bebidas (incluido el hielo) y elaboración de productos de tabaco,0.126501105,0.006652321,0.439290654,0.57244408
+023,"Procesamiento y conservación de carne y productos cárnicos de bovinos, bufalinos",0.629448912,0.037136602,0.34754449,1.014130004
+026,Elaboración de aceites y grasas de origen vegetal y animal,0.678701725,0.03569093,0.054231827,0.768624482
+027,Elaboración de productos lácteos,0.13849377,0.008904817,0.202999066,0.350397653
+028,"Elaboración de productos de molinería, almidones y productos derivados del almid",0.423047142,0.022246807,1.92939658,2.374690529
+029,Elaboración de productos de café,0.140099963,0.007367446,0.715291103,0.862758512
+030,Elaboración de azúcar y elaboración de panela,1.40410054,0.073837523,0.55908516,2.037023223
+033,"Elaboración de cacao, chocolate y productos de confitería",0.029518135,0.001552272,0.127018078,0.158088485
+034,"Procesamiento y conservación de frutas, legumbres, hortalizas y tubérculos; elab",0.052365938,0.002753771,0.300380854,0.355500563
+036,Elaboración de bebidas (incluido el hielo) y elaboración de productos de tabaco,0.126501105,0.006652321,0.533912568,0.667065994
 037,"Preparación, hilatura, tejeduría y acabado de productos textiles; fabricación de",0.678583561,0.006451926,4.25e-07,0.685035912
 039,Curtido y recurtido de cueros; fabricación de calzado; fabricación de artículos ,0.008961007,3.9721e-05,0.0,0.009000728
 040,"Transformación de la madera y fabricación de productos de madera y de corcho, ex",0.068867784,0.001319908,0.0,0.070187692
-041,"Fabricación de papel, cartón y productos de papel y de cartón",1.914107082,0.011022038,1.101811752,3.026940872
-042,Actividades de impresión; producción de copias a partir de grabaciones originale,0.004702173,1.8391e-05,0.0,0.004720564
-043,"Coquización, fabricación de productos de la refinación del petróleo y actividade",5.920387677,0.004014426,0.137565167,6.06196727
-045,"Fabricación de sustancias químicas básicas, abonos y compuestos inorgánicos nitr",1.439297963,0.030602384,3.032854417,4.502754764
-048,Fabricación de productos de caucho y de plástico,0.121482417,0.001931043,0.0,0.12341346
-049,Fabricación de otros productos minerales no metálicos,5.815342426,0.121786061,4.55704341,10.494171897
-050,Fabricación de productos metalúrgicos básicos; fabricación de productos elaborad,1.524302668,0.0088561,0.852088939,2.385247707
-052,Fabricación de aparatos y equipo eléctrico; fabricación de productos informático,0.112226373,0.004106414,0.000404437,0.116737224
-053,"Fabricación de maquinaria y equipo n.c.p.; instalación, mantenimiento y reparaci",0.024076822,8.9166e-05,0.0,0.024165988
+041,"Fabricación de papel, cartón y productos de papel y de cartón",1.914107082,0.011022038,1.107128963,3.032258083
+042,Actividades de impresión; producción de copias a partir de grabaciones originale,0.004702173,1.8391e-05,0.001943111,0.006663675
+043,"Coquización, fabricación de productos de la refinación del petróleo y actividade",5.920387677,0.004014426,0.337422883,6.261824986
+045,"Fabricación de sustancias químicas básicas, abonos y compuestos inorgánicos nitr",1.439297963,0.030602384,3.347570195,4.817470542
+048,Fabricación de productos de caucho y de plástico,0.121482417,0.001931043,0.011668774,0.135082234
+049,Fabricación de otros productos minerales no metálicos,5.815342426,0.121786061,4.56215638,10.499284867
+050,Fabricación de productos metalúrgicos básicos; fabricación de productos elaborad,1.524302668,0.0088561,0.852328414,2.385487182
+052,Fabricación de aparatos y equipo eléctrico; fabricación de productos informático,0.112226373,0.004106414,0.000621949,0.116954736
+053,"Fabricación de maquinaria y equipo n.c.p.; instalación, mantenimiento y reparaci",0.024076822,8.9166e-05,0.000114758,0.024280746
 054,"Fabricación de vehículos automotores, remolques y semirremolques; fabricación de",0.029044579,5.0307e-05,0.0,0.029094886
 055,"Fabricación de muebles, colchones y somieres",0.005729757,1.749e-05,0.0,0.005747247
 056,Otras industrias manufactureras,0.31976483,0.000976052,0.0,0.320740882
 058,Generación de energía eléctrica; transmisión de energía eléctrica y distribución,7.676821763,0.021581403,0.179770013,7.878173179
 061,Producción de gas; distribución de combustibles gaseosos por tuberías; suministr,0.0,0.0,0.201500641,0.201500641
-062,"Captación, tratamiento y distribución de agua",0.083675133,0.002731559,0.0,0.086406692
-063+064+066,"Evacuación y tratamiento de aguas residuales; recolección, tratamiento y disposi",0.157356533,0.003707824,13.248306475,13.409370832
+062,"Captación, tratamiento y distribución de agua",0.083675133,0.002731559,0.007734157,0.094140849
+063+064+066,"Evacuación y tratamiento de aguas residuales; recolección, tratamiento y disposi",0.157356533,0.003707824,13.26119011,13.422254467
 065,Recuperación de materiales (reciclaje),0.0,0.0,0.0,0.0
-067,Construcción de edificaciones residenciales y no residenciales,0.783574989,0.036310989,0.0,0.819885978
-068,"Construcción de carreteras y vías de ferrocarril, de proyectos de servicio públi",0.314265865,0.01914657,0.0,0.333412435
-069,Actividades especializadas para la construcción de edificaciones y obras de inge,0.976994949,0.049820054,0.0,1.026815003
-070,Comercio al por mayor y en comisión o por contrata; comercio al por menor (inclu,1.243964949,0.029582906,0.0,1.273547855
-071,Mantenimiento y reparación de vehículos automotores y motocicletas,0.028018632,9.807e-05,0.0,0.028116702
-072,Transporte terrestre y transporte por tuberías,12.956964151,0.291048986,0.478066244,13.726079381
+067,Construcción de edificaciones residenciales y no residenciales,0.783574989,0.036310989,0.003424943,0.823310921
+068,"Construcción de carreteras y vías de ferrocarril, de proyectos de servicio públi",0.314265865,0.01914657,0.001877376,0.335289811
+069,Actividades especializadas para la construcción de edificaciones y obras de inge,0.976994949,0.049820054,0.004828747,1.03164375
+070,Comercio al por mayor y en comisión o por contrata; comercio al por menor (inclu,1.243964949,0.029582906,0.953535871,2.227083726
+071,Mantenimiento y reparación de vehículos automotores y motocicletas,0.028018632,9.807e-05,0.003980183,0.032096885
+072,Transporte terrestre y transporte por tuberías,12.956964151,0.291048986,0.714164049,13.962177186
 073,Transporte acuático,0.241764606,0.002602942,0.0,0.244367548
 075,Transporte aéreo,4.087439583,0.011408453,0.000784607,4.099632643
-076,Almacenamiento y actividades complementarias al transporte,0.219850791,0.00528029,0.000436792,0.225567873
+076,Almacenamiento y actividades complementarias al transporte,0.219850791,0.00528029,0.004108107,0.229239188
 077,Actividades de correo y de servicios de mensajería,0.031319952,0.000616573,0.0,0.031936525
-I,Alojamiento y servicios de comida,0.349327905,0.003283398,0.0,0.352611303
-J,Información y comunicaciones,0.259725523,0.005435706,0.0,0.265161229
-K,Actividades financieras y de seguros,0.250168512,0.004359464,0.0,0.254527976
+I,Alojamiento y servicios de comida,0.349327905,0.003283398,0.072627116,0.425238419
+J,Información y comunicaciones,0.259725523,0.005435706,0.007332199,0.272493428
+K,Actividades financieras y de seguros,0.250168512,0.004359464,0.00944441,0.263972386
 089,Actividades inmobiliarias,0.0,0.0,0.0,0.0
-M,"Actividades profesionales, científicas y técnicas",0.304398025,0.00838149,0.0,0.312779515
-N,Actividades de servicios administrativos y de apoyo,0.155434585,0.003853687,0.0,0.159288272
-O,Administración pública y defensa; planes de seguridad social de afiliación oblig,1.014396324,0.02345598,0.0,1.037852304
-100,Educación de mercado,0.030204071,0.000105719,0.0,0.03030979
+M,"Actividades profesionales, científicas y técnicas",0.304398025,0.00838149,0.005792824,0.318572339
+N,Actividades de servicios administrativos y de apoyo,0.155434585,0.003853687,0.006790545,0.166078817
+O,Administración pública y defensa; planes de seguridad social de afiliación oblig,1.014396324,0.02345598,0.041917998,1.079770302
+100,Educación de mercado,0.030204071,0.000105719,0.005788711,0.036098501
 101,Educación de no mercado,0.032483898,0.000113699,0.0,0.032597597
-Q,Actividades de atención de la salud humana y de servicios sociales,0.407471303,0.009148711,0.0,0.416620014
-R,"Actividades artísticas, de entretenimiento y recreación y otras actividades de s",0.082320545,0.001391349,0.0,0.083711894
+Q,Actividades de atención de la salud humana y de servicios sociales,0.407471303,0.009148711,0.011060566,0.42768058
+R,"Actividades artísticas, de entretenimiento y recreación y otras actividades de s",0.082320545,0.001391349,0.004737818,0.088449712
 109,Actividades de los hogares individuales en calidad de empleadores,0.0,0.0,0.0,0.0
-HOGARES,Hogares,14.510798272,1.391882991,1.406556342,17.309237605
-NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,3.447270908,3.447270908
+HOGARES,Hogares,14.510798272,1.391882991,2.430077673,18.332758936
+NO_ASIGNADA,Sin actividad generadora única (ver puente),0.0,0.0,0.0,0.0

@@ -35,7 +35,7 @@ code,confianza,justificacion
 2A1,A,Informe INEGYCEI 1990-2022 p. 75-76: producción de cemento por clínker. SCIAN 3273.
 2A2,A,Informe INEGYCEI 1990-2022 p. 75: producción de cal. SCIAN 327410.
 2A3,A,Informe INEGYCEI 1990-2022 p. 75: consumo de carbonatos en vidrio. SCIAN 3272.
-2A4,N,"Corrección importante. Informe INEGYCEI 1990-2022 p. 75: es la caliza y dolomita que resta tras descontar cemento, cal, vidrio y cerámica, «masa disponible para otros procesos». Antes el 78 % iba justo a esas ramas. La fuente no identifica a los emisores: se declara no asignada."
+2A4,C,"Informe INEGYCEI 1990-2022 p. 75: caliza y dolomita que resta tras descontar cemento, cal, vidrio y cerámica. Cierre (2026-11-27). Otros usos de caliza y dolomita (IPCC 2006, Vol. 3, §2.5.1 y Cuadro 2.7: fundentes en metalurgia, desulfuración en centrales, química, dolomita calcinada fuera de la industria de la cal). Clave: compras a canteras en metalurgia, electricidad, química y minerales no metálicos, sin cemento, cal, vidrio ni cerámica (ya en 2A1-2A4a)."
 2A5,0,Sin emisión este año: no genera ninguna asociación.
 2B1,B,"Informe INEGYCEI 1990-2022 p. 80: factor proporcionado por un centro de trabajo de Pemex. El amoniaco es una base inorgánica (SCIAN 325180, rama 3251). Antes en 3253."
 2B2,B,"SCIAN 2018 clase 325180: «fabricación de ácidos, bases y sales inorgánicas». Ácido nítrico → 3251. La clase de fertilizantes (325310) no lo menciona. Antes en 3253. Falta confirmar plantas integradas con ANIQ."
@@ -55,7 +55,7 @@ code,confianza,justificacion
 2C6,0,Sin emisión este año: no genera ninguna asociación.
 2C7,0,Sin emisión este año: no genera ninguna asociación.
 2D1,C,"Respuesta al equipo. Antes se repartía por toda la economía según combustibles: de ahí Banca central. Ahora: fila propia de lubricantes (clase 324191) en industria y transporte, los usos que da IPCC 2006 Vol. 3 Cap. 5.2, más hogares. Informe INEGYCEI 1990-2022 p. 87: la actividad medida es la producción de lubricantes."
-2D2,N,"Respuesta al equipo. La MIP no tiene fila de parafinas; Informe INEGYCEI 1990-2022 p. 87 mide su producción; IPCC Cap. 5.3: velas, cartón, alimentos, detergentes. No hay forma de identificar emisores: no asignada. Desaparecen Tala y Tabaco."
+2D2,C,"Cierre (2026-11-27). IPCC 2006, Vol. 3, §5.3.2.2: el Tier 1 supone que el 20 % de la cera se emite, «mainly through the burning of candles»; cartón, recubrimientos y alimentos no emiten. Velas → hogares."
 2D3,0,Sin emisión este año: no genera ninguna asociación.
 2D4,0,Sin emisión este año: no genera ninguna asociación.
 2E1,A,Informe INEGYCEI 1990-2022 p. 88-89: semiconductores. Rama 3344.
@@ -63,11 +63,11 @@ code,confianza,justificacion
 2E3,B,Informe INEGYCEI 1990-2022 p. 89: células fotovoltaicas. Se mantiene en componentes (3344).
 2E4,0,Sin emisión este año: no genera ninguna asociación.
 2E5,0,Sin emisión este año: no genera ninguna asociación.
-2F1,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
-2F2,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
-2F3,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
-2F4,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
-2F5,N,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso, incluidos domésticos. Sin actividad generadora única."
+2F1,C,"INEGyCEI publica 2F1 por refrigerante (R-404A, HFC-134a, R-410A, R-407C, HFC-245fa). La aplicación se obtiene por gas con la matriz gas → aplicación de IDEAM del mismo año (R-404A y R-507A → HFC-143a; R-410A y R-407C → HFC-32), como admite el manual de Eurostat 2015 (§289) cuando falta dato propio. HFC-245fa → A/C estacionario (enfriadores centrífugos, IPCC 2006 Vol. 3 §7.5). Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F2,C,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F3,C,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2F4,B,"Aerosoles (inhaladores dosificadores y cuidado personal): hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24)."
+2F5,C,"Informe INEGYCEI 1990-2022 p. 90-92: fugas de equipos y productos en uso. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
 2F6,0,Sin emisión este año: no genera ninguna asociación.
 2G1,A,Informe INEGYCEI 1990-2022 p. 94: «únicamente» el SF6 de los equipos de la CFE. Rama 2211.
 2G2,0,Sin emisión este año: no genera ninguna asociación.

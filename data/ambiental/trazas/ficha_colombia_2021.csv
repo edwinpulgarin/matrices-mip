@@ -54,7 +54,7 @@ code,confianza,justificacion
 2.A.1,A,Cemento: 049.
 2.A.2,A,Cal: 049.
 2.A.3,A,Vidrio: 049.
-2.A.4.b,N,"Corrección. «Otros usos de la ceniza de sosa»: detergentes, química, metalurgia. La fuente no dice en qué industrias. Antes en 049 sin evidencia."
+2.A.4.b,C,"Cierre (2026-11-27). Otros usos de la ceniza de sosa (IPCC 2006, Vol. 3, §2.5.1: jabones y detergentes, química, pulpa y papel, desulfuración). Lista: papel, química, minerales no metálicos y electricidad; clave: compras a la química (Eurostat 2015, §294)."
 2.B.1,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
 2.B.2,A,"Amoníaco, ácido nítrico, etileno, EDC/VCM, negro de humo: 045, única rama de química básica."
 2.B.4.a,0,Sin emisión este año: no genera ninguna asociación.
@@ -66,18 +66,18 @@ code,confianza,justificacion
 2.C.2,A,"Acero, sínter, ferroaleaciones y plomo: 050."
 2.C.5,A,"Acero, sínter, ferroaleaciones y plomo: 050."
 2.D.1,C,"Corrección. IPCC 2006 Vol. 3 Cap. 5.2: industria y transporte. Antes por toda la economía según combustibles (59 actividades). Ahora compras de la fila 330204, que incluye lubricantes, aunque también aceites livianos."
-2.D.2,N,Corrección. La fila 330207 mezcla ceras con coque de petróleo y betún: el mayor comprador es 049 por el coque. No identifica a quien usa parafinas.
-2.F.1.a,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.1.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.1.c,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.1.d,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.1.e,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.1.f,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.2.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.3,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.4.a,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.4.b,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
-2.F.6,N,Equipos y productos en uso: sin actividad generadora única. Igual en los cinco países.
+2.D.2,C,"Cierre (2026-11-27). IPCC 2006, Vol. 3, §5.3.2.2: el Tier 1 supone que el 20 % de la cera se emite, «mainly through the burning of candles»; cartón, recubrimientos y alimentos no emiten. Velas → hogares."
+2.F.1.a,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.1.b,B,"Refrigeración doméstica: hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24; Portugal, Suecia, Noruega)."
+2.F.1.c,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.1.d,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.1.e,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.1.f,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.2.b,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.3,C,"Gases fluorados por aplicación, con el detalle 2.F.1.a-f del IDEAM. Eurostat EEEA/2017/01 (2017), pp. 20-24. Cada aplicación va a su lista de Eurostat («from stocks»): comercial → comercio y restaurantes; industrial → pesca, alimentos, refinación y química; transporte refrigerado → transporte terrestre, comercio y alimentos; A/C móvil → mismo reparto que 1A3b; A/C estacionario → servicios y hogares por electricidad; doméstica y aerosoles → hogares; espumas → caucho y plástico; extintores → administración pública y hogares; solventes → metalmecánica."
+2.F.4.a,B,"Aerosoles (inhaladores dosificadores): hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24; los seis países documentados)."
+2.F.4.b,B,"Aerosoles (inhaladores dosificadores): hogares (Eurostat EEEA/2017/01 (2017), pp. 20-24; los seis países documentados)."
+2.F.6,C,"Cierre (2026-11-27). Otras aplicaciones de HFC/PFC (IPCC 2006, Vol. 3, §7.7: pruebas electrónicas, fluidos dieléctricos y de transferencia de calor, usos médicos; Eurostat EEEA/2017/01, p. 25) → electrónica, equipo eléctrico y salud."
 2.G.1,A,"SF6 de equipos eléctricos, aunque el rótulo de IDEAM dice «electrónicos»: código IPCC 2.G.1. Actividad 058."
 3.A.1.a.iv.1,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."
 3.A.1.a.iv.2,A,"Fermentación entérica por especie: Ganadería (A0102), única rama."

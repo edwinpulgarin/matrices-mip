@@ -31,6 +31,8 @@ for _s in (sys.stdout, sys.stderr):
 
 from ambiental_mex import COMB, DERIV, _regla, grupos, inegycei  # noqa: E402
 from src.ambiental_reparto import PARTES, Reparto  # noqa: E402
+from src import ambiental_hfc as hfc  # noqa: E402
+from src import ambiental_cierre as cierre  # noqa: E402
 from src import energia_mex as em  # noqa: E402
 from src.parsers import mexico_mip  # noqa: E402
 
@@ -222,6 +224,7 @@ def calcular(anio: int = ANIO) -> dict:
     carga_r = carga.groupby(carga.index.str[:4]).sum().reindex(keys).fillna(0.0)
 
     R = Reparto(keys, nombres)
+    pend_2f = []
     frac_12i = B["Cemento y productos a base de cemento en plantas integradas"] / sum(B[k] for k in CONCILIA["1A2i"])
     t12c = sum(B[k] for k in CONCILIA["1A2c"])
     t12e = sum(B[k] for k in CONCILIA["1A2e"])
@@ -240,8 +243,10 @@ def calcular(anio: int = ANIO) -> dict:
         g, _k = _regla(c)
         if g == "EXCL":
             R.excluida(c, "uso de la tierra y quema de biomasa en tierras, fuera del alcance")
-        elif c.startswith(("2F", "2G2", "2G3", "2G4")):
-            R.no_asignada(c, "sin actividad generadora única (equipos y productos en uso)")
+        elif c.startswith("2F"):
+            pend_2f.append(c)                                        # gases fluorados: al final, cuando 1A3b ya está repartido
+        elif c.startswith(("2G2", "2G3", "2G4")):
+            cierre.n2o_productos(R, "mexico", anio, c) if c.startswith("2G3") else R.no_asignada(c, "sin actividad generadora única (equipos y productos en uso)")
         elif c == "1A2a":
             R.asignar(c, ["3311"], regla="BNE: Industria básica del hierro y del acero")
         elif c == "1A2b":
@@ -283,7 +288,7 @@ def calcular(anio: int = ANIO) -> dict:
         elif c == "1A4c":
             R.asignar(c, G["AGRO"], refin[G["AGRO"]], regla="compras de la clase 324110 (el inventario: diésel y gas licuado)")
         elif c == "2A4":
-            R.no_asignada(c, "residuo de un balance de caliza y dolomita: la fuente no dice qué actividades lo emiten")
+            cierre.carbonatos(R, "mexico", anio, c)
         elif c in ("2B1", "2B2", "2B4", "2B6", "2B7", "2B8", "2B9"):
             R.asignar(c, ["3251"], regla="SCIAN: la clase de este producto está en la rama 3251")
         elif c == "2D1":
@@ -296,7 +301,7 @@ def calcular(anio: int = ANIO) -> dict:
             R.asignar(c, list(comp.index), comp, frac=1 - s_h,
                       regla="compras de la clase 324191 Aceites y grasas lubricantes, en industria y transporte")
         elif c == "2D2":
-            R.no_asignada(c, "la MIP no tiene fila de parafinas y la fuente sólo mide su producción")
+            cierre.parafina(R, c)
         elif c == "3C1b":
             R.asignar(c, ["1111", "1119"], pd.Series({"1111": 1 - 0.5327, "1119": 0.5327}),
                       regla="cultivos del informe (Fig. 43, 2022): caña 53,3 %; cereales, oleaginosas y leguminosas 46,7 %")
@@ -324,6 +329,7 @@ def calcular(anio: int = ANIO) -> dict:
             if len(acts) > 1 and w.sum() <= 0:
                 w = x[acts]
             R.asignar(c, acts, w, regla="directo" if len(acts) == 1 else ("compras de combustibles" if _k == "comb" else "producción de la MIP"))
+    hfc.repartir(R, "mexico", anio, pend_2f, hfc.gases_mexico(anio))
     R.verificar()
     aux = dict(s_hog=s_hog, fondo_gas=fondo_gas, fondo_die=fondo_die, gas_co2=gas_co2, die_co2=die_co2, refin=refin, flota=flota,
                pesado=pesado, h=h, resto_m=resto_m, m_total=m_total, f_vid=f_vid, f_hul=f_hul, frac_12i=frac_12i, carga_r=carga_r, cp=cp,
