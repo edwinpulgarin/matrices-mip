@@ -214,7 +214,14 @@ LISTA = {
 }
 
 
+# Fugas de gas tras el medidor (INGEI 1B2bvi): ocurren en las instalaciones de quien consume el gas, no en la cadena del gas
+# (IPCC 2006, Vol. 2, Cuadro 4.2.4). La clave es la compra de gas por red: entra todo el que compra, salvo L y T.
+USUARIOS_GAS = TODAS - {"L", "T"}
+
+
 def lista(pais: str, code: str):
+    if pais == "argentina" and str(code).startswith("1B2bvi"):
+        return USUARIOS_GAS
     k = clave(pais, code)
     for n in range(len(k), 1, -1):
         if k[:n] in LISTA:

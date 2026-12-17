@@ -8,6 +8,7 @@ El PDF no tiene capa de texto. Se rasteriza cada página (300 y 400 dpi) y Tesse
 (modos de segmentación 6, 4 y 11). En cada renglón se empareja la clase CIIU de 5 dígitos con el código BCU más cercano en
 vertical. Cada pasada pierde renglones distintos (el OCR a veces se come el punto de «A.2» o lee mal un dígito), así que se
 unen las seis y se guarda en cuántas apareció cada par. Sólo se aceptan códigos BCU que existen en la clasificación oficial.
+Al final, `cotejar()` compara el resultado con una lectura visual independiente de las 48 páginas y corrige las diferencias.
 """
 
 from __future__ import annotations
@@ -101,8 +102,35 @@ def depurar():
           f"{len(man)} transcritos; total {len(v)} pares, {v.bcu.nunique()} actividades, {v.ciiu5.nunique()} clases")
 
 
+
+VISUAL = OUT.with_name("uruguay_bcu_ciiu4_lectura_visual.txt")      # transcripción independiente de las 48 páginas
+
+
+def cotejar():
+    """Cruza la lectura OCR con la lectura visual del anexo completo y deja la tabla igual al PDF: quita los renglones que el
+    OCR leyó mal y agrega los que no recuperó. `python scripts/uruguay_ciiu_bcu.py --cotejar` (no necesita el PDF)."""
+    ref = {}
+    for l in VISUAL.read_text(encoding="utf-8").splitlines():
+        if l and not l.startswith("#"):
+            pag, resto = l.split("|")
+            b, cs = resto.split(": ")
+            ref.update({(b, c): int(pag) for c in cs.split()})
+    v = pd.read_csv(OUT, dtype={"bcu": str, "ciiu5": str})
+    k = list(zip(v.bcu, v.ciiu5))
+    sobran = [x for x in k if x not in ref]
+    faltan = [x for x in ref if x not in set(k)]
+    v = v[[x in ref for x in k]]
+    v = pd.concat([v, pd.DataFrame([(b, c, 0, None, "transcrito del PDF") for b, c in faltan], columns=v.columns)],
+                  ignore_index=True)
+    v["pagina"] = [ref[x] for x in zip(v.bcu, v.ciiu5)]
+    v.to_csv(OUT, index=False, encoding="utf-8")
+    print(f"cotejo con el PDF: {len(ref)} renglones; mal leídos y quitados {sobran}; agregados {faltan}; total {len(v)}")
+
+
 if __name__ == "__main__":
     import sys
-    if "--depurar" not in sys.argv:
-        main()
-    depurar()
+    if "--cotejar" not in sys.argv:
+        if "--depurar" not in sys.argv:
+            main()
+        depurar()
+    cotejar()

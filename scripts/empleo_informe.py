@@ -169,7 +169,7 @@ select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--rul
 <h3>Aperturas</h3>
 <p>ENIGH 2018 (México), PNAD Contínua 2015 (Brasil), EPH del mismo año (Argentina), GEIH 2023 con RAS a la Matriz de Trabajo (Colombia) y ECH 2017 (Uruguay). Si una actividad tiene menos de 30 casos se usa la estructura de su grupo. Calificación: alta = directivos, profesionales y técnicos; baja = ocupaciones elementales.</p>
 <h3>Uruguay</h3>
-<p>El vector es de personas ocupadas, no de puestos, y sale entero de la ECH 2017. La correspondencia CIIU → actividades del BCU se leyó de un anexo escaneado y conviene validar una muestra.</p>
+<p>El vector es de personas ocupadas, no de puestos, y sale entero de la ECH 2017. La correspondencia CIIU → actividades del BCU se leyó de un anexo escaneado y se cotejó completa (738 renglones) contra el original.</p>
 <p class="muted small">Documento completo: <code>empleo/metodologia/metodologia_empleo.pdf</code> (y .docx). Scripts: <code>scripts/empleo_mip.py</code>, <code>empleo_resultados.py</code>, <code>empleo_informe.py</code>.</p>
 </section>
 </main>

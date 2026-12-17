@@ -141,6 +141,12 @@ def test_errores_corregidos() -> None:
         v, _, r, _ = leer("argentina", y)
         agro = r[r.code.str.match(r"^3[CDFH]")]
         assert not agro.actividad.str.lower().str.contains("servicios agr").any(), y
+    # Argentina (2026-12-17): las fugas tras el medidor son de los usuarios del gas; el filtro no puede dejarlas en la refinería
+    for y in (1997, 2004, 2018, 2022):
+        _, _, r, _ = leer("argentina", y)
+        for c in r[r.code.str.startswith("1B2bvi")].code.unique():
+            d = _destino(r, c).drop("HOGARES", errors="ignore")
+            assert len(d) >= 20, (y, c, len(d))
     # Cierre (2026-11-27): la cera de parafina va a hogares (velas, IPCC 2006 Vol. 3 §5.3.2.2)
     _, p, _, f = leer("uruguay", 2017)
     assert abs(p.loc["2.D.2", "hogares_Mt"] - p.loc["2.D.2", "total_Mt"]) < 1e-12 and f.loc["2.D.2", "confianza"] == "C"

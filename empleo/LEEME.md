@@ -10,7 +10,7 @@
 | `como_relacionamos_ocupaciones_y_sectores.html` | **Explicación del método ocupación ↔ sector** para presentar al equipo: los 4 pasos, ejemplo real (Colombia 2023, sector I), reglas especiales, cómo leer el Excel y el tema CIIU Rev. 3 / Rev. 4. |
 | `Correspondencias_CIIU_sector_MIP.xlsx` | **Correspondencia rama de la encuesta (CIIU/CAES/CNAE/SCIAN) → sector de la MIP**, la misma tabla que usa el cálculo (`scripts/empleo_puente.py`). Una fila por código × condición × sector, con el % que va a cada sector y los ocupados asignados (sin doble conteo; suman el total de la encuesta). Incluye la regla común (nivel más fino, directa, condicional público/privado, reparto por insumo de trabajo, código incompleto, sin sector), la justificación del ponderador, la sensibilidad, el contraste con la correlativa del DANE y la explicación CIIU Rev. 3 / Rev. 4. |
 | `Ocupaciones_por_sector_MIP.xlsx` | Empleo por ocupación × sector y empleo generado por ocupación, por país. |
-| `correspondencias/` | Tablas auxiliares: CIIU Rev. 4 → actividades del BCU (Uruguay, leída del anexo escaneado) y etiquetas CNO-2001 (Argentina). |
+| `correspondencias/` | Tablas auxiliares: CIIU Rev. 4 → actividades del BCU (Uruguay, leída del anexo escaneado y cotejada renglón por renglón) y etiquetas CNO-2001 (Argentina). |
 
 **Uruguay** usa la ECH 2017 del INE (archivo de personas `P_2017_Terceros.sav`, descargado con usuario registrado; los .rar originales están en `Uruguay_Fuentes/`). El BCU no publica empleo por actividad, así que el nivel de empleo es el de la encuesta (personas ocupadas).
 

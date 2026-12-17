@@ -4,24 +4,24 @@
    "pais": "Argentina",
    "anio": 2022,
    "n": 107,
-   "total_Mt": 349.515942207,
-   "sectores_Mt": 297.3192160290001,
+   "total_Mt": 349.515942208,
+   "sectores_Mt": 297.31921603,
    "hogares_Mt": 52.196726178,
-   "s_hog": 0.14934004397168985,
-   "t_pc": 7.697248968087142,
-   "int_pib": 276.6304187763103,
+   "s_hog": 0.1493400439712626,
+   "t_pc": 7.6972489681091645,
+   "int_pib": 276.6304187771018,
    "lulucf_Mt": 51.40465008454568,
-   "co2": 0.4956184626291151,
-   "ch4n2o": 0.005830129910907362,
-   "nocomb": 0.4985514074599773,
-   "F0": 0.1584362299306523,
-   "F1": 0.08019524650515236,
-   "F2": 0.1601067992431304,
-   "F3": 0.10271031686128991,
-   "F4": 0.07182049402159456,
-   "F5": 0.0676468876186627,
-   "F6": 0.29237920940506373,
-   "F7": 0.0667048164158095
+   "co2": 0.4956184626276971,
+   "ch4n2o": 0.005830129910890683,
+   "nocomb": 0.4985514074614122,
+   "F0": 0.158436229930199,
+   "F1": 0.08019524650492292,
+   "F2": 0.16010679924267235,
+   "F3": 0.10271031686099605,
+   "F4": 0.07182049402138907,
+   "F5": 0.06764688761846915,
+   "F6": 0.2923792094042273,
+   "F7": 0.06670481641561865
   },
   {
    "pais": "Brasil",
@@ -119,31 +119,31 @@
  "prod_cons": {
   "Argentina": {
    "e": {
-    "Agropecuario": 0.364085377036113,
-    "Minería e hidrocarburos": 0.08724394342701995,
-    "Refinación": 0.01985505062822513,
-    "Manufactura y construcción": 0.1533851445294805,
-    "Electricidad y gas": 0.14698605362169864,
-    "Agua y residuos": 0.06976316933708337,
-    "Transporte": 0.10863247405054928,
-    "Comercio y servicios": 0.050048787369830094
+    "Agropecuario": 0.3641378278189589,
+    "Minería e hidrocarburos": 0.08722450757903004,
+    "Refinación": 0.0193411736677651,
+    "Manufactura y construcción": 0.15373005439846207,
+    "Electricidad y gas": 0.1469933994397126,
+    "Agua y residuos": 0.06976924401316505,
+    "Transporte": 0.10857900231629371,
+    "Comercio y servicios": 0.050224790766612466
    },
    "h": {
-    "Agropecuario": 0.10448864656955187,
-    "Minería e hidrocarburos": 0.037770977607937385,
-    "Refinación": 0.046563702308807554,
-    "Manufactura y construcción": 0.4644911612919307,
-    "Electricidad y gas": 0.04753202499756762,
-    "Agua y residuos": 0.00431316476912441,
-    "Transporte": 0.09150618191830558,
-    "Comercio y servicios": 0.20333414053677495
+    "Agropecuario": 0.1044934845947047,
+    "Minería e hidrocarburos": 0.03776064693799183,
+    "Refinación": 0.04625761847814992,
+    "Manufactura y construcción": 0.46472703226330175,
+    "Electricidad y gas": 0.047526063968537244,
+    "Agua y residuos": 0.0043164973835452146,
+    "Transporte": 0.0914300544274057,
+    "Comercio y servicios": 0.20348860194636348
    },
    "od": {
     "Agropecuario": {
-     "Agropecuario": 0.0907,
+     "Agropecuario": 0.09071,
      "Minería e hidrocarburos": 0.00182,
-     "Refinación": 0.00061,
-     "Manufactura y construcción": 0.00239,
+     "Refinación": 0.00059,
+     "Manufactura y construcción": 0.0024,
      "Electricidad y gas": 0.00204,
      "Agua y residuos": 0.001,
      "Transporte": 0.00503,
@@ -152,17 +152,17 @@
     "Minería e hidrocarburos": {
      "Agropecuario": 0.00025,
      "Minería e hidrocarburos": 0.02795,
-     "Refinación": 0.00011,
+     "Refinación": 0.0001,
      "Manufactura y construcción": 0.00426,
      "Electricidad y gas": 0.00361,
      "Agua y residuos": 0.00052,
      "Transporte": 0.00078,
-     "Comercio y servicios": 0.00031
+     "Comercio y servicios": 0.0003
     },
     "Refinación": {
      "Agropecuario": 0.00037,
-     "Minería e hidrocarburos": 0.02437,
-     "Refinación": 0.01169,
+     "Minería e hidrocarburos": 0.02436,
+     "Refinación": 0.01138,
      "Manufactura y construcción": 0.0037,
      "Electricidad y gas": 0.00381,
      "Agua y residuos": 0.00052,
@@ -170,19 +170,19 @@
      "Comercio y servicios": 0.00059
     },
     "Manufactura y construcción": {
-     "Agropecuario": 0.24329,
+     "Agropecuario": 0.24332,
      "Minería e hidrocarburos": 0.01111,
-     "Refinación": 0.00255,
-     "Manufactura y construcción": 0.12086,
+     "Refinación": 0.00249,
+     "Manufactura y construcción": 0.12112,
      "Electricidad y gas": 0.04725,
      "Agua y residuos": 0.01013,
-     "Transporte": 0.02208,
-     "Comercio y servicios": 0.00722
+     "Transporte": 0.02207,
+     "Comercio y servicios": 0.00724
     },
     "Electricidad y gas": {
      "Agropecuario": 0.00011,
      "Minería e hidrocarburos": 0.00407,
-     "Refinación": 0.00034,
+     "Refinación": 0.00033,
      "Manufactura y construcción": 0.00081,
      "Electricidad y gas": 0.04125,
      "Agua y residuos": 0.00043,
@@ -195,39 +195,39 @@
      "Refinación": 2e-05,
      "Manufactura y construcción": 0.00028,
      "Electricidad y gas": 0.00085,
-     "Agua y residuos": 0.00293,
+     "Agua y residuos": 0.00294,
      "Transporte": 7e-05,
      "Comercio y servicios": 3e-05
     },
     "Transporte": {
      "Agropecuario": 0.00048,
      "Minería e hidrocarburos": 0.00775,
-     "Refinación": 0.00219,
-     "Manufactura y construcción": 0.00282,
+     "Refinación": 0.00213,
+     "Manufactura y construcción": 0.00283,
      "Electricidad y gas": 0.0053,
      "Agua y residuos": 0.00285,
-     "Transporte": 0.06692,
+     "Transporte": 0.06689,
      "Comercio y servicios": 0.0032
     },
     "Comercio y servicios": {
-     "Agropecuario": 0.02888,
+     "Agropecuario": 0.02889,
      "Minería e hidrocarburos": 0.01004,
-     "Refinación": 0.00235,
-     "Manufactura y construcción": 0.01827,
+     "Refinación": 0.00229,
+     "Manufactura y construcción": 0.01833,
      "Electricidad y gas": 0.04289,
-     "Agua y residuos": 0.05139,
-     "Transporte": 0.01185,
-     "Comercio y servicios": 0.03766
+     "Agua y residuos": 0.0514,
+     "Transporte": 0.01184,
+     "Comercio y servicios": 0.03782
     }
    },
-   "diag_macro": 0.39993969103788973,
-   "diag_act": 0.3054094947250449,
+   "diag_macro": 0.400048758997325,
+   "diag_act": 0.30538401415195315,
    "od_col": {
     "Agropecuario": {
-     "Agropecuario": 0.868,
+     "Agropecuario": 0.8681,
      "Minería e hidrocarburos": 0.0174,
-     "Refinación": 0.0058,
-     "Manufactura y construcción": 0.0229,
+     "Refinación": 0.0057,
+     "Manufactura y construcción": 0.023,
      "Electricidad y gas": 0.0195,
      "Agua y residuos": 0.0095,
      "Transporte": 0.0481,
@@ -235,40 +235,40 @@
     },
     "Minería e hidrocarburos": {
      "Agropecuario": 0.0065,
-     "Minería e hidrocarburos": 0.74,
-     "Refinación": 0.0028,
+     "Minería e hidrocarburos": 0.7401,
+     "Refinación": 0.0027,
      "Manufactura y construcción": 0.1129,
      "Electricidad y gas": 0.0955,
      "Agua y residuos": 0.0137,
      "Transporte": 0.0206,
-     "Comercio y servicios": 0.0081
+     "Comercio y servicios": 0.008
     },
     "Refinación": {
-     "Agropecuario": 0.0079,
-     "Minería e hidrocarburos": 0.5234,
-     "Refinación": 0.251,
-     "Manufactura y construcción": 0.0794,
-     "Electricidad y gas": 0.0818,
+     "Agropecuario": 0.008,
+     "Minería e hidrocarburos": 0.5267,
+     "Refinación": 0.2461,
+     "Manufactura y construcción": 0.08,
+     "Electricidad y gas": 0.0824,
      "Agua y residuos": 0.0111,
-     "Transporte": 0.0328,
+     "Transporte": 0.033,
      "Comercio y servicios": 0.0127
     },
     "Manufactura y construcción": {
-     "Agropecuario": 0.5238,
+     "Agropecuario": 0.5236,
      "Minería e hidrocarburos": 0.0239,
-     "Refinación": 0.0055,
-     "Manufactura y construcción": 0.2602,
+     "Refinación": 0.0054,
+     "Manufactura y construcción": 0.2606,
      "Electricidad y gas": 0.1017,
      "Agua y residuos": 0.0218,
      "Transporte": 0.0475,
-     "Comercio y servicios": 0.0155
+     "Comercio y servicios": 0.0156
     },
     "Electricidad y gas": {
      "Agropecuario": 0.0023,
      "Minería e hidrocarburos": 0.0856,
-     "Refinación": 0.0072,
-     "Manufactura y construcción": 0.017,
-     "Electricidad y gas": 0.8677,
+     "Refinación": 0.007,
+     "Manufactura y construcción": 0.0171,
+     "Electricidad y gas": 0.8679,
      "Agua y residuos": 0.009,
      "Transporte": 0.0079,
      "Comercio y servicios": 0.0032
@@ -276,32 +276,32 @@
     "Agua y residuos": {
      "Agropecuario": 0.0028,
      "Minería e hidrocarburos": 0.0295,
-     "Refinación": 0.0039,
-     "Manufactura y construcción": 0.0644,
-     "Electricidad y gas": 0.196,
-     "Agua y residuos": 0.6799,
+     "Refinación": 0.0038,
+     "Manufactura y construcción": 0.0645,
+     "Electricidad y gas": 0.1958,
+     "Agua y residuos": 0.6801,
      "Transporte": 0.0172,
      "Comercio y servicios": 0.0063
     },
     "Transporte": {
-     "Agropecuario": 0.0052,
-     "Minería e hidrocarburos": 0.0847,
-     "Refinación": 0.0239,
-     "Manufactura y construcción": 0.0308,
+     "Agropecuario": 0.0053,
+     "Minería e hidrocarburos": 0.0848,
+     "Refinación": 0.0233,
+     "Manufactura y construcción": 0.0309,
      "Electricidad y gas": 0.058,
-     "Agua y residuos": 0.0311,
-     "Transporte": 0.7313,
-     "Comercio y servicios": 0.0349
+     "Agua y residuos": 0.0312,
+     "Transporte": 0.7316,
+     "Comercio y servicios": 0.035
     },
     "Comercio y servicios": {
-     "Agropecuario": 0.1421,
-     "Minería e hidrocarburos": 0.0494,
-     "Refinación": 0.0116,
-     "Manufactura y construcción": 0.0898,
-     "Electricidad y gas": 0.2109,
-     "Agua y residuos": 0.2528,
-     "Transporte": 0.0583,
-     "Comercio y servicios": 0.1852
+     "Agropecuario": 0.142,
+     "Minería e hidrocarburos": 0.0493,
+     "Refinación": 0.0113,
+     "Manufactura y construcción": 0.0901,
+     "Electricidad y gas": 0.2108,
+     "Agua y residuos": 0.2526,
+     "Transporte": 0.0582,
+     "Comercio y servicios": 0.1858
     }
    }
   },
@@ -784,7 +784,7 @@
      "Comercio y servicios": 0.04798
     }
    },
-   "diag_macro": 0.5321589588087142,
+   "diag_macro": 0.5321589588087143,
    "diag_act": 0.429579057507541,
    "od_col": {
     "Agropecuario": {
@@ -1067,10 +1067,10 @@
    "e90": 15,
    "h50": 7,
    "h80": 21,
-   "top5e": 0.6498097354129827,
-   "top5h": 0.4127983942772104,
-   "gini_e": 0.8926678452119385,
-   "gini_h": 0.755368050289509
+   "top5e": 0.6498378509093906,
+   "top5h": 0.4128248672290506,
+   "gini_e": 0.892498218340968,
+   "gini_h": 0.7552454987425761
   },
   {
    "pais": "Brasil",
@@ -1107,9 +1107,9 @@
    "h50": 10,
    "h80": 33,
    "top5e": 0.5892656273827027,
-   "top5h": 0.34789659778535315,
+   "top5h": 0.3478965977853532,
    "gini_e": 0.9238892527899398,
-   "gini_h": 0.8385205042314372
+   "gini_h": 0.8385205042314376
   },
   {
    "pais": "Uruguay",
@@ -1128,28 +1128,28 @@
  "mult": {
   "Argentina": {
    "m": {
-    "Agropecuario": 571.5129779120979,
-    "Minería e hidrocarburos": 515.2881014960243,
-    "Refinación": 496.68282278761893,
-    "Manufactura y construcción": 329.20093277275316,
-    "Electricidad y gas": 1436.9427528519163,
-    "Agua y residuos": 506.69056871266713,
-    "Transporte": 516.8670600605993,
-    "Comercio y servicios": 93.19071670617967
+    "Agropecuario": 571.5394400632883,
+    "Minería e hidrocarburos": 515.1471660059973,
+    "Refinación": 493.41790669621446,
+    "Manufactura y construcción": 329.3681026799007,
+    "Electricidad y gas": 1436.7625447241235,
+    "Agua y residuos": 507.08206878139214,
+    "Transporte": 516.4370585959184,
+    "Comercio y servicios": 93.26150840642633
    },
    "eps": {
-    "Agropecuario": 685.6751904722123,
-    "Minería e hidrocarburos": 395.91442176850285,
-    "Refinación": 117.66831027644814,
-    "Manufactura y construcción": 66.22199149050341,
-    "Electricidad y gas": 942.7937023547018,
-    "Agua y residuos": 1785.5227968161932,
-    "Transporte": 378.60375529221665,
-    "Comercio y servicios": 14.719305227209937
+    "Agropecuario": 685.7739700542182,
+    "Minería e hidrocarburos": 395.8262215783223,
+    "Refinación": 114.62288698582621,
+    "Manufactura y construcción": 66.37090172892965,
+    "Electricidad y gas": 942.8408196917395,
+    "Agua y residuos": 1785.678272451104,
+    "Transporte": 378.4173966602346,
+    "Comercio y servicios": 14.771067674551741
    },
-   "m_eco": 240.30438504685733,
-   "eps_eco": 140.480367443746,
-   "ind_eco": 0.694590505274964
+   "m_eco": 240.30438504766556,
+   "eps_eco": 140.48036744421847,
+   "ind_eco": 0.6946159858480558
   },
   "Brasil": {
    "m": {
@@ -1255,55 +1255,55 @@
  "demanda": {
   "Argentina": {
    "P3": {
-    "sh": 0.6708278234915189,
+    "sh": 0.670813060322196,
     "sf": 0.7126177789361037,
-    "int": 226.2122449949503,
-    "Mt": 199.45000257094466
+    "int": 226.20726665468405,
+    "Mt": 199.44561319768627
    },
    "P5": {
-    "sh": 0.15140376392227883,
+    "sh": 0.15143395530877113,
     "sf": 0.1466176669985853,
-    "int": 248.1487335593318,
-    "Mt": 45.01524839321306
+    "int": 248.19821683672706,
+    "Mt": 45.02422487272721
    },
    "P6": {
-    "sh": 0.1759475161815935,
+    "sh": 0.17593446830377496,
     "sf": 0.13973853601288086,
-    "int": 302.5719381562893,
-    "Mt": 52.3125775733627
+    "int": 302.54950009301336,
+    "Mt": 52.308698188734795
    },
-   "inv_share_exp": 0.14967150637832907,
+   "inv_share_exp": 0.1496604070712329,
    "top_exp": [
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     0.20450137506926624
+     0.2045177175262796
     ],
     [
      "Producción, procesamiento y conservación de carne y productos cárnicos",
-     0.16433281074824885
+     0.16436241895836734
     ],
     [
      "Elaboración de aceites y grasas de origen vegetal",
-     0.11052871569726597
+     0.11055144619904919
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.10409789567086868
+     0.10406978742182721
     ],
     [
      "Servicio de transporte automotor",
-     0.03945770185098674
+     0.039407868375803866
     ]
    ],
    "exp_macro": {
-    "Agropecuario": 0.22806059796224748,
+    "Agropecuario": 0.22807586482715833,
     "Agua y residuos": 0.0,
-    "Comercio y servicios": 0.07288551449403802,
-    "Electricidad y gas": 0.01654677341124293,
-    "Manufactura y construcción": 0.436335982499219,
-    "Minería e hidrocarburos": 0.11658918627267643,
-    "Refinación": 0.03625229207185087,
-    "Transporte": 0.09332965328872521
+    "Comercio y servicios": 0.07293266639089195,
+    "Electricidad y gas": 0.016550824584584636,
+    "Manufactura y construcción": 0.43657889471502137,
+    "Minería e hidrocarburos": 0.11656854806900283,
+    "Refinación": 0.036016660621625264,
+    "Transporte": 0.09327654079171566
    }
   },
   "Brasil": {
@@ -1426,32 +1426,32 @@
     "Mt": 90.19585284381078
    },
    "P6": {
-    "sh": 0.238329276483803,
+    "sh": 0.23832927648380295,
     "sf": 0.29437089435526514,
-    "int": 151.72173003673313,
-    "Mt": 153.63516273916335
+    "int": 151.7217300367331,
+    "Mt": 153.63516273916332
    },
-   "inv_share_exp": 0.20087690915955517,
+   "inv_share_exp": 0.20087690915955514,
    "top_exp": [
     [
      "Extracción de petróleo y gas",
-     0.20253069730976297
+     0.202530697309763
     ],
     [
      "Fabricación de automóviles y camiones",
-     0.0671162653966778
+     0.06711626539667781
     ],
     [
      "Industria básica del hierro y del acero",
-     0.055841328919211376
+     0.05584132891921136
     ],
     [
      "Fabricación de partes para vehículos automotores",
-     0.05492928266911857
+     0.054929282669118555
     ],
     [
      "Autotransporte de carga general",
-     0.03616782713227089
+     0.036167827132270895
     ]
    ],
    "exp_macro": {
@@ -1462,7 +1462,7 @@
     "Manufactura y construcción": 0.5416344750741955,
     "Minería e hidrocarburos": 0.21361707774753386,
     "Refinación": 0.012983288806496317,
-    "Transporte": 0.0499483600920532
+    "Transporte": 0.049948360092053196
    }
   },
   "Uruguay": {
@@ -1531,9 +1531,9 @@
    },
    "Mt": 52.196726178,
    "t_pc": 1.1495074993551782,
-   "p3_Mt": 199.45000257094466,
-   "tot_pc": 5.541914657609931,
-   "s_tot": 0.719986410805569
+   "p3_Mt": 199.44561319768627,
+   "tot_pc": 5.541817992208719,
+   "s_tot": 0.7199738523684613
   },
   "Brasil": {
    "comp": {
@@ -1601,200 +1601,200 @@
    "top_e": [
     [
      "Cría de animales",
-     0.29495405008213904
+     0.29498467262590405
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     0.13336355196137892
+     0.1333635519609304
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.08623329061078659
+     0.08620696707142465
     ],
     [
      "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-     0.06970837067920445
+     0.06971035893256455
     ],
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     0.06555047207947377
+     0.0655723003185668
     ],
     [
      "Servicio de transporte automotor",
-     0.06332675016929791
+     0.06326780088140004
     ],
     [
      "Industrias básicas de hierro y acero",
-     0.043189124263490294
+     0.043195074484200666
     ],
     [
      "Fabricación de productos minerales no metálicos n.c.p.",
-     0.03911316525153798
+     0.0391306993888551
     ],
     [
      "Transporte por tuberías",
-     0.024558681774836232
+     0.024558681774753635
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     0.019855050628225127
+     0.0193411736677651
     ]
    ],
    "top_m": [
     [
      "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-     2415.1205166766304,
-     0.9751431210112365
+     2415.09764023608,
+     0.9751801715590055
     ],
     [
      "Cría de animales",
-     2206.684917896309,
-     0.849257590015958
+     2206.897121124583,
+     0.8492640926641568
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     1834.0511702480787,
-     0.6150751417665166
+     1833.7346856950671,
+     0.6151812976803622
     ],
     [
      "Producción, procesamiento y conservación de carne y productos cárnicos",
-     1656.191131648686,
-     0.010050727371032488
+     1656.3666897231885,
+     0.01005975624311481
     ],
     [
      "Fabricación de gas ; distribución de combustibles gaseosos por tuberías",
-     1099.0300624558174,
-     0.4277387553554303
+     1098.8779405197608,
+     0.42779796889061183
     ],
     [
      "Fundición de hierro y acero. 27320 - Fundición de metales no ferrosos",
-     920.7428233611895,
-     0.7410524104351109
+     920.8807182663273,
+     0.7410860551880634
     ],
     [
      "Fabricación de productos minerales no metálicos n.c.p.",
-     826.9298961590415,
-     0.742352192263899
+     827.1860331632921,
+     0.742455011789873
     ],
     [
      "Elaboración de productos lácteos",
-     773.5071941224631,
-     0.03724470392561664
+     773.6716223692067,
+     0.0373380293462744
     ],
     [
      "Industrias básicas de hierro y acero",
-     733.2949298689763,
-     0.7383081529813914
+     733.3839656403183,
+     0.7383202247028796
     ],
     [
      "Elaboración de aluminio primario y semielaborados de aluminio. 27209 - Producción de metales no ferrosos n.c.p. y sus semielaborados",
-     671.2084259745077,
-     0.5532213819516907
+     671.344075133112,
+     0.5533307740437831
     ]
    ],
    "top_h": [
     [
      "Producción, procesamiento y conservación de carne y productos cárnicos",
-     0.1767104554423591,
-     0.0021244708143532513
+     0.17672918694364823,
+     0.002126604689204487
     ],
     [
      "Construcción",
-     0.06802543510725662,
-     0.0011328576891146754
+     0.06804561107243971,
+     0.0011357110869212323
     ],
     [
      "Cría de animales",
-     0.05983666421314687,
-     0.29495405008213904
+     0.05984241833452963,
+     0.29498467262590405
     ],
     [
      "Administración Pública y Defensa; Planes de Seguridad Social de Afiliación Obligatoria",
-     0.05888665307189747,
-     0.010724122687344231
+     0.05893443208853348,
+     0.010778982108161587
     ],
     [
      "Servicio de transporte automotor",
-     0.04933918644255029,
-     0.06332675016929791
+     0.049273218789899535,
+     0.06326780088140004
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     0.04656370230880755,
-     0.019855050628225127
+     0.04625761847814994,
+     0.0193411736677651
     ],
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     0.04163033360306324,
-     0.06555047207947377
+     0.04163057297615445,
+     0.0655723003185668
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     0.041013490425392804,
-     0.13336355196137892
+     0.04100641312207202,
+     0.1333635519609304
     ],
     [
      "Elaboración de productos lácteos",
-     0.03614281297285629,
-     0.0015310491399775502
+     0.03615049602909755,
+     0.0015352118241625647
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.03475764480969741,
-     0.08623329061078659
+     0.03474568278492697,
+     0.08620696707142465
     ]
    ],
    "clave": [
     [
      "Producción, procesamiento y conservación de carne y productos cárnicos",
-     1656.191131648686,
-     0.1767104554423591,
-     0.0021244708143532513
+     1656.3666897231885,
+     0.17672918694364823,
+     0.002126604689204487
     ],
     [
      "Cría de animales",
-     2206.684917896309,
-     0.05983666421314687,
-     0.29495405008213904
+     2206.897121124583,
+     0.05984241833452963,
+     0.29498467262590405
     ],
     [
      "Servicio de transporte automotor",
-     433.0422481199648,
-     0.04933918644255029,
-     0.06332675016929791
+     432.46326045123675,
+     0.049273218789899535,
+     0.06326780088140004
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     496.68282278761893,
-     0.04656370230880755,
-     0.019855050628225127
+     493.41790669621446,
+     0.04625761847814994,
+     0.0193411736677651
     ],
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     294.69885610355124,
-     0.04163033360306324,
-     0.06555047207947377
+     294.7005506135712,
+     0.04163057297615445,
+     0.0655723003185668
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     1834.0511702480787,
-     0.041013490425392804,
-     0.13336355196137892
+     1833.7346856950671,
+     0.04100641312207202,
+     0.1333635519609304
     ],
     [
      "Elaboración de productos lácteos",
-     773.5071941224631,
-     0.03614281297285629,
-     0.0015310491399775502
+     773.6716223692067,
+     0.03615049602909755,
+     0.0015352118241625647
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     659.4863697606539,
-     0.03475764480969741,
-     0.08623329061078659
+     659.2594040885847,
+     0.03474568278492697,
+     0.08620696707142465
     ]
    ],
-   "m_eco": 240.30438504685733
+   "m_eco": 240.30438504766556
   },
   "Brasil": {
    "top_e": [
@@ -2273,18 +2273,18 @@
     ],
     [
      "Elaboración de productos lácteos",
-     1327.1391783603437,
-     0.043724961643317566
+     1327.1391783603433,
+     0.04372496164331758
     ],
     [
      "Industria básica del hierro y del acero",
-     1312.8957436501496,
-     0.7662677986154213
+     1312.8957436501491,
+     0.7662677986154215
     ],
     [
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
-     975.9698422346784,
-     0.056133471027660524
+     975.9698422346786,
+     0.05613347102766052
     ],
     [
      "Captación, tratamiento y suministro de agua",
@@ -2310,7 +2310,7 @@
    "top_h": [
     [
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
-     0.11036190207188283,
+     0.11036190207188286,
      0.006923648100861906
     ],
     [
@@ -2325,7 +2325,7 @@
     ],
     [
      "Elaboración de productos lácteos",
-     0.04240284765523751,
+     0.04240284765523749,
      0.0022593618439246963
     ],
     [
@@ -2362,8 +2362,8 @@
    "clave": [
     [
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
-     975.9698422346784,
-     0.11036190207188283,
+     975.9698422346786,
+     0.11036190207188286,
      0.006923648100861906
     ],
     [
@@ -2380,8 +2380,8 @@
     ],
     [
      "Elaboración de productos lácteos",
-     1327.1391783603437,
-     0.04240284765523751,
+     1327.1391783603433,
+     0.04240284765523749,
      0.0022593618439246963
     ],
     [
@@ -2617,22 +2617,22 @@
     2022
    ],
    "tot": [
-    262.936846738,
-    293.113363509,
-    343.805679805,
-    336.097404884,
-    319.13804436300006,
-    342.4625501080001,
-    349.515942207
+    262.936846735,
+    293.113363514,
+    343.8056798070001,
+    336.09740487899995,
+    319.13804436,
+    342.46255011100004,
+    349.515942208
    ],
    "pc": [
-    7.3144090199589735,
-    7.551370512781406,
-    7.699173402921544,
-    7.4732379389491115,
-    7.061831552644372,
-    7.557830737057798,
-    7.697248968087142
+    7.314409019875519,
+    7.5513705129102195,
+    7.699173402966334,
+    7.473237938837935,
+    7.061831552577987,
+    7.557830737124004,
+    7.6972489681091645
    ],
    "xr": [
     1263572.6507803015,
@@ -2653,117 +2653,117 @@
     1263476.1706724183
    ],
    "int": [
-    315.655059519643,
-    349.7389348025682,
-    281.3293756556433,
-    280.6370033789177,
-    295.7575912232997,
-    287.3669932870171,
-    276.6304187763103
+    315.6550595160415,
+    349.7389348085341,
+    281.3293756572799,
+    280.6370033747428,
+    295.75759122051943,
+    287.3669932895345,
+    276.6304187771018
    ],
    "m": [
-    298.456898761319,
-    323.86491017942717,
-    248.3177564706105,
-    249.1493300596783,
-    266.4418728829894,
-    253.29880415981967,
-    240.30438504685733
+    298.4568987574615,
+    323.86491018545183,
+    248.317756472286,
+    249.14933005537944,
+    266.4418728801149,
+    253.29880416238854,
+    240.30438504766556
    ],
    "rho": [
     [
      2018,
      2019,
-     0.993671506103176
+     0.9934070024882933
     ],
     [
      2019,
      2020,
-     0.9812986147847723
+     0.9811124826113364
     ],
     [
      2020,
      2021,
-     0.9854033190305453
+     0.9858637512490448
     ],
     [
      2021,
      2022,
-     0.9830913615078667
+     0.9825427614177394
     ]
    ],
    "macro": {
     "Agropecuario": [
      107.045176588,
-     113.60532788199998,
-     106.33942298900001,
-     107.94104240099999,
-     108.64690423000002,
-     110.57262639999999,
-     108.24957886799999
+     113.617406712,
+     106.384219895,
+     107.95472560399999,
+     108.66902055300001,
+     110.594892386,
+     108.265173494
     ],
     "Minería e hidrocarburos": [
-     21.441390246,
-     27.339170951,
-     26.298749648999998,
-     26.736826702,
-     24.515692382000005,
-     24.560732256,
-     25.939300863
+     21.429466775999998,
+     27.295060078,
+     26.241109201000008,
+     26.694142337,
+     24.501057029,
+     24.553789005,
+     25.933522212000003
     ],
     "Refinación": [
      5.172730032,
-     4.23782442,
-     7.148542364,
-     6.668327788,
-     7.368867693,
-     5.318603059,
-     5.903288087
+     4.207168013,
+     7.050486068,
+     6.587687655,
+     7.31739992,
+     5.169336363,
+     5.750502592
     ],
     "Manufactura y construcción": [
-     34.230611145000005,
-     41.45892484600001,
-     46.619159717,
-     42.391846388000005,
-     37.499582783,
-     45.19056415699999,
-     45.604350922
+     34.32226313200001,
+     41.518532465999996,
+     46.697461925000006,
+     42.475150717,
+     37.588451549,
+     45.306920645999995,
+     45.706899254000014
     ],
     "Electricidad y gas": [
      21.136766319,
-     24.406540998,
-     46.657550369000006,
-     41.145606195,
-     42.065903107000004,
-     46.741407584,
-     43.701778229999995
+     24.403735655,
+     46.659933893,
+     41.14810173199999,
+     42.065331705999995,
+     46.743918851000004,
+     43.703962282999996
     ],
     "Agua y residuos": [
-     12.725744686,
-     14.858440678,
-     19.559999438,
-     20.217205098999997,
-     20.423222631,
-     20.520064985999998,
-     20.741930815
+     12.726649516000002,
+     14.859159776999999,
+     19.565229929,
+     20.221758684,
+     20.425887637,
+     20.52197092,
+     20.743736933000005
     ],
     "Transporte": [
-     23.340888374,
-     30.290247659,
-     29.548419676,
-     30.613664712000002,
-     23.49746527,
-     29.101808093999992,
-     32.29852202000001
+     23.226964417999994,
+     30.266636755000004,
+     29.50709511,
+     30.559883417,
+     23.3913572,
+     29.073865604999998,
+     32.282623846
     ],
     "Comercio y servicios": [
-     9.533880449000002,
-     11.010946602999995,
-     14.128952841000002,
-     14.125978318,
-     14.067838517,
-     13.785096249,
-     14.880466224
+     9.567171055,
+     11.039724585999998,
+     14.195261023999999,
+     14.199047452,
+     14.126971016,
+     13.826209012,
+     14.932795416
     ]
    }
   },
@@ -3452,12 +3452,12 @@
    "pais": "Argentina",
    "a0": 1997,
    "a1": 2004,
-   "dE": 32.580236198,
-   "escala": 33.05513811780286,
-   "estructura": 54.52347766780316,
-   "intensidad": -54.99837958760607,
+   "dE": 32.58023620600003,
+   "escala": 33.05475236903109,
+   "estructura": 54.494941580437626,
+   "intensidad": -54.969457743468745,
    "hog": -2.403719427,
-   "E0": 234.627187839,
+   "E0": 234.627187836,
    "X0": 1263572.6507803015,
    "X1": 1441887.1514385808
   },
@@ -3465,12 +3465,12 @@
    "pais": "Argentina",
    "a0": 2004,
    "a1": 2018,
-   "dE": 29.093373006000007,
-   "escala": 89.32013518448585,
-   "estructura": -33.48219108645318,
-   "intensidad": -26.744571092032718,
+   "dE": 29.093373002999986,
+   "escala": 89.32086109844188,
+   "estructura": -33.46319156745048,
+   "intensidad": -26.76429652799133,
    "hog": 21.59894329,
-   "E0": 267.207424037,
+   "E0": 267.207424042,
    "X0": 1441887.1514385808,
    "X1": 1983301.9181077087
   },
@@ -3478,12 +3478,12 @@
    "pais": "Argentina",
    "a0": 2018,
    "a1": 2022,
-   "dE": 1.0184189860000041,
-   "escala": 19.280806179623227,
-   "estructura": 6.2316865427545185,
-   "intensidad": -24.494073736377796,
+   "dE": 1.0184189849999965,
+   "escala": 19.28066590319129,
+   "estructura": 6.237562556188843,
+   "intensidad": -24.499809474380285,
    "hog": 4.691843415999996,
-   "E0": 296.300797043,
+   "E0": 296.300797045,
    "X0": 1983301.9181077087,
    "X1": 2116446.7422685144
   },
@@ -3581,14 +3581,14 @@
  ],
  "robustez": {
   "Argentina": {
-   "sC": 0.16065664296566087,
-   "cC_top10": 0.0256703401628892,
-   "cC_hpond": 0.16065664296562696,
+   "sC": 0.16065664296512053,
+   "cC_top10": 0.02574342104143813,
+   "cC_hpond": 0.160656642965087,
    "altos": [
     [
      "Servicio de transporte automotor",
-     0.7887008821988617,
-     0.04933918644255029
+     0.7884179920915891,
+     0.049273218789899535
     ]
    ]
   },
@@ -3618,7 +3618,7 @@
   "Mexico": {
    "sC": 0.19098595559635737,
    "cC_top10": 0.0871957797081248,
-   "cC_hpond": 0.19098595559635737,
+   "cC_hpond": 0.19098595559635734,
    "altos": [
     [
      "Elaboración de productos de panadería y tortillas",
@@ -3632,7 +3632,7 @@
     ],
     [
      "Operadores de servicios de telecomunicaciones alámbricas e inalámbricas",
-     0.6747619169425291,
+     0.674761916942529,
      0.014088973994765944
     ],
     [
@@ -3668,75 +3668,75 @@
  "rutas": {
   "Argentina": {
    "ordenes": [
-    0.27859687764554736,
-    0.442828405604585,
-    0.16226889089840052,
-    0.06513830702202383,
-    0.0284022998627,
-    0.012655537717055647,
-    0.005637569530176373,
-    0.002501387534420831
+    0.27857477927356866,
+    0.44284278344543493,
+    0.16227976754422166,
+    0.06513834793690501,
+    0.028400921710966313,
+    0.012654635372698526,
+    0.005637090159525927,
+    0.002501153344837759
    ],
    "n_rutas": 55,
-   "cobertura": 0.6234648324415996,
+   "cobertura": 0.6233586647273488,
    "top": [
     [
-     0.14715764194836325,
+     0.14717292006144442,
      "Cría de animales $\\to$ Producción, procesamiento y conservación de…",
      1
     ],
     [
-     0.05081674124425124,
+     0.05082201710970319,
      "Cría de animales",
      0
     ],
     [
-     0.03551337537496322,
+     0.035480316862034504,
      "Servicio de transporte automotor",
      0
     ],
     [
-     0.029218534178898154,
+     0.029219367563012452,
      "Eliminación de desperdicios y aguas residua… $\\to$ Administración Pública y Defensa; Planes de…",
      1
     ],
     [
-     0.02698245298494969,
+     0.026974216332281076,
      "Extracción de petróleo crudo y gas natural.",
      0
     ],
     [
-     0.026443493783442348,
+     0.02645229943939643,
      "Cultivos agrícolas. 014 - Servicios agrícol…",
      0
     ],
     [
-     0.025226378437738152,
+     0.025226378437653293,
      "Generación captación y distribución de ener…",
      0
     ],
     [
-     0.024537055676740832,
+     0.02454805545394696,
      "Fabricación de productos minerales no metál… $\\to$ Construcción",
      1
     ],
     [
-     0.02255174633403229,
+     0.02254486219708122,
      "Extracción de petróleo crudo y gas natural. $\\to$ Fabricación de productos de la refinación d…",
      1
     ],
     [
-     0.01872199896688823,
+     0.01872394271111744,
      "Cría de animales $\\to$ Elaboración de productos lácteos",
      1
     ],
     [
-     0.01677049022332313,
+     0.01677223135917354,
      "Cría de animales $\\to$ Cría de animales $\\to$ Producción, procesamiento y conservación de…",
      2
     ],
     [
-     0.012965849035523652,
+     0.012970166649780466,
      "Cultivos agrícolas. 014 - Servicios agrícol… $\\to$ Elaboración de aceites y grasas de origen v…",
      1
     ]
@@ -3744,128 +3744,128 @@
    "hem": [
     [
      "Cría de animales",
-     0.3073961828114018,
-     0.29495405008213904,
-     0.05983666421314687
+     0.3074257431983611,
+     0.29498467262590405,
+     0.05984241833452963
     ],
     [
      "Producción, procesamiento y conservación de carne y productos cárnicos",
-     0.21090566248741305,
-     0.0021244708143532513,
-     0.1767104554423591
+     0.2109280187179986,
+     0.002126604689204487,
+     0.17672918694364823
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     0.15147482111848745,
-     0.13336355196137892,
-     0.041013490425392804
+     0.1514486825664306,
+     0.1333635519609304,
+     0.04100641312207202
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.10963197127363293,
-     0.08623329061078659,
-     0.03475764480969741
+     0.10959424085883714,
+     0.08620696707142465,
+     0.03474568278492697
     ],
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     0.0921692924188032,
-     0.06555047207947377,
-     0.04163033360306324
+     0.09216982238929616,
+     0.0655723003185668,
+     0.04163057297615445
     ],
     [
      "Servicio de transporte automotor",
-     0.08664905432473918,
-     0.06332675016929791,
-     0.04933918644255029
+     0.0865332025012627,
+     0.06326780088140004,
+     0.049273218789899535
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     0.0791153503613936,
-     0.019855050628225127,
-     0.04656370230880755
+     0.07859529013633133,
+     0.0193411736677651,
+     0.04625761847814994
     ],
     [
      "Construcción",
-     0.07452925158831715,
-     0.0011328576891146754,
-     0.06802543510725662
+     0.07455135654924565,
+     0.0011357110869212323,
+     0.06804561107243971
     ],
     [
      "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-     0.0713890562457892,
-     0.06970837067920445,
-     0.002934241063950082
+     0.07138838003602298,
+     0.06971035893256455,
+     0.002934213270299773
     ],
     [
      "Administración Pública y Defensa; Planes de Seguridad Social de Afiliación Obligatoria",
-     0.059212257770063524,
-     0.010724122687344231,
-     0.05888665307189747
+     0.059260300973428874,
+     0.010778982108161587,
+     0.05893443208853348
     ]
    ],
    "sup": [
     [
      "Cría de animales",
-     0.18447005559129,
-     0.29495405008213904,
-     0.05983666421314687
+     0.18449181840095477,
+     0.29498467262590405,
+     0.05984241833452963
     ],
     [
      "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-     0.0858838636570574,
-     0.06555047207947377,
-     0.04163033360306324
+     0.08591302764870033,
+     0.0655723003185668,
+     0.04163057297615445
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.08065490622914696,
-     0.08623329061078659,
-     0.03475764480969741
+     0.08051523254631947,
+     0.08620696707142465,
+     0.03474568278492697
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     0.0758362437418822,
-     0.13336355196137892,
-     0.041013490425392804
+     0.07583514927753926,
+     0.1333635519609304,
+     0.04100641312207202
     ],
     [
      "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-     0.05303663802307795,
-     0.06970837067920445,
-     0.002934241063950082
+     0.05304029782231742,
+     0.06971035893256455,
+     0.002934213270299773
     ],
     [
      "Comercio minorista excepto reparaciones",
-     0.05211632251554947,
-     0.01251682508686896,
-     0.02738351649829464
+     0.05214203133953424,
+     0.012552375308373706,
+     0.02740314685891304
     ],
     [
      "Comercio mayorista",
-     0.042268287865971754,
-     0.009658201764933726,
-     0.01380691102119389
+     0.04226009902487664,
+     0.009669358645523669,
+     0.01381121203437695
     ],
     [
      "Servicio de transporte automotor",
-     0.041101906750707615,
-     0.06332675016929791,
-     0.04933918644255029
+     0.04107574990347948,
+     0.06326780088140004,
+     0.049273218789899535
     ],
     [
      "Industrias básicas de hierro y acero",
-     0.040324049798240426,
-     0.043189124263490294,
-     0.0033818830576962658
+     0.040315968453185774,
+     0.043195074484200666,
+     0.0033822936817794603
     ],
     [
      "OTRAS ACTIVIDADES EMPRESARIALES",
-     0.02801923683009389,
-     0.0017602314676793483,
-     0.0036704551553362994
+     0.028019624304604748,
+     0.0017634167041093553,
+     0.0036720267989589247
     ]
    ],
-   "hem_sum10": 1.2424729004000412
+   "hem_sum10": 1.2418950379272151
   },
   "Brasil": {
    "ordenes": [
@@ -4361,7 +4361,7 @@
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
      0.11332121946946805,
      0.006923648100861906,
-     0.11036190207188283
+     0.11036190207188286
     ],
     [
      "Extracción de petróleo y gas",
@@ -4391,13 +4391,13 @@
      "Elaboración de productos lácteos",
      0.04980065509347706,
      0.0022593618439246963,
-     0.04240284765523751
+     0.04240284765523749
     ],
     [
      "Industria básica del hierro y del acero",
      0.04803546145842439,
      0.038582217818930585,
-     0.015933478975418053
+     0.015933478975418046
     ],
     [
      "Fabricación de productos químicos básicos",
@@ -4459,7 +4459,7 @@
      "Tratamiento y disposición final de residuos",
      0.028804526076478258,
      0.04327029599687899,
-     1.923928237705053e-05
+     1.9239282377050535e-05
     ],
     [
      "Cultivo de semillas oleaginosas, leguminosas y cereales",
@@ -4676,63 +4676,63 @@
   "Argentina": {
    "esc": {
     "Clave alternativa (producción)": {
-     "rho": 0.9723222979552093,
-     "dE": -2.220446049250313e-16,
+     "rho": 0.9722492697176242,
+     "dE": 0.0,
      "dH": 0.0,
-     "m_eco": 2.466915560717098e-12,
+     "m_eco": -8.967271369897389e-13,
      "top10": 9,
-     "max_cambio": 0.6438382279113081,
-     "d_trans": -0.3226620148606419
+     "max_cambio": 0.6460650285546592,
+     "d_trans": -0.323923652059585
     },
     "Hogares en el autotransporte $-25$\\,\\%": {
      "rho": 0.999172346640701,
-     "dE": 2.220446049250313e-16,
+     "dE": 0.0,
      "dH": -0.11495431181950078,
-     "m_eco": 0.020181133321589995,
+     "m_eco": 0.020181133318158517,
      "top10": 10,
-     "max_cambio": 0.13202426930769073,
-     "d_trans": 0.06674309074700846
+     "max_cambio": 0.1322010251997443,
+     "d_trans": 0.06683156988196015
     },
     "Hogares en el autotransporte $+25$\\,\\%": {
-     "rho": 0.9997809152872443,
-     "dE": 0.0,
+     "rho": 0.9997565725413827,
+     "dE": -2.220446049250313e-16,
      "dH": 0.09777583088607744,
-     "m_eco": -0.01716531591539483,
+     "m_eco": -0.01716531591870052,
      "top10": 10,
-     "max_cambio": 0.1292415192898969,
-     "d_trans": -0.06523498903214814
+     "max_cambio": 0.12941454957320708,
+     "d_trans": -0.06532158920412257
     },
     "Sin flotas propias": {
      "rho": 0.9954722492697177,
-     "dE": 0.0,
+     "dE": -2.220446049250313e-16,
      "dH": 0.0,
-     "m_eco": 2.4706903190008234e-12,
+     "m_eco": -8.927303341010884e-13,
      "top10": 10,
-     "max_cambio": 0.31995066679430884,
-     "d_trans": 0.1623017744166716
+     "max_cambio": 0.3203790210918773,
+     "d_trans": 0.16251627362354826
     },
     "PCG del AR6 (aproximado)": {
-     "rho": 0.999829600778968,
-     "dE": 0.0006976513926058026,
+     "rho": 0.9998052580331062,
+     "dE": 0.0006976513926060246,
      "dH": 0.008102183650992467,
-     "m_eco": -0.0006022724642763544,
+     "m_eco": -0.0006022724676374436,
      "top10": 9,
-     "max_cambio": 0.05042548564715732,
-     "d_trans": 0.028828222056353936
+     "max_cambio": 0.050423566921594665,
+     "d_trans": 0.02878906986050278
     },
     "Monte Carlo (asociaciones C)": {
-     "rho": 0.9920520934761442,
-     "rho05": 0.975746105160662,
+     "rho": 0.9920155793573516,
+     "rho05": 0.970799659201558,
      "dE": 0.0,
      "dH": 0.0,
      "m_eco": 0.0,
      "top10": NaN,
-     "max_cambio": 0.18546732908157257,
+     "max_cambio": 0.16644267472800547,
      "d_trans": NaN
     }
    },
-   "m_eco_ppp": 240.30438504685733,
-   "m_eco_fx": 478.8990071629615,
+   "m_eco_ppp": 240.30438504766556,
+   "m_eco_fx": 478.8990071645722,
    "ratio_fx": 1.9928850115222831
   },
   "Brasil": {
@@ -4783,13 +4783,13 @@
      "d_trans": 0.0027881877632540686
     },
     "Monte Carlo (asociaciones C)": {
-     "rho": 0.9946324695928079,
-     "rho05": 0.9741512427287147,
+     "rho": 0.9946060285563192,
+     "rho05": 0.9745875198307773,
      "dE": 0.0,
      "dH": 0.0,
      "m_eco": 0.0,
      "top10": NaN,
-     "max_cambio": 0.16593582533346632,
+     "max_cambio": 0.17261701770525692,
      "d_trans": NaN
     }
    },
@@ -4845,13 +4845,13 @@
      "d_trans": 0.007561996216734812
     },
     "Monte Carlo (asociaciones C)": {
-     "rho": 0.9971826176043712,
-     "rho05": 0.9932767011013404,
+     "rho": 0.9972679928284811,
+     "rho05": 0.9933364637582173,
      "dE": 0.0,
      "dH": 0.0,
      "m_eco": 0.0,
      "top10": NaN,
-     "max_cambio": 0.13952265480215065,
+     "max_cambio": 0.13585549166657182,
      "d_trans": NaN
     }
    },
@@ -4894,7 +4894,7 @@
      "dH": 0.0,
      "m_eco": 1.4943601911454607e-13,
      "top10": 9,
-     "max_cambio": 0.5120038829429417,
+     "max_cambio": 0.5120038829429416,
      "d_trans": 0.46882022920779776
     },
     "PCG del AR6 (aproximado)": {
@@ -4907,13 +4907,13 @@
      "d_trans": 0.0019376313605560247
     },
     "Monte Carlo (asociaciones C)": {
-     "rho": 0.9878427842784279,
-     "rho05": 0.9759567956795677,
+     "rho": 0.9873927392739272,
+     "rho05": 0.9762496249624961,
      "dE": 0.0,
      "dH": 0.0,
      "m_eco": 0.0,
      "top10": NaN,
-     "max_cambio": 0.21500921456328492,
+     "max_cambio": 0.21384258635242057,
      "d_trans": NaN
     }
    },
@@ -4969,13 +4969,13 @@
      "d_trans": 0.0018588353264747948
     },
     "Monte Carlo (asociaciones C)": {
-     "rho": 0.980954055321144,
-     "rho05": 0.9638595874355369,
+     "rho": 0.9817627754336615,
+     "rho05": 0.9648370839193625,
      "dE": 0.0,
      "dH": 0.0,
      "m_eco": 0.0,
      "top10": NaN,
-     "max_cambio": 0.6184124810322206,
+     "max_cambio": 0.6146708577470403,
      "d_trans": NaN
     }
    },
@@ -4988,527 +4988,527 @@
   {
    "pais": "Argentina",
    "actividad": "Producción, procesamiento y conservación de carne y productos cárnicos",
-   "m": 1656.191131648686,
-   "q05": 1650.5026281275082,
-   "q95": 1663.5067715220398
+   "m": 1656.3666897231885,
+   "q05": 1650.2958093588923,
+   "q95": 1665.0845074980948
   },
   {
    "pais": "Argentina",
    "actividad": "Construcción",
-   "m": 215.72331160763687,
-   "q05": 209.34885033950928,
-   "q95": 223.4111697164032
+   "m": 215.78729394110803,
+   "q05": 210.05789585189393,
+   "q95": 224.30848746745937
   },
   {
    "pais": "Argentina",
    "actividad": "Cría de animales",
-   "m": 2206.684917896309,
-   "q05": 2204.0270039448155,
-   "q95": 2210.32718612766
+   "m": 2206.897121124583,
+   "q05": 2204.311889721449,
+   "q95": 2210.2814439177255
   },
   {
    "pais": "Argentina",
    "actividad": "Administración Pública y Defensa; Planes de Seguridad Social de Afiliación Obligatoria",
-   "m": 154.18959055700327,
-   "q05": 137.5303005995359,
-   "q95": 181.1311656303872
+   "m": 154.31469576605448,
+   "q05": 138.24621842818905,
+   "q95": 180.3813762090263
   },
   {
    "pais": "Argentina",
    "actividad": "Servicio de transporte automotor",
-   "m": 433.0422481199648,
-   "q05": 348.76470933939993,
-   "q95": 494.38257254252346
+   "m": 432.46326045123675,
+   "q05": 351.2394872544402,
+   "q95": 495.200170836636
   },
   {
    "pais": "Argentina",
    "actividad": "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-   "m": 496.68282278761893,
-   "q05": 492.6213207229815,
-   "q95": 502.6855716975618
+   "m": 493.41790669621446,
+   "q05": 489.42189453730265,
+   "q95": 499.04480519494325
   },
   {
    "pais": "Argentina",
    "actividad": "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-   "m": 294.69885610355124,
-   "q05": 288.16253176623997,
-   "q95": 299.97352128966963
+   "m": 294.7005506135712,
+   "q05": 287.9573611316677,
+   "q95": 300.42412063867255
   },
   {
    "pais": "Argentina",
    "actividad": "Generación captación y distribución de energía eléctrica",
-   "m": 1834.0511702480787,
-   "q05": 1832.265937551166,
-   "q95": 1835.6908020120454
+   "m": 1833.7346856950671,
+   "q05": 1832.241199810405,
+   "q95": 1835.030778564125
   },
   {
    "pais": "Argentina",
    "actividad": "Elaboración de productos lácteos",
-   "m": 773.5071941224631,
-   "q05": 763.3836547056758,
-   "q95": 796.3816594698222
+   "m": 773.6716223692067,
+   "q05": 763.8261437264032,
+   "q95": 797.2425493391014
   },
   {
    "pais": "Argentina",
    "actividad": "Extracción de petróleo crudo y gas natural.",
-   "m": 659.4863697606539,
-   "q05": 655.2040640507636,
-   "q95": 663.6801420226583
+   "m": 659.2594040885847,
+   "q05": 655.4122187243655,
+   "q95": 662.9495674685443
   },
   {
    "pais": "Argentina",
    "actividad": "Restaurantes, bares y cantinas",
-   "m": 226.68148103671373,
-   "q05": 220.61400175763117,
-   "q95": 235.90857513211625
+   "m": 226.84066920783658,
+   "q05": 221.30186536092742,
+   "q95": 235.58265902759274
   },
   {
    "pais": "Argentina",
    "actividad": "Elaboración de aceites y grasas de origen vegetal",
-   "m": 192.77178554009117,
-   "q05": 186.72679685970303,
-   "q95": 202.66952456085204
+   "m": 192.7971310635273,
+   "q05": 187.32107105791573,
+   "q95": 202.48259820607217
   },
   {
    "pais": "Argentina",
    "actividad": "Comercio minorista excepto reparaciones",
-   "m": 82.42985854785975,
-   "q05": 70.92176295889088,
-   "q95": 99.39798291448956
+   "m": 82.48894985765251,
+   "q05": 72.60246896880815,
+   "q95": 98.94002180744316
   },
   {
    "pais": "Argentina",
    "actividad": "Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas y productos químicos de uso agropecuario)",
-   "m": 187.6184848133881,
-   "q05": 159.75343161440915,
-   "q95": 229.3476301437505
+   "m": 188.52278373316054,
+   "q05": 161.5105058156165,
+   "q95": 223.56237546630203
   },
   {
    "pais": "Argentina",
    "actividad": "Fabricación de gas ; distribución de combustibles gaseosos por tuberías",
-   "m": 1099.0300624558174,
-   "q05": 1096.8989416316044,
-   "q95": 1100.8861672376306
+   "m": 1098.8779405197608,
+   "q05": 1097.0915771390974,
+   "q95": 1100.7349477893524
   },
   {
    "pais": "Brasil",
    "actividad": "Abate e produtos de carne, inclusive os produtos do laticínio e da pesca",
    "m": 1856.3370121919968,
-   "q05": 1845.3383602792903,
-   "q95": 1871.2345430503888
+   "q05": 1846.1537707167963,
+   "q95": 1871.8263636407867
   },
   {
    "pais": "Brasil",
    "actividad": "Pecuária, inclusive o apoio à pecuária",
    "m": 5181.403168564067,
-   "q05": 5178.640833560854,
-   "q95": 5183.762798241213
+   "q05": 5178.949357461575,
+   "q95": 5183.748734805446
   },
   {
    "pais": "Brasil",
    "actividad": "Agricultura, inclusive o apoio à agricultura e a pós-colheita",
    "m": 550.9544708725246,
-   "q05": 545.5882546323185,
-   "q95": 557.4842585411392
+   "q05": 545.8537671894856,
+   "q95": 557.9366770562741
   },
   {
    "pais": "Brasil",
    "actividad": "Construção",
    "m": 222.70447180534225,
-   "q05": 220.54690220426096,
-   "q95": 225.43334610308455
+   "q05": 220.34908463571753,
+   "q95": 225.63404958977418
   },
   {
    "pais": "Brasil",
    "actividad": "Outros produtos alimentares",
    "m": 411.9948918571374,
-   "q05": 397.1804324902817,
-   "q95": 430.69432761921
+   "q05": 396.226873706356,
+   "q95": 429.88033499730307
   },
   {
    "pais": "Brasil",
    "actividad": "Comércio por atacado e a varejo, exceto veículos automotores",
    "m": 129.45288954690326,
-   "q05": 110.9598417571399,
-   "q95": 153.9215858946748
+   "q05": 110.05626924218647,
+   "q95": 154.74781269601542
   },
   {
    "pais": "Brasil",
    "actividad": "Água, esgoto e gestão de resíduos",
    "m": 1970.6359369178551,
-   "q05": 1969.2609187392586,
-   "q95": 1972.5862468310393
+   "q05": 1969.4487990227901,
+   "q95": 1972.3918554644742
   },
   {
    "pais": "Brasil",
    "actividad": "Transporte terrestre",
    "m": 618.5604680265972,
-   "q05": 503.4141946715381,
-   "q95": 696.897175652077
+   "q05": 517.066457377912,
+   "q95": 697.7571484006594
   },
   {
    "pais": "Brasil",
    "actividad": "Alimentação",
    "m": 310.0213485007573,
-   "q05": 298.6302554019723,
-   "q95": 333.7251038473725
+   "q05": 299.75198280577945,
+   "q95": 331.7345154667557
   },
   {
    "pais": "Brasil",
    "actividad": "Administração pública, defesa e seguridade social",
    "m": 63.240520099800754,
-   "q05": 59.088352374808785,
-   "q95": 76.58431082695645
+   "q05": 59.09053910347536,
+   "q95": 73.5138123582481
   },
   {
    "pais": "Brasil",
    "actividad": "Extração de petróleo e gás, inclusive as atividades de apoio",
    "m": 477.78613743716824,
-   "q05": 473.8121513727578,
-   "q95": 481.21725278892245
+   "q05": 474.51699795065304,
+   "q95": 481.1462405036566
   },
   {
    "pais": "Brasil",
    "actividad": "Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem costura",
    "m": 1071.634273511885,
-   "q05": 1067.1494451984554,
-   "q95": 1075.592892169233
+   "q05": 1067.1335938068946,
+   "q95": 1075.5951642639568
   },
   {
    "pais": "Brasil",
    "actividad": "Refino de petróleo e coquerias",
    "m": 321.79230871110485,
-   "q05": 318.99425960641577,
-   "q95": 324.2597085747529
+   "q05": 319.43661807025615,
+   "q95": 324.495316752333
   },
   {
    "pais": "Brasil",
    "actividad": "Energia elétrica, gás natural e outras utilidades",
    "m": 350.45410494369384,
-   "q05": 348.70826100484595,
-   "q95": 351.7266734087808
+   "q05": 348.8491971470991,
+   "q95": 351.74511218706255
   },
   {
    "pais": "Brasil",
    "actividad": "Fabricação de automóveis, caminhões e ônibus, exceto peças",
    "m": 184.43502205605202,
-   "q05": 179.0439287758855,
-   "q95": 189.50536944823332
+   "q05": 179.63133891661715,
+   "q95": 190.34680578224715
   },
   {
    "pais": "Colombia",
    "actividad": "Procesamiento y conservación de carne y productos cárnicos de bovinos, bufalinos, porcinos y otras carnes n.c.p.; procesamiento y conservación de carne y productos cárnicos de aves de corral y procesamiento y conservación de pescados, crustáceos y moluscos",
    "m": 888.315494172009,
-   "q05": 883.5443745903586,
-   "q95": 897.8994885867517
+   "q05": 883.471862111571,
+   "q95": 898.3140743112228
   },
   {
    "pais": "Colombia",
    "actividad": "Ganadería, caza y actividades de servicios conexas",
    "m": 1606.8640782278358,
-   "q05": 1605.9852988531297,
-   "q95": 1607.643394002611
+   "q05": 1606.057983232036,
+   "q95": 1607.6647588865922
   },
   {
    "pais": "Colombia",
    "actividad": "Evacuación y tratamiento de aguas residuales; recolección, tratamiento y disposición de desechos y actividades de saneamiento ambiental y otros servicios de gestión de desechos",
    "m": 1662.1395612161734,
-   "q05": 1649.9345722933372,
-   "q95": 1690.892599423674
+   "q05": 1649.938279031161,
+   "q95": 1692.4754892299643
   },
   {
    "pais": "Colombia",
    "actividad": "Extracción de petróleo crudo y gas natural y actividades de apoyo para la extracción de petróleo y de gas natural",
    "m": 379.79297950964167,
-   "q05": 378.3198564839131,
-   "q95": 381.19772055429456
+   "q05": 378.47703462247074,
+   "q95": 381.2951270244288
   },
   {
    "pais": "Colombia",
    "actividad": "Alojamiento y servicios de comida",
    "m": 130.80408673951646,
-   "q05": 127.82292729421346,
-   "q95": 134.78200453062757
+   "q05": 127.48675470882556,
+   "q95": 134.41837790930174
   },
   {
    "pais": "Colombia",
    "actividad": "Transporte terrestre y transporte por tuberías",
    "m": 313.8167843633335,
-   "q05": 298.2541219041368,
-   "q95": 329.16963842583743
+   "q05": 299.3345192900416,
+   "q95": 329.7094895777014
   },
   {
    "pais": "Colombia",
    "actividad": "Comercio al por mayor y en comisión o por contrata; comercio al por menor (incluso el comercio al por menor de combustibles); comercio de vehículos automotores y motocicletas, sus partes, piezas y accesorios",
    "m": 94.0606374791634,
-   "q05": 88.85865728390903,
-   "q95": 98.9193017570606
+   "q05": 89.04523798494914,
+   "q95": 99.1264745492825
   },
   {
    "pais": "Colombia",
    "actividad": "Agricultura y actividades de servicios conexas",
    "m": 157.78974855979595,
-   "q05": 156.258905696106,
-   "q95": 159.09024930077734
+   "q05": 156.25085967306097,
+   "q95": 159.107440118596
   },
   {
    "pais": "Colombia",
    "actividad": "Construcción de edificaciones residenciales y no residenciales",
    "m": 143.28831500046394,
-   "q05": 136.3055969509666,
-   "q95": 150.33168852904672
+   "q05": 137.19548648399334,
+   "q95": 151.08469717094337
   },
   {
    "pais": "Colombia",
    "actividad": "Generación de energía eléctrica; transmisión de energía eléctrica y distribución y comercialización de energía eléctrica",
    "m": 493.4969867717264,
-   "q05": 493.0899344784388,
-   "q95": 493.8546057971844
+   "q05": 493.1201977103471,
+   "q95": 493.9242639015478
   },
   {
    "pais": "Colombia",
    "actividad": "Elaboración de productos lácteos",
    "m": 732.3010082973541,
-   "q05": 723.9134004850212,
-   "q95": 746.7049200331858
+   "q05": 723.805328959853,
+   "q95": 746.2397279500618
   },
   {
    "pais": "Colombia",
    "actividad": "Administración pública y defensa; planes de seguridad social de afiliación obligatoria",
    "m": 63.14604034869748,
-   "q05": 59.273462162433155,
-   "q95": 69.5421092637153
+   "q05": 59.151584620632114,
+   "q95": 69.47797698556637
   },
   {
    "pais": "Colombia",
    "actividad": "Extracción de carbón de piedra y lignito",
    "m": 397.65840953559115,
-   "q05": 343.5575227893566,
-   "q95": 454.5222367949697
+   "q05": 341.1500799799223,
+   "q95": 449.1982374655317
   },
   {
    "pais": "Colombia",
    "actividad": "Fabricación de sustancias químicas básicas, abonos y compuestos inorgánicos nitrogenados, plásticos y caucho sintético en formas primarias; fabricación de otros productos químicos; fabricación de fibras sintéticas y artificiales; fabricación de productos farmacéuticos, sustancias químicas medicinales y productos botánicos de uso farmacéutico",
    "m": 234.28808095022134,
-   "q05": 222.95377314553716,
-   "q95": 250.69203686469328
+   "q05": 222.98113550650035,
+   "q95": 255.09601332478377
   },
   {
    "pais": "Colombia",
    "actividad": "Coquización, fabricación de productos de la refinación del petróleo y actividades de mezcla de combustibles",
    "m": 249.49772777339564,
-   "q05": 246.2662456407574,
-   "q95": 253.36854698737778
+   "q05": 246.53674059237483,
+   "q95": 253.59296875672814
   },
   {
    "pais": "Mexico",
    "actividad": "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
-   "m": 975.9698422346784,
-   "q05": 931.5492397622842,
-   "q95": 1013.7378961347474
+   "m": 975.9698422346786,
+   "q05": 934.0807395765204,
+   "q95": 1025.7990253557105
   },
   {
    "pais": "Mexico",
    "actividad": "Generación, transmisión, distribución y comercialización de energía eléctrica",
    "m": 2514.2304873241355,
-   "q05": 2513.397826282363,
-   "q95": 2515.313291452465
+   "q05": 2513.313796645993,
+   "q95": 2515.4409326025843
   },
   {
    "pais": "Mexico",
    "actividad": "Extracción de petróleo y gas",
    "m": 556.3247616493442,
-   "q05": 553.4931753756141,
-   "q95": 559.4326072570565
+   "q05": 552.6310070563745,
+   "q95": 559.6766089706081
   },
   {
    "pais": "Mexico",
    "actividad": "Elaboración de productos lácteos",
-   "m": 1327.1391783603437,
-   "q05": 1263.7542470078956,
-   "q95": 1406.6512673935194
+   "m": 1327.1391783603433,
+   "q05": 1262.4288119150485,
+   "q95": 1424.448568398044
   },
   {
    "pais": "Mexico",
    "actividad": "Comercio al por menor de abarrotes y alimentos",
-   "m": 113.02490546442297,
-   "q05": 106.55930672960812,
-   "q95": 120.2845768804246
+   "m": 113.02490546442296,
+   "q05": 106.50777134392455,
+   "q95": 119.9399503614643
   },
   {
    "pais": "Mexico",
    "actividad": "Edificación residencial",
    "m": 156.07286006519388,
-   "q05": 152.6277439442147,
-   "q95": 161.34799755831375
+   "q05": 152.4162297159601,
+   "q95": 161.22147709075256
   },
   {
    "pais": "Mexico",
    "actividad": "Explotación de bovinos",
    "m": 4055.055994574646,
-   "q05": 3954.130073189698,
-   "q95": 4162.379776059752
+   "q05": 3957.2296939468856,
+   "q95": 4164.299943610644
   },
   {
    "pais": "Mexico",
    "actividad": "Autotransporte de carga general",
    "m": 186.34825413801744,
-   "q05": 183.66132615460214,
-   "q95": 192.5420577074743
+   "q05": 183.74359229142894,
+   "q95": 191.35862283562926
   },
   {
    "pais": "Mexico",
    "actividad": "Fabricación de productos derivados del petróleo y del carbón",
    "m": 298.3730011125827,
-   "q05": 289.0057512919737,
-   "q95": 312.3103438062854
+   "q05": 289.2644706816928,
+   "q95": 312.91262422467497
   },
   {
    "pais": "Mexico",
    "actividad": "Fabricación de automóviles y camiones",
    "m": 74.18783248761937,
-   "q05": 72.44813308078663,
-   "q95": 76.35403665233135
+   "q05": 72.54886430078655,
+   "q95": 76.38958124259547
   },
   {
    "pais": "Mexico",
    "actividad": "Fabricación de productos químicos básicos",
    "m": 658.5576498147909,
-   "q05": 598.6972820541204,
-   "q95": 722.1736555561247
+   "q05": 590.6008840384786,
+   "q95": 729.0419892403638
   },
   {
    "pais": "Mexico",
    "actividad": "Elaboración de productos de panadería y tortillas",
    "m": 251.4537933560029,
-   "q05": 204.5914280152709,
-   "q95": 312.7211932321364
+   "q05": 204.95691498575596,
+   "q95": 312.4999740245055
   },
   {
    "pais": "Mexico",
    "actividad": "Comercio al por mayor de abarrotes y alimentos",
-   "m": 60.26425205383815,
-   "q05": 56.34951548244008,
-   "q95": 65.52323194610348
+   "m": 60.26425205383814,
+   "q05": 56.436347386082794,
+   "q95": 64.734587985447
   },
   {
    "pais": "Mexico",
    "actividad": "Industria de las bebidas",
    "m": 302.54304007676916,
-   "q05": 252.72080045062256,
-   "q95": 356.23493781933183
+   "q05": 248.23832760878457,
+   "q95": 359.3903876826366
   },
   {
    "pais": "Mexico",
    "actividad": "Transporte colectivo foráneo de pasajeros de ruta fija",
    "m": 378.3464140050596,
-   "q05": 373.4393273978003,
-   "q95": 393.8627536277037
+   "q05": 373.45615412939827,
+   "q95": 394.24840800707864
   },
   {
    "pais": "Uruguay",
    "actividad": "Elaboración y conservación de carne y productos cárnicos excepto de carne de aves y cerdos",
    "m": 4524.172028741634,
-   "q05": 4357.227306494164,
-   "q95": 4639.907249208694
+   "q05": 4343.460251566745,
+   "q95": 4654.458881017004
   },
   {
    "pais": "Uruguay",
    "actividad": "Cría de ganado vacuno, ovino, caprino, caballar, excepto producción de leche; servicios ganaderos aplicados a esta actividad",
    "m": 8379.039617804752,
-   "q05": 8033.565283849318,
-   "q95": 8623.67061007366
+   "q05": 8012.330563207285,
+   "q95": 8648.603955622822
   },
   {
    "pais": "Uruguay",
    "actividad": "Elaboración de productos lácteos",
    "m": 649.1551168460704,
-   "q05": 549.8485525355454,
-   "q95": 790.6376716439635
+   "q05": 552.9324799247432,
+   "q95": 789.3507987880679
   },
   {
    "pais": "Uruguay",
    "actividad": "Servicio de alimento y bebida",
    "m": 409.9091720214364,
-   "q05": 398.10603380718413,
-   "q95": 424.17058571676046
+   "q05": 398.73897868700186,
+   "q95": 424.96761857409575
   },
   {
    "pais": "Uruguay",
    "actividad": "Fabricación de productos textiles",
    "m": 1719.9143591708794,
-   "q05": 1652.86058149544,
-   "q95": 1766.8716256979496
+   "q05": 1648.7104258701677,
+   "q95": 1773.5128690656557
   },
   {
    "pais": "Uruguay",
    "actividad": "Cultivo de soja; servicios agrícolas aplicados al cultivo de soja; propagación de plantas",
    "m": 569.6436990721572,
-   "q05": 322.233479057879,
-   "q95": 1009.4174427860619
+   "q05": 308.78666969973295,
+   "q95": 1009.0734319374926
   },
   {
    "pais": "Uruguay",
    "actividad": "Fabricación de productos de cuero y productos conexos",
    "m": 1079.6915247811105,
-   "q05": 1041.4728348666747,
-   "q95": 1107.0435635907804
+   "q05": 1039.8029672159173,
+   "q95": 1110.4858972289965
   },
   {
    "pais": "Uruguay",
    "actividad": "Evacuación de aguas residuales; recogida de desechos y recuperación de materiales; actividades de descontaminación y otros servicios de gestión de desechos",
    "m": 2255.2913641937625,
-   "q05": 2191.0545770657322,
-   "q95": 2455.039490095088
+   "q05": 2190.877710875052,
+   "q95": 2450.924292198248
   },
   {
    "pais": "Uruguay",
    "actividad": "Construcción de edificios y otras actividades especializadas de construcción",
    "m": 107.86900034371165,
-   "q05": 106.13715414589355,
-   "q95": 109.76703645709182
+   "q05": 106.02490004899418,
+   "q95": 109.57186315719781
   },
   {
    "pais": "Uruguay",
    "actividad": "Administración pública y defensa; planes de seguridad social de afiliación obligatoria",
    "m": 71.02295200038422,
-   "q05": 52.62492596868618,
-   "q95": 103.94656380784795
+   "q05": 52.75472015146955,
+   "q95": 106.66273140819176
   },
   {
    "pais": "Uruguay",
    "actividad": "Elaboración y conservación de carne de aves y cerdos; elaboración de fiambres y chacinados",
    "m": 691.9345609559773,
-   "q05": 668.164263488343,
-   "q95": 715.8485286123683
+   "q05": 668.0042808895572,
+   "q95": 720.5441500326942
   },
   {
    "pais": "Uruguay",
    "actividad": "Elaboración de productos de molinería de arroz y elaboración de aceite de arroz",
    "m": 574.0995827320505,
-   "q05": 496.40472665029165,
-   "q95": 803.4984046178868
+   "q05": 494.54703077355026,
+   "q95": 817.9319717968358
   },
   {
    "pais": "Uruguay",
    "actividad": "Alojamiento",
    "m": 240.28283314622797,
-   "q05": 223.2525182607748,
-   "q95": 272.38233848589226
+   "q05": 224.39521861806995,
+   "q95": 290.92353487514583
   },
   {
    "pais": "Uruguay",
    "actividad": "Fabricación de papel y de los productos de papel",
    "m": 195.36220025870094,
-   "q05": 181.33858849468794,
-   "q95": 211.44173662179327
+   "q05": 180.94395548955652,
+   "q95": 212.82666375457313
   },
   {
    "pais": "Uruguay",
    "actividad": "Transporte de pasajeros por vía terrestre",
    "m": 318.43267438472554,
-   "q05": 134.19314024807287,
-   "q95": 528.0386206640395
+   "q05": 144.6742935115598,
+   "q95": 530.2349813081325
   }
  ],
  "empleo": {
@@ -5516,21 +5516,21 @@
    "anio": 2022,
    "empleo": 21818422.08906834,
    "lam_eco": 17.634455562038756,
-   "m_eco": 240.30438504685733,
-   "t_job_eco": 13.62698066869467,
-   "t_trab": 13.626980668687567,
+   "m_eco": 240.30438504766556,
+   "t_job_eco": 13.626980668740503,
+   "t_trab": 13.626980668733399,
    "comp": {
     "P3": {
      "jobs": 16500518.718072787,
-     "t_job": 12.087498943441691
+     "t_job": 12.087232929182782
     },
     "P5": {
-     "jobs": 3112866.8223023415,
-     "t_job": 14.461026109661459
+     "jobs": 3112866.822302342,
+     "t_job": 14.463909779290313
     },
     "P6": {
      "jobs": 2181977.808922719,
-     "t_job": 23.974843996782138
+     "t_job": 23.97306607557137
     }
    },
    "doble": [
@@ -5542,56 +5542,56 @@
     ],
     [
      "Otras actividades de servicios",
-     108.53074030834989,
-     41.834795422708225,
+     108.53074030834988,
+     41.93050082980857,
      487150.2018525537
     ],
     [
      "Enseñanza Privada - Adultos y otros servicios de enseñanza",
      37.31684949554794,
-     85.65791945871945,
+     85.72505855623476,
      736740.0311071969
     ],
     [
      "Reparación de efectos personales y enseres domésticos",
      37.108059975242334,
-     36.0697247174286,
+     36.08284796824178,
      150709.2713004752
     ],
     [
      "ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS",
      35.35175597219901,
-     87.20208174873429,
+     87.30274836576851,
      385268.48477073375
     ],
     [
      "Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",
      34.11123556464848,
-     121.3099664497996,
+     121.44645989132957,
      250501.47950072453
     ],
     [
      "Enseñanza Pública - Todos los niveles",
      31.98227332415803,
-     14.677899585234051,
+     14.707503066870778,
      1496024.84128239
     ],
     [
      "Comercios por mayor y menor, mantenimiento y reparación de automotores",
      31.306838773180573,
-     104.64900246123813,
+     104.73635141964598,
      559309.0080282864
     ],
     [
      "Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación de medias. 18402 - Fabricación de suéteres y artículos similares de punto. 18900-Servicios industriales para la industria confeccionista.",
      30.47844881114285,
-     73.5946899446622,
+     73.6860274258665,
      244656.23581467377
     ],
     [
      "SERVICIOS SOCIALES Y DE SALUD - Públicos",
      25.529645915203044,
-     67.9452197970752,
+     68.02665690135915,
      499717.104858824
     ]
    ],
@@ -5600,14 +5600,14 @@
    "tension": [
     [
      "Servicio de transporte automotor",
-     18.542849003588607,
-     433.0422481199648,
+     18.542849003588604,
+     432.46326045123675,
      650398.0312353066
     ],
     [
      "Fabricación de otros productos elaborados de metal; actividades de servicios de trabajo de metales",
      20.23204222773682,
-     246.27517138373022,
+     246.35787960903266,
      243983.834707446
     ]
    ],
@@ -5617,164 +5617,164 @@
     [
      "Cría de animales",
      10.153762326587735,
-     2206.684917896309,
-     217.3268239811051
+     2206.897121124583,
+     217.34772295642566
     ],
     [
      "Generación captación y distribución de energía eléctrica",
      7.278928269345103,
-     1834.0511702480787,
-     251.96719934335763
+     1833.7346856950671,
+     251.92371978959633
     ],
     [
      "Elaboración de aluminio primario y semielaborados de aluminio. 27209 - Producción de metales no ferrosos n.c.p. y sus semielaborados",
-     4.4890744957055055,
-     671.2084259745077,
-     149.5204471693714
+     4.489074495705503,
+     671.344075133112,
+     149.55066479189796
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
      6.448954524414563,
-     659.4863697606539,
-     102.26252445477157
+     659.2594040885847,
+     102.2273302738838
     ],
     [
      "Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias químicas orgánicas básicas, n.c.p.",
      6.0027395997558495,
-     608.2799020583702,
-     101.33371470638355
+     608.3840676836152,
+     101.35106772053882
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     6.469465079725287,
-     496.68282278761893,
-     76.77339883079013
+     6.469465079725288,
+     493.41790669621446,
+     76.26873329025935
     ],
     [
      "Servicio de transporte automotor",
-     18.542849003588607,
-     433.0422481199648,
-     23.3535983621588
+     18.542849003588604,
+     432.46326045123675,
+     23.322374051988557
     ],
     [
      "Fabricación de papel y de productos de papel",
      8.63854829812386,
-     304.6335866056027,
-     35.264442136853454
+     304.88819279954913,
+     35.29391539846637
     ],
     [
      "Fabricación de otros productos elaborados de metal; actividades de servicios de trabajo de metales",
      20.23204222773682,
-     246.27517138373022,
-     12.172531502830838
+     246.35787960903266,
+     12.176619484872958
     ],
     [
      "Restaurantes, bares y cantinas",
-     19.154233031246207,
-     226.68148103671373,
-     11.834537079450236
+     19.154233031246203,
+     226.84066920783658,
+     11.842847940598434
     ],
     [
      "Fabricación de plásticos en formas primarias y de caucho sintético",
      4.392839403352809,
-     218.5125171786683,
-     49.74288771219132
+     220.48551825287174,
+     50.19202798185325
     ],
     [
      "Construcción",
-     22.632156912854164,
-     215.72331160763687,
-     9.531716859258546
+     22.632156912854168,
+     215.78729394110803,
+     9.534543913423887
     ],
     [
      "Elaboración de aceites y grasas de origen vegetal",
      10.174060296828976,
-     192.77178554009117,
-     18.947379897106934
+     192.7971310635273,
+     18.949871087712914
     ],
     [
      "Hilatura, tejedura y acabado de productos textiles. 172 - Fabricación de otros productos textiles",
      22.491263458425863,
-     191.48521843996198,
-     8.513759967016268
+     191.72203338492798,
+     8.524289164071105
     ],
     [
      "Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas y productos químicos de uso agropecuario)",
      9.292473026896488,
-     187.6184848133881,
-     20.19037174176756
+     188.52278373316054,
+     20.287686947004637
     ],
     [
      "Fabricación de vehículos automotores. 342 - Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques",
      8.896576260483936,
-     125.35675423616063,
-     14.090449018344248
+     125.43419309899637,
+     14.099153362641246
     ],
     [
      "Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",
      34.11123556464848,
-     121.3099664497996,
-     3.5563052595937155
+     121.44645989132957,
+     3.560306681391272
     ],
     [
      "Fabricación de envases plásticos. 25209 - Fabricación de productos plásticos en formas básicas y artículos de plástico n.c.p., excepto muebles",
      6.369112851846625,
-     118.50456674720853,
-     18.60613393164324
+     119.21991082216115,
+     18.718448486525908
     ],
     [
      "Servicios de Telecomunicaciones",
      8.615971614850762,
-     105.29087809494304,
-     12.220430010871942
+     105.33958434743343,
+     12.22608303001681
     ],
     [
      "Comercios por mayor y menor, mantenimiento y reparación de automotores",
      31.306838773180573,
-     104.64900246123813,
-     3.3426882611631523
+     104.73635141964598,
+     3.345478353099317
     ],
     [
      "ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS",
      35.35175597219901,
-     87.20208174873429,
-     2.4666973209848733
+     87.30274836576851,
+     2.469544891473688
     ],
     [
      "Enseñanza Privada - Adultos y otros servicios de enseñanza",
      37.31684949554794,
-     85.65791945871945,
-     2.2954220577741644
+     85.72505855623476,
+     2.2972212208445444
     ],
     [
      "Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación de medias. 18402 - Fabricación de suéteres y artículos similares de punto. 18900-Servicios industriales para la industria confeccionista.",
      30.47844881114285,
-     73.5946899446622,
-     2.4146468345776233
+     73.6860274258665,
+     2.41764362361273
     ],
     [
      "SERVICIOS SOCIALES Y DE SALUD - Públicos",
      25.529645915203044,
-     67.9452197970752,
-     2.6614242916942863
+     68.02665690135915,
+     2.6646141950934346
     ],
     [
      "Otras actividades de servicios",
-     108.53074030834989,
-     41.834795422708225,
-     0.3854649411203697
+     108.53074030834988,
+     41.93050082980857,
+     0.3863467687650392
     ],
     [
      "Reparación de efectos personales y enseres domésticos",
      37.108059975242334,
-     36.0697247174286,
-     0.9720186057016592
+     36.08284796824178,
+     0.9723722553082927
     ],
     [
      "Enseñanza Pública - Todos los niveles",
      31.98227332415803,
-     14.677899585234051,
-     0.4589385950293596
+     14.707503066870778,
+     0.4598642165865478
     ]
    ],
    "fuente": "empleo_multiplicadores"
@@ -6289,7 +6289,7 @@
     },
     "P6": {
      "jobs": 11303507.628124254,
-     "t_job": 13.591813071979864
+     "t_job": 13.59181307197986
     }
    },
    "doble": [
@@ -6307,7 +6307,7 @@
     ],
     [
      "Servicios de empleo",
-     62.444844167529034,
+     62.44484416752902,
      18.78209607148861,
      4088302.0
     ],
@@ -6332,7 +6332,7 @@
     [
      "Fabricación de muebles, excepto de oficina y estantería",
      37.6406642102692,
-     97.87378252297668,
+     97.87378252297667,
      298465.0
     ],
     [
@@ -6343,8 +6343,8 @@
     ],
     [
      "Comercio al por menor de abarrotes y alimentos",
-     33.025770133503386,
-     113.02490546442297,
+     33.02577013350338,
+     113.02490546442296,
      9973725.0
     ],
     [
@@ -6365,14 +6365,14 @@
     ],
     [
      "Elaboración de productos lácteos",
-     28.803858667711612,
-     1327.1391783603437,
+     28.803858667711598,
+     1327.1391783603433,
      121010.0
     ],
     [
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
      26.125569689592073,
-     975.9698422346784,
+     975.9698422346786,
      259526.0
     ],
     [
@@ -6383,7 +6383,7 @@
     ],
     [
      "Cultivo de hortalizas",
-     47.57980697007177,
+     47.579806970071765,
      518.4925190210419,
      532216.0
     ],
@@ -6417,27 +6417,27 @@
     ],
     [
      "Fabricación de cemento y productos de concreto",
-     10.256059679734319,
+     10.256059679734317,
      1715.190092870944,
-     167.23675041206232
+     167.23675041206235
     ],
     [
      "Elaboración de productos lácteos",
-     28.803858667711612,
-     1327.1391783603437,
-     46.07504826594754
+     28.803858667711598,
+     1327.1391783603433,
+     46.075048265947544
     ],
     [
      "Industria básica del hierro y del acero",
-     6.2129895199094705,
-     1312.8957436501496,
-     211.3146560835145
+     6.212989519909469,
+     1312.8957436501491,
+     211.31465608351448
     ],
     [
      "Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",
      26.125569689592073,
-     975.9698422346784,
-     37.35688269502066
+     975.9698422346786,
+     37.356882695020666
     ],
     [
      "Captación, tratamiento y suministro de agua",
@@ -6459,9 +6459,9 @@
     ],
     [
      "Cultivo de hortalizas",
-     47.57980697007177,
+     47.579806970071765,
      518.4925190210419,
-     10.89732287790027
+     10.897322877900272
     ],
     [
      "Cultivo de frutales y nueces",
@@ -6483,9 +6483,9 @@
     ],
     [
      "Fabricación de pulpa, papel y cartón",
-     7.51421737071868,
+     7.514217370718679,
      439.00037279047507,
-     58.42263420554839
+     58.4226342055484
     ],
     [
      "Conservación de frutas, verduras, guisos y otros alimentos preparados",
@@ -6501,9 +6501,9 @@
     ],
     [
      "Fabricación de productos derivados del petróleo y del carbón",
-     2.763137944976675,
+     2.7631379449766746,
      298.3730011125827,
-     107.9833895571585
+     107.98338955715852
     ],
     [
      "Elaboración de azúcares, chocolates, dulces y similares",
@@ -6514,8 +6514,8 @@
     [
      "Elaboración de alimentos para animales",
      33.11181349784466,
-     262.41934108778554,
-     7.925248223111282
+     262.4193410877856,
+     7.925248223111284
     ],
     [
      "Otras industrias alimentarias",
@@ -6531,21 +6531,21 @@
     ],
     [
      "Fabricación de productos de hierro y acero",
-     7.251406166053366,
+     7.251406166053362,
      176.2546040528077,
-     24.30626557341714
+     24.306265573417154
     ],
     [
      "Fabricación de productos de cartón y papel",
-     12.59871060599332,
+     12.598710605993316,
      171.3216788850908,
-     13.598350199709447
+     13.59835019970945
     ],
     [
      "Servicios de administración de negocios",
-     18.634156508864216,
-     156.37130920330543,
-     8.391649449167181
+     18.634156508864212,
+     156.37130920330537,
+     8.39164944916718
     ],
     [
      "Cimentaciones, montaje de estructuras prefabricadas y trabajos en exteriores",
@@ -6573,15 +6573,15 @@
     ],
     [
      "Fabricación de resinas y hules sintéticos, y fibras químicas",
-     5.304938982442107,
+     5.304938982442105,
      118.8790389362087,
-     22.409124653396713
+     22.40912465339672
     ],
     [
      "Fabricación de productos de plástico",
-     10.562490230404489,
+     10.562490230404487,
      115.3549653840326,
-     10.92119025606096
+     10.921190256060962
     ],
     [
      "Servicios de preparación de alimentos y bebidas alcohólicas y no alcohólicas",
@@ -6591,9 +6591,9 @@
     ],
     [
      "Fabricación de productos farmacéuticos",
-     8.380241825153709,
+     8.380241825153707,
      101.5297500691843,
-     12.115372346945616
+     12.11537234694562
     ],
     [
      "Reparación y mantenimiento de automóviles y camiones",
@@ -6603,15 +6603,15 @@
     ],
     [
      "Corporativos",
-     6.0482140543735285,
-     79.60272453029064,
-     13.161360331274826
+     6.048214054373526,
+     79.60272453029063,
+     13.16136033127483
     ],
     [
      "Servicios de empleo",
-     62.444844167529034,
+     62.44484416752902,
      18.78209607148861,
-     0.30077897257777436
+     0.3007789725777745
     ]
    ],
    "fuente": "empleo_multiplicadores"
@@ -6879,33 +6879,33 @@
     "sube": [
      [
       "Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, excepto los veterinarios",
-      3.204457894999996
+      3.185120777000002
      ],
      [
       "Servicio de transporte automotor",
-      2.9272647560000005
+      2.9486815700000006
      ],
      [
       "Fabricación de productos minerales no metálicos n.c.p.",
-      1.5415880939999989
+      1.5421934309999996
      ],
      [
       "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-      1.1836050030000005
+      1.1828353540000025
      ],
      [
       "Fundición de hierro y acero. 27320 - Fundición de metales no ferrosos",
-      0.926044351
+      0.9259526059999998
      ]
     ],
     "baja": [
      [
       "Industrias básicas de hierro y acero",
-      -1.8078419790000007
+      -1.810097133000001
      ],
      [
       "Cría de animales",
-      -1.5870052770000038
+      -1.5955570889999944
      ],
      [
       "Generación captación y distribución de energía eléctrica",
@@ -6913,11 +6913,11 @@
      ],
      [
       "Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias químicas orgánicas básicas, n.c.p.",
-      -1.4314439300000004
+      -1.4316434010000008
      ],
      [
       "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-      -1.245254277
+      -1.2999834759999995
      ]
     ]
    }

@@ -178,7 +178,7 @@ html { scroll-behavior: smooth }
       <tr><td class="num">2</td><td><strong>Clasificar la actividad de la MIP en CIIU Rev. 4.</strong> Cada actividad se lleva a su sección o división CIIU con un puente por país: ClaNAE (Argentina), CNAE (Brasil), CIIU A.C. (Colombia), SCIAN (México) y el nombre de la actividad (Uruguay).</td><td>Código y nombre de la actividad en la MIP publicada</td></tr>
       <tr><td class="num">3</td><td><strong>Fijar la lista de cada categoría</strong> según el proceso que la genera (tabla siguiente). La lista se escribe una vez, en sectores CIIU, y vale igual para los cinco países.</td><td>Definición IPCC 2006 y descripción de la fuente</td></tr>
       <tr><td class="num">4</td><td><strong>Repartir y filtrar.</strong> La regla propia de la categoría reparte con su clave (balance, compras, carga orgánica…). Después se quita toda pareja cuya actividad no está en la lista, y lo que llevaba se reparte entre las actividades que quedan <em>dentro de la misma regla</em>, en proporción a lo que ya tenían.</td><td>Clave de reparto de la categoría</td></tr>
-      <tr><td class="num">5</td><td><strong>Verificar y dejar rastro.</strong> Cada pareja quitada se escribe en una traza con su categoría, actividad, regla y emisión. Una prueba automática recorre las 12.078 parejas de los 35 país-año y falla si alguna queda fuera de su lista.</td><td>trazas/excluidas_*.csv · tests/test_correspondencia.py</td></tr>
+      <tr><td class="num">5</td><td><strong>Verificar y dejar rastro.</strong> Cada pareja quitada se escribe en una traza con su categoría, actividad, regla y emisión. Una prueba automática recorre las 12.574 parejas de los 35 país-año y falla si alguna queda fuera de su lista.</td><td>trazas/excluidas_*.csv · tests/test_correspondencia.py</td></tr>
     </tbody></table></div>
 
   <h4>Cuándo la lista es amplia y cuándo es estrecha</h4>
@@ -201,7 +201,7 @@ html { scroll-behavior: smooth }
       <tr><td>1A4a Comercial e institucional</td><td>Compras de combustible o balance (sector comercial)</td><td>Servicios (E, G, H52, H53, I, J, K, M, N, O, P, Q, R, S), sin L ni T</td><td>Calderas, cocinas, calefacción y plantas de emergencia de edificios</td></tr>
       <tr><td>1A4b Residencial</td><td>—</td><td>Sólo hogares</td><td>Combustión de la vivienda</td></tr>
       <tr><td>1A4c Agropecuario, silvicultura y pesca</td><td>Compras de combustible</td><td>A01, A02, A03</td><td>Maquinaria y bombeo del campo</td></tr>
-      <tr><td>1B Emisiones fugitivas</td><td>Directa o producción</td><td>B05, B06, B09, C19; distribución de gas en D; fugas tras el medidor a hogares</td><td>Definición IPCC</td></tr>
+      <tr><td>1B Emisiones fugitivas</td><td>Directa o producción</td><td>B05, B06, B09, C19; distribución de gas en D; fugas tras el medidor a hogares y, la parte no residencial, a quien compra gas por red</td><td>Definición IPCC</td></tr>
       <tr><td>2A Minerales (cemento, cal, vidrio, cerámica)</td><td>Directa</td><td>C23</td><td>Definición IPCC</td></tr>
       <tr><td>2B Química · 2C Metales</td><td>Directa o producción</td><td>C20 (y C19 en petroquímica) · C241, C242</td><td>Definición IPCC; la fuente nombra el producto</td></tr>
       <tr><td>2D1 Lubricantes</td><td>Compras de lubricantes o de derivados que los incluyen</td><td>Quien opera motores y maquinaria: A, B, C, D, E, F, H49-H53</td><td>El lubricante se oxida en el motor, no en el taller que lo vende</td></tr>
@@ -235,10 +235,10 @@ html { scroll-behavior: smooth }
       <tr><td>México</td><td class="num">8</td><td class="num">1,472</td><td>Inmobiliarias en combustión comercial (1A4a), sobre todo 2008</td></tr>
       <tr><td>Colombia</td><td class="num">33</td><td class="num">0,439</td><td>Inmobiliarias en combustión comercial; talleres de vehículos en lubricantes</td></tr>
       <tr><td>Uruguay</td><td class="num">9</td><td class="num">0,053</td><td>Distribución de gas e inmobiliarias en «otros sectores» (1.A.4)</td></tr>
-      <tr><td>Argentina</td><td class="num">500</td><td class="num">1,326</td><td>Usuarios de gas en las fugas tras el medidor (1B2bvi1), que la lista debería admitir: por corregir</td></tr>
+      <tr><td>Argentina</td><td class="num">4</td><td class="num">0,019</td><td>Inmobiliarias en combustión comercial (1A4ai) y en fugas tras el medidor, sólo en 1997</td></tr>
       <tr><td>Brasil</td><td class="num">0</td><td class="num">0</td><td>Sus reglas ya cumplían la lista</td></tr>
     </tbody></table></div>
-  <p>El filtro mueve poco en toneladas porque la revisión del 5 de noviembre ya había reescrito las reglas de reparto. Su valor está en <strong>garantizar por construcción</strong> que ninguna de las 12.078 parejas quede en una actividad sin el proceso, y en hacerlo con un criterio único y escrito para los cinco países. Varios casos se corrigieron además en la regla de origen (arroz y suelos de Argentina, parafina de Uruguay; ver tabla siguiente).</p>
+  <p>El filtro mueve poco en toneladas porque la revisión del 5 de noviembre ya había reescrito las reglas de reparto. Su valor está en <strong>garantizar por construcción</strong> que ninguna de las 12.574 parejas quede en una actividad sin el proceso, y en hacerlo con un criterio único y escrito para los cinco países. Varios casos se corrigieron además en la regla de origen (arroz y suelos de Argentina, parafina de Uruguay; ver tabla siguiente).</p>
 
   <h4>Lo que la lista no hace</h4>
   <ul>
@@ -375,9 +375,8 @@ html { scroll-behavior: smooth }
 <section class="parte" id="sig">
   <h2 style="margin-top:44px">Siguientes pasos</h2>
   <ol class="next">
-    <li><b>Validar con el equipo las decisiones de criterio de la parte ambiental</b>México 5622 (rellenos, 27,9 Mt en una rama de producción muy pequeña), Argentina 1A2gviii («industria no especificada»), México 2A4 (6,6 Mt, asignadas a los compradores de caliza), fugas de gas tras el medidor en Argentina (1B2bvi1, hasta 0,24 Mt al año: la lista deja fuera a usuarios que sí compran gas), diésel de hogares en Argentina y el NIR 2024 de Brasil que falta archivar.<span class="who">Equipo · ambiental</span></li>
+    <li><b>Validar con el equipo las decisiones de criterio de la parte ambiental</b>México 5622 (rellenos, 27,9 Mt en una rama de producción muy pequeña), Argentina 1A2gviii («industria no especificada»), México 2A4 (6,6 Mt, asignadas a los compradores de caliza), diésel de hogares en Argentina y el NIR 2024 de Brasil que falta archivar.<span class="who">Equipo · ambiental</span></li>
     <li><b>Validar la correspondencia CIIU → sector de la MIP</b>El libro Correspondencias_CIIU_sector_MIP.xlsx está en revisión del equipo. Las de Argentina y México son propias, sin una correlativa oficial.<span class="who">Equipo · empleo</span></li>
-    <li><b>Comparar una muestra de la correspondencia de Uruguay con el original</b>El anexo del BCU es un PDF escaneado que se leyó con reconocimiento de texto.<span class="who">Datos · empleo</span></li>
     <li><b>Encuestas para los demás años de Colombia</b>Todos los años usan la estructura interna de la GEIH 2023 dentro de cada agrupación.<span class="who">Datos · empleo</span></li>
   </ol>
 </section>

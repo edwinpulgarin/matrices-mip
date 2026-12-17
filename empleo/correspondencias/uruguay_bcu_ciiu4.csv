@@ -119,7 +119,6 @@ C.1,10111,5,9,OCR
 C.1,10112,5,9,OCR
 C.2,10111,5,9,OCR
 C.2,10112,6,9,OCR
-C.2,10117,1,9,OCR
 C.2,10119,6,9,OCR
 C.2,10120,6,9,OCR
 C.2,10130,6,9,OCR
@@ -661,7 +660,6 @@ R.1,92009,6,46,OCR
 R.1,93111,6,46,OCR
 R.1,93119,4,47,OCR
 R.1,93120,4,47,OCR
-R.1,93149,1,47,OCR
 R.1,93191,4,47,OCR
 R.1,93192,6,47,OCR
 R.1,93199,6,47,OCR
@@ -669,13 +667,11 @@ R.1,93210,5,47,OCR
 R.1,93291,5,47,OCR
 R.1,93292,4,47,OCR
 R.1,93299,6,47,OCR
-R.1,93919,1,47,OCR
 S.1,94110,2,47,OCR
 S.1,94120,5,47,OCR
 S.1,94200,2,47,OCR
 S.1,94910,6,47,OCR
 S.1,94920,3,47,OCR
-S.1,94990,2,47,OCR
 S.1,94991,4,47,OCR
 S.1,94999,4,47,OCR
 S.2,95110,4,47,OCR
@@ -704,37 +700,40 @@ T.1,97001,6,48,OCR
 T.1,97002,6,48,OCR
 T.1,97003,6,48,OCR
 T.1,97009,6,48,OCR
-A.4,01110,0,,transcrito del PDF
-A.4,01300,0,,transcrito del PDF
-A.4,01500,0,,transcrito del PDF
-A.4,01611,0,,transcrito del PDF
-A.4,01612,0,,transcrito del PDF
-A.4,01619,0,,transcrito del PDF
-A.4,01630,0,,transcrito del PDF
-A.4,01640,0,,transcrito del PDF
-I.1,55110,0,,transcrito del PDF
-I.1,55120,0,,transcrito del PDF
-I.1,55130,0,,transcrito del PDF
-I.1,55191,0,,transcrito del PDF
-I.1,55192,0,,transcrito del PDF
-I.1,55199,0,,transcrito del PDF
-I.1,55200,0,,transcrito del PDF
-I.1,55901,0,,transcrito del PDF
-I.1,55909,0,,transcrito del PDF
-I.2,56101,0,,transcrito del PDF
-I.2,56102,0,,transcrito del PDF
-I.2,56103,0,,transcrito del PDF
-I.2,56104,0,,transcrito del PDF
-I.2,56109,0,,transcrito del PDF
-I.2,56210,0,,transcrito del PDF
-I.2,56290,0,,transcrito del PDF
-I.2,56301,0,,transcrito del PDF
-I.2,56302,0,,transcrito del PDF
-I.2,56309,0,,transcrito del PDF
-O.1,84110,0,,transcrito del PDF
-O.1,84120,0,,transcrito del PDF
-O.1,84130,0,,transcrito del PDF
-O.1,84210,0,,transcrito del PDF
-O.1,84220,0,,transcrito del PDF
-O.1,84230,0,,transcrito del PDF
-O.1,84300,0,,transcrito del PDF
+A.4,01110,0,2,transcrito del PDF
+A.4,01300,0,2,transcrito del PDF
+A.4,01500,0,2,transcrito del PDF
+A.4,01611,0,3,transcrito del PDF
+A.4,01612,0,3,transcrito del PDF
+A.4,01619,0,3,transcrito del PDF
+A.4,01630,0,3,transcrito del PDF
+A.4,01640,0,3,transcrito del PDF
+I.1,55110,0,35,transcrito del PDF
+I.1,55120,0,35,transcrito del PDF
+I.1,55130,0,35,transcrito del PDF
+I.1,55191,0,35,transcrito del PDF
+I.1,55192,0,35,transcrito del PDF
+I.1,55199,0,35,transcrito del PDF
+I.1,55200,0,35,transcrito del PDF
+I.1,55901,0,35,transcrito del PDF
+I.1,55909,0,35,transcrito del PDF
+I.2,56101,0,35,transcrito del PDF
+I.2,56102,0,35,transcrito del PDF
+I.2,56103,0,35,transcrito del PDF
+I.2,56104,0,35,transcrito del PDF
+I.2,56109,0,35,transcrito del PDF
+I.2,56210,0,35,transcrito del PDF
+I.2,56290,0,35,transcrito del PDF
+I.2,56301,0,35,transcrito del PDF
+I.2,56302,0,35,transcrito del PDF
+I.2,56309,0,35,transcrito del PDF
+O.1,84110,0,44,transcrito del PDF
+O.1,84120,0,44,transcrito del PDF
+O.1,84130,0,44,transcrito del PDF
+O.1,84210,0,44,transcrito del PDF
+O.1,84220,0,44,transcrito del PDF
+O.1,84230,0,45,transcrito del PDF
+O.1,84300,0,45,transcrito del PDF
+S.2,95292,0,47,transcrito del PDF
+S.3,96021,0,48,transcrito del PDF
+S.3,96095,0,48,transcrito del PDF

@@ -86,7 +86,7 @@ def num(s) -> float:
         return float("nan")
 
 
-from src.ambiental_relevancia import (CMAN, ESPERADO, EXCEPCION, GRUPO_B, HOG_OK, MET, MIN, SERV, TODO,  # noqa: E402
+from src.ambiental_relevancia import (CMAN, ESPERADO, EXCEPCION, GRUPO_B, HOG_OK, MET, MIN, SERV, TODO, USUARIOS_GAS,  # noqa: E402
                                      clave, esperado, sector, tokens)
 
 
@@ -186,7 +186,7 @@ def bloque_b(pais, anio, L, nombres) -> list[dict]:
                 out.append(dict(prueba="B2", code=c, clave=k, act=act, nombre="Hogares", sector="HOG", Mt=mt,
                                 detalle="categoría que no debería ir a hogares"))
             continue
-        ok = esperado(k)
+        ok = USUARIOS_GAS if pais == "argentina" and c.startswith("1B2bvi") else esperado(k)   # fugas tras el medidor
         if ok is not TODO and not (sec & ok):
             exc = next((m for (pp, pre, sc), m in EXCEPCION.items() if pp == pais and c.startswith(pre) and sc in sec), None)
             out.append(dict(prueba="B1x" if exc else "B1", code=c, clave=k, act=act, nombre=nombres.get(act, "")[:60],

@@ -58,7 +58,7 @@ FOCO = {
     "mexico": ("México", 2018, 2018, "ENIGH 2018", "trabajos.scian", "Catálogo de actividad ENIGH (SCIAN 2013 adaptado)",
                "PROPIA sobre catálogos oficiales: catálogo ENIGH 2018 ↔ ramas SCIAN de la MIP del INEGI, código por código"),
     "uruguay": ("Uruguay", 2017, 2017, "ECH 2017", "f72_2", "CIIU Rev. 4 (clase, 4 díg.)",
-                "OFICIAL: anexo CIIU Rev. 4 → actividades del COU del BCU (leído por OCR; validar muestra)"),
+                "OFICIAL: anexo CIIU Rev. 4 → actividades del COU del BCU (leído por OCR y cotejado completo con el PDF)"),
 }
 CORREGIDAS_CO = {"0162": "A0102 (Ganadería)", "0170": "A0102 (Ganadería)", "1084": "028 (Molinería y otros alimentos)",
                  "1089": "028 (Molinería y otros alimentos)"}

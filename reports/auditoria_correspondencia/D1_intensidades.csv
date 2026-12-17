@@ -1,11 +1,11 @@
 ﻿pais,anio,act,nombre,sector,e_Mt,x,rel,part,serv,prueba,rel_ant,anio_ant
-argentina,1997,120,Servicios de saneamiento,E,12.614266858,2117.731691,11.278019475857295,0.05376302283713107,True,D1 servicio con intensidad mayor que la media,,
-argentina,2004,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,14.776175001,2091.224477,22.069747564325333,0.0552985196958972,True,D1 servicio con intensidad mayor que la media,,
-argentina,2018,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,19.542033118,103838.386659,15.198791634114151,0.06595335994038519,True,D1 servicio con intensidad mayor que la media,,
-argentina,2019,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.199164929,157371.916889,15.567812644407756,0.06969062327745233,True,D1 servicio con intensidad mayor que la media,,
-argentina,2020,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.405072019,205528.485795,15.83089449984,0.07337697842953839,True,D1 servicio con intensidad mayor que la media,,
-argentina,2021,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.502958,328135.268598,16.332708552429562,0.06931571528047595,True,D1 servicio con intensidad mayor que la media,,
-argentina,2022,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.725638121,576788.6553,16.764535864368327,0.06970837067920446,True,D1 servicio con intensidad mayor que la media,,
+argentina,1997,120,Servicios de saneamiento,E,12.61449147,2117.731691,11.278220294530156,0.053763980152280094,True,D1 servicio con intensidad mayor que la media,,
+argentina,2004,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,14.7768941,2091.224477,22.070821612737745,0.055301210858862034,True,D1 servicio con intensidad mayor que la media,,
+argentina,2018,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,19.543393913,103838.386659,15.199849990608172,0.0659579525533031,True,D1 servicio con intensidad mayor que la media,,
+argentina,2019,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.200757012,157371.916889,15.569039687969735,0.06969611624120878,True,D1 servicio con intensidad mayor que la media,,
+argentina,2020,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.40597859,205528.485795,15.831597846210418,0.07338023847472731,True,D1 servicio con intensidad mayor que la media,,
+argentina,2021,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.503687946,328135.268598,16.333290029106276,0.06931818305681786,True,D1 servicio con intensidad mayor que la media,,
+argentina,2022,900,"Eliminación de desperdicios y aguas residuales, saneamiento ",E,20.726229267,576788.6553,16.76501402996649,0.06971035893256455,True,D1 servicio con intensidad mayor que la media,,
 brasil,2010,3680,"Água, esgoto e gestão de resíduos",E,69.816491875,43036.0,10.673381706504278,0.06960589238417227,True,D1 servicio con intensidad mayor que la media,,
 brasil,2011,3680,"Água, esgoto e gestão de resíduos",E,70.190018846,46839.0,10.941834391407093,0.06890348194874202,True,D1 servicio con intensidad mayor que la media,,
 brasil,2012,3680,"Água, esgoto e gestão de resíduos",E,70.446257661,50762.0,10.949452004696596,0.06759139625366355,True,D1 servicio con intensidad mayor que la media,,
@@ -37,5 +37,5 @@ mexico,2018,5622,Tratamiento y disposición final de residuos,E,27.893505428,550
 uruguay,2012,E.2,Evacuación de aguas residuales; recogida de desechos y recup,E,1.216033352,6169.044,10.062823854292693,0.03306531239931528,True,D1 servicio con intensidad mayor que la media,,
 uruguay,2016,E.2,Evacuación de aguas residuales; recogida de desechos y recup,E,1.303248292,11150.34,9.346016422111255,0.037507047918463564,True,D1 servicio con intensidad mayor que la media,,
 uruguay,2017,E.2,Evacuación de aguas residuales; recogida de desechos y recup,E,1.36667857,12416.34,9.411192679932624,0.03986957177842903,True,D1 servicio con intensidad mayor que la media,,
-argentina,2018,273,Fundición de hierro y acero. 27320 - Fundición de metales no,C241_2431+C242_2432,3.269987786,63076.519515,4.186736774090954,0.011036041140062984,False,D1 salto de intensidad relativa entre años,1.1411419898291157,2004.0
+argentina,2018,273,Fundición de hierro y acero. 27320 - Fundición de metales no,C241_2431+C242_2432,3.270898483,63076.519515,4.187902787170221,0.011039114695676098,False,D1 salto de intensidad relativa entre años,1.1422693823747359,2004.0
 colombia,2017,058,Generación de energía eléctrica; transmisión de energía eléc,D,5.867451085,40291000.0,1.5673808639073845,0.03902268172979726,False,D1 salto de intensidad relativa entre años,3.1904746640129282,2016.0
