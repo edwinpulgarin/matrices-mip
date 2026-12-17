@@ -90,11 +90,40 @@ def tablas_correspondencia():
         + "\n".join(fil) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n", encoding="utf-8")
 
 
+def tipo2() -> list[dict]:
+    """Multiplicador de empleo tipo I y tipo II, ponderado por el empleo, del año del análisis estructural
+    (reports/estructural/, scripts/estructural_libro.py). Sale de los mismos vectores de empleo."""
+    out = []
+    for p in ORDEN:
+        f = next((ROOT / "reports" / "estructural").glob(f"MIP_analisis_{CARPETA[p]}_*.xlsx"))
+        s = pd.read_excel(f, sheet_name="Sectores", header=3, dtype={"Código": str}).dropna(subset=["Actividad"]).set_index("Código")
+        m = pd.read_excel(f, sheet_name="Multiplicadores tipo II", header=3, dtype={"Código": str}).dropna(subset=["Actividad"]).set_index("Código")
+        E, l = s["Empleo"].astype(float), s["Empleo directo por millón"].astype(float)
+        k = E[(E > 0) & (l > 0)].index
+        pond = lambda e: float((E[k] * e[k].astype(float) / l[k]).sum() / E[k].sum())
+        t1, t2 = pond(m["Empleo por millón, tipo I"]), pond(m["Empleo por millón, tipo II"])
+        out.append(dict(pais=p, anio=int(f.stem[-4:]), tipo1=t1, tipo2=t2, d1_va=float("nan")))
+    est = json.loads((ROOT / "reports" / "metodologia_estructural" / "datos.json").read_text(encoding="utf-8"))
+    for r in out:
+        r["d1_va"] = est[CARPETA[r["pais"]].lower()]["d1_va"]
+    return out
+
+
 def main():
     RES.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     P = pd.read_csv(BASE / "resumen_panel.csv")
     datos = {"panel": P.to_dict(orient="records")}
+
+    # 0. tipo II
+    datos["tipo2"] = T2 = tipo2()
+    (RES / "tab_tipo2.tex").write_text(
+        "\\begin{table}[H]\\centering\\small\n\\caption{Multiplicador de empleo tipo I y tipo II, media ponderada por el empleo}"
+        "\\label{tab:tipo2}\n\\begin{tabular}{@{}l r r r r r@{}}\n\\toprule\n"
+        "País & Año & Tipo I & Tipo II & Efecto inducido & Remun./VAB \\\\\n\\midrule\n" +
+        "\n".join(f"{r['pais']} & {r['anio']} & {num(r['tipo1'], 2)} & {num(r['tipo2'], 2)} & {num(r['tipo2'] - r['tipo1'], 2)} & "
+                  f"{pct(r['d1_va'], 0)} \\\\" for r in T2) +
+        "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n", encoding="utf-8")
 
     # 1. cobertura
     cob = P.groupby("pais").agg(desde=("anio", "min"), hasta=("anio", "max"), n=("anio", "size"),

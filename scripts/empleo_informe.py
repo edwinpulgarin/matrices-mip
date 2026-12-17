@@ -62,7 +62,8 @@ def main():
     panel = P[["pais", "anio", "empleo", "mujeres", "asalariados", "calif_alta", "calif_media", "calif_baja", "mult_empleo",
                "prioritarios", "empleo_exportaciones", "unidad", "actividades", "encuesta"]].round(5).to_dict(orient="records")
     exp = {f"{p} {a}": actividades(p, a) for p, a in FOCO.items()}
-    datos = dict(panel=panel, foco=FOCO, explorador=exp)
+    tipo2 = json.loads((ROOT / "reports" / "metodologia_empleo" / "datos.json").read_text(encoding="utf-8"))["tipo2"]
+    datos = dict(panel=panel, foco=FOCO, explorador=exp, tipo2=tipo2)
     plantilla = (ROOT / "scripts" / "estructural_informe_plantilla.html").read_text(encoding="utf-8")
     estilo = re.search(r"<style>.*?</style>", plantilla, re.S).group(0)
     fuentes = re.search(r'<link rel="preconnect".*?display=swap">', plantilla, re.S).group(0)
@@ -95,6 +96,7 @@ select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--rul
   <ol>
     <li><a href="#panorama">Panorama</a></li>
     <li><a href="#tiempo">Multiplicador en el tiempo</a></li>
+    <li><a href="#tipo2">Con el consumo de los hogares</a></li>
     <li><a href="#composicion">Quién trabaja</a></li>
     <li><a href="#explorador">Explorador por actividad</a></li>
     <li><a href="#libros">Qué trae cada libro</a></li>
@@ -120,6 +122,13 @@ select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--rul
 <p>Media del multiplicador tipo I ponderada por el empleo: por cada empleo directo, cuántos hay en toda la economía. Un libro por año con empleo oficial: Brasil 2010–2021, Colombia 2015–2024, Argentina 2018–2023, México 2008, 2013 y 2018, y Uruguay 2017.</p>
 <figure><div class="legend" id="leg-t"></div><svg id="g-t" viewBox="0 0 760 300" role="img" aria-label="Multiplicador de empleo por año y país"></svg>
 <figcaption>Pase el cursor sobre los puntos para ver el valor. Fuente: hoja «Empleo por actividad» de cada libro.</figcaption></figure>
+</section>
+
+<section id="tipo2">
+<h2>Con el consumo de los hogares (tipo II)</h2>
+<p>El tipo I cuenta el empleo directo y el de los proveedores. El tipo II suma el que genera el gasto de los salarios. Está disponible para un año por país, el que se vincula con la encuesta de gastos de los hogares, que no siempre es el año foco.</p>
+<div class="tbl-wrap"><table><thead><tr><th>País</th><th class="num">Año</th><th class="num">Tipo I</th><th class="num">Tipo II</th><th class="num">Efecto inducido</th><th class="num">Remuneración / VAB</th></tr></thead><tbody id="t-tipo2"></tbody></table></div>
+<p class="muted small">Medias ponderadas por el empleo. El tipo II es un techo: supone gasto con la propensión media y capacidad ociosa. En Uruguay no se dispone de la encuesta de gastos (ENGIH 2016-17) y los hogares son un solo grupo, lo que tiende a elevar su resultado.</p>
 </section>
 
 <section id="composicion">
@@ -203,6 +212,8 @@ for (const p of PAISES) {
   <span style="width:${100 * r.calif_baja}%;background:var(--s2)"></span></div>
   <div class="muted small" style="margin-top:4px">Calificación ${pc(r.calif_alta)} · ${pc(r.calif_media)} · ${pc(r.calif_baja)}</div></div>`);
 }
+
+document.getElementById("t-tipo2").innerHTML = D.tipo2.map(r => `<tr><td>${r.pais}</td><td class="num">${r.anio}</td><td class="num">${fmt(r.tipo1, 2)}</td><td class="num">${fmt(r.tipo2, 2)}</td><td class="num">+${fmt(r.tipo2 - r.tipo1, 2)}</td><td class="num">${pc(r.d1_va)}</td></tr>`).join("");
 
 // gráfico de líneas
 function lineas(id, key, W, H, fmtY, conLeyenda) {

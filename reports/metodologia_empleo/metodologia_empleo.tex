@@ -93,6 +93,15 @@ Cada libro \texttt{MIP\_empleo\_<País>\_<Año>.xlsx} contiene:
 
 \input{resultados/tab_cobertura}
 
+\subsection{Cambios frente a la versión del 3 de diciembre de 2026}
+\begin{itemize}
+\item \textbf{Uruguay 2017} entra con la ECH 2017 del INE; la versión anterior cubría cuatro países y 31 libros.
+\item \textbf{Una sola correspondencia} rama de la encuesta $\rightarrow$ sector de la MIP para los cinco países, sin doble conteo entre clase y división, con la condición público/privado y el reparto por insumo de trabajo en lugar de producción (sección~\ref{sec:puente}).
+\item \textbf{Argentina}: se corrigió la lectura de los códigos CAES de la EPH que empiezan por cero (la clase 0101, cultivos, se leía como división 10, alimentos).
+\item \textbf{México}: la correspondencia con el catálogo de actividad de la ENIGH se rehízo código por código. \textbf{Colombia}: cuatro clases se alinearon con la correlativa del DANE.
+\item \textbf{Multiplicador tipo II}: se agrega el efecto del consumo de los hogares (sección~\ref{sec:tipo2}).
+\end{itemize}
+
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 \section{Fuentes}
 
@@ -186,6 +195,13 @@ Así, en Colombia la proporción de mujeres y de asalariados es la oficial de ca
 
 \input{resultados/resultados_texto}
 
+\subsection{Con el consumo de los hogares: multiplicador tipo II}\label{sec:tipo2}
+El multiplicador tipo I cuenta el empleo directo y el de la cadena de proveedores. El tipo II suma el \emph{efecto inducido}: los asalariados gastan su remuneración y ese consumo genera más producción y empleo. Se calcula en el análisis estructural con los hogares dentro del modelo, abiertos por grupo de ingreso (método de Miyazawa), y con los mismos vectores de empleo de este documento. Está disponible para un año por país, el que se puede vincular con la encuesta de gastos de los hogares, que no siempre es el año foco.
+
+\input{resultados/tab_tipo2}
+
+El efecto inducido es mayor donde la remuneración de los asalariados pesa más en el valor agregado: Brasil, Uruguay y Argentina. El tipo II debe leerse como un techo, porque supone que el ingreso adicional se gasta con la propensión media y que hay capacidad ociosa. En Uruguay no se dispone de la encuesta de gastos (ENGIH 2016-17): los hogares son un solo grupo que gasta todo su ingreso, lo que tiende a elevar su resultado. El detalle por actividad está en la hoja «Multiplicadores tipo II» de los libros \texttt{MIP\_analisis\_<País>\_<Año>.xlsx}.
+
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 \section{Limitaciones}\label{sec:limites}
 \begin{itemize}
@@ -197,7 +213,7 @@ Así, en Colombia la proporción de mujeres y de asalariados es la oficial de ca
 \item \textbf{Unidades distintas}: puestos de trabajo (México, Argentina), ocupaciones (Brasil, equivalentes a puestos), trabajo equivalente a tiempo completo (Colombia) y personas (Uruguay). Los niveles de empleo no son comparables entre países; los multiplicadores y las composiciones sí.
 \item \textbf{Asalariados}: la definición sigue a cada encuesta. En México la ENIGH da una proporción de asalariados mayor que la ENOE (que no se pudo descargar por script); los totales por actividad no cambian.
 \item \textbf{EPH urbana}: en Argentina la apertura dentro de cada sección refleja el empleo urbano; en el agro el reparto descansa en pocos casos urbanos (845 en 2023 para cultivos, ganadería y silvicultura).
-\item \textbf{Modelo abierto}: los multiplicadores son tipo I. El tipo II (con el consumo de los hogares endógeno) está, para un año por país, en los libros del análisis estructural.
+\item \textbf{Modelo abierto}: los multiplicadores de los 32 libros son tipo I. El tipo II se calcula para un año por país (sección~\ref{sec:tipo2}).
 \end{itemize}
 
 % ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -206,7 +222,7 @@ Así, en Colombia la proporción de mujeres y de asalariados es la oficial de ca
 \item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak multiplicadores.py} --- vectores de empleo y libros de multiplicadores del año foco (con \texttt{scripts/\allowbreak empleo\_\allowbreak ocupaciones.py}, hojas de ocupaciones). La correspondencia rama $\rightarrow$ sector está en \texttt{scripts/\allowbreak empleo\_\allowbreak puente.py}.
 \item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak mip.py [país[:año] ...]} --- libros \texttt{MIP\_\allowbreak empleo\_\allowbreak <País>\_\allowbreak <Año>.xlsx} y \texttt{resumen\_\allowbreak panel.csv}.
 \item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak ocupacion\_\allowbreak sector.py} --- ocupación $\times$ sector del año foco de los cinco países.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak resultados.py} --- tablas y figuras de este documento; \texttt{latexmk -pdf metodologia\_\allowbreak empleo.tex}; Word con \texttt{py -3 scripts/\allowbreak build\_\allowbreak metodologia\_\allowbreak ambiental\_\allowbreak docx.py -{}-doc=empleo}.
+\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak resultados.py} --- tablas y figuras de este documento (el tipo II se lee de \texttt{reports/\allowbreak estructural/\allowbreak }, que produce \texttt{scripts/\allowbreak estructural\_\allowbreak libro.py}); \texttt{latexmk -pdf metodologia\_\allowbreak empleo.tex}; Word con \texttt{py -3 scripts/\allowbreak build\_\allowbreak metodologia\_\allowbreak ambiental\_\allowbreak docx.py -{}-doc=empleo}.
 \item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak entregables.py} --- copia todos los entregables a la carpeta \texttt{empleo/\allowbreak }.
 \end{enumerate}
 

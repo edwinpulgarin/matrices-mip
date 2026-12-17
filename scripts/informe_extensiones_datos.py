@@ -69,7 +69,8 @@ def ambiental() -> dict:
         anio = int(anio)
         p = pd.read_csv(f, dtype={"code": str})
         p["bloque"] = [bloque(pais, c) for c in p.code]
-        q = p[p.bloque != "UTCUTS"]
+        q = p[p.bloque != "UTCUTS"].copy()
+        q["total_Mt"] -= q.excluida_Mt.fillna(0.0)          # quema de biomasa en tierras (3C1a, 3C1c de México): fuera del alcance
         tot = float(q.total_Mt.sum())
         na2f = float(q[q.code.str.match(r"^2\.?F")].no_asignada_Mt.sum())
         v = pd.read_csv(ROOT / "data" / "ambiental" / f"completo_{pais}_{anio}.csv", dtype={"codigo": str}).set_index("codigo")

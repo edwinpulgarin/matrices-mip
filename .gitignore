@@ -43,3 +43,6 @@ grading_artifact.mjs
 # Empleo: microdatos originales del INE (se descargan de la ANDA) y cachés de las encuestas
 empleo/Uruguay_Fuentes/*.rar
 *.pkl
+
+# Plantilla de diseño de un tercero (datos de otro cliente): nunca se versiona
+Plantilla_Dise*.pptx

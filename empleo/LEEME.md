@@ -12,7 +12,7 @@
 | `Ocupaciones_por_sector_MIP.xlsx` | Empleo por ocupación × sector y empleo generado por ocupación, por país. |
 | `correspondencias/` | Tablas auxiliares: CIIU Rev. 4 → actividades del BCU (Uruguay, leída del anexo escaneado y cotejada renglón por renglón) y etiquetas CNO-2001 (Argentina). |
 
-**Uruguay** usa la ECH 2017 del INE (archivo de personas `P_2017_Terceros.sav`, descargado con usuario registrado; los .rar originales están en `Uruguay_Fuentes/`). El BCU no publica empleo por actividad, así que el nivel de empleo es el de la encuesta (personas ocupadas).
+**Uruguay** usa la ECH 2017 del INE (archivo de personas `P_2017_Terceros.sav`, descargado con usuario registrado; los microdatos no se incluyen en la entrega). El BCU no publica empleo por actividad, así que el nivel de empleo es el de la encuesta (personas ocupadas).
 
 Para regenerar todo, correr en orden:
 
