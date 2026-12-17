@@ -10,6 +10,7 @@ El parser cubre sólo el subconjunto de LaTeX que usa esa nota.
 from __future__ import annotations
 
 import datetime as dt
+import sys
 import re
 from pathlib import Path
 
@@ -23,7 +24,44 @@ from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "reports" / "metodologia_ambiental" / "metodologia_ambiental.tex"
+DOCS = {
+    "ambiental": dict(
+        source=ROOT / "reports" / "metodologia_ambiental" / "metodologia_ambiental.tex",
+        header=("Extensión ambiental de las MIP", "Metodología y resultados"),
+        titulo=r"Extensión ambiental de las\\ Matrices Insumo-Producto",
+        sub=(r"Emisiones de gases de efecto invernadero acopladas a las MIP de\\ "
+             r"Argentina, Brasil, Colombia, México y Uruguay"),
+        tipo="Metodología y resultados",
+        desc=(r"Fuentes, correspondencia inventario $\leftrightarrow$ MIP, fórmulas y verificación;\\ "
+              r"intensidades, multiplicadores y huellas de los cinco países"),
+        gap=225,
+        doc_title="Extensión ambiental de las MIP: emisiones de GEI — metodología y resultados"),
+    "estructural": dict(
+        source=ROOT / "reports" / "metodologia_estructural" / "metodologia_estructural.tex",
+        header=("Análisis estructural y multiplicadores de las MIP", "Metodología y resultados"),
+        titulo=r"Análisis estructural y\\ multiplicadores de las MIP",
+        sub=(r"Encadenamientos, insumos importados, remuneraciones por sexo y área, hogares por\\ "
+             r"grupo de ingreso y modelo tipo II para Argentina, Brasil, Colombia, México y Uruguay"),
+        tipo="Metodología y resultados",
+        desc=(r"Fuentes, fórmulas, aperturas con encuestas de hogares y balanceo RAS;\\ "
+              r"multiplicadores de producción, Ghosh, ingreso y empleo"),
+        gap=200,
+        doc_title="Análisis estructural y multiplicadores de las MIP — metodología y resultados"),
+    "empleo": dict(
+        source=ROOT / "reports" / "metodologia_empleo" / "metodologia_empleo.tex",
+        header=("MIP con cuenta satélite de empleo", "Metodología y resultados"),
+        titulo=r"Matrices insumo-producto con\\ cuenta satélite de empleo",
+        sub=(r"Empleo por actividad, sexo, categoría ocupacional, calificación y ocupación;\\ "
+             r"multiplicadores y sectores prioritarios para Argentina, Brasil, Colombia, México y Uruguay"),
+        tipo="Metodología y resultados",
+        desc=(r"Fuentes, aperturas con encuestas de hogares, balanceo RAS,\\ "
+              r"fórmulas, controles y principales resultados"),
+        gap=200,
+        doc_title="MIP con cuenta satélite de empleo — metodología y resultados"),
+}
+_DOC = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--doc=")), "ambiental")
+CFG = DOCS[_DOC]
+SOURCE = CFG["source"]
 OUTPUT = SOURCE.with_suffix(".docx")
 
 AZUL = "1F3864"
@@ -117,9 +155,12 @@ MATH_SYM = {
     "ell": "ℓ", "imath": "ı", "prime": "′", "in": "∈", "notin": "∉", "subseteq": "⊆",
     "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "to": "→", "rightarrow": "→",
     "leftarrow": "←", "leftrightarrow": "↔", "times": "×", "cdot": "⋅", "approx": "≈",
-    "ldots": "…", "dots": "…", "infty": "∞",
+    "ldots": "…", "dots": "…", "infty": "∞", "cdots": "⋯", "pm": "±",
+    "rho": "ρ", "lambda": "λ", "kappa": "κ", "mu": "μ", "beta": "β", "gamma": "γ", "delta": "δ", "theta": "θ",
+    "tau": "τ", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Lambda": "Λ",
 }
-LETTERS = {"alpha", "varepsilon", "epsilon", "phi", "pi", "sigma", "ell", "imath"}
+LETTERS = {"alpha", "varepsilon", "epsilon", "phi", "pi", "sigma", "ell", "imath", "rho", "lambda", "kappa", "mu",
+           "beta", "gamma", "delta", "theta", "tau", "omega"}
 CALLIGRAPHIC = {"A": "\U0001D49C", "C": "\U0001D49E", "G": "\U0001D4A2", "J": "\U0001D4A5",
                 "N": "\U0001D4A9", "F": "\u2131"}
 SPACES = {",": "\u2009", ";": "\u2005", ":": "\u2005", " ": " ", "!": ""}
@@ -191,6 +232,14 @@ class MathParser:
         return ("subsup", base[1], script, base[2]) if base[0] == "sup" else ("sub", base, script)
 
     def arg(self) -> str:
+        j = self.i
+        while j < len(self.s) and self.s[j].isspace():
+            j += 1
+        if j < len(self.s) and self.s[j] != "{":
+            # argumento sin llaves (\bar m, \bar\varepsilon): un comando o un carácter
+            m = re.match(r"\\[a-zA-Z]+|\\.|.", self.s[j:])
+            self.i = j + m.end()
+            return m.group(0)
         raw, self.i = group_at(self.s, self.i)
         return raw
 
@@ -220,6 +269,21 @@ class MathParser:
         if name == "label":
             self.arg()
             return None
+        if name in {"textstyle", "displaystyle", "scriptstyle"}:
+            return None
+        if name == "begin":
+            env = self.arg()
+            fin = "\\end{" + env + "}"
+            k = self.s.index(fin, self.i)
+            raw, self.i = self.s[self.i:k], k + len(fin)
+            if env in {"bmatrix", "pmatrix", "matrix", "array"}:
+                if env == "array":                         # salta la especificación de columnas
+                    raw = raw[group_at(raw, 0)[1]:] if raw.lstrip().startswith("{") else raw
+                filas = [f for f in re.split(r"\\\\", raw) if f.strip()]
+                rows = [[self.sub_parse(c, sty) for c in f.split("&")] for f in filas]
+                delim = {"bmatrix": ("[", "]"), "pmatrix": ("(", ")")}.get(env, ("", ""))
+                return ("mat", rows, delim)
+            return ("grp", self.sub_parse(raw, sty))
         if name == "mathrm":
             return ("grp", self.sub_parse(self.arg(), "p"))
         if name == "mathbf":
@@ -234,6 +298,8 @@ class MathParser:
             return ("tt", self.arg().replace("\\_", "_"))
         if name == "hat":
             return ("acc", "\u0302", self.sub_parse(self.arg(), sty))
+        if name == "bar":
+            return ("acc", "\u0305", self.sub_parse(self.arg(), sty))
         if name == "frac":
             num = self.sub_parse(self.arg(), sty)
             den = self.sub_parse(self.arg(), sty)
@@ -369,6 +435,27 @@ def omml(parent, nodes: list, display: bool, size: float):
                 omml(sp, [n[2] if k == "sup" else n[3]], display, size)
                 obj.append(sp)
             parent.append(obj)
+        elif k == "mat":
+            mm = m_el("m:m")
+            for fila in n[1]:
+                mr = m_el("m:mr")
+                for celda in fila:
+                    e = m_el("m:e")
+                    omml(e, celda, display, size)
+                    mr.append(e)
+                mm.append(mr)
+            if n[2][0]:
+                d = m_el("m:d")
+                dpr = m_el("m:dPr")
+                dpr.append(m_el("m:begChr", **{"m:val": n[2][0]}))
+                dpr.append(m_el("m:endChr", **{"m:val": n[2][1]}))
+                d.append(dpr)
+                e = m_el("m:e")
+                e.append(mm)
+                d.append(e)
+                parent.append(d)
+            else:
+                parent.append(mm)
         elif k == "frac":
             f = m_el("m:f")
             num, den = m_el("m:num"), m_el("m:den")
@@ -478,7 +565,7 @@ class Inline:
 
         def flush():
             if buf:
-                txt = re.sub(r"\s+", " ", "".join(buf))
+                txt = re.sub(r"[ \t\r\n\f\v]+", " ", "".join(buf))     # \s se tragaría los espacios no separables
                 if txt:
                     self.target.append(w_run(txt, f))
                 buf.clear()
@@ -509,7 +596,7 @@ class Inline:
                 if not nxt.isalpha():
                     i += 2
                     if nxt == ",":
-                        buf.append("\u202f")
+                        buf.append("\u00a0")       # Word corta en U+202F; U+00A0 s\u00ed impide el corte \u00ab13 / %\u00bb
                     elif nxt == "\\":
                         flush()
                         self.target.append(_br())
@@ -675,6 +762,10 @@ def parse_blocks(s: str) -> list[dict]:
                 blocks.append({"t": "list", "kind": env, "opts": opts, "items": items})
             elif env == "table":
                 blocks.append(parse_table_env(body))
+            elif env == "longtable":
+                blocks.append(parse_longtable(body))
+            elif env == "figure":
+                blocks.append(parse_figure(body))
             else:
                 blocks.append({"t": env, "body": body})
             state["new"] = False
@@ -729,6 +820,57 @@ def parse_table_env(body: str) -> dict:
             "env": env, "spec": spec, "body": tab_body, "note": note.group(1) if note else None}
 
 
+def parse_longtable(body: str) -> dict:
+    """longtable: {spec} \\caption{…}\\label{…}\\\\ cabecera \\endfirsthead (cabecera repetida) \\endhead … \\endfoot filas."""
+    spec, j = group_at(body, 0)
+    rest = body[j:]
+    caption, label = None, None
+    k = rest.find("\\caption{")
+    if k >= 0:
+        caption, k2 = group_at(rest, k + len("\\caption"))
+        lab = re.match(r"\s*\\label\{([^}]*)\}", rest[k2:])
+        if lab:
+            label = lab.group(1)
+            k2 += lab.end()
+        k2 = rest.index("\\\\", k2) + 2
+        rest = rest[:k] + rest[k2:]
+    head, _, rest = rest.partition("\\endfirsthead")
+    if "\\endhead" in rest:
+        rest = rest.split("\\endhead", 1)[1]
+    rest = re.sub(r"\\bottomrule\s*\\endfoot", "", rest)
+    n_head = len(parse_rows(head))
+    return {"t": "table", "raw": body, "caption": caption, "label": label, "env": "longtable", "spec": spec,
+            "body": head + rest + "\\\\ \\bottomrule", "note": None, "n_head": n_head}
+
+
+def parse_figure(body: str) -> dict:
+    img = re.search(r"\\includegraphics(?:\[width=([0-9.]*)\\linewidth\])?\{([^}]*)\}", body)
+    caption, _ = group_at(body, body.index("\\caption{") + len("\\caption"))
+    label = re.search(r"\\label\{([^}]*)\}", body)
+    return {"t": "figure", "file": img.group(2), "width": float(img.group(1) or 1.0), "caption": caption,
+            "label": label.group(1) if label else None}
+
+
+def inline_inputs(tex: str, base: Path) -> str:
+    """Resuelve \\input{…} recursivamente (como LaTeX, relativo a la carpeta del documento)."""
+    def rep(m):
+        f = base / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")
+        return inline_inputs(strip_comments(f.read_text(encoding="utf-8")), base)
+    return re.sub(r"\\input\{([^}]*)\}", rep, tex)
+
+
+def preprocess(tex: str) -> str:
+    """Construcciones de las tablas generadas que el resto del parser no necesita conocer."""
+    tex = re.sub(r"\{\\small(?:\\setlength\{\\tabcolsep\}\{[^}]*\})?\s*\n(\\begin\{longtable\})", r"\1", tex)
+    tex = re.sub(r"(\\end\{longtable\})\s*\n\}", r"\1", tex)
+    tex = re.sub(r"\\begin\{tabular\}\[b\]\{@\{\}r@\{\}\}(.*?)\\end\{tabular\}",
+                 lambda m: m.group(1).replace("\\\\", " "), tex)
+    tex = tex.replace("\\nopagebreak", "")
+    tex = re.sub(r"\\addlinespace(?:\[[^\]]*\])?", "", tex)
+    tex = re.sub(r"\\allowbreak\s*", "", tex)
+    return tex
+
+
 # ════════════════════════════════════════ numeración (pre-pase) ════════════════════════════════════════
 
 def number_blocks(blocks: list[dict], st: dict | None = None):
@@ -764,6 +906,9 @@ def number_blocks(blocks: list[dict], st: dict | None = None):
         elif t == "table":
             st["tab"] += 1
             b["num"] = str(st["tab"])
+        elif t == "figure":
+            st["fig"] = st.get("fig", 0) + 1
+            b["num"] = str(st["fig"])
         elif t == "list":
             for item in b["items"]:
                 number_blocks(item, st)
@@ -896,11 +1041,11 @@ def configure(doc: Document):
 
     hp = sec.header.paragraphs[0]
     hp.paragraph_format.tab_stops.add_tab_stop(Cm(16), WD_TAB_ALIGNMENT.RIGHT)
-    hp._p.append(w_run("Extensión ambiental de las MIP", base_fmt(10, color=GRIS)))
+    hp._p.append(w_run(CFG["header"][0], base_fmt(10, color=GRIS)))
     tab = OxmlElement("w:r")
     tab.append(OxmlElement("w:tab"))
     hp._p.append(tab)
-    hp._p.append(w_run("Nota metodológica", base_fmt(10, color=GRIS)))
+    hp._p.append(w_run(CFG["header"][1], base_fmt(10, color=GRIS)))
     bottom_border(hp, "000000", 3, space=3)
 
     fp = sec.footer.paragraphs[0]
@@ -972,7 +1117,8 @@ def parse_rows(body: str) -> list[dict]:
     rows: list[dict] = []
     pending_top = False
     for chunk in split_top(body, "\\\\"):
-        chunk = re.sub(r"^\s*\[[^\]]*\]", "", chunk)
+        chunk = re.sub(r"^\*?\s*\[[^\]]*\]", "", chunk.lstrip()) if chunk.lstrip().startswith(("*", "[")) else chunk
+        chunk = chunk[1:] if chunk.startswith("*") else chunk
         while True:
             chunk = chunk.lstrip()
             m = re.match(r"\\(toprule|midrule|bottomrule)|\\cmidrule(?:\([a-z]*\))?\{(\d+)-(\d+)\}", chunk)
@@ -989,9 +1135,10 @@ def parse_rows(body: str) -> list[dict]:
             continue
         cells = []
         for raw in split_top(chunk, "&"):
-            mc = re.match(r"\s*\\multicolumn\{(\d+)\}\{(\w)\}\{(.*)\}\s*$", raw, re.S)
+            mc = re.match(r"\s*\\multicolumn\{(\d+)\}\{((?:[^{}]|\{\})*)\}\{(.*)\}\s*$", raw, re.S)
             if mc:
-                cells.append({"text": mc.group(3), "span": int(mc.group(1)), "align": mc.group(2)})
+                al = re.sub(r"@\{\}", "", mc.group(2)).strip()[-1:] or "l"
+                cells.append({"text": mc.group(3), "span": int(mc.group(1)), "align": al})
             else:
                 cells.append({"text": raw.strip(), "span": 1, "align": None})
         rows.append({"cells": cells, "top": pending_top})
@@ -1106,9 +1253,8 @@ def render_table(doc, rows: list[dict], cols: list[dict], *, size: float, bookta
                 cell = cell.merge(tr.cells[pos + c["span"] - 1])
             col = cols[pos]
             txt = c["text"]
-            align = WD_ALIGN_PARAGRAPH.LEFT
-            if c["align"] == "c" or col["k"] == "c":
-                align = WD_ALIGN_PARAGRAPH.CENTER
+            a = c["align"] or col["k"]
+            align = {"c": WD_ALIGN_PARAGRAPH.CENTER, "r": WD_ALIGN_PARAGRAPH.RIGHT}.get(a, WD_ALIGN_PARAGRAPH.LEFT)
             if col["k"] == "S" and c["span"] == 1:
                 num = siunitx(txt)
                 if num is not None:
@@ -1213,6 +1359,8 @@ class Renderer:
         cell_shading(cell, FONDO)
         p = cell.paragraphs[0]
         p.paragraph_format.first_line_indent = 0
+        if "\\\\" in b["body"]:          # con saltos de línea manuales, justificar estira las líneas cortas
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         Inline(p).write(b["body"], base_fmt(BODY_PT))
         self.spacer(4)
 
@@ -1285,14 +1433,51 @@ class Renderer:
         add_field(cap, "SEQ Tabla \\* ARABIC", b["num"], f)
         cap._p.append(w_run(": ", f))
         Inline(cap).write(b["caption"], base_fmt(10))
-        colsep = 85 if "tabcolsep" in b["raw"] else 113
-        render_table(self.doc, parse_rows(b["body"]), parse_spec(b["spec"]), size=10, booktabs=True,
-                     natural=b["env"] == "tabular", colsep=colsep)
+        colsep = 85 if "tabcolsep" in b["raw"] or b["env"] == "longtable" else 113
+        long_ = b["env"] == "longtable"
+        t = render_table(self.doc, parse_rows(b["body"]), parse_spec(b["spec"]), size=9.5 if long_ else 10, booktabs=True,
+                         natural=b["env"] in {"tabular", "longtable"}, colsep=colsep)
+        if long_:
+            # la cabecera se repite en cada página, como en el PDF; las filas no se parten entre páginas
+            for k, row in enumerate(t.rows):
+                trpr = row._tr.get_or_add_trPr()
+                if k < b.get("n_head", 1):
+                    trpr.append(OxmlElement("w:tblHeader"))
+                else:
+                    # una tabla larga sí puede cortarse entre filas (salvo tras el título de cada país)
+                    head_pais = row.cells[0]._tc.grid_span > 1
+                    for c_ in row.cells:
+                        for p_ in c_.paragraphs:
+                            p_.paragraph_format.keep_with_next = bool(head_pais)
+                trpr.append(OxmlElement("w:cantSplit"))
         if b["note"]:
             p = self.par()
             p.paragraph_format.space_before = Pt(4)
             Inline(p).write(b["note"].strip(), base_fmt(9))
         self.spacer(6)
+
+    def r_figure(self, b, *_):
+        """Figura: el PDF vectorial de matplotlib se rasteriza a 300 ppp (Word no inserta PDF); leyenda debajo."""
+        import subprocess
+        import tempfile
+        src = SOURCE.parent / "figuras" / (b["file"] + ".pdf")
+        tmp = Path(tempfile.gettempdir()) / "mip_docx_figs"
+        tmp.mkdir(exist_ok=True)
+        png = tmp / b["file"]
+        subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", str(src), str(png)], check=True)
+        p = self.par()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = 0
+        p.paragraph_format.space_before = Pt(6)
+        p.paragraph_format.keep_with_next = True
+        p.add_run().add_picture(str(png) + ".png", width=Cm(16.0 * b["width"]))
+        cap = self.par("Caption")
+        cap.paragraph_format.space_after = Pt(10)
+        f = base_fmt(10, b=True, color=AZUL)
+        cap._p.append(w_run("Figura ", f))
+        add_field(cap, "SEQ Figura \\* ARABIC", b["num"], f)
+        cap._p.append(w_run(": ", f))
+        Inline(cap).write(b["caption"], base_fmt(10))
 
     def r_verbatim(self, b, *_):
         lines = b["body"].strip("\n").splitlines()
@@ -1337,23 +1522,22 @@ def render_cover(doc: Document, titlepage: str):
 
     rule = line("", BODY_PT, before=85, after=17)
     bottom_border(rule, AZUL, 10)
-    t = line("Extensión ambiental de las\\\\ Matrices Insumo-Producto", 24.88, bold=True, color=AZUL, after=14)
+    t = line(CFG["titulo"], 24.88, bold=True, color=AZUL, after=14)
     t.paragraph_format.line_spacing = 1.0
-    line("Emisiones de gases de efecto invernadero acopladas a las MIP de\\\\ "
-         "Argentina, Brasil, Colombia, México y Uruguay", 14.4, after=0)
+    line(CFG["sub"], 14.4, after=0)
     rule = line("", BODY_PT, after=34)
     bottom_border(rule, AZUL, 10)
-    line("Nota metodológica", 12, bold=True, after=8)
-    line("Fuentes, correspondencia inventario $\\leftrightarrow$ MIP, fórmulas y verificación", 12)
+    line(CFG["tipo"], 12, bold=True, after=8)
+    line(CFG["desc"], 12)
     gap = line("", BODY_PT, before=0)
-    gap.paragraph_format.space_before = Pt(270)  # \vfill: lleva la ficha al pie de la portada
+    gap.paragraph_format.space_before = Pt(CFG["gap"])  # \vfill: lleva la ficha al pie de la portada
     m = re.search(r"\\begin\{tabular\}\{(.*?)\}\n(.*?)\\end\{tabular\}", titlepage, re.S)
     render_table(doc, parse_rows(m.group(2)), parse_spec(m.group(1)), size=BODY_PT,
                  booktabs=False, natural=True, colsep=85, center=False)
 
 
 def build():
-    tex = strip_comments(SOURCE.read_text(encoding="utf-8"))
+    tex = preprocess(inline_inputs(strip_comments(SOURCE.read_text(encoding="utf-8")), SOURCE.parent))
     body = tex.split("\\begin{document}", 1)[1].split("\\end{document}", 1)[0]
     titlepage, body = re.split(r"\\end\{titlepage\}", body.split("\\begin{titlepage}", 1)[1], maxsplit=1)
     blocks = parse_blocks(body)
@@ -1366,7 +1550,7 @@ def build():
         doc.element.body.remove(p._p)
     render_cover(doc, titlepage)
     Renderer(doc).render(blocks)
-    doc.core_properties.title = "Extensión ambiental de las MIP: emisiones de GEI — nota metodológica"
+    doc.core_properties.title = CFG["doc_title"]
     doc.core_properties.author = "Equipo del proyecto MIP"
     doc.save(OUTPUT)
     print(f"escrito {OUTPUT.relative_to(ROOT)}")

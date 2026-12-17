@@ -88,8 +88,15 @@ _AR_SECCION = [("A", ("011/014", "012", "015", "016", "020")), ("B", ("050",)), 
                ("L", ("75",)), ("M_PU", ("80 PU",)), ("M_PR", ("80 PR",)), ("N_PU", ("85 PU",)), ("N_PR", ("85 PR",)),
                ("O", ("900", "919", "92", "930")), ("P", ("950",))]
 FOOD = ["1511", "15120", "15130", "15140", "15200", "1531/2", "15330", "1541", "15420", "15430", "1544", "1549"]
+def caes_norm(s: pd.Series) -> pd.Series:
+    """PP04B_COD de la EPH viene sin el cero inicial: «101» es la clase 0101 (cultivos agrícolas), no la división 10.
+    3 dígitos → 4 con cero a la izquierda; 1-2 dígitos → división de 2."""
+    s = s.fillna("").astype(str).str.strip().str.split(".").str[0]
+    return s.where(s.str.len() != 3, s.str.zfill(4)).str.zfill(2)
+
+
 # CAES-MERCOSUR 1.0 (EPH, PP04B_COD) → actividades ClaNAE de la MIP. Prefijo de 2 dígitos; las claves de 4 dígitos mandan.
-# «PU/PR»: se resuelve con PP04A (1 estatal, 2 privada). Varias actividades: se reparte por producción de la MIP.
+# «PU/PR»: se resuelve con PP04A (1 estatal, 2 privada). Varias actividades: insumo de trabajo (empleo_puente.py).
 _CAES = {
     "01": ["011/014", "012", "015"], "0101": ["011/014"], "0102": ["012"], "0103": ["011/014", "012"], "0104": ["011/014"],
     "0105": ["015"], "02": ["020"], "03": ["050"], "05": ["101"], "06": ["111"], "07": ["132"], "08": ["141/142"],
@@ -145,32 +152,23 @@ def _eph(anio: int) -> pd.DataFrame:
     partes = []
     for t in (1, 2, 3, 4):
         z = zipfile.ZipFile(EMP / "argentina" / f"EPH_usu_{t}_Trim_{anio}_txt.zip")
-        n = next(x for x in z.namelist() if "individual" in x.lower())
+        n = next(x for x in z.namelist() if "individual" in x.lower() or "personas" in x.lower())   # T4 2020: «personas»
         d = pd.read_csv(io.BytesIO(z.read(n)), sep=";", low_memory=False, dtype=str)
         d = d[d.ESTADO.str.strip() == "1"]
-        partes.append(pd.DataFrame({"caes": d.PP04B_COD.str.strip().str.zfill(2), "estatal": d.PP04A.str.strip() == "1",
+        partes.append(pd.DataFrame({"caes": caes_norm(d.PP04B_COD), "estatal": d.PP04A.str.strip() == "1",
                                     "w": d.PONDERA.astype(float) / 4.0}))
     return pd.concat(partes, ignore_index=True)
 
 
 def empleo_argentina(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Series, str]:
+    import empleo_puente as pu
     sec = _cgi_secciones(anio)
     eph = _eph(anio)
-    xs = x.reindex(codes).fillna(0.0)
-    cuenta = pd.Series(0.0, index=codes)
-    sin_mapa = 0.0
-    for (caes, estatal), w in eph.groupby(["caes", "estatal"]).w.sum().items():
-        dest = _CAES.get(caes) or _CAES.get(caes[:2])
-        if not dest:
-            sin_mapa += w
-            continue
-        dest = [d.replace("PU/PR", "PU" if estatal else "PR") for d in dest]
-        dest = [d for d in dest if d in xs.index]
-        if not dest:
-            sin_mapa += w
-            continue
-        p = xs[dest] / xs[dest].sum() if xs[dest].sum() > 0 else pd.Series(1.0 / len(dest), index=dest)
-        cuenta[dest] += w * p
+    pt, desc_pt = pu.peso("argentina", anio, codes)            # insumo de trabajo: puestos por sección × VAB
+    D, res = pu.asignar(eph.rename(columns={"caes": "codigo", "estatal": "publico"}), "argentina", codes, pt)
+    cuenta = D.groupby("codigo_mip").w.sum().reindex(codes).fillna(0.0)
+    sin_mapa = res.get(pu.SIN, 0.0) * eph.w.sum()
+    xs = pt.reindex(codes).fillna(0.0)                          # imputación de actividades sin casos: mismo indicador
     manuf = [c for c in codes if c not in {a for _, acts in _AR_SECCION for a in acts}]
     grupos = dict(_AR_SECCION) | {"D": tuple(manuf)}
     E = pd.Series(0.0, index=codes)
@@ -187,7 +185,9 @@ def empleo_argentina(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Seri
     fuente = (f"INDEC, Cuenta de generación del ingreso e insumo de mano de obra (serie_cgi_10_26.xls, hoja «Puestos»): puestos "
               f"de trabajo {anio}, promedio anual, por sección CIIU Rev. 3 (enseñanza y salud, pública y privada). Dentro de cada "
               f"sección, reparto según ocupados de la EPH {anio} (4 trimestres, PONDERA/4, rama CAES-MERCOSUR 1.0 → ClaNAE de la "
-              f"MIP; código que abarca varias actividades: por producción). EPH sin rama mapeable: {sin_mapa:,.0f} ocupados "
+              f"MIP con el puente común; código que abarca varias actividades: por insumo de trabajo = {desc_pt}; código sólo a "
+              f"nivel de división: como las personas de la división con clase completa; actividades sin casos: por el mismo "
+              f"insumo de trabajo). EPH sin rama mapeable: {sin_mapa:,.0f} ocupados "
               f"({sin_mapa / eph.w.sum():.1%}), fuera del reparto. Propiedad de la vivienda (701 A): sin empleo.")
     return E, fuente
 
@@ -211,7 +211,7 @@ def ciiu4_a_mip_col(clase: str, gobierno: bool) -> str | None:
     d2, d3, n = c[:2], c[:3], int(c)
     if c == "0123":
         return "A0101-02"
-    if d3 in ("014", "017") or c == "0162":
+    if d3 == "014":                                    # correlativa oficial DANE: 0162 y 0170 van con la agricultura
         return "A0102"
     if d2 == "01":
         return "A0101-01"
@@ -227,7 +227,8 @@ def ciiu4_a_mip_col(clase: str, gobierno: bool) -> str | None:
         return "022"
     if d2 == "10":
         return {"1011": "023", "1012": "023", "1020": "034", "1030": "026", "1040": "027", "1061": "029", "1062": "029",
-                "1063": "029", "1071": "030", "1072": "030", "1082": "033"}.get(c, "028")
+                "1063": "029", "1071": "030", "1072": "030", "1082": "033", "1084": "034", "1089": "034",
+                "1031": "026", "1032": "026", "1033": "026"}.get(c, "028")
     if d2 == "35":
         return "058" if d3 == "351" else "061"
     if d2 == "38":
@@ -253,17 +254,35 @@ def ciiu4_a_mip_col(clase: str, gobierno: bool) -> str | None:
     return None
 
 
-def _mt_colombia(anio: int) -> pd.Series:
-    """Trabajo equivalente a tiempo completo por agrupación (25), Matriz de Trabajo: asalariados + independientes."""
+def _mt_colombia_detalle(anio: int) -> pd.DataFrame:
+    """Matriz de Trabajo del DANE, trabajo principal, 25 agrupaciones: trabajo equivalente a tiempo completo por categoría
+    ocupacional y sexo (columnas asal_H, asal_M, indep_H, indep_M). 2021+: anex-MT-2025p; 2015-2020: retroproyecciones
+    base 2015 (mismo cuadro, otra disposición de columnas: se ubican por los rótulos «Hombres»/«Mujeres»)."""
     import openpyxl
-    wb = openpyxl.load_workbook(EMP / "colombia" / "anex-MT-2025p.xlsx", read_only=True, data_only=True)
-    hoja = {2021: "Cuadro 2", 2022: "Cuadro 4", 2023: "Cuadro 6", 2024: "Cuadro 8", 2025: "Cuadro 10"}[anio]
-    out = {}
-    for r in wb[hoja].iter_rows(min_row=10, max_row=34, max_col=7, values_only=True):
-        if r[0]:
-            out[str(r[0]).strip()] = sum(float(r[k] or 0) for k in (2, 3, 5, 6))
+    if anio >= 2021:
+        archivo, hoja = "anex-MT-2025p.xlsx", f"Cuadro {2 * (anio - 2020)}"
+    else:
+        archivo, hoja = "anex-MT-Retroproyecciones-2015-2021.xlsx", f"Cuadro {2 * (anio - 2014)}"
+    wb = openpyxl.load_workbook(EMP / "colombia" / archivo, read_only=True, data_only=True)
+    filas = list(wb[hoja].iter_rows(min_row=1, max_row=50, values_only=True))
     wb.close()
-    return pd.Series(out)
+    cab = " ".join(str(v) for r in filas[:7] for v in r if v)
+    assert f"Año {anio}" in cab, f"{archivo} {hoja} no es el año {anio}"
+    fila_sexo = next(r for r in filas if any(str(v).strip() == "Hombres" for v in r if v))
+    cols = [k for k, v in enumerate(fila_sexo) if v and str(v).strip() in ("Hombres", "Mujeres")][:4]
+    assert [str(fila_sexo[k]).strip() for k in cols] == ["Hombres", "Mujeres", "Hombres", "Mujeres"], cols
+    out = {}
+    for r in filas:                       # sólo el primer bloque: la hoja trae más abajo otro cuadro con los mismos códigos
+        c = str(r[0]).strip() if r[0] else ""
+        if c in _CO_GRUPO and c not in out:
+            out[c] = [float(r[k] or 0) for k in cols]
+    assert len(out) == len(_CO_GRUPO), f"{archivo} {hoja}: {len(out)} agrupaciones"
+    return pd.DataFrame.from_dict(out, orient="index", columns=["asal_H", "asal_M", "indep_H", "indep_M"])
+
+
+def _mt_colombia(anio: int) -> pd.Series:
+    """Trabajo equivalente a tiempo completo por agrupación (25): asalariados + independientes, trabajo principal."""
+    return _mt_colombia_detalle(anio).sum(axis=1)
 
 
 def _geih(anio: int) -> tuple[pd.DataFrame, int]:
@@ -291,7 +310,8 @@ def _geih(anio: int) -> tuple[pd.DataFrame, int]:
 
 def empleo_colombia(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Series, str]:
     mt = _mt_colombia(anio)
-    g, meses = _geih(anio)
+    anio_g = anio if (EMP / "colombia" / f"geih{anio}").exists() else 2023      # sin GEIH del año: reparto de 2023
+    g, meses = _geih(anio_g)
     w = g.FEX_C18.str.replace(",", ".").astype(float) / meses
     gob = g.get("P6430", pd.Series("", index=g.index)).str.strip() == "2"
     act = [ciiu4_a_mip_col(c, b) for c, b in zip(g.RAMA4D_R4, gob)]
@@ -303,21 +323,81 @@ def empleo_colombia(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Serie
         c = cuenta[acts].copy()
         c = c if c.sum() > 0 else xs[acts]
         E[acts] = mt[grp] * c / c.sum()
-    fuente = (f"DANE, Matriz de Trabajo (anex-MT-2025p.xlsx, Cuadro 6 = {anio}): trabajo equivalente a tiempo completo "
+    fuente = (f"DANE, Matriz de Trabajo ({'anex-MT-2025p.xlsx' if anio >= 2021 else 'anex-MT-Retroproyecciones-2015-2021.xlsx'}, año {anio}): trabajo equivalente a tiempo completo "
               f"(asalariados + independientes, trabajo principal) por 25 agrupaciones. Dentro de cada agrupación, reparto "
-              f"según ocupados de la GEIH {anio} ({meses} meses, FEX_C18/{meses}; RAMA4D_R4 CIIU Rev. 4 A.C. → 61 actividades; "
+              f"según ocupados de la GEIH {anio_g}{'' if anio_g == anio else ' (aproximación: estructura interna de 2023)'} "
+              f"({meses} meses, FEX_C18/{meses}; RAMA4D_R4 CIIU Rev. 4 A.C. → 61 actividades; "
               f"educación de no mercado = empleados del gobierno, P6430 = 2). Ocupados sin rama mapeable: {sin:,.0f} "
               f"({sin / w.sum():.1%}). OJO: la unidad es trabajo equivalente a tiempo completo, no puestos.")
     return E, fuente
 
 
+# ── Uruguay: no hay empleo por actividad en cuentas nacionales ⇒ ocupados de la ECH (encuesta de hogares) ──
+ECH_DIR = Path(r"C:\Users\edwin\Documents\MIP V2\data\raw\encuestas\uruguay")
+BCU_CIIU = ROOT / "data" / "empleo" / "uruguay_bcu_ciiu4.csv"
+
+
+def ech_uruguay(anio: int) -> pd.DataFrame:
+    """Personas de la ECH del INE (archivo .sav, .dta o .csv de microdatos en encuestas/uruguay/). Variables del INE:
+    pobpcoac (2 = ocupado), f72_2 (CIIU Rev. 4, ocupación principal), f71_2 (CIUO-08), e26 (sexo), f73 (categoría
+    ocupacional), pesoano (ponderador anual), region_4 (4 = rural)."""
+    arch = sorted(p for p in ECH_DIR.glob(f"*{anio}*") if p.suffix.lower() in (".sav", ".dta", ".csv")) if ECH_DIR.exists() else []
+    if not arch:
+        raise SystemExit(f"Uruguay {anio}: falta la ECH. Bajarla de https://www4.ine.gub.uy/anda/index.php/catalog/720 "
+                         f"(requiere registro) y dejar el archivo de personas (.sav) en {ECH_DIR}")
+    p = arch[0]
+    cols = ["pobpcoac", "f72_2", "f71_2", "e26", "f73", "pesoano", "region_4"]
+    if p.suffix.lower() == ".sav":
+        import pyreadstat
+        meta = pyreadstat.read_sav(str(p), metadataonly=True)[1]
+        uc = [c for c in meta.column_names if c.lower() in cols]
+        d, _ = pyreadstat.read_sav(str(p), usecols=uc)
+    elif p.suffix.lower() == ".dta":
+        d = pd.read_stata(p, columns=None, convert_categoricals=False)
+    else:
+        d = pd.read_csv(p, low_memory=False)
+    d.columns = [c.lower() for c in d.columns]
+    d = d[pd.to_numeric(d.pobpcoac, errors="coerce") == 2].copy()
+    d["ciiu4"] = pd.to_numeric(d.f72_2, errors="coerce").astype("Int64").astype(str).str.zfill(4)
+    d["w"] = pd.to_numeric(d.pesoano, errors="coerce")
+    d.attrs["archivo"] = p.name
+    return d
+
+
+def _ciiu_a_bcu() -> dict:
+    """Clase CIIU Rev. 4 (4 dígitos) → actividades del BCU, según el anexo escaneado del COU (OCR)."""
+    t = pd.read_csv(BCU_CIIU, dtype=str)
+    t["c4"] = t.ciiu5.str[:4]
+    return t.groupby("c4").bcu.apply(lambda s: sorted(set(s))).to_dict()
+
+
+def empleo_uruguay(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Series, str]:
+    import empleo_puente as pu
+    d = ech_uruguay(anio)
+    pt, _ = pu.peso("uruguay", anio, codes)
+    D, res = pu.asignar(pd.DataFrame({"codigo": d.ciiu4, "publico": False, "w": d.w}), "uruguay", codes, pt)
+    E = D.groupby("codigo_mip").w.sum().reindex(codes).fillna(0.0)
+    sin = res.get(pu.SIN, 0.0) * d.w.sum()
+    fuente = (f"INE, Encuesta Continua de Hogares {anio} ({d.attrs['archivo']}): ocupados (pobpcoac = 2) en su ocupación "
+              f"principal, ponderador anual pesoano; rama f72_2 (CIIU Rev. 4) → actividad del BCU con la correspondencia del "
+              f"anexo del COU (BCU_COU_2016_CIIU4.pdf, leída por OCR: data/empleo/uruguay_bcu_ciiu4.csv); clase sin "
+              f"correspondencia: como las clases de su grupo; varias actividades por clase: reparto por el VAB. Ocupados "
+              f"sin rama mapeable: {sin:,.0f} ({sin / d.w.sum():.1%}). OJO: Uruguay no publica empleo por actividad en "
+              f"cuentas nacionales; el vector es de PERSONAS ocupadas (no puestos) y sale sólo de la encuesta.")
+    return E, fuente
+
+
 FUENTES = {
-    "mexico": dict(pais="Mexico", nombre="México", anio=2018, libro="MIP_Mexico_2018_LIBRO_OFICIAL.xlsx", empleo=empleo_mexico),
-    "brasil": dict(pais="Brasil", nombre="Brasil", anio=2015, libro="MIP_Brasil_2015_LIBRO.xlsx", empleo=empleo_brasil),
-    "argentina": dict(pais="Argentina", nombre="Argentina", anio=2023, libro="MIP_Argentina_2023_LIBRO.xlsx",
-                      empleo=empleo_argentina, usa_x=True),
-    "colombia": dict(pais="Colombia", nombre="Colombia", anio=2023, libro="MIP_Colombia_2023_LIBRO.xlsx",
-                     empleo=empleo_colombia, usa_x=True),
+    "uruguay": dict(pais="Uruguay", nombre="Uruguay", anio=2017, libro="MIP_Uruguay_{anio}_LIBRO.xlsx",
+                    empleo=empleo_uruguay, usa_x=True, anios=[2017]),
+    "mexico": dict(pais="Mexico", nombre="México", anio=2018, libro="MIP_Mexico_{anio}_LIBRO_OFICIAL.xlsx", empleo=empleo_mexico,
+                   anios=[2008, 2013, 2018]),
+    "brasil": dict(pais="Brasil", nombre="Brasil", anio=2015, libro="MIP_Brasil_{anio}_LIBRO.xlsx", empleo=empleo_brasil,
+                   anios=list(range(2010, 2021))),
+    "argentina": dict(pais="Argentina", nombre="Argentina", anio=2023, libro="MIP_Argentina_{anio}_LIBRO.xlsx",
+                      empleo=empleo_argentina, usa_x=True, anios=[2018, 2019, 2020, 2021, 2022, 2023]),
+    "colombia": dict(pais="Colombia", nombre="Colombia", anio=2023, libro="MIP_Colombia_{anio}_LIBRO.xlsx",
+                     empleo=empleo_colombia, usa_x=True, anios=[2021, 2022, 2023, 2024]),
 }
 # Actividades que no son sectores de política (hogares como empleadores): fuera de los prioritarios
 NO_PRIORIZABLE = re.compile(r"hogares con empleados|servicio doméstico|serviços domésticos|actividades de los hogares|"
@@ -331,8 +411,10 @@ AVISOS = {
 
 # ───────────────────────────── cálculo ─────────────────────────────
 
-def calcular(pais: str) -> dict:
-    F = FUENTES[pais]
+def calcular(pais: str, anio: int | None = None) -> dict:
+    F = dict(FUENTES[pais])
+    F["anio"] = anio or F["anio"]
+    F["libro"] = F["libro"].format(anio=F["anio"])
     m = leer_libro(ROOT / "matrices" / F["pais"] / F["libro"])
     codes = m["codes"]
     x = m["x"].reindex(codes).astype(float) * m["x_en_millones"]           # millones de moneda corriente
@@ -370,7 +452,9 @@ def calcular(pais: str) -> dict:
                              f"entre los {TOP_EMPLEO} mayores generadores de empleo"], "")
     # control: empleo total = Σ l·L·f = Σ E  (identidad de la MIP: L·f = x)
     cierre = float(T.empleo_sostenido.sum() / T.empleo.sum() - 1)
-    return dict(F=F, T=T, fuente=fuente, unidad=m["unidad"], cierre=cierre)
+    Y = m["Y"].reindex(codes).fillna(0.0).astype(float) * m["x_en_millones"]
+    por_comp = {str(k): float((e * Y[k].to_numpy()).sum()) for k in Y.columns}   # empleo sostenido por componente de f
+    return dict(F=F, T=T, fuente=fuente, unidad=m["unidad"], cierre=cierre, por_comp=por_comp)
 
 
 # ───────────────────────────── libro ─────────────────────────────
@@ -450,8 +534,17 @@ def main() -> None:
     pedidos = [a.lower() for a in sys.argv[1:]] or list(FUENTES)
     res = []
     for p in pedidos:
-        R = calcular(p)
+        try:
+            R = calcular(p)
+        except SystemExit as e:                   # p. ej. Uruguay sin la ECH descargada
+            print(f"{p}: se omite — {e}")
+            continue
         ruta = escribir(R)
+        try:
+            import empleo_ocupaciones as eo
+            eo.agregar_hojas(ruta, p, R)
+        except SystemExit as e:
+            print(f"{p}: sin hojas de ocupaciones — {e}")
         T = R["T"]
         w = T.x / T.x.sum()
         res.append(dict(pais=R["F"]["nombre"], anio=R["F"]["anio"], actividades=len(T), empleo=T.empleo.sum(),

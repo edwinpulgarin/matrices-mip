@@ -39,3 +39,7 @@ tmp/
 
 # No pertenece al pipeline: calificación de candidatos (datos personales de terceros)
 grading_artifact.mjs
+
+# Empleo: microdatos originales del INE (se descargan de la ANDA) y cachés de las encuestas
+empleo/Uruguay_Fuentes/*.rar
+*.pkl

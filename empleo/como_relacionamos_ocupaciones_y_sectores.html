@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo relacionamos las ocupaciones con los sectores de la MIP</title>
+<style>
+  :root{--ink:#1d2433;--ink2:#566074;--line:#d9dee7;--bg:#fff;--soft:#f4f6f9;--acc:#1f4e78;--acc2:#2e7d5b;--warn:#9a5b00}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:980px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:21px;margin:40px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p.sub{color:var(--ink2);margin:0 0 20px}
+  .idea{background:var(--soft);border-left:4px solid var(--acc);padding:14px 18px;border-radius:6px;font-size:17px}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+  .step{border:1px solid var(--line);border-radius:10px;padding:14px;position:relative;background:#fff}
+  .step .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:26px;font-weight:600;font-size:14px}
+  .step h4{margin:8px 0 6px;font-size:15px}
+  .step p{margin:0;font-size:14px;color:var(--ink2)}
+  .step .ex{margin-top:10px;font:13px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);padding:8px;border-radius:6px;color:var(--ink)}
+  .step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:44%;font-size:20px;color:var(--ink2)}
+  @media (max-width:760px){.flow{grid-template-columns:1fr}.step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px}}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:600}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  tr.tot td{font-weight:600;border-top:2px solid var(--ink2)}
+  .bar{height:10px;background:var(--acc);border-radius:0 4px 4px 0;display:inline-block;vertical-align:middle}
+  .formula{font:15px ui-monospace,Consolas,monospace;background:var(--soft);padding:12px 16px;border-radius:8px;margin:10px 0}
+  .note{font-size:14px;color:var(--ink2)}
+  .box{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .box.ok{border-left:4px solid var(--acc2)}
+  .box.warn{border-left:4px solid var(--warn)}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--ink2);margin-right:6px}
+  code{font:13.5px ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+  details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Cómo relacionamos las ocupaciones con los sectores de la MIP</h1>
+<p class="sub">Material para explicar el método al equipo · ejemplo con datos reales de Colombia 2023 · aplica igual a Argentina, Brasil, México y Uruguay</p>
+
+<div class="idea">
+  <strong>En una frase:</strong> la encuesta de hogares nos dice <em>en qué sector trabaja</em> cada persona (por su rama de actividad) y <em>qué hace</em> (su ocupación).
+  Con la rama ubicamos a la persona en un sector de la MIP. Dentro de cada sector calculamos qué parte del empleo corresponde a cada ocupación, y ese porcentaje lo aplicamos al empleo oficial del sector según cuentas nacionales.
+</div>
+
+<p>La ocupación nunca se cruza directamente con el sector. El puente es la <strong>rama de actividad</strong>, que la encuesta y la MIP comparten (en Colombia, ambas usan CIIU Rev. 4 A.C.).</p>
+
+<h2>1. Los cuatro pasos</h2>
+<div class="flow">
+  <div class="step"><span class="n">1</span>
+    <h4>Cada persona ocupada de la encuesta</h4>
+    <p>Trae tres datos: su rama de actividad, su ocupación y su factor de expansión.</p>
+    <div class="ex">GEIH: RAMA4D_R4 = 5611<br>OFICIO_C8 = 51xx<br>FEX_C18 / 12</div>
+  </div>
+  <div class="step"><span class="n">2</span>
+    <h4>La rama se traduce a sector MIP</h4>
+    <p>Usamos la tabla de correspondencia del país (hoja del Excel).</p>
+    <div class="ex">5611 (restaurantes)<br>→ sector <b>I</b><br>Alojamiento y comida</div>
+  </div>
+  <div class="step"><span class="n">3</span>
+    <h4>Participación de cada ocupación en el sector</h4>
+    <p>Sumamos las personas expandidas por ocupación dentro del sector y dividimos por el total del sector.</p>
+    <div class="ex">Servicios personales (51):<br>575.355 / 1.638.979<br>= <b>35,1 %</b></div>
+  </div>
+  <div class="step"><span class="n">4</span>
+    <h4>× empleo oficial del sector</h4>
+    <p>El nivel de empleo lo da cuentas nacionales (DANE, Matriz de Trabajo), no la encuesta.</p>
+    <div class="ex">35,1 % × 1.408.049<br>= <b>494.289</b> TETC</div>
+  </div>
+</div>
+
+<div class="formula">Empleo(ocupación o, sector s) = [ ocupados expandidos de o en s ÷ ocupados expandidos en s ]<sub>encuesta</sub> × Empleo(s)<sub>cuentas nacionales</sub></div>
+<p class="note">Por construcción, cada sector suma exactamente su empleo oficial. Por eso la matriz ocupación × sector cuadra con la MIP, y de ahí salen los multiplicadores por ocupación: (Ocupación ÷ x) · L.</p>
+
+<h3>¿Por qué no usamos directamente los totales de la encuesta?</h3>
+<p>La encuesta y cuentas nacionales miden cosas distintas. En el sector I, la GEIH expande <strong>1.638.979 personas</strong>, mientras que cuentas nacionales registra <strong>1.408.049 trabajos equivalentes a tiempo completo</strong>. La MIP está en escala de cuentas nacionales, así que de la encuesta tomamos solo la <em>estructura</em> (los porcentajes) y de cuentas nacionales el <em>nivel</em>. Es el procedimiento estándar para construir cuentas satélite de empleo.</p>
+
+<h2>2. Ejemplo completo: sector I, Alojamiento y servicios de comida, Colombia 2023</h2>
+<p><span class="tag">Paso 2</span>Ramas CIIU Rev. 4 que van al sector I: <b>todas las clases de las divisiones 55 y 56</b> (alojamiento, y expendio de comidas y bebidas). En la GEIH 2023 son <b>30.293 casos</b>, muy por encima del mínimo de 30, así que se usa la estructura propia del sector.</p>
+
+<table>
+  <thead><tr><th>Ocupación (CIUO-08 A.C., 2 díg.)</th><th class="r">Casos GEIH</th><th class="r">Ocupados expandidos</th><th class="r">Participación</th><th></th><th class="r">Empleo MIP (TETC)</th></tr></thead>
+  <tbody>
+    <tr><td>51 Trabajadores de los servicios personales</td><td class="r">10.281</td><td class="r">575.355</td><td class="r">35,1 %</td><td><span class="bar" style="width:140px"></span></td><td class="r">494.289</td></tr>
+    <tr><td>94 Ayudantes de preparación de alimentos</td><td class="r">6.526</td><td class="r">351.809</td><td class="r">21,5 %</td><td><span class="bar" style="width:86px"></span></td><td class="r">302.239</td></tr>
+    <tr><td>52 Vendedores</td><td class="r">5.779</td><td class="r">297.121</td><td class="r">18,1 %</td><td><span class="bar" style="width:72px"></span></td><td class="r">255.257</td></tr>
+    <tr><td>14 Gerentes de hoteles, restaurantes y comercios</td><td class="r">2.585</td><td class="r">139.547</td><td class="r">8,5 %</td><td><span class="bar" style="width:34px"></span></td><td class="r">119.885</td></tr>
+    <tr><td>91 Limpiadores y asistentes</td><td class="r">1.315</td><td class="r">63.971</td><td class="r">3,9 %</td><td><span class="bar" style="width:16px"></span></td><td class="r">54.958</td></tr>
+    <tr><td>75 Operarios de alimentos, confección y otros oficios</td><td class="r">733</td><td class="r">42.161</td><td class="r">2,6 %</td><td><span class="bar" style="width:10px"></span></td><td class="r">36.220</td></tr>
+    <tr><td>96 Recolectores de desechos y otras elementales</td><td class="r">521</td><td class="r">37.655</td><td class="r">2,3 %</td><td><span class="bar" style="width:9px"></span></td><td class="r">32.350</td></tr>
+    <tr><td>42 Empleados en trato directo con el público</td><td class="r">596</td><td class="r">23.116</td><td class="r">1,4 %</td><td><span class="bar" style="width:6px"></span></td><td class="r">19.859</td></tr>
+    <tr><td>Resto de ocupaciones</td><td class="r">1.957</td><td class="r">108.243</td><td class="r">6,6 %</td><td><span class="bar" style="width:26px"></span></td><td class="r">92.992</td></tr>
+    <tr class="tot"><td>Total sector I</td><td class="r">30.293</td><td class="r">1.638.979</td><td class="r">100 %</td><td></td><td class="r">1.408.049</td></tr>
+  </tbody>
+</table>
+<p class="note">Fuentes: GEIH 2023 (DANE), 12 meses, factor FEX_C18/12; Matriz de Trabajo DANE 2023. Las cifras de la última columna son las de la hoja «Ocupación × actividad» de <code>MIP_con_empleo/Colombia/MIP_empleo_Colombia_2023.xlsx</code>, columna I.</p>
+
+<h2>3. La regla para asignar cada persona (la misma en los cinco países)</h2>
+<div class="box">
+  <h3 style="margin-top:0">a) Nivel más fino, sin doble conteo</h3>
+  <p>Cada persona se asigna con el código <b>más detallado</b> que trae la encuesta: la clase de 4 dígitos (5 en Brasil). Cada persona tiene <b>un solo código</b>, así que nadie se cuenta a la vez en la clase y en la división. Las filas de división del clasificador solo atienden a las pocas personas que la encuesta codificó con 2 dígitos (en la EPH 2023, el 0,6 %).</p>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">b) Condicional: el mismo código va a dos sectores según quién emplea</h3>
+  <p>La MIP separa algunos servicios según los preste el Estado o un privado. Se resuelve con la pregunta de la encuesta sobre el empleador, no con un reparto:</p>
+  <ul>
+    <li><b>Colombia:</b> educación (85xx). Empleado del gobierno (<code>P6430 = 2</code>) → «Educación de no mercado» (101); resto → «de mercado» (100).</li>
+    <li><b>Argentina:</b> enseñanza, salud e I+D. Establecimiento estatal (<code>PP04A = 1</code>) → sector PU; resto → PR.</li>
+    <li><b>Brasil:</b> educación, salud y servicios sociales. Empleado público o militar (<code>V4012 = 4 ó 2</code>) → actividad pública; resto → privada.</li>
+  </ul>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">c) Reparto por insumo de trabajo: un código que abarca varios sectores</h3>
+  <p>Ocurre cuando la clasificación de la encuesta es más agregada que la de la MIP: por ejemplo, la ENIGH tiene un solo código para toda la agricultura (1110), y la MIP de México lo abre en 5 ramas. La persona se reparte entre esos sectores <strong>en proporción al empleo de cuentas nacionales</strong> de cada uno:</p>
+  <ul>
+    <li><b>México y Brasil:</b> puestos de trabajo del INEGI por rama y ocupações del IBGE por actividad.</li>
+    <li><b>Argentina:</b> el INDEC publica los puestos de trabajo por sección, no por actividad de la MIP. Se usa el total oficial de cada sección y, dentro de ella, el VAB.</li>
+    <li><b>Uruguay:</b> VAB, porque el BCU no publica empleo por actividad.</li>
+    <li><b>Colombia:</b> no hay repartos. Cada clase CIIU de 4 dígitos va a un único sector.</li>
+  </ul>
+  <p><b>Por qué no la producción.</b> Repartir por producción supone que todos los sectores del código tienen el mismo empleo por unidad producida. Ese cociente es justamente lo que mide el multiplicador, así que el supuesto contamina el resultado. <b>Por qué no la remuneración de asalariados.</b> Mide pagos y no personas, deja fuera a los cuenta propia (que se pagan con ingreso mixto) y no está publicada por actividad de la MIP en Argentina ni en Uruguay. Cuando falta el empleo, el VAB es la mejor aproximación: es el pago a todos los factores e incluye el ingreso mixto.</p>
+  <p class="note">El ponderador no cambia el resultado agregado. En Argentina 2023, el multiplicador medio es 1,5440 con insumo de trabajo, 1,5440 con producción y 1,5436 con VAB, y salen los mismos 27 sectores prioritarios. En México y Brasil el empleo por sector viene de cuentas nacionales, así que el ponderador solo mueve la composición, y menos de 0,1 punto porcentual en promedio. En Colombia no interviene, porque no hay códigos de reparto. Ver la hoja «Ponderador» del Excel.</p>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">d) Código incompleto</h3>
+  <p>Algunas personas traen un código menos detallado que el de las demás: solo la división, o «insuficientemente especificado» dentro de un sector (por ejemplo, el 3399 de la ENIGH, manufactura sin especificar). Se reparten <b>como se reparten, en la misma encuesta, las personas de su grupo que sí traen el código completo</b>. Las personas fuera de la producción interna (extraterritoriales, trabajo en el extranjero, actividad no declarada) se excluyen. Como el nivel lo da cuentas nacionales, excluirlas no reduce el empleo.</p>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">e) Sectores con menos de 30 casos en la encuesta</h3>
+  <p>Con tan pocos casos, los porcentajes no son confiables. En ese caso se toma la estructura de ocupaciones del grupo al que pertenece el sector y, si tampoco alcanza, la del total de ocupados. El grupo es el mismo prefijo de 3 dígitos, luego el de 2. En Colombia es la agrupación del DANE (25), porque sus códigos de la MIP no son jerárquicos: el 022 no es «pariente» del 023. El libro de cada país lo indica en «Empleo por actividad», columna «Origen del reparto».</p>
+  <p class="note">Peso de esta regla en el empleo: Colombia 2023, 1 sector (0,01 %); Brasil 2015, ninguno; México 2018, 17 de 263 ramas (0,4 %); Argentina 2023, 8 sectores (0,3 %); Uruguay 2017, 6 de 95 (0,2 %). En México bajó de 36 ramas (3,4 %) porque el catálogo de la ENIGH ahora se lee código por código.</p>
+  <p class="note">En Argentina, el porcentaje era del 6,9 % por un error de lectura: la EPH guarda el código CAES sin el cero inicial, así que «101» (clase 0101, cultivos agrícolas) se leía como la división 10 (alimentos). Ya se corrigió, y el agro pasó de 28 a 684 casos.</p>
+</div>
+
+<h2>4. Cómo leer el Excel de correspondencias</h2>
+<p>Archivo: <code>empleo/Correspondencias_CIIU_sector_MIP.xlsx</code>. Es exactamente la tabla que usa el cálculo (<code>scripts/empleo_puente.py</code>). La hoja «Resumen» indica, para cada país, si el puente es oficial o propio y qué porcentaje de los ocupados entra por cada tipo de regla. Hay una hoja por país y cada fila dice: <em>«una persona con este código (y, si aplica, esta condición) queda en este sector de la MIP, en esta proporción»</em>. La columna «Ocupados asignados» divide a las personas entre las filas de su código, sin repetirlas, y suma el total de la encuesta. La hoja «Ponderador» documenta la elección del ponderador y su sensibilidad; las columnas «Validación» y «Comentario» de cada hoja de país son para la revisión del equipo.</p>
+<table>
+  <thead><tr><th>País</th><th>Encuesta</th><th>Variable de rama → clasificación</th><th>Variable de ocupación</th><th>Sectores MIP</th></tr></thead>
+  <tbody>
+    <tr><td>Colombia</td><td>GEIH 2023</td><td><code>RAMA4D_R4</code> · CIIU Rev. 4 A.C., 4 díg.</td><td><code>OFICIO_C8</code> · CIUO-08 A.C., 2 díg.</td><td>61 actividades</td></tr>
+    <tr><td>Argentina</td><td>EPH del año</td><td><code>PP04B_COD</code> · CAES-MERCOSUR 1.0, 4 díg.</td><td><code>PP04D_COD</code> · CNO-2001</td><td>ClaNAE de la MIP</td></tr>
+    <tr><td>México</td><td>ENIGH 2018</td><td><code>scian</code> · catálogo de actividad de la ENIGH (SCIAN 2013 adaptado)</td><td>SINCO 2011, 1 díg.</td><td>263 ramas</td></tr>
+    <tr><td>Brasil</td><td>PNAD Contínua 2015</td><td><code>V4013</code> · CNAE-Domiciliar 2.0, clase de 5 díg. (Tradutor del IBGE)</td><td><code>V4010</code> · COD (≈ CIUO-08), 2 díg.</td><td>67 actividades</td></tr>
+    <tr><td>Uruguay</td><td>ECH 2017</td><td><code>f72_2</code> · CIIU Rev. 4</td><td><code>f71_2</code> · CIUO-08</td><td>Actividades BCU</td></tr>
+  </tbody>
+</table>
+<p>El resultado ya calculado (empleo de cada ocupación en cada sector) está en <code>empleo/Ocupaciones_por_sector_MIP.xlsx</code>, en las hojas «&lt;País&gt; ocup×sector».</p>
+
+<h2>5. El cambio de CIIU Rev. 3 a Rev. 4 en Colombia</h2>
+<div class="box ok">
+  <h3 style="margin-top:0">¿Afecta los resultados actuales? No.</h3>
+  <ul>
+    <li>La MIP de Colombia (cuentas nacionales base 2015) está en <b>CIIU Rev. 4 A.C.</b></li>
+    <li>La rama que leemos de la GEIH es <code>RAMA4D_R4</code>, también <b>CIIU Rev. 4 A.C.</b> Ambos lados usan la misma clasificación, así que no hace falta ningún puente.</li>
+    <li>Los totales de empleo vienen de la Matriz de Trabajo del DANE, en base 2015 (con retroproyecciones 2015–2021). También están en Rev. 4.</li>
+  </ul>
+</div>
+<div class="box warn">
+  <h3 style="margin-top:0">Dónde sí importa: la limitación que hay que reconocer</h3>
+  <p>Para todos los años, de 2015 a 2024, usamos la <b>GEIH 2023</b>. El nivel del empleo es del año que corresponde: los totales por agrupación y la apertura por sexo y categoría se ajustan con RAS a la Matriz de Trabajo de ese año. Pero <b>dos cosas quedan fijas en la estructura de 2023</b>: el reparto de las 25 agrupaciones a las 61 actividades, y la composición por ocupaciones.</p>
+  <p>Si queremos usar la GEIH de cada año, aparece el problema que señala el equipo. Según los diccionarios de datos del DANE, de 2015 a 2019 la GEIH trae la rama solo como <code>RAMA4D</code>, en <b>CIIU Rev. 3 A.C.</b> Desde 2020 la trae como <code>RAMA4D_R4</code>, en <b>Rev. 4</b>. Los códigos Rev. 3 no se pueden pasar directamente a las actividades de la MIP.</p>
+  <table>
+    <thead><tr><th>Año GEIH</th><th>Variable de rama</th><th>Clasificación</th><th>Para la MIP</th></tr></thead>
+    <tbody>
+      <tr><td>2015–2019</td><td><code>RAMA4D</code></td><td>CIIU Rev. 3 A.C.</td><td>Requiere puente o la versión recodificada del DANE</td></tr>
+      <tr><td>2020</td><td><code>RAMA4D_R4</code></td><td>CIIU Rev. 4 A.C.</td><td>Directo</td></tr>
+      <tr><td>2021–2022</td><td>por verificar al descargar</td><td>Rev. 4 (esperado)</td><td>Directo</td></tr>
+      <tr><td>2023</td><td><code>RAMA4D_R4</code></td><td>CIIU Rev. 4 A.C.</td><td>Directo (la que se usa hoy)</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="box">
+  <h3 style="margin-top:0">Propuesta</h3>
+  <ol>
+    <li><b>Primera opción, sin puente:</b> el DANE publica en su catálogo de microdatos el estudio «GEIH - CIIU 4 a.c. - 2015 - 2019» (microdatos.dane.gov.co, catálogo 661), que es la misma encuesta recodificada a Rev. 4 por el propio DANE. Si trae la rama de cada persona, se usa directamente.</li>
+    <li><b>Si no la trae:</b> usar una correlativa Rev. 3 → Rev. 4. No la encontramos en las páginas del DANE que revisamos; hay que pedirla o usar la de Naciones Unidas. Cuando una clase Rev. 3 se abre en varias Rev. 4, se reparte con los pesos de la GEIH 2020 o 2023.</li>
+    <li>Con la rama ya en Rev. 4, se aplica la misma tabla de correspondencias y se regeneran 2015–2022 con la estructura de cada año.</li>
+    <li>Comparar con los libros actuales, para medir cuánto cambian las ocupaciones.</li>
+  </ol>
+</div>
+<div class="box ok">
+  <h3 style="margin-top:0">Correspondencia validada contra la tabla oficial del DANE</h3>
+  <p>Contrastamos clase por clase nuestra tabla CIIU → MIP con la correlativa oficial del DANE (nomenclatura de actividades base 2015). Coinciden 488 clases. Cuatro estaban en otro sector: 0162 y 0170, que van a agricultura y no a ganadería, y 1084 y 1089, que van al sector 034 y no a molinería. Pesan el 0,45 % de los ocupados y ya se corrigieron. Todo está en <code>empleo/Correspondencias_CIIU_sector_MIP.xlsx</code>.</p>
+</div>
+
+<h2>6. Preguntas que probablemente hará el equipo</h2>
+<details><summary>¿La ocupación determina el sector?</summary><p>No. El sector lo determina la <b>rama de actividad</b> del establecimiento donde trabaja la persona. Una cocinera puede estar en el sector I (si trabaja en un restaurante) o en el 101 (si trabaja en un colegio público). La ocupación solo describe qué hace dentro de ese sector.</p></details>
+<details><summary>¿Se incluye a los informales y a los cuenta propia?</summary><p>Sí. La encuesta cubre a toda la población ocupada, sin importar su formalidad. En Colombia, la Matriz de Trabajo también incluye a los independientes.</p></details>
+<details><summary>¿Por qué usar 2 dígitos de ocupación y no 4?</summary><p>Con 4 dígitos, muchas celdas sector × ocupación tienen muy pocos casos y los porcentajes se vuelven inestables. Con 2 dígitos (subgrupo principal de la CIUO-08) son robustos y comparables entre países.</p></details>
+<details><summary>¿Qué pasa con las personas sin rama o con rama no clasificable?</summary><p>Se excluyen del cálculo de participaciones. En la GEIH 2023 representan el 0,05 % de los ocupados expandidos. Como el nivel lo pone cuentas nacionales, su exclusión no reduce el empleo total.</p></details>
+<details><summary>¿Cómo se comprueba que todo cuadra?</summary><p>En cada libro, la suma de cada columna de «Ocupación × actividad» es igual al empleo de la actividad, y el empleo contenido en la demanda final suma el empleo total. Los 31 libros pasan estos controles (hoja «Índice y notas»).</p></details>
+
+</main>
+</body>
+</html>
