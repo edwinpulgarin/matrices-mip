@@ -1,0 +1,116 @@
+clase,nombre,cuadro13,microdato,razon
+0111,Pan y Cereales,723222.68,724522.3642,1.0018
+0112,Carnes,1133978.74,1171485.0954,1.0331
+0113,Pescado,165983.67,145143.0981,0.8744
+0114,"Leche, queso y huevos",615697.5504,642721.6195,1.0439
+0115,Aceites y grasas,170107.76,124149.8875,0.7298
+0116,Frutas,235550.47,262954.6502,1.1163
+0117,Legumbres,572259.66,559964.9317,0.9785
+0118,"Azúcar, mermelada, miel, chocolate y dulces de azúcar",229260.56,210369.8266,0.9176
+0119,Productos alimenticios no incluidos anteriormente,209815.1564,186644.0717,0.8896
+0121,"Café, té y cacao",122084.99,99413.2664,0.8143
+0122,"Aguas minerales, refrescos, jugos de frutas y de legumbres (ND)",178380.58,205487.4451,1.152
+0211,Bebidas destiladas,113502.6,113511.5467,1.0001
+0212,Vino,13668.43,13669.3844,1.0001
+0213,Cerveza,48465.18,70097.1503,1.4463
+0220,Tabaco,27236.11,28145.975,1.0334
+0230,Estupefacientes,1030.98,1164.0437,1.1291
+0311,Materiales para prendas de vestir,2215.5,2215.5405,1.0
+0312,Prendas de vestir,779613.69,779657.2275,1.0001
+0313,Otros artículos y accesorios de vestir,10197.96,10199.1707,1.0001
+0314,"Limpieza, reparaciones y alquiler de prendas de vestir",19948.08,19949.666,1.0001
+0321,Zapatos y otros calzados,243702.97,243711.1506,1.0
+0322,Reparación y alquiler de calzado,2193.47,2360.2324,1.076
+0411,Alquileres efectivos pagados por los inquilinos,2130938.05,2130938.0455,1.0
+0412,Otros alquileres efectivos,41689.8,41689.8215,1.0
+0421,Alquileres imputados de los propietarios ocupantes,3827333.26,3778332.3404,0.9872
+0431,Materiales para la conservación y la reparación de la vivienda,148551.55,148553.3052,1.0
+0432,Servicios para la conservación y reparación de la vivienda,46921.72,46922.2009,1.0
+0441,Suministro de agua,364251.06,364864.2613,1.0017
+0442,Recogida de basura,83367.48,83494.8857,1.0015
+0443,Alcantarillado,92176.17,92359.9762,1.002
+0444,Otros servicios relacionados con la vivienda,196357.5,196360.6921,1.0
+0451,Electricidad,662384.44,634288.7185,0.9576
+0452,Gas,265590.15,265618.4984,1.0001
+0453,Combustibles líquidos,1702.21,1702.2747,1.0
+0454,Combustibles sólidos,5770.78,5773.5192,1.0005
+0511,Muebles y accesorios,119314.94,119318.8872,1.0
+0512,Alfombras y otros materiales para pisos,686.66,686.6603,1.0
+0513,"Reparaciones de muebles, accesorios y materiales para pisos",1896.34,1896.3483,1.0
+0520,Productos textiles para hogar,38295.63,38297.0293,1.0
+0531,Artefactos grandes para el hogar eléctricos o no,60637.5,60637.9886,1.0
+0532,"Artefactos o aparatos pequeños eléctricos, para el hogar",5083.99,5084.3615,1.0001
+0533,Reparación de artefactos para el hogar,1067.29,1067.3954,1.0001
+0540,"Artículos y utensilios de vidrio, y cristal, porcelana, cerámica, vajilla y utensilios para el hogar",44741.6,44745.8982,1.0001
+0551,Herramientas y equipos grandes,760.24,760.2397,1.0
+0552,Herramientas pequeñas y accesorios diversos,26176.59,26184.0393,1.0003
+0561,Bienes para el hogar no duraderos,445257.85,445524.3151,1.0006
+0562,Servicios domésticos y para el hogar,212248.93,212250.2037,1.0
+0611,Productos farmacéuticos,280079.2,280141.6238,1.0002
+0612,Otros productos médicos,8761.39,8765.2231,1.0004
+0613,Artefactos y equipos terapéuticos,19923.67,19923.9621,1.0
+0621,Servicios médicos,55592.23,55596.8228,1.0001
+0622,Servicios dentales,33192.43,33192.8861,1.0
+0623,Servicios paramédicos,18938.72,18940.7011,1.0001
+0624,"Cuotas moderadoras EPS (medicina, odontología, especialistas, medicamentos, exámenes, etc)",25287.2,25289.5877,1.0001
+0630,Servicios de hospital,26081.39,26082.1234,1.0
+0711,Vehículos a motor,312505.54,312505.7118,1.0
+0712,Motocicletas,43359.24,43359.364,1.0
+0713,Bicicletas,9576.31,9576.3592,1.0
+0714,Vehículos de tracción animal,176.09,176.0983,1.0
+0721,Piezas de repuesto y accesorios para equipo de transporte personal,52122.2,52123.2342,1.0
+0722,Combustibles y lubricantes para equipo de transporte personal,612737.34,629160.7784,1.0268
+0723,Conservación y reparación de equipo de transporte personal,146488.02,146491.4511,1.0
+0724,Otro servicios relativos al equipo de transporte personal,129845.34,131834.5249,1.0153
+0731,Transporte de pasajeros por ferrocarril,16296.45,17059.2466,1.0468
+0732,Transporte de pasajeros por carretera,1203852.0,1240598.3572,1.0305
+0733,Transporte de pasajeros por aire,49596.64,49596.8551,1.0
+0734,Transporte de pasajeros por mar y cursos de agua interiores,10632.37,13958.2381,1.3128
+0735,Transporte combinado de pasajeros,723.57,723.8085,1.0003
+0736,Otros servicios de transporte adquiridos,4324.05,4324.0986,1.0
+0810,Servicios postales,2812.36,2812.4815,1.0
+0820,Equipo telefónico y de facsímile,95940.26,95940.6216,1.0
+0830,Servicios telefónicos y de facsímile,816943.67,855790.4277,1.0476
+0911,"Equipo para la recepción, grabación y reproducción de sonido e imágenes",43322.37,43322.6824,1.0
+0912,Equipo fotográfico y cinematográfico e instrumentos ópticos,2274.32,2274.3314,1.0
+0913,Equipo de procesamiento de información,24259.95,24260.3677,1.0
+0914,Medios para grabación,2058.3,2058.4597,1.0001
+0915,"Reparación de equipo audiovisual, fotográfico y de procesamiento de información",641.61,641.6201,1.0
+0921,Principales bienes duraderos para recreación en interiores y exteriores,1872.61,1872.6176,1.0
+0922,Instrumentos musicales,2670.89,2670.8997,1.0
+0923,Conservación y reparación de otros bienes duraderos importantes para recreación y cultura,362.44,362.4411,1.0
+0931,"Juegos, juguetes y aficiones",61427.47,78986.0492,1.2858
+0932,"Equipos para el deporte, campamento y recreación al aire libre",3142.64,5332.7059,1.6969
+0933,"Jardines, plantas y flores",11977.08,12700.9169,1.0604
+0934,Animales domésticos y productos conexos,60269.35,63213.4557,1.0488
+0935,Servicios de veterinaria y de otro tipo para animales domésticos,18290.82,18291.1245,1.0
+0941,Servicios de recreación y deportivos,74313.68,107976.4835,1.453
+0942,Servicios culturales,261100.53,263556.7483,1.0094
+0943,Juegos de azar,21333.39,22778.5432,1.0677
+0951,Libros,107778.14,108143.7758,1.0034
+0952,"Diarios, periódicos y revistas",5895.65,6890.6411,1.1688
+0953,Material impreso diverso,1423.26,1423.4192,1.0001
+0954,Papel y útiles de oficina y materiales de dibujo,24479.62,24490.9238,1.0005
+0960,Paquetes turísticos,114249.74,4231.0781,0.037
+1010,Educación preescolar y básica primaria,255514.05,255519.121,1.0
+1020,Educación Secundaria,160802.78,160836.816,1.0002
+1040,Educación superior,331850.66,331851.771,1.0
+1050,Educación no atribuible a ningún nivel,60343.2,60343.8349,1.0
+1111,"Restaurantes, cafés y establecimientos similares",2251048.1,2131108.6708,0.9467
+1112,Comedores,18008.82,18009.497,1.0
+1120,Servicios de alojamiento,44408.39,50912.4299,1.1465
+1211,Salones de peluquería y establecimientos de cuidados personales,170508.44,170522.8387,1.0001
+1212,Aparatos eléctricos para el cuidado personal,5479.33,5479.4866,1.0
+1213,"Otros aparatos, artículos y productos para la atención personal",837178.76,837698.8817,1.0006
+1220,Prostitución,131.15,131.1498,1.0
+1231,"Joyería, relojes de pared y relojes de pulsera",32029.46,32030.6335,1.0
+1232,Otros efectos personales,34736.83,34738.7142,1.0001
+1240,Protección social,1671648.78,56737.5813,0.0339
+1251,Seguro de vida,5536.55,5536.6791,1.0
+1252,Seguro relacionado con la vivienda,2703.12,2703.2307,1.0
+1253,Seguro relacionado con la salud,39502.85,39503.4725,1.0
+1254,Seguro relacionado con el transporte,153924.85,153926.8571,1.0
+1255,Otros seguros,4457.32,4457.8129,1.0001
+1261,Servicios de Intermediación Financiera Medidos Indirectamente (SIFMI),1315823.99,311339.7786,0.2366
+1262,Otros servicios financieros,452528.79,454889.9557,1.0052
+1270,Otros servicios,288469.89,362720.7383,1.2574

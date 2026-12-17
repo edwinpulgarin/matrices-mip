@@ -24,9 +24,8 @@ Fuentes (año vinculado a la MIP):
                     grupos = las 7 clases de rendimiento familiar de la POF 2017-18 (aplicadas a VD5007). POF 2017-18,
                     Tabela 1.1.1: gasto de consumo por tipo y clase, número de familias.
     Colombia 2017   GEIH 2017 (empalme, 12 meses): P6500 de asalariados (P6430 1, 2, 3), P6020, CLASE (2 = resto =
-                    rural), RAMA4D_R4 → MIP; deciles por ingreso laboral per cápita del hogar. ENPH 2016-17 (cuadros
-                    publicados 4 y 6): ingreso y gasto por decil per cápita; la composición del gasto por decil NO está en
-                    los cuadros (sólo en los microdatos) ⇒ composición nacional común a todos los deciles.
+                    rural), RAMA4D_R4 → MIP; deciles por ingreso total del hogar. ENPH 2016-17: ingreso por decil (cuadro
+                    17) y gasto de consumo por decil y categoría (microdatos, scripts/aperturas_enph.py).
     Uruguay 2017    ECH 2017: PT2 de asalariados (f73 1-2), e26, region_4 (4 = rural), f72_2 → MIP. Sin ENGIH 2016-17 ⇒ no
                     hay apertura del consumo por grupo de ingreso.
 
@@ -323,28 +322,23 @@ def colombia(codes, x):
     lab, nobs = _lab(asal, "colombia", codes, K4)
     asal["g"] = "D" + asal.hog.map(dec).astype(int).astype(str)
     P = _P(asal, DECILES, K4)
-    # ENPH: cuadros publicados (deciles por ingreso per cápita): 4 = ingreso, 6 = gasto
-    import openpyxl
-    from src.crudo import a_xlsx
-    wb = openpyxl.load_workbook(a_xlsx(ENC / "colombia" / "total-nacional-enph-2017.xls"), read_only=True, data_only=True)
-
-    c17 = {}
-    for r in wb["Cuadro 17"].iter_rows(values_only=True, min_row=17, max_row=27):
-        if r[0] and str(r[0]).startswith("Decil"):
-            c17["D" + str(r[0]).split()[1]] = (float(r[1]), float(r[3]), float(r[9]))
-    ingreso = pd.Series({g: c17[g][1] for g in DECILES})
-    gasto = pd.DataFrame({"Gasto total": pd.Series({g: c17[g][2] for g in DECILES})})
-    hogares = pd.Series({g: c17[g][0] for g in DECILES})
+    # ENPH 2016-17, microdatos: gasto de consumo por decil y categoría (scripts/aperturas_enph.py)
+    import aperturas_enph as enph
+    R = enph.calcular()
+    gasto, ingreso, hogares = R["gasto"], R["c17"].ingreso, R["c17"].hogares
+    sigma, rotulo = R["sigma"], R["rotulo"]
     notas = [f"GEIH 2017, empalme (DANE), 12 meses: {len(asal):,} asalariados (P6430 1 particular, 2 gobierno, 3 "
              "doméstico) con salario P6500 > 0, FEX_C/12; RAMA4D_R4 (CIIU Rev. 4 A.C.) → 61 actividades (correspondencia "
              "común del proyecto); rural = CLASE 2 (centros poblados y rural disperso). Deciles de hogares por ingreso "
              "total del hogar (ingreso laboral + otros ingresos: arriendos, pensiones y pensión alimentaria mensuales; "
              "ayudas, remesas e intereses de los últimos 12 meses / 12), igual criterio que el cuadro 17 de la ENPH.",
-             "ENPH 2016-17 (DANE), cuadro 17: ingreso total y gasto total de la unidad de gasto por decil de ingreso "
-             "total (millones de pesos al mes; incluye lo no monetario, como cuentas nacionales). La composición del gasto por decil sólo está "
-             "en los microdatos (15 archivos por frecuencia de gasto) ⇒ aquí todos los deciles comparten la composición "
-             "nacional de cuentas nacionales; queda como mejora pendiente."]
-    return dict(lab=lab, n_obs=nobs, P=P, gasto=gasto, ingreso=ingreso, hogares=hogares, K=K4, G=DECILES, notas=notas)
+             "ENPH 2016-17 (DANE, microdatos, 87.201 hogares): ingreso total por decil del cuadro 17 y gasto de consumo por "
+             "decil y categoría. La distribución de cada clase de gasto (CCIF, 4 dígitos) entre deciles sale de los microdatos; "
+             "su nivel es el total publicado en el cuadro 13 (antes de calibrar, la suma de los microdatos da el 99,7 % de lo "
+             "publicado). Incluye lo no monetario y el alquiler imputado, como cuentas nacionales. Se apartan las cotizaciones "
+             "a la protección social (1240) y los servicios de crédito (1261), que no son consumo."]
+    return dict(lab=lab, n_obs=nobs, P=P, gasto=gasto, ingreso=ingreso, hogares=hogares, K=K4, G=DECILES, notas=notas,
+                sigma=sigma, rotulo=rotulo)
 
 
 # ─────────────────────────────── Uruguay: ECH 2017 (sin encuesta de gasto) ───────────────────────────────

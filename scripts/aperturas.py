@@ -243,7 +243,20 @@ CN = {"mexico": cn_mexico, "colombia": cn_colombia, "brasil": cn_brasil, "argent
 
 # ─────────────────────────────── industria → categoría de gasto de la encuesta ───────────────────────────────
 
-CONCEPTOS = [  # (concepto, regex sobre el nombre normalizado de la actividad) — el orden importa
+# (concepto, regex sobre el nombre normalizado de la actividad). El orden importa y cada alternativa sólo casa al INICIO de una
+# palabra («cultur» no debe atrapar «agricultura», ni «vino» a «bovino», ni «cacao» a «fabricacao»). Colombia no lo usa: tiene su
+# tabla actividad → clases de gasto en aperturas_enph.ACTIVIDAD.
+CONCEPTOS = [
+    # casos que las reglas generales de abajo clasificarían mal
+    ("energia", r"generac[a-z]+[, ].*(electric|energ)|energia eletric|fabricacion de gas ;|produccion de gas|transporte de gas natural"),
+    ("otros", r"fabricacion de (maquinaria y equipo agropec|fertiliz|tubos, valvulas|productos metalicos para uso)|fabricacao de (maquinas|defensivos|quimicos)|"
+              r"construccion y reparacion de buques|alquiler de maquinaria|alugueis nao|edicao|elaboracion de alimentos (preparados )?para animales"),
+    ("hogar", r"fabricacion de (aparatos (electricos )?de uso domestico|acumuladores|equipo de comunicacion|receptores de radio|envases plasticos)|fabricacao de (moveis|equipamentos de informatica)"),
+    ("vestido", r"fabricacao de (calcados|produtos texteis)"),
+    ("alimentos", r"elaboracion de (productos de molineria|soda y aguas)|fabricacao e refino de acucar|agricultura|producao florestal; pesca|conservacion de|cultivo"),
+    ("restaurantes", r"alimentacao\b|alojamento|centros nocturnos|servicios de preparacion de alimentos"),
+    ("personales", r"fabricacion de otros productos quimicos|salones y clinicas de belleza|fabricacao de produtos de limpeza|lavanderias"),
+    ("transporte", r"servicio de transporte automotor|autotransporte|transporte escolar"),
     ("hogar_servicio", r"hogares (con|como|en calidad de) emplead|servicio domestic|servicos domestic|hogares privados"),
     ("comercio", r"comercio|comercial|compraventa|atacado|varejo|mayoris|minoris"),
     ("restaurantes", r"restaurant|comidas|alojamiento|hotel|alimentacao fora|servicios de alimentos|preparacion de alimentos y bebidas"),
@@ -256,7 +269,7 @@ CONCEPTOS = [  # (concepto, regex sobre el nombre normalizado de la actividad) �
     ("energia", r"electric|energia|\bgas\b|gas natural|vapor"),
     ("agua", r"\bagua\b|saneamiento|esgoto|alcantarill"),
     ("alquiler", r"inmobil|alquiler|vivienda|imobil|aluguel|bienes raices"),
-    ("salud", r"salud|hospital|medic|farmac|odont|saude|clinic|atencion de la salud"),
+    ("salud", r"salud|hospital|consultorios|medic|farmac|odont|saude|clinic|atencion de la salud"),
     ("educacion", r"educa|ensen|escuela|ensino"),
     ("recreacion", r"recrea|cultur|deport|artistic|esparc|juego|apuesta|editorial|edicion|radio|televis|cine|audiovis|"
                    r"juguet|bibliot|museo"),
@@ -301,7 +314,7 @@ CAT = {
 
 def concepto(nombre: str) -> str:
     n = _norm(nombre)
-    return next((c for c, rx in CONCEPTOS if re.search(rx, n)), "otros")
+    return next((c for c, rx in CONCEPTOS if re.search(rf"\b(?:{rx})", n)), "otros")
 
 
 # ─────────────────────────────── RAS ───────────────────────────────
@@ -350,8 +363,14 @@ def calcular(clave: str, ES: dict, ENC: dict) -> dict:
     conceptos = [concepto(a) for a in T.actividad]
     mapa = CAT.get(clave, {})
     cats = [mapa.get(c) if mapa.get(c) in gasto.columns else None for c in conceptos]
+    sigma = enc.get("sigma")                                  # Colombia: distribución propia de cada actividad
     C0 = np.zeros((n, len(G)))
     for j in range(n):
+        if sigma is not None:
+            s = sigma.loc[codes[j]].reindex(G).to_numpy() if codes[j] in sigma.index else sig_tot
+            cats[j] = enc["rotulo"].get(codes[j])
+            C0[j] = hh[j] * s
+            continue
         s = gasto[cats[j]].to_numpy() / gasto[cats[j]].sum() if cats[j] else sig_tot
         C0[j] = hh[j] * s
     Tg = hh.sum() * sig_tot
