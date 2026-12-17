@@ -4,7 +4,7 @@ Análisis complementarios del capítulo de resultados (se llaman desde metodolog
   K  rutas estructurales (SPA), extracción hipotética y responsabilidad del proveedor (Ghosh)
   S  sensibilidad: clave alternativa, Monte Carlo de las asociaciones C, hogares en el autotransporte ±25 %, sin flotas
      propias, tipo de cambio de mercado frente a PPA y PCG del AR6 (aproximado por categoría)
-  W  emisiones y empleo (Argentina, Brasil, Colombia, México; Uruguay no tiene vector de empleo)
+  W  emisiones y empleo (los cinco países; Uruguay con los ocupados de la ECH 2017)
   P  fichas por país
 
 Todo en el último año de cada país (ULTIMO), salvo las series de las fichas.
@@ -394,7 +394,7 @@ def sensibilidad(R: dict, D: dict) -> None:
 def empleo(R: dict, D: dict) -> None:
     import empleo_multiplicadores as em
     out = {}
-    for p in [q for q in PAISES if q != "Uruguay"]:
+    for p in PAISES:
         r = ult(R, p)
         a = r["act"].copy()
         T = em.calcular(CLAVE[p], r["anio"])["T"].set_index("codigo")
@@ -467,7 +467,8 @@ def empleo(R: dict, D: dict) -> None:
     guardar_tex("tab_prio", "\n".join(tex))
 
     # figura: λ frente a m, un panel por país, cuadrantes por las medias
-    fig, axs = plt.subplots(2, 2, figsize=(6.4, 5.2))
+    fig, axs = plt.subplots(2, 3, figsize=(6.8, 4.9))
+    axs[1, 2].axis("off")
     for ax, (p, o) in zip(axs.ravel(), out.items()):
         a = R[(p, o["anio"])]["act_emp"]
         a = a[(a.x / a.x.sum() >= UMBRAL_X / 4) & (a.lam > 0) & (a.m_ppp > 0)]
@@ -479,7 +480,7 @@ def empleo(R: dict, D: dict) -> None:
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_title(f"{NOMBRE[p]} {o['anio']}")
-    for ax in axs[1]:
+    for ax in (axs[1, 0], axs[1, 1], axs[0, 2]):
         ax.set_xlabel("Puestos por millón de int\\$")
     for ax in axs[:, 0]:
         ax.set_ylabel("t CO$_2$eq por millón de int\\$")

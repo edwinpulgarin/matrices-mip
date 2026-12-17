@@ -105,9 +105,10 @@ hidrocarburos. En México la electricidad pasa del 26\,\% en $e$ al 23\,\% como 
 \label{sec:r_empleo}
 
 El estudio de multiplicadores de empleo del proyecto calculó, con las mismas MIP, los puestos de trabajo por actividad. Se
-recalculó el vector de empleo en el último año ambiental de cada país (Argentina 2022, Brasil 2020, Colombia 2024 y México 2018) con
+recalculó el vector de empleo en el último año ambiental de cada país (Argentina 2022, Brasil 2020, Colombia 2024, México 2018 y Uruguay 2017) con
 las mismas fuentes: puestos de trabajo de cuentas nacionales, repartidos dentro de cada agrupación con la encuesta de hogares
-donde hizo falta. Uruguay no tiene vector de empleo. En Colombia, la Matriz de Trabajo del DANE mide trabajo equivalente a
+donde hizo falta. Uruguay no publica empleo por actividad: se usan las personas ocupadas de la Encuesta Continua de Hogares 2017, no
+puestos. En Colombia, la Matriz de Trabajo del DANE mide trabajo equivalente a
 tiempo completo, no puestos, de modo que sus cifras por puesto no son del todo comparables con las de los otros países.
 
 Con el requerimiento directo de empleo $l_j = E_j / x_j$, el multiplicador de empleo es $\lambda\T = \vect{l}\T\mat{L}$ (puestos por
@@ -117,17 +118,18 @@ CO\textsubscript{2}eq que se emiten en la economía por cada puesto de trabajo q
 \begin{table}[!htb]
 \centering\small
 \caption{Empleo y emisiones. Multiplicadores medios ponderados por la demanda final; t CO\textsubscript{2}eq por puesto generado, en
-total y según el destino de la demanda final. Colombia: trabajo equivalente a tiempo completo.}
+total y según el destino de la demanda final. Colombia: trabajo equivalente a tiempo completo; Uruguay: personas ocupadas.}
 \label{tab:empleo}
 \setlength{\tabcolsep}{3pt}
 \input{resultados/tab_empleo}
 \end{table}
 
-\paragraph{Cuánto se emite por puesto de trabajo.} En el conjunto de la economía, cada puesto generado lleva asociadas 13,6~t en
-Argentina, 10,8~t en México, 10,7~t en Brasil y 8,7~t en Colombia (tabla~\ref{tab:empleo}). Por construcción, esa cifra es igual a
+\paragraph{Cuánto se emite por puesto de trabajo.} En el conjunto de la economía, cada puesto generado lleva asociadas 20,9~t en
+Uruguay, 13,6~t en Argentina, 10,8~t en México, 10,7~t en Brasil y 8,7~t en Colombia (tabla~\ref{tab:empleo}). Por construcción, esa cifra es igual a
 las emisiones de las industrias divididas por el empleo total, porque $\sum h = \sum e$ y $\sum \lambda f = \sum E$. Lo informativo es
 cómo cambia según el destino. \textbf{Un puesto ligado a la exportación emite casi el doble que uno ligado al consumo
-interno}: 25,0 frente a 12,0~t en Argentina, 20,6 frente a 9,2 en Brasil y 14,3 frente a 8,4 en Colombia. En México la diferencia
+interno}: 24,0 frente a 12,1~t en Argentina, 20,6 frente a 9,2 en Brasil y 14,3 frente a 8,4 en Colombia.
+En Uruguay es más de cuatro veces (58,8 frente a 13,6), por la carne. En México la diferencia
 es menor (13,6 frente a 10,3), por el tipo de exportación ya descrito.
 
 \begin{figure}[!htb]
@@ -140,7 +142,7 @@ de la economía. El tamaño del punto es proporcional al empleo directo.}
 
 \paragraph{Doble dividendo y tensión.} La figura~\ref{fig:empleo} separa cuatro cuadrantes con las medias de la economía. Las
 actividades del cuadrante de \textbf{doble dividendo} generan más empleo y menos emisión que la media por millón de demanda final
-(tabla~\ref{tab:doble}). Son entre 17 y 30 según el país y reúnen entre el 54 y el 64\,\% del empleo. Se repiten:
+(tabla~\ref{tab:doble}). Son entre 17 y 30 según el país y reúnen entre el 54 y el 69\,\% del empleo. Se repiten:
 \begin{itemize}
   \item el servicio doméstico, con emisión casi nula;
   \item la confección, los muebles y la reparación;
@@ -148,7 +150,7 @@ actividades del cuadrante de \textbf{doble dividendo} generan más empleo y meno
   \item en Colombia, el cultivo de café; en México, la construcción especializada y los servicios de alimentos.
 \end{itemize}
 Las actividades en \textbf{tensión} generan mucho empleo pero también emiten por encima de la media: la ganadería (Brasil
-69~puestos por millón de int\$ con 5.181~t, México 62 puestos con 4.055~t, Colombia 24 con 1.607~t), los lácteos, la industria de
+69~puestos por millón de int\$ con 5.181~t, México 62 puestos con 4.055~t, Colombia 24 con 1.607~t, Uruguay 22 con 8.379~t), los lácteos, la industria de
 la carne, el transporte terrestre y, en México, los cultivos. Son los casos en que una política de empleo y una climática pueden
 chocar, y donde mejorar la intensidad (y no reducir la actividad) es la vía que no sacrifica puestos.
 
@@ -157,9 +159,9 @@ chocar, y donde mejorar la intensidad (y no reducir la actividad) es la vía que
 \paragraph{Los sectores prioritarios del estudio de empleo.} El estudio de empleo eligió sectores prioritarios con un criterio de la
 MIP: sectores clave por encadenamientos y los de mayor requerimiento total de empleo. Al cruzarlos con las emisiones
 (tabla~\ref{tab:prio}), una parte importante tiene un multiplicador de emisiones por encima de la media: 9 de 27 en Argentina, 10 de
-23 en Brasil, 5 de 16 en Colombia y 19 de 34 en México. Los casos más marcados son la ganadería, el cemento, la siderurgia, la
-química básica, el aluminio y la generación eléctrica. Para esos sectores, cada puesto generado lleva entre 62 y 255~t, entre 6 y 20
-veces la media. Esto no los descalifica, pero sí indica que su promoción debería ir acompañada de metas de intensidad.
+23 en Brasil, 5 de 16 en Colombia, 19 de 34 en México y 10 de 20 en Uruguay. Los casos más marcados son la ganadería, el cemento, la siderurgia, la
+química básica, el aluminio y la generación eléctrica. En los más intensivos, cada puesto generado lleva más de 100~t, entre 7 y 20
+veces la media del país. Esto no los descalifica, pero sí indica que su promoción debería ir acompañada de metas de intensidad.
 
 \input{resultados/tab_prio}
 

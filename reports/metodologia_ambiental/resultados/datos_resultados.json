@@ -3756,13 +3756,13 @@
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     0.15147482111848734,
+     0.15147482111848745,
      0.13336355196137892,
      0.041013490425392804
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     0.10963197127363274,
+     0.10963197127363293,
      0.08623329061078659,
      0.03475764480969741
     ],
@@ -3798,7 +3798,7 @@
     ],
     [
      "Administración Pública y Defensa; Planes de Seguridad Social de Afiliación Obligatoria",
-     0.05921225777006333,
+     0.059212257770063524,
      0.010724122687344231,
      0.05888665307189747
     ]
@@ -3830,7 +3830,7 @@
     ],
     [
      "Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",
-     0.05303663802307796,
+     0.05303663802307795,
      0.06970837067920445,
      0.002934241063950082
     ],
@@ -3848,7 +3848,7 @@
     ],
     [
      "Servicio de transporte automotor",
-     0.04110190675070762,
+     0.041101906750707615,
      0.06332675016929791,
      0.04933918644255029
     ],
@@ -3865,7 +3865,7 @@
      0.0036704551553362994
     ]
    ],
-   "hem_sum10": 1.2424729004000408
+   "hem_sum10": 1.2424729004000412
   },
   "Brasil": {
    "ordenes": [
@@ -4371,7 +4371,7 @@
     ],
     [
      "Comercio al por menor de abarrotes y alimentos",
-     0.05718290070417103,
+     0.05718290070417121,
      0.024636485314238142,
      0.04064502960446247
     ],
@@ -4427,13 +4427,13 @@
     ],
     [
      "Comercio al por menor de abarrotes y alimentos",
-     0.042419257402357795,
+     0.04241925740235778,
      0.024636485314238142,
      0.04064502960446247
     ],
     [
      "Comercio al por mayor de abarrotes y alimentos",
-     0.03729055158162021,
+     0.037290551581620215,
      0.018706678946768685,
      0.02167987745037083
     ],
@@ -4468,7 +4468,7 @@
      0.002863612286932039
     ]
    ],
-   "hem_sum10": 0.9364582718050576
+   "hem_sum10": 0.9364582718050578
   },
   "Uruguay": {
    "ordenes": [
@@ -5515,22 +5515,22 @@
   "Argentina": {
    "anio": 2022,
    "empleo": 21818422.08906834,
-   "lam_eco": 17.634455562039157,
+   "lam_eco": 17.634455562038756,
    "m_eco": 240.30438504685733,
-   "t_job_eco": 13.62698066869436,
+   "t_job_eco": 13.62698066869467,
    "t_trab": 13.626980668687567,
    "comp": {
     "P3": {
-     "jobs": 16575412.076278612,
-     "t_job": 12.032883505586046
+     "jobs": 16500518.718072787,
+     "t_job": 12.087498943441691
     },
     "P5": {
-     "jobs": 3125382.5486901915,
-     "t_job": 14.403116319977656
+     "jobs": 3112866.8223023415,
+     "t_job": 14.461026109661459
     },
     "P6": {
-     "jobs": 2094872.1238153432,
-     "t_job": 24.971728335420774
+     "jobs": 2181977.808922719,
+     "t_job": 23.974843996782138
     }
    },
    "doble": [
@@ -5542,79 +5542,73 @@
     ],
     [
      "Otras actividades de servicios",
-     107.39033291418475,
+     108.53074030834989,
      41.834795422708225,
-     481992.55896283104
-    ],
-    [
-     "Reparación de efectos personales y enseres domésticos",
-     42.90942408656896,
-     36.0697247174286,
-     176595.34688484567
-    ],
-    [
-     "ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS",
-     37.45243087070174,
-     87.20208174873429,
-     411343.4737496403
+     487150.2018525537
     ],
     [
      "Enseñanza Privada - Adultos y otros servicios de enseñanza",
-     37.301619187863686,
+     37.31684949554794,
      85.65791945871945,
      736740.0311071969
     ],
     [
+     "Reparación de efectos personales y enseres domésticos",
+     37.108059975242334,
+     36.0697247174286,
+     150709.2713004752
+    ],
+    [
+     "ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS",
+     35.35175597219901,
+     87.20208174873429,
+     385268.48477073375
+    ],
+    [
      "Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",
-     32.37349413216157,
+     34.11123556464848,
      121.3099664497996,
-     236506.7960087068
+     250501.47950072453
     ],
     [
      "Enseñanza Pública - Todos los niveles",
-     31.984663019923556,
+     31.98227332415803,
      14.677899585234051,
      1496024.84128239
     ],
     [
-     "Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación de medias. 18402 - Fabricación de suéteres y artículos similares de punto. 18900-Servicios industriales para la industria confeccionista.",
-     28.92928199474711,
-     73.5946899446622,
-     230988.1066227865
+     "Comercios por mayor y menor, mantenimiento y reparación de automotores",
+     31.306838773180573,
+     104.64900246123813,
+     559309.0080282864
     ],
     [
-     "Comercios por mayor y menor, mantenimiento y reparación de automotores",
-     28.57054232961463,
-     104.64900246123813,
-     504033.11845600716
+     "Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación de medias. 18402 - Fabricación de suéteres y artículos similares de punto. 18900-Servicios industriales para la industria confeccionista.",
+     30.47844881114285,
+     73.5946899446622,
+     244656.23581467377
     ],
     [
      "SERVICIOS SOCIALES Y DE SALUD - Públicos",
-     25.548954892858724,
+     25.529645915203044,
      67.9452197970752,
      499717.104858824
     ]
    ],
    "n_doble": 19,
-   "emp_doble": 0.6076933286608136,
+   "emp_doble": 0.6085554305761877,
    "tension": [
     [
      "Servicio de transporte automotor",
-     18.26972840674162,
+     18.542849003588607,
      433.0422481199648,
-     638876.0922489102
-    ],
-    [
-     "Elaboración de productos de molinería. 1532 - Elaboración de almidones y productos derivados del almidón",
-     17.861362080520575,
-     263.2276799620753,
-     105240.4954032654
+     650398.0312353066
     ],
     [
      "Fabricación de otros productos elaborados de metal; actividades de servicios de trabajo de metales",
-     19.514999991529166,
+     20.23204222773682,
      246.27517138373022,
-     233805.21478125165
+     243983.834707446
     ]
    ],
    "prio_n": 27,
@@ -5622,165 +5616,165 @@
    "prio": [
     [
      "Cría de animales",
-     15.715204700705902,
+     10.153762326587735,
      2206.684917896309,
-     140.41719213477302
+     217.3268239811051
     ],
     [
      "Generación captación y distribución de energía eléctrica",
-     7.182426253778714,
+     7.278928269345103,
      1834.0511702480787,
-     255.35259332223205
+     251.96719934335763
     ],
     [
      "Elaboración de aluminio primario y semielaborados de aluminio. 27209 - Producción de metales no ferrosos n.c.p. y sus semielaborados",
-     4.580731974835977,
+     4.4890744957055055,
      671.2084259745077,
-     146.52863989025283
+     149.5204471693714
     ],
     [
      "Extracción de petróleo crudo y gas natural.",
-     6.322991778951199,
+     6.448954524414563,
      659.4863697606539,
-     104.29973544423042
+     102.26252445477157
     ],
     [
      "Fabricación de gases comprimidos y licuados. 24119-Fabricación de materias químicas orgánicas básicas, n.c.p.",
-     6.020095511976114,
+     6.0027395997558495,
      608.2799020583702,
-     101.04156999640368
+     101.33371470638355
     ],
     [
      "Fabricación de productos de la refinación del petróleo. 23300-Fabricación de combustible nuclear",
-     6.525413593911529,
+     6.469465079725287,
      496.68282278761893,
-     76.11514820317961
+     76.77339883079013
     ],
     [
      "Servicio de transporte automotor",
-     18.26972840674162,
+     18.542849003588607,
      433.0422481199648,
-     23.702719519364617
+     23.3535983621588
     ],
     [
      "Fabricación de papel y de productos de papel",
-     8.44412489217248,
+     8.63854829812386,
      304.6335866056027,
-     36.07639518548469
+     35.264442136853454
     ],
     [
      "Fabricación de otros productos elaborados de metal; actividades de servicios de trabajo de metales",
-     19.514999991529166,
+     20.23204222773682,
      246.27517138373022,
-     12.619788444305938
+     12.172531502830838
     ],
     [
      "Restaurantes, bares y cantinas",
-     19.11963268728699,
+     19.154233031246207,
      226.68148103671373,
-     11.85595375937523
+     11.834537079450236
     ],
     [
      "Fabricación de plásticos en formas primarias y de caucho sintético",
-     4.555662438191111,
+     4.392839403352809,
      218.5125171786683,
-     47.96503694980345
+     49.74288771219132
     ],
     [
      "Construcción",
-     22.542272276140185,
+     22.632156912854164,
      215.72331160763687,
-     9.569723449572948
+     9.531716859258546
     ],
     [
      "Elaboración de aceites y grasas de origen vegetal",
-     9.507587100653208,
+     10.174060296828976,
      192.77178554009117,
-     20.275573970481638
+     18.947379897106934
     ],
     [
      "Hilatura, tejedura y acabado de productos textiles. 172 - Fabricación de otros productos textiles",
-     21.24435115301066,
+     22.491263458425863,
      191.48521843996198,
-     9.01346513531083
+     8.513759967016268
     ],
     [
      "Fabricación de otros productos químicos (excl 24210 - Fabricación de plaguicidas y productos químicos de uso agropecuario)",
-     9.041496190472621,
+     9.292473026896488,
      187.6184848133881,
-     20.750822746691973
+     20.19037174176756
     ],
     [
      "Fabricación de vehículos automotores. 342 - Fabricación de carrocerías para vehículos automotores; fabricación de remolques y semirremolques",
-     8.84354458919831,
+     8.896576260483936,
      125.35675423616063,
-     14.174944556651413
+     14.090449018344248
     ],
     [
      "Fabricación de muebles. 369 - Industrias manufactureras, n.c.p.",
-     32.37349413216157,
+     34.11123556464848,
      121.3099664497996,
-     3.7472002853496056
+     3.5563052595937155
     ],
     [
      "Fabricación de envases plásticos. 25209 - Fabricación de productos plásticos en formas básicas y artículos de plástico n.c.p., excepto muebles",
-     6.2625987392138045,
+     6.369112851846625,
      118.50456674720853,
-     18.92258656221768
+     18.60613393164324
     ],
     [
      "Servicios de Telecomunicaciones",
-     8.873640494148543,
+     8.615971614850762,
      105.29087809494304,
-     11.865578526014657
+     12.220430010871942
     ],
     [
      "Comercios por mayor y menor, mantenimiento y reparación de automotores",
-     28.57054232961463,
+     31.306838773180573,
      104.64900246123813,
-     3.6628287014616734
+     3.3426882611631523
     ],
     [
      "ACTIVIDADES DE ESPARCIMIENTO Y ACTIVIDADES CULTURALES Y DEPORTIVAS",
-     37.45243087070174,
+     35.35175597219901,
      87.20208174873429,
-     2.3283423724827075
+     2.4666973209848733
     ],
     [
      "Enseñanza Privada - Adultos y otros servicios de enseñanza",
-     37.301619187863686,
+     37.31684949554794,
      85.65791945871945,
-     2.296359282081481
+     2.2954220577741644
     ],
     [
      "Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fabricación de medias. 18402 - Fabricación de suéteres y artículos similares de punto. 18900-Servicios industriales para la industria confeccionista.",
-     28.92928199474711,
+     30.47844881114285,
      73.5946899446622,
-     2.543951486871513
+     2.4146468345776233
     ],
     [
      "SERVICIOS SOCIALES Y DE SALUD - Públicos",
-     25.548954892858724,
+     25.529645915203044,
      67.9452197970752,
-     2.659412883306111
+     2.6614242916942863
     ],
     [
      "Otras actividades de servicios",
-     107.39033291418475,
+     108.53074030834989,
      41.834795422708225,
-     0.38955829903365946
+     0.3854649411203697
     ],
     [
      "Reparación de efectos personales y enseres domésticos",
-     42.90942408656896,
+     37.108059975242334,
      36.0697247174286,
-     0.8406014642531348
+     0.9720186057016592
     ],
     [
      "Enseñanza Pública - Todos los niveles",
-     31.984663019923556,
+     31.98227332415803,
      14.677899585234051,
-     0.45890430598224674
+     0.4589385950293596
     ]
    ],
    "fuente": "empleo_multiplicadores"
@@ -6055,22 +6049,22 @@
   "Colombia": {
    "anio": 2024,
    "empleo": 20836912.0,
-   "lam_eco": 20.105780845607033,
+   "lam_eco": 20.105780845593465,
    "m_eco": 175.18863649295375,
-   "t_job_eco": 8.713346566255407,
+   "t_job_eco": 8.713346566261286,
    "t_trab": 8.713346566372216,
    "comp": {
     "P3": {
-     "jobs": 15425633.781455886,
-     "t_job": 8.418067146265944
+     "jobs": 15425122.452747859,
+     "t_job": 8.418346197496245
     },
     "P5": {
-     "jobs": 3013140.0053732,
-     "t_job": 5.804016742421324
+     "jobs": 3014578.522874052,
+     "t_job": 5.801247141432045
     },
     "P6": {
-     "jobs": 2398138.213173724,
-     "t_job": 14.268109925485684
+     "jobs": 2397211.024372896,
+     "t_job": 14.273628518382756
     }
    },
    "doble": [
@@ -6082,91 +6076,97 @@
     ],
     [
      "Fabricación de muebles, colchones y somieres",
-     48.90389379320438,
+     48.90703083061375,
      73.45661822302789,
      148726.68663098905
     ],
     [
      "Cultivo permanente de café",
-     36.23639964944196,
+     36.24225969519397,
      125.04122850160958,
-     461650.23093737324
+     461650.23093737307
     ],
     [
      "Mantenimiento y reparación de vehículos automotores y motocicletas",
-     34.722386215938975,
+     34.72270307111441,
      35.85603695197192,
      378650.48437677795
     ],
     [
      "Preparación, hilatura, tejeduría y acabado de productos textiles; fabricación de otros productos textiles, Confección de prendas de vestir",
-     32.93423938585067,
+     32.94205264311918,
      96.52101101063211,
      410685.62670273875
     ],
     [
      "Actividades de servicios administrativos y de apoyo",
-     30.53373067248372,
+     30.534116602600125,
      22.34504501587289,
      1163658.294883661
     ],
     [
      "Comercio al por mayor y en comisión o por contrata; comercio al por menor (incluso el comercio al por menor de combustibles); comercio de vehículos automotores y motocicletas, sus partes, piezas y accesorios",
-     29.433700104369724,
+     29.434721705289704,
      94.0606374791634,
      3599241.515623222
     ],
     [
      "Pesca y acuicultura",
-     28.8313789317167,
+     28.805265423904004,
      117.22008504505575,
-     118772.7633153598
+     118772.76331535976
     ],
     [
      "Alojamiento y servicios de comida",
-     27.463137064440456,
+     27.46230866420549,
      130.80408673951646,
      1471618.0
     ],
     [
      "Actividades artísticas, de entretenimiento y recreación y otras actividades de servicios",
-     26.649907979104615,
+     26.65096659426216,
      44.547576814358216,
      1018899.0000000001
     ]
    ],
    "n_doble": 17,
-   "emp_doble": 0.6386549304055731,
+   "emp_doble": 0.639618789472787,
    "tension": [
     [
      "Ganadería, caza y actividades de servicios conexas",
-     23.96529519097601,
+     23.31845393136415,
      1606.8640782278358,
-     529807.602834027
+     509723.75627008756
     ],
     [
      "Elaboración de productos lácteos",
-     21.406610946687294,
+     21.173952169513417,
      732.3010082973541,
      62586.17420228508
     ],
     [
      "Transporte terrestre y transporte por tuberías",
-     28.095668688896723,
+     28.096268163265744,
      313.8167843633335,
      1264573.8724860935
     ],
     [
      "Elaboración de productos de café",
-     24.054295432144208,
+     24.169890192875663,
      232.9865428292565,
      5686.1799660818715
     ],
     [
      "Elaboración de productos de molinería, almidones y productos derivados del almidón; elaboración de productos de panadería; elaboración de macarrones, fideos, alcuzcuz, y productos farináceos similares y elaboración de alimentos preparados para animales",
-     24.141459059103834,
+     21.381217337360265,
      230.85894808486287,
-     295859.01272628363
+     225750.5172604503
+    ],
+    [
+     "Procesamiento y conservación de frutas, legumbres, hortalizas y tubérculos; elaboración de otros productos alimenticios (platos preparados y conservados mediante enlatado o congelado, elaboración de sopas y caldos en estado sólidos, polvo o instantáneas entre otros)",
+     24.216091530528942,
+     195.08096844256988,
+     81356.27837657485
     ]
    ],
    "prio_n": 16,
@@ -6174,99 +6174,99 @@
    "prio": [
     [
      "Fabricación de otros productos minerales no metálicos",
-     11.933918984695978,
+     11.935350051922514,
      738.3523768618193,
-     61.870067813321015
+     61.86264949496705
     ],
     [
      "Generación de energía eléctrica; transmisión de energía eléctrica y distribución y comercialización de energía eléctrica",
-     5.031436792867633,
+     5.034631329346754,
      493.4969867717264,
-     98.08271614805702
+     98.02048143925524
     ],
     [
      "Extracción de petróleo crudo y gas natural y actividades de apoyo para la extracción de petróleo y de gas natural",
-     7.3586818794389135,
+     7.362820424034152,
      379.79297950964167,
-     51.61155023847834
+     51.58254006438879
     ],
     [
      "Transporte terrestre y transporte por tuberías",
-     28.095668688896723,
+     28.096268163265744,
      313.8167843633335,
-     11.169578764550012
+     11.169340445491295
     ],
     [
      "Coquización, fabricación de productos de la refinación del petróleo y actividades de mezcla de combustibles",
-     6.330618587246488,
+     6.3327850491036175,
      249.49772777339564,
-     39.41127147922444
+     39.39778878310596
     ],
     [
      "Fabricación de productos metalúrgicos básicos; fabricación de productos elaborados de metal, excepto maquinaria y equipo",
-     22.92749724992427,
+     22.92917151083892,
      170.91325402955684,
-     7.454509847563993
+     7.453965528094371
     ],
     [
      "Actividades especializadas para la construcción de edificaciones y obras de ingeniería civil (Alquiler de maquinaría y equipo de construcción con operadores)",
-     17.42588972044395,
+     17.426430306004264,
      147.82491765670852,
-     8.483062846615011
+     8.482799693393062
     ],
     [
      "Alojamiento y servicios de comida",
-     27.463137064440456,
+     27.46230866420549,
      130.80408673951646,
-     4.762896767131636
+     4.763040439859565
     ],
     [
      "Cultivo permanente de café",
-     36.23639964944196,
+     36.24225969519397,
      125.04122850160958,
-     3.450707843805758
+     3.4501498955428294
     ],
     [
      "Pesca y acuicultura",
-     28.8313789317167,
+     28.805265423904004,
      117.22008504505575,
-     4.065712060553052
+     4.069397845151632
     ],
     [
      "Preparación, hilatura, tejeduría y acabado de productos textiles; fabricación de otros productos textiles, Confección de prendas de vestir",
-     32.93423938585067,
+     32.94205264311918,
      96.52101101063211,
-     2.9307193003552356
+     2.930024186904852
     ],
     [
      "Comercio al por mayor y en comisión o por contrata; comercio al por menor (incluso el comercio al por menor de combustibles); comercio de vehículos automotores y motocicletas, sus partes, piezas y accesorios",
-     29.433700104369724,
+     29.434721705289704,
      94.0606374791634,
-     3.195678326055893
+     3.1955674125588827
     ],
     [
      "Fabricación de muebles, colchones y somieres",
-     48.90389379320438,
+     48.90703083061375,
      73.45661822302789,
-     1.5020607261590961
+     1.5019643796704814
     ],
     [
      "Actividades artísticas, de entretenimiento y recreación y otras actividades de servicios",
-     26.649907979104615,
+     26.65096659426216,
      44.547576814358216,
-     1.6715846392147629
+     1.6715182414415362
     ],
     [
      "Mantenimiento y reparación de vehículos automotores y motocicletas",
-     34.722386215938975,
+     34.72270307111441,
      35.85603695197192,
-     1.0326489869959616
+     1.0326395637613919
     ],
     [
      "Actividades de servicios administrativos y de apoyo",
-     30.53373067248372,
+     30.534116602600125,
      22.34504501587289,
-     0.7318150951010294
+     0.731805845464352
     ]
    ],
    "fuente": "empleo_multiplicadores"
@@ -6612,6 +6612,261 @@
      62.444844167529034,
      18.78209607148861,
      0.30077897257777436
+    ]
+   ],
+   "fuente": "empleo_multiplicadores"
+  },
+  "Uruguay": {
+   "anio": 2017,
+   "empleo": 1643313.0,
+   "lam_eco": 15.842634543784811,
+   "m_eco": 330.46991339828537,
+   "t_job_eco": 20.859530180094403,
+   "t_trab": 20.859530179582343,
+   "comp": {
+    "P3": {
+     "jobs": 1112146.734278487,
+     "t_job": 13.61502480662988
+    },
+    "P5": {
+     "jobs": 225997.87193749537,
+     "t_job": 5.253267836416241
+    },
+    "P6": {
+     "jobs": 305165.8340552745,
+     "t_job": 58.81913102484245
+    }
+   },
+   "doble": [
+    [
+     "Actividades de los hogares en calidad de empleadores de personal doméstico",
+     94.86016420062231,
+     0.0,
+     113329.0
+    ],
+    [
+     "Reparación de computadoras y artículos de uso personal y doméstico",
+     40.64621898453101,
+     46.46068670943689,
+     12494.0
+    ],
+    [
+     "Otras actividades de servicios",
+     35.28545276717413,
+     28.522863167710454,
+     27280.0
+    ],
+    [
+     "Cultivo de hortalizas de hojas y/o que dan frutos, raíces y tubérculos; servicios aplicados a estos cultivos; propagación de plantas",
+     35.04906733295461,
+     258.12569243686636,
+     17829.227763886312
+    ],
+    [
+     "Cría de otros animales; elaboración de productos animales n.c.p.; caza ordinaria y servicios conexos; producción de pieles finas mediante actividades de caza ordinaria y con trampas; servicios aplicados a esta actividad",
+     29.186053569206866,
+     282.27726148890486,
+     10359.594509799479
+    ],
+    [
+     "Otros tipos de enseñanza",
+     28.024362315812784,
+     14.090156925851174,
+     11790.0
+    ],
+    [
+     "Actividades de atención en instituciones residenciales; actividades de asistencia social sin alojamiento",
+     25.617949294447005,
+     44.65675836865408,
+     26475.0
+    ],
+    [
+     "Mantenimiento y reparación de vehículos automotores y motocilcletas; comercio al por mayor y al por menor de partes, piezas y accesorios de vehículos automotores y motocicletas. No incluye compraventa ni reexportaciones.",
+     24.298106981563677,
+     41.96146949958577,
+     34636.0
+    ],
+    [
+     "Comercio al por mayor y al por menor, excepto comercio de vehículos automotores y motocicletas y comercio de combustibles. No incluye compraventa ni reexportaciones.",
+     23.756850875297403,
+     40.01780744795662,
+     246192.27499894792
+    ],
+    [
+     "Elaboración de productos de panadería y confitería; elaboración de productos de fideería",
+     23.469854469364098,
+     137.86287840652466,
+     30581.0
+    ]
+   ],
+   "n_doble": 26,
+   "emp_doble": 0.687099230196946,
+   "tension": [
+    [
+     "Cría de ganado vacuno, ovino, caprino, caballar, excepto producción de leche; servicios ganaderos aplicados a esta actividad",
+     21.587741191146943,
+     8379.039617804752,
+     48111.682579626395
+    ],
+    [
+     "Elaboración y conservación de carne y productos cárnicos excepto de carne de aves y cerdos",
+     17.15837487826931,
+     4524.172028741634,
+     12261.702269943335
+    ],
+    [
+     "Producción de leche y productos lácteos elaborados en predio; servicios ganaderos aplicados a la producción de leche",
+     19.08656800412101,
+     1087.7654393660725,
+     20908.01351512657
+    ],
+    [
+     "Elaboración y conservación de carne de aves y cerdos; elaboración de fiambres y chacinados",
+     20.736766897147433,
+     691.9345609559773,
+     5637.297730056665
+    ],
+    [
+     "Fabricación de prendas de vestir de todo tipo de material; artículos de piel y de punto y ganchillo",
+     33.899589243807135,
+     437.95534488618773,
+     12887.0
+    ],
+    [
+     "Servicio de alimento y bebida",
+     24.643227788454535,
+     409.9091720214364,
+     48674.0
+    ],
+    [
+     "Cultivos de árboles frutales, uvas, y plantas cuyas hojas o frutas se utilizan para preparar bebidas o especias; servicios agrícolas aplicados a estos cultivos; propagación de plantas",
+     28.66996514992292,
+     386.937811877752,
+     15679.295188892867
+    ]
+   ],
+   "prio_n": 20,
+   "prio_alto": 10,
+   "prio": [
+    [
+     "Cría de ganado vacuno, ovino, caprino, caballar, excepto producción de leche; servicios ganaderos aplicados a esta actividad",
+     21.587741191146943,
+     8379.039617804752,
+     388.13878411887606
+    ],
+    [
+     "Elaboración y conservación de carne y productos cárnicos excepto de carne de aves y cerdos",
+     17.15837487826931,
+     4524.172028741634,
+     263.6713593704841
+    ],
+    [
+     "Producción de leche y productos lácteos elaborados en predio; servicios ganaderos aplicados a la producción de leche",
+     19.08656800412101,
+     1087.7654393660725,
+     56.99114891326778
+    ],
+    [
+     "Otros cultivos de cereales y otros cultivos n.c.p.; servicios agrícolas aplicados a estos cultivos; propagación de plantas",
+     12.344982324494142,
+     802.0113642205654,
+     64.96658667783304
+    ],
+    [
+     "Cultivo de soja; servicios agrícolas aplicados al cultivo de soja; propagación de plantas",
+     11.208595381028317,
+     569.6436990721572,
+     50.82204145189654
+    ],
+    [
+     "Fabricación de prendas de vestir de todo tipo de material; artículos de piel y de punto y ganchillo",
+     33.899589243807135,
+     437.95534488618773,
+     12.919193260319357
+    ],
+    [
+     "Servicio de alimento y bebida",
+     24.643227788454535,
+     409.9091720214364,
+     16.633745203356874
+    ],
+    [
+     "Cultivos de árboles frutales, uvas, y plantas cuyas hojas o frutas se utilizan para preparar bebidas o especias; servicios agrícolas aplicados a estos cultivos; propagación de plantas",
+     28.66996514992292,
+     386.937811877752,
+     13.49627771970948
+    ],
+    [
+     "Silvicultura, extracción de madera y actividades de servicios conexas",
+     15.162810318983086,
+     382.9810887091556,
+     25.25792255210647
+    ],
+    [
+     "Elaboración de almidones, productos derivados del almidón y aceite de maíz; elaboración de alimentos preparados para animales",
+     10.620783971434234,
+     355.770657065776,
+     33.497589069004725
+    ],
+    [
+     "Cría de otros animales; elaboración de productos animales n.c.p.; caza ordinaria y servicios conexos; producción de pieles finas mediante actividades de caza ordinaria y con trampas; servicios aplicados a esta actividad",
+     29.186053569206866,
+     282.27726148890486,
+     9.671648851721606
+    ],
+    [
+     "Cultivo de hortalizas de hojas y/o que dan frutos, raíces y tubérculos; servicios aplicados a estos cultivos; propagación de plantas",
+     35.04906733295461,
+     258.12569243686636,
+     7.364695042659972
+    ],
+    [
+     "Fabricación de papel y de los productos de papel",
+     9.611508836769662,
+     195.36220025870094,
+     20.325861795114402
+    ],
+    [
+     "Producción de madera y fabricación de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables",
+     19.518781090506554,
+     171.92266821623593,
+     8.808063752498091
+    ],
+    [
+     "Fabricación de sustancias químicas básicas y biocombustibles; fabricación de plásticos y caucho sintético",
+     6.188671252861299,
+     91.35078257787863,
+     14.760968687041355
+    ],
+    [
+     "Reparación de computadoras y artículos de uso personal y doméstico",
+     40.64621898453101,
+     46.46068670943689,
+     1.1430506421056958
+    ],
+    [
+     "Actividades de atención en instituciones residenciales; actividades de asistencia social sin alojamiento",
+     25.617949294447005,
+     44.65675836865408,
+     1.7431824013459956
+    ],
+    [
+     "Mantenimiento y reparación de vehículos automotores y motocilcletas; comercio al por mayor y al por menor de partes, piezas y accesorios de vehículos automotores y motocicletas. No incluye compraventa ni reexportaciones.",
+     24.298106981563677,
+     41.96146949958577,
+     1.7269439768054469
+    ],
+    [
+     "Otras actividades de servicios",
+     35.28545276717413,
+     28.522863167710454,
+     0.8083462427395894
+    ],
+    [
+     "Otros tipos de enseñanza",
+     28.024362315812784,
+     14.090156925851174,
+     0.5027824279127587
     ]
    ],
    "fuente": "empleo_multiplicadores"
