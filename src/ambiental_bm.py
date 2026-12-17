@@ -21,7 +21,8 @@ from pathlib import Path
 import pandas as pd
 
 RUTA = Path(__file__).resolve().parents[1] / "data" / "ambiental" / "banco_mundial.csv"
-IND = {"NY.GDP.DEFL.ZS": "deflactor", "PA.NUS.PPP": "ppa", "SP.POP.TOTL": "poblacion", "NY.GDP.MKTP.CN": "pib_nominal"}
+IND = {"NY.GDP.DEFL.ZS": "deflactor", "PA.NUS.PPP": "ppa", "SP.POP.TOTL": "poblacion", "NY.GDP.MKTP.CN": "pib_nominal",
+       "PA.NUS.FCRF": "tc_oficial"}
 BASE = 2021
 
 
@@ -29,7 +30,7 @@ def descargar() -> None:
     frames = []
     for cod, nom in IND.items():
         url = (f"https://api.worldbank.org/v2/country/ARG;BRA;COL;MEX;URY/indicator/{cod}"
-               f"?format=json&per_page=500&date=2009:2023")
+               f"?format=json&per_page=500&date=1995:2025")
         req = urllib.request.Request(url, headers={"User-Agent": "curl/8.0"})
         d = json.load(urllib.request.urlopen(req, timeout=120))[1]
         frames.append(pd.DataFrame([{"iso": r["countryiso3code"], "anio": int(r["date"]), "indicador": nom,

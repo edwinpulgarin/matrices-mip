@@ -20,6 +20,9 @@
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figuras/}}
 
 \definecolor{azul}{HTML}{1F3864}
 \definecolor{gris}{HTML}{595959}
@@ -37,7 +40,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{gris}Extensión ambiental de las MIP}
-\fancyhead[R]{\small\color{gris}Nota metodológica}
+\fancyhead[R]{\small\color{gris}Metodología y resultados}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 
@@ -51,7 +54,7 @@
 % recuadro de definición
 \newcommand{\recuadro}[1]{\par\smallskip\noindent\colorbox{fondo}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
 
-\hypersetup{pdftitle={Extensión ambiental de las MIP: emisiones de GEI — nota metodológica},
+\hypersetup{pdftitle={Extensión ambiental de las MIP: emisiones de GEI — metodología y resultados},
             pdfauthor={Equipo del proyecto MIP}}
 
 \begin{document}
@@ -64,14 +67,14 @@
 {\Huge\bfseries\color{azul} Extensión ambiental de las\\[0.2cm] Matrices Insumo-Producto}\\[0.5cm]
 {\Large Emisiones de gases de efecto invernadero acopladas a las MIP de\\ Argentina, Brasil, Colombia, México y Uruguay}\\[0.4cm]
 {\color{azul}\rule{\linewidth}{1.2pt}}\\[1.2cm]
-{\large\bfseries Nota metodológica}\\[0.3cm]
-{\large Fuentes, correspondencia inventario $\leftrightarrow$ MIP, fórmulas y verificación}
+{\large\bfseries Metodología y resultados}\\[0.3cm]
+{\large Fuentes, correspondencia inventario $\leftrightarrow$ MIP, fórmulas y verificación;\\ intensidades, multiplicadores y huellas de los cinco países}
 \vfill
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.5cm}@{}}
 \textbf{Cobertura} & 35 matrices ambientales · 5 países · 1997--2024 \\
 \textbf{Fuente de las emisiones} & Inventarios nacionales oficiales de GEI (IPCC 2006, PCG del AR5) \\
 \textbf{Archivos} & \texttt{matrices\_ambientales/}\\ & \texttt{AMB\_<País>\_<Año>\_GEI\_COMPLETO.xlsx} \\
-\textbf{Versión} & Correspondencia revisada categoría por categoría \\
+\textbf{Versión} & Correspondencia revisada categoría por categoría; sin emisiones no asignadas \\
 \textbf{Fecha} & \today
 \end{tabular}
 \end{titlepage}
@@ -603,7 +606,7 @@ Uruguay & INGEI serie 1990--2022, datos abiertos, hoja «Datos» & «Gg CO2-eq (
   \item \textbf{Cemento}: está en \texttt{1A2i}, junto con la minería; lo confirma esa conciliación. \texttt{1A2f} es cero.
   \item \textbf{Química}: el BNE incluye los plásticos (3261) en «Industria química» (BNE 2011, p.~149).
   \item \textbf{Carretero}: dos fondos (sección~\ref{sec:carretero}), con 4841--4859, 4871, taxis (4853) y flotas.
-  \item \textbf{Residuos}: rellenos e incineración a 5622 (5621 en 2008, cuando es la única rama); la quema en traspatio
+  \item \textbf{Residuos}: rellenos e incineración a 5622 (5621 en 2008 y 2013, cuando es la única rama de manejo de residuos); la quema en traspatio
         (\texttt{4C2}) a hogares; aguas industriales por clave (W6).
   \item \textbf{Suelos}: fuentes de nitrógeno leídas de la Figura~38 del informe 1990--2022 (fertilizante, residuos, pastoreo).
   \item \textbf{Excluido}: 3B, 3D y quema de biomasa en tierras forestales, praderas y otras (3C1a/c/d).
@@ -871,6 +874,9 @@ Uruguay 2017 & 0,3 & 0 & 34,1 & 34,3 & 2,2 & 2,3 & 35\,\% \\
 Los gases~F son 5,1~Mt en Argentina, 23,7 en Brasil, 3,3 en Colombia, 19,1 en México y 0,2 en Uruguay. El resto de lo que
 antes no se asignaba es menor, salvo en México: 6,6~Mt de \texttt{2A4} (otros usos de caliza y dolomita).
 
+\input{resultados}
+\input{resultados_fichas}
+
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 \section{Contraste con fuentes alternativas}
 % ═════════════════════════════════════════════════════════════════════════════════════════════
@@ -950,6 +956,30 @@ input-output approach. \emph{The Review of Economics and Statistics}, 52(3), 262
 
 \refitem{Miller, R. E. y Blair, P. D. (2009). \emph{Input-Output Analysis: Foundations
 and Extensions} (2.ª ed.). Cambridge University Press.}
+
+\refitem{Defourny, J. y Thorbecke, E. (1984). Structural path analysis and multiplier decomposition within a social accounting
+matrix framework. \emph{The Economic Journal}, 94(373), 111--136.}
+
+\refitem{Lenzen, M. y Crawford, R. (2009). The path exchange method for hybrid LCA. \emph{Environmental Science \& Technology},
+43(21), 8251--8256.}
+
+\refitem{Lenzen, M., Murray, J., Sack, F. y Wiedmann, T. (2007). Shared producer and consumer responsibility: theory and practice.
+\emph{Ecological Economics}, 61(1), 27--42.}
+
+\refitem{Marques, A., Rodrigues, J., Lenzen, M. y Domingos, T. (2012). Income-based environmental responsibility. \emph{Ecological
+Economics}, 84, 57--65.}
+
+\refitem{Oosterhaven, J. (1988). On the plausibility of the supply-driven input-output model. \emph{Journal of Regional Science},
+28(2), 203--217.}
+
+\refitem{IPCC (2021). \emph{Climate Change 2021: The Physical Science Basis}. Contribución del Grupo de Trabajo~I al Sexto Informe
+de Evaluación, cap.~7, cuadro~7.15 (potenciales de calentamiento global).}
+
+\refitem{Ang, B. W. (2005). The LMDI approach to decomposition analysis: a practical guide. \emph{Energy Policy}, 33(7),
+867--871.}
+
+\refitem{Banco Mundial. \emph{World Development Indicators}: deflactor del PIB (NY.GDP.DEFL.ZS), factor PPA del PIB
+(PA.NUS.PPP), población (SP.POP.TOTL) y PIB a precios corrientes (NY.GDP.MKTP.CN). \url{https://data.worldbank.org/}}
 
 \refitem{IPCC (2006). \emph{2006 IPCC Guidelines for National Greenhouse Gas Inventories}. Eggleston, H. S.,
 Buendia, L., Miwa, K., Ngara, T. y Tanabe, K. (eds.). IGES, Japón.}
@@ -1087,6 +1117,8 @@ Archivo & Función \\
 \texttt{data/ambiental/trazas/} & Puente, reparto, fuente y ficha de cada país y año (CSV) \\
 \texttt{tests/test\_correspondencia.py} & Controles de cierre, filas en cero, justificación y errores ya corregidos \\
 \texttt{scripts/revision\_\allowbreak correspondencia\_\allowbreak todas.py} & Libro de la revisión, con el antes y el después \\
+\texttt{scripts/metodologia\_\allowbreak resultados.py} y \texttt{\_salidas.py} & Análisis de la sección~\ref{sec:resultados}: tablas en \texttt{resultados/}, figuras en \texttt{figuras/} y cifras en \texttt{resultados/datos\_resultados.json} \\
+\texttt{src/ambiental\_bm.py} & Deflactor del PIB, PPA, población y PIB del Banco Mundial (1995--2025) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1096,6 +1128,22 @@ Orden de ejecución:
 py -3 scripts/ambiental_vectores.py    # -> data/ambiental/
 py -3 tests/test_correspondencia.py
 py -3 scripts/ambiental_libros.py      # -> matrices_ambientales/
+py -3 scripts/metodologia_resultados.py --recalcular
+                                       # -> resultados/ y figuras/
 \end{verbatim}
+Las tablas y figuras de la sección~\ref{sec:resultados} se regeneran solas; las cifras citadas en el texto salen de
+\texttt{datos\_resultados.json} y hay que revisarlas si se recalcula.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Anexo estadístico}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+{\small
+\input{resultados/tab_series}
+}
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\input{resultados/tab_top_paises}
+}
 
 \end{document}

@@ -1,0 +1,492 @@
+% =====================================================================================================
+%  Capítulo de resultados. Tablas y figuras: scripts/metodologia_resultados.py (resultados/ y figuras/).
+%  Las cifras del texto salen de resultados/datos_resultados.json; si se recalcula, revisar el texto.
+% =====================================================================================================
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Resultados}
+\label{sec:resultados}
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+
+Esta sección analiza lo que dicen las 35 matrices ambientales. Primero se describe el inventario que entra a las MIP
+(\ref{sec:r_panorama}). Después se pasa de la perspectiva de \emph{producción}, quién emite, a la de \emph{consumo}, qué
+producto final arrastra cada emisión (\ref{sec:r_prodcons}). Luego vienen la concentración (\ref{sec:r_concentracion}), las
+intensidades y los multiplicadores comparables entre países (\ref{sec:r_mult}), la huella por componente de la demanda final
+(\ref{sec:r_demanda}), los hogares (\ref{sec:r_hogares}), los sectores clave (\ref{sec:r_clave}), la evolución en el tiempo
+(\ref{sec:r_evolucion}) y la robustez de los resultados frente a las asociaciones menos seguras (\ref{sec:r_robustez}). Después
+se estudian las cadenas por las que viaja la emisión (\ref{sec:r_spa}), la importancia sistémica de cada actividad y la
+responsabilidad del proveedor (\ref{sec:r_hem}), la relación entre emisiones y empleo (\ref{sec:r_empleo}) y la sensibilidad de
+los resultados a los supuestos (\ref{sec:r_sens}). La sección cierra con los mensajes principales (\ref{sec:r_mensajes}), y la
+sección~\ref{sec:fichas} reúne una ficha por país.
+
+Salvo que se diga otra cosa, se usa el último año de cada país: Argentina 2022, Brasil 2020, Colombia 2024, México 2018 y
+Uruguay 2017. Las series completas y las quince actividades de mayor huella de cada país están en el anexo
+(tablas~\ref{tab:series} y~\ref{tab:top_paises}).
+
+\recuadro{\small\textbf{Unidad comparable.} Las MIP están en moneda nacional corriente. Para comparar entre países y años, la
+producción $\vect{x}$ y la demanda final $\vect{f}$ se llevan a \textbf{millones de dólares internacionales de 2021}
+(int\$): se deflactan con el deflactor implícito del PIB y se convierten con el factor de paridad de poder adquisitivo (PPA) del
+PIB, ambos del Banco Mundial. Así, $\varepsilon$ y $m$ quedan en t CO\textsubscript{2}eq por millón de int\$. Hay un único
+deflactor por país-año, de modo que se supone que los precios de todos los sectores se mueven igual. Esa hipótesis no altera las
+comparaciones dentro de un mismo año. Sí pesa en la descomposición temporal de la sección~\ref{sec:r_evolucion}.}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Panorama: tamaño y composición del inventario}
+\label{sec:r_panorama}
+
+Los cinco inventarios suman unos 2.510~Mt CO\textsubscript{2}eq sin uso de la tierra (tabla~\ref{tab:panorama}). Brasil aporta
+casi la mitad (1.160~Mt) y México algo menos de un tercio (765~Mt). Les siguen Argentina (350~Mt), Colombia (201~Mt) y Uruguay
+(37~Mt).
+
+\begin{table}[htbp]
+\centering\small
+\caption{El inventario sin LULUCF que entra a la MIP, último año de cada país. «t/hab.»: inventario por habitante.
+«t/M int\$ PIB»: inventario por millón de dólares internacionales de 2021 de PIB.}
+\label{tab:panorama}
+\input{resultados/tab_panorama}
+\end{table}
+
+Las magnitudes relativas ordenan a los países de otra forma. \textbf{Uruguay} tiene las emisiones por habitante más altas
+(10,8~t) y también la mayor intensidad del PIB (363~t por millón de int\$), aunque su electricidad es casi toda renovable: el
+peso lo pone la ganadería. Le siguen Argentina (7,7~t por habitante), México (6,1), Brasil (5,6) y Colombia (3,8). En
+intensidad del PIB, Brasil (321) supera a México (279) y Argentina (277), y Colombia es la menos intensiva (206).
+
+La composición por fuente IPCC (figura~\ref{fig:fuente} y tabla~\ref{tab:fuente}) separa dos perfiles:
+\begin{itemize}
+  \item \textbf{Perfil agropecuario}: Uruguay (77\,\% del inventario en el sector agropecuario del IPCC) y Brasil (48\,\%). En los
+        dos, las fuentes sin combustión (fermentación entérica, suelos, procesos, residuos) superan a la quema de combustibles:
+        83\,\% de las emisiones en Uruguay y 68\,\% en Brasil.
+  \item \textbf{Perfil energético}: México, donde las industrias de la energía (26\,\%) y el transporte (23\,\%) superan al agro
+        (18\,\%). El CO\textsubscript{2} de combustión es el 60\,\% del inventario.
+\end{itemize}
+Argentina y Colombia están en medio. El agro es el primer rubro (29\,\% en los dos), pero la energía y el transporte juntos pesan
+algo más (Argentina 32\,\%, Colombia 32\,\%), y la combustión ronda la mitad del inventario. Colombia es el país con más peso de
+los residuos (13\,\%), por los rellenos sanitarios y las aguas residuales.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_fuente_ipcc}
+\caption{Composición del inventario sin LULUCF por fuente IPCC, último año de cada país (\%).}
+\label{fig:fuente}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Composición del inventario por fuente IPCC (\% del inventario sin LULUCF).}
+\label{tab:fuente}
+\input{resultados/tab_fuente_ipcc}
+\end{table}
+
+La parte de los hogares (vivienda y vehículos propios, sobre todo) va del 6\,\% en Uruguay al 15--16\,\% en Argentina y México.
+El uso de la tierra queda fuera, como se explicó en la sección~\ref{sec:tipos}. Su signo es distinto según el país: es una
+fuente neta en Colombia (96~Mt en 2024) y Argentina (51~Mt en 2022), y un sumidero neto en México ($-$195~Mt) y Uruguay ($-$11~Mt).
+Las tablas transcritas del MCTI no lo incluyen para Brasil.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{De quién emite a qué producto la arrastra}
+\label{sec:r_prodcons}
+
+El vector $\vect{e}$ dice dónde ocurre cada emisión. La huella $\vect{h}=\diag{m}\vect{f}$ la reasigna al producto final cuya
+demanda la provoca, sumando lo que se emite en toda la cadena. Las dos perspectivas suman lo mismo~\eqref{eq:cierre}, pero lo
+reparten de forma muy distinta (figura~\ref{fig:prodcons} y tabla~\ref{tab:prodcons}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_prod_cons}
+\caption{Participación de cada macrosector en las emisiones directas de las industrias ($e$) y en la huella de la demanda final
+($h$). Último año de cada país.}
+\label{fig:prodcons}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Emisión directa ($e$) y huella ($h$) por macrosector, \% del total de las industrias. «Diagonal»: parte de la huella
+que se emite en el mismo macrosector (o en la misma actividad) que vende el producto final.}
+\label{tab:prodcons}
+\setlength{\tabcolsep}{3.4pt}
+\input{resultados/tab_prod_cons}
+\end{table}
+
+El patrón se repite en los cinco países:
+\begin{itemize}
+  \item \textbf{El agro pierde peso al pasar a la huella.} Emite el 84\,\% de lo que emiten las industrias en Uruguay, el 54\,\% en
+        Brasil, el 36\,\% en Argentina, el 34\,\% en Colombia y el 23\,\% en México. Como producto final, en cambio, sólo da el 16,
+        22, 10, 14 y 8\,\% de la huella. Casi todo lo que produce el campo se vende a otras industrias, y el ganado llega al
+        consumidor como carne y leche procesadas.
+  \item \textbf{La manufactura gana peso.} Pasa del 5\,\% de las emisiones directas al 70\,\% de la huella en Uruguay, y del 15--20\,\%
+        al 38--49\,\% en los demás países. La razón es que la industria de alimentos vende al consumidor y a la exportación y arrastra
+        la emisión de la ganadería y los cultivos.
+  \item \textbf{Comercio y servicios} emiten poco por sí mismos (2--6\,\%), pero su demanda final arrastra entre el 10\,\% (Uruguay)
+        y el 20\,\% (Argentina) de la huella: electricidad, transporte, residuos y alimentos para restaurantes y hoteles.
+  \item \textbf{La electricidad} es un insumo de todos: en México emite el 26\,\% y sólo el 11\,\% queda como huella propia, la de la
+        electricidad que compran los hogares. En Argentina la caída es de 15 a 5\,\%.
+\end{itemize}
+
+La fila «Diagonal» de la tabla~\ref{tab:prodcons} mide cuánto de la huella se emite dentro del mismo macrosector que vende el
+producto final. Va del 26\,\% en Uruguay al 56\,\% en Colombia. A nivel de actividad es todavía menor: entre el 22 y el 47\,\%. Dicho
+de otro modo, \textbf{entre la mitad y las tres cuartas partes de la huella de un producto se emite en otras actividades de la
+cadena}. Ese es el dato que justifica usar la MIP para la política climática: mirar sólo las emisiones directas de un sector
+deja fuera la mayor parte de lo que su demanda provoca.
+
+La figura~\ref{fig:od} muestra la matriz completa entre macrosectores. Cada columna es un producto final y cada fila, el lugar
+donde se emite. Dos columnas resumen el resultado:
+\begin{itemize}
+  \item \textbf{Manufactura.} La parte de su huella que se emite en el agro es del 91\,\% en Uruguay, 60\,\% en Brasil, 52\,\% en
+        Argentina, 47\,\% en Colombia y 33\,\% en México. En México pesa más la propia manufactura (38\,\%) y la electricidad (18\,\%):
+        su industria es de ensamble, con más acero, química y cemento.
+  \item \textbf{Comercio y servicios.} En México el 36\,\% de su huella es electricidad, porque su red es la más intensiva en
+        carbono. En Uruguay el 47\,\% es agro (alimentos que pasan por restaurantes y comercio). En Argentina y Brasil pesan los
+        residuos (25 y 20\,\%), es decir, los rellenos sanitarios cuyo servicio pagan comercios y gobierno.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_origen_destino}
+\caption{Matriz origen $\to$ destino $\diag{\varepsilon}\mat{L}\diag{f}$ agregada a macrosectores. Cada celda es la parte de
+la huella del producto final (columna) que se emite en el macrosector de la fila; las columnas suman 100\,\%.}
+\label{fig:od}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Concentración}
+\label{sec:r_concentracion}
+
+Las emisiones directas están muy concentradas (tabla~\ref{tab:concentracion} y figura~\ref{fig:concentracion}). Con 2 a 4
+actividades se llega a la mitad de $e$ en todos los países salvo Uruguay, donde basta una: la cría de ganado, con el 72\,\%. Las cinco
+mayores reúnen entre el 59\,\% (México, la MIP más desagregada, con 263 ramas) y el 85\,\% (Uruguay). El coeficiente de Gini de
+$e$ entre actividades va de 0,81 (Colombia) a 0,94 (Uruguay).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Concentración de la emisión directa ($e$) y de la huella ($h$) entre actividades. Número de actividades necesarias para
+alcanzar cada porcentaje, de mayor a menor.}
+\label{tab:concentracion}
+\setlength{\tabcolsep}{4pt}
+\input{resultados/tab_concentracion}
+\end{table}
+
+La huella está bastante menos concentrada. Para la mitad de $h$ se necesitan entre 4 y 10 actividades (salvo Uruguay, donde
+basta la industria de la carne), y las cinco mayores reúnen entre el 35 y el 72\,\%. La política de oferta, que regula a quien
+emite, puede concentrarse en pocas ramas. La de demanda, que actúa sobre lo que se compra, tiene que mirar muchos más productos.
+
+Hay que leer con cuidado las comparaciones de concentración entre países, porque dependen de la resolución de la MIP. Una MIP
+con más ramas reparte la misma emisión entre más actividades. Por eso México, con 263 ramas, necesita 15 actividades para el
+80\,\% de $e$, y Brasil, con 68, sólo 6.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_concentracion}
+\caption{Curva de concentración de la emisión directa: porcentaje acumulado de $e$ frente al porcentaje de actividades,
+ordenadas de mayor a menor emisión.}
+\label{fig:concentracion}
+\end{figure}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Intensidades y multiplicadores comparables}
+\label{sec:r_mult}
+
+La tabla~\ref{tab:multmacro} da la intensidad directa media $\bar\varepsilon$ (emisión directa sobre producción) y el
+multiplicador medio $\bar m$ de cada macrosector, ponderado por la demanda final ($\bar m = \sum h / \sum f$). Las dos están en t
+CO\textsubscript{2}eq por millón de int\$ de 2021, de modo que se pueden comparar entre países.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Intensidad directa media $\bar\varepsilon$ y multiplicador medio $\bar m$ por macrosector (t CO\textsubscript{2}eq por
+millón de int\$ de 2021). «Huella indirecta»: parte de la huella total que se emite fuera de la actividad que vende el producto
+final.}
+\label{tab:multmacro}
+\setlength{\tabcolsep}{3.2pt}
+\input{resultados/tab_mult_macro}
+\end{table}
+
+\paragraph{La economía en su conjunto.} Un millón de int\$ de demanda final genera en promedio 330~t en Uruguay, 288~t en Brasil,
+240~t en Argentina, 187~t en México y 175~t en Colombia. El orden sigue al del perfil agropecuario: los países donde la ganadería pesa
+más tienen los multiplicadores más altos. La parte indirecta de la huella va del 53\,\% (Colombia) al 78\,\% (Uruguay).
+
+\paragraph{Diferencias entre países dentro del mismo macrosector} (figura~\ref{fig:multmacro}). Son de un orden de magnitud y
+reflejan la tecnología y la matriz energética de cada país:
+\begin{itemize}
+  \item \textbf{Electricidad y gas}: 2.492~t por millón de int\$ en México frente a 88 en Uruguay, unas 28 veces más. México genera con
+        gas, combustóleo y carbón. Uruguay, en 2017, generaba casi todo con eólica, hidráulica y biomasa. Argentina (1.437) está más
+        cerca de México. Brasil (350) y Colombia (410), con mucha hidráulica, más cerca de Uruguay.
+  \item \textbf{Agropecuario}: de 332 (Colombia) a 1.480 (Uruguay). Depende de cuánto pesa la ganadería de carne dentro del agro y
+        de lo extensiva que es.
+  \item \textbf{Manufactura y construcción}: de 191 (México) a 842 (Uruguay). La diferencia no viene de las fábricas, cuya intensidad
+        directa es parecida (42--92~t), sino del insumo agropecuario que arrastran.
+  \item \textbf{Agua y residuos}: entre 507 y 1.971. Son multiplicadores altos en los cinco países por el metano de los rellenos y de
+        las aguas residuales.
+  \item \textbf{Comercio y servicios}: el más bajo en todos (51--93), aunque tres veces o más por encima de su intensidad directa.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_mult_macro}
+\caption{Multiplicador medio por macrosector y país (t CO\textsubscript{2}eq por millón de int\$ de 2021, escala logarítmica).}
+\label{fig:multmacro}
+\end{figure}
+
+\paragraph{Directo frente a indirecto, actividad por actividad.} La figura~\ref{fig:epsm} compara $\varepsilon_j$ con $m_j$ para cada
+actividad. Si una actividad sólo emitiera por sí misma, estaría sobre la línea punteada $m=\varepsilon$. Hay dos grupos:
+\begin{itemize}
+  \item \textbf{Emisores directos}, cerca de la diagonal: la ganadería (la parte directa $d_j$ va del 85\,\% en Argentina al 96\,\% en
+        Uruguay y México), la generación eléctrica, los rellenos y aguas residuales, el cemento y la extracción de petróleo y gas. Su
+        multiplicador es casi su propia emisión.
+  \item \textbf{Emisores ocultos}, muy por encima de la diagonal: la industria de la carne ($d_j$ entre 1 y 6\,\%), los lácteos (4--6\,\%),
+        la construcción y los restaurantes. Emiten poco, pero su demanda arrastra mucho. La industria de la carne de Uruguay tiene
+        un multiplicador de 4.524~t por millón de int\$ con una intensidad directa de apenas 1\,\% de esa cifra. En Brasil el
+        multiplicador es 1.856 y en México 976.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_eps_m}
+\caption{Intensidad directa $\varepsilon_j$ frente a multiplicador $m_j$ por actividad (t CO\textsubscript{2}eq por millón de int\$
+de 2021, escala logarítmica). Se omiten las actividades con menos del 0,05\,\% de la producción.}
+\label{fig:epsm}
+\end{figure}
+
+\paragraph{Los multiplicadores más altos.} Entre las actividades con al menos 0,2\,\% de la producción (el umbral evita cocientes
+inestables en ramas diminutas), el primer lugar es la ganadería en cuatro países: Uruguay (8.379), Brasil (5.181), México (4.055) y
+Colombia (1.607). En Argentina el primero son los rellenos y aguas residuales (2.415), seguidos de la cría de animales (2.207). Detrás
+aparecen la industria de la carne, la generación eléctrica (México 2.514, Argentina 1.834), el cemento (México 1.715, Uruguay 1.923),
+la siderurgia y los rellenos sanitarios.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{La huella por componente de la demanda final}
+\label{sec:r_demanda}
+
+La huella se reparte entre consumo final (P.3: hogares, gobierno e instituciones sin fines de lucro), formación de capital (P.5) y
+exportaciones (P.6). La tabla~\ref{tab:demanda} compara la parte de cada componente en la demanda final ($f$) con su parte en la
+huella ($h$) y da su intensidad, es decir, la huella por millón de int\$ gastado.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Huella por componente de la demanda final. «\% $f$» y «\% $h$»: parte del componente en la demanda final y en la huella;
+«t/M\$»: t CO\textsubscript{2}eq por millón de int\$ de 2021. «P.6/P.3»: intensidad de la exportación sobre la del consumo.}
+\label{tab:demanda}
+\setlength{\tabcolsep}{3.6pt}
+\input{resultados/tab_demanda}
+\end{table}
+
+\paragraph{Las exportaciones son más intensivas que el consumo interno en cuatro países} (figura~\ref{fig:demanda}). Un millón de
+int\$ exportado lleva 785~t en Uruguay, 3,5 veces lo que lleva un millón consumido en el país. La razón es 1,9 en Brasil, 1,5 en
+Colombia y 1,3 en Argentina. Las emisiones contenidas en las exportaciones son el 49\,\% del inventario de Uruguay, el 22\,\% del de
+Brasil, el 17\,\% del de Colombia y el 15\,\% del de Argentina. Ese porcentaje es una medida directa de cuánto del inventario nacional
+responde a demanda externa.
+
+Lo que se exporta con emisiones cambia mucho entre países:
+\begin{itemize}
+  \item \textbf{Uruguay}: carne procesada (55\,\% de la huella exportada) y cría de ganado (18\,\%).
+  \item \textbf{Brasil}: carne (26\,\%), agricultura (22\,\%), ganadería (8\,\%), petróleo y gas (8\,\%) y siderurgia (8\,\%).
+  \item \textbf{Colombia}: petróleo y gas (28\,\%) y carbón (15\,\%), con las fugitivas y la combustión de su extracción, más la
+        refinación (8\,\%).
+  \item \textbf{Argentina}: cultivos (21\,\%), carne (16\,\%), aceites (11\,\%) y petróleo y gas (10\,\%).
+\end{itemize}
+
+\textbf{México es la excepción}: sus exportaciones son \emph{menos} intensivas que su consumo (152 frente a 207~t por millón de int\$;
+razón 0,73). Exporta sobre todo manufactura de ensamble (automóviles, autopartes, electrónica), con mucho insumo importado y poco
+valor agregado doméstico por dólar exportado. Las emisiones de esos insumos importados ocurren en otros países y la MIP
+doméstica no las cuenta. Aun así, el 20\,\% de su inventario va a la exportación, encabezada por el petróleo y gas (20\,\% de la
+huella exportada), automóviles y camiones (7\,\%) y acero (6\,\%).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_demanda}
+\caption{Intensidad de cada componente de la demanda final (t CO\textsubscript{2}eq por millón de int\$ de 2021).}
+\label{fig:demanda}
+\end{figure}
+
+La formación de capital tiene una intensidad parecida a la del consumo en Argentina, Brasil y México. Su huella está dominada
+por la construcción, que arrastra cemento, acero y transporte de carga. En Uruguay es baja (90). Una explicación probable es que buena parte de su inversión son maquinaria y equipo importados,
+cuya emisión no ocurre en el país.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Los hogares}
+\label{sec:r_hogares}
+
+Los hogares aparecen dos veces en el modelo: como emisores directos ($e_H$, fuera de la MIP) y como compradores de productos cuya
+cadena emite (la huella de P.3). La tabla~\ref{tab:hogares} reúne las dos.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Emisiones de los hogares. Composición de la emisión directa $e_H$ (\%) y total atribuible al consumo final. P.3 incluye el
+consumo del gobierno y de las instituciones sin fines de lucro, que las MIP no separan en todos los países.}
+\label{tab:hogares}
+\input{resultados/tab_hogares}
+\end{table}
+
+\paragraph{Emisión directa.} Va de 0,37~t por habitante en Colombia a 1,15~t en Argentina. Los \textbf{vehículos propios} son
+la primera fuente en cuatro países: 78\,\% en Uruguay, 76\,\% en México, 70\,\% en Brasil y 52\,\% en Colombia. La excepción es
+\textbf{Argentina}, donde la \textbf{vivienda} (cocción y sobre todo calefacción con gas natural por red) pesa el 50\,\%, más que los
+vehículos (46\,\%). El gas natural por red está muy extendido en las viviendas argentinas y el invierno es más frío que en los demás países. Los gases fluorados de los
+refrigeradores, el aire acondicionado de los autos y los aerosoles (sección~\ref{sec:cierre}) son entre el 3,6 y el 6,7\,\% de la emisión
+directa, salvo en Brasil (0,3\,\%). En Colombia, la quema de residuos a cielo abierto por pobladores rurales suma el 9\,\%.
+
+\paragraph{Todo lo atribuible al consumo final.} Si a la emisión directa se suma la huella del consumo final, el resultado va del
+48\,\% del inventario en Uruguay, donde la mitad se exporta, al 74\,\% en Colombia. Por habitante, la cifra va de 2,8~t (Colombia) a
+5,5~t (Argentina). Es la medida más cercana a la «huella del consumo» que se puede construir con una MIP doméstica: no incluye
+las emisiones de lo que se importa.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Sectores clave ambientales}
+\label{sec:r_clave}
+
+Se define como \textbf{sector clave ambiental} el que cumple dos condiciones a la vez: su multiplicador es igual o mayor que el
+multiplicador medio de la economía (cada millón de demanda final emite más que el promedio) y su huella es al menos el 2\,\% del
+total (pesa en el agregado). La primera condición dice que es intensivo y la segunda, que es grande. La tabla~\ref{tab:clave}
+los lista.
+
+\input{resultados/tab_clave}
+
+Se repiten tres familias en casi todos los países:
+\begin{enumerate}
+  \item \textbf{La cadena de la carne y la leche}: ganadería, industria de la carne y lácteos. Es clave en los cinco países y
+        encabeza la lista en todos. La industria de la carne es la primera actividad por huella en Argentina (18\,\%), Brasil
+        (27\,\%), Colombia (13\,\%), México (11\,\%) y Uruguay (52\,\%), con apenas el 0,2--0,8\,\% de las emisiones directas.
+  \item \textbf{La energía}: generación eléctrica (México, Argentina, Colombia), extracción de petróleo y gas (los cuatro países
+        con hidrocarburos) y refinación.
+  \item \textbf{El transporte de carga y pasajeros}, que es clave en Argentina, Brasil y Colombia.
+\end{enumerate}
+Los rellenos y aguas residuales son clave en Brasil y Colombia. Algunos sectores clave son propios de un país: el textil y el
+cuero en Uruguay, la soja en Uruguay, la química básica en México y Colombia.
+
+Que un sector sea clave no significa que deba reducir su producción. Significa que es donde una mejora de la intensidad (menos
+metano por animal, electricidad más limpia, menos fugas) o un cambio en la demanda final mueve más toneladas.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Evolución en el tiempo}
+\label{sec:r_evolucion}
+
+La tabla~\ref{tab:series} (anexo) da las series completas. La figura~\ref{fig:evolucion} compara, en índices, las emisiones con el
+PIB real y la intensidad del PIB.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_evolucion}
+\caption{Emisiones (inventario sin LULUCF), PIB real e intensidad del PIB, índice con el primer año = 100. Argentina desde 2018 (los
+años 1997 y 2004 están en la tabla~\ref{tab:series}). Uruguay no se grafica: sólo tiene 2012, 2016 y 2017.}
+\label{fig:evolucion}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Argentina}. El inventario pasa de 263~Mt en 1997 a 293 en 2004, 344 en 2018 y 350 en 2022. Por habitante es casi
+        constante (7,1--7,7~t). La intensidad del PIB sube hasta 2004 (350~t por millón de int\$, tras la crisis de 2001-2002) y
+        después baja a 277 en 2022. En 2020 las emisiones cayeron 5\,\%, la mitad que el PIB, porque el agro, que no se detuvo,
+        es casi un tercio del inventario.
+  \item \textbf{Brasil}. Sube de 1.084~Mt en 2010 a un máximo de 1.220 en 2014 y baja a 1.160 en 2020. En la recesión de 2015-2016
+        el PIB cayó más que las emisiones, y la intensidad subió de 310 a 331. El agro es casi la mitad del inventario y no
+        acompaña el ciclo.
+  \item \textbf{Colombia}. Pasa de 167 a 201~Mt entre 2014 y 2024 (+20\,\%), contra un PIB real que crece 27\,\%. La intensidad baja
+        5\,\% y las emisiones por habitante suben de 3,6 a 3,8~t. Las emisiones del agro crecen 28\,\% (de 48 a 61~Mt), y las de la minería
+        bajan de 21 a 17~Mt.
+  \item \textbf{México}. Casi estable: 736~Mt en 2008, 735 en 2013 y 765 en 2018, con un PIB que crece 18\,\%. La intensidad baja
+        12\,\% y las emisiones por habitante, de 6,7 a 6,1~t. Detrás hay dos movimientos opuestos: las fugitivas de petróleo y gas
+        caen a la mitad (minería e hidrocarburos de 116 a 54~Mt, con el agotamiento de Cantarell) y la generación eléctrica crece de
+        122 a 169~Mt.
+  \item \textbf{Uruguay}. Baja de 38,7 a 36,6~Mt entre 2012 y 2017. La electricidad pasa de 2,9 a 0,2~Mt con la entrada de la
+        eólica (2012 fue además un año seco, con mucha generación térmica). La intensidad del PIB baja 16\,\%.
+\end{itemize}
+
+\paragraph{Descomposición.} Las emisiones de las industrias pueden escribirse como $e = X\sum_k s_k I_k$, donde $X$ es la
+producción real total, $s_k$ la participación del macrosector $k$ en ella e $I_k = e_k/x_k$ su intensidad. La descomposición LMDI-I
+aditiva (Ang, 2005) separa el cambio de $e$ entre dos años en efecto \emph{escala} (crece la economía), efecto \emph{estructura}
+(cambia el peso de los macrosectores) y efecto \emph{intensidad} (cambia la emisión por unidad producida), sin residuo. Se hace a
+nivel de macrosector para que sea comparable aunque la MIP cambie de clasificación entre años (tabla~\ref{tab:lmdi} y
+figura~\ref{fig:lmdi}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Descomposición LMDI del cambio en las emisiones de las industrias (Mt CO\textsubscript{2}eq). La suma de los tres efectos es
+$\Delta e$. $\Delta e_H$: cambio en la emisión directa de los hogares, que no entra en la descomposición.}
+\label{tab:lmdi}
+\setlength{\tabcolsep}{4pt}
+\input{resultados/tab_lmdi}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_lmdi}
+\caption{Efectos escala, estructura e intensidad sobre las emisiones de las industrias, por país y tramo (Mt CO\textsubscript{2}eq).}
+\label{fig:lmdi}
+\end{figure}
+
+El \textbf{efecto escala} es positivo en todos los tramos con crecimiento y es el que empuja las emisiones hacia arriba. El
+\textbf{efecto intensidad} es negativo en casi todos: Argentina $-$55, $-$27 y $-$24~Mt en sus tres tramos, Colombia $-$7 y $-$19,
+México $-$84 entre 2013 y 2018. Es decir, la economía emite cada vez menos por unidad producida, pero no lo bastante para compensar
+el crecimiento. Las excepciones son México 2008--2013 (+7) y Uruguay 2012--2017 (+5).
+
+\recuadro{\small\textbf{Cautela con estructura e intensidad.} Con un único deflactor por país-año, un cambio de precios relativos
+aparece como un cambio de estructura. Por ejemplo, si los precios agrícolas suben más que el resto, el agro parece producir más en
+términos reales, y su intensidad parece caer en la misma proporción. Es lo que ocurre en Brasil entre 2014 y 2020 (estructura
++188 y intensidad $-$193~Mt) y en Argentina entre 1997 y 2004 (+55 y $-$55), años de grandes movimientos de precios de los
+productos básicos y del tipo de cambio. En esos tramos sólo es robusta la suma de los dos efectos ($-$6 y $-$0,5~Mt). Separarlos bien
+exige deflactores por sector.}
+
+\paragraph{Estabilidad de los rankings.} El orden de las actividades por multiplicador cambia muy poco de un año a otro. La
+correlación de rangos de Spearman entre años consecutivos es de 0,98 a 0,999 en Argentina, Brasil y Colombia, y de 0,98 en
+Uruguay entre 2016 y 2017. México es la excepción: 0,86 entre 2008 y 2013 y 0,74 entre 2013 y 2018. Restringida a las 88--89 ramas con al
+menos 0,2\,\% de la producción, sube a 0,94 y 0,88. Los saltos están en ramas diminutas, donde un cambio pequeño de coeficientes
+mueve muchos puestos, y en cambios de contenido de un mismo código SCIAN: la rama 5621 abarca todo el manejo de residuos en 2008 y
+2013, y sólo la recolección en 2018.
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Robustez frente a las asociaciones menos seguras}
+\label{sec:r_robustez}
+
+La sección~\ref{sec:confianza} marca con~C las asociaciones con clave aproximada. Como $\vect{m}\T = \vect{\varepsilon}\T\mat{L}$
+es lineal en $\vect{\varepsilon}$, cada multiplicador se puede separar en la parte que procede de emisiones~A, B y~C:
+$m_j = m_j^{A} + m_j^{B} + m_j^{C}$. La parte~C mide cuánto del resultado depende de las claves menos seguras.
+
+En el conjunto de la economía, la parte~C es igual a la de las emisiones: 10\,\% en Colombia, 13\,\% en Brasil, 16\,\% en Argentina,
+19\,\% en México y 28\,\% en Uruguay. En las diez actividades de multiplicador más alto es bastante menor: 3\,\% en Argentina, 4\,\% en
+Colombia, 8\,\% en Brasil, 9\,\% en México y 23\,\% en Uruguay (ponderado por la huella). \textbf{Los multiplicadores más altos
+descansan casi enteros en asociaciones A y B}: ganado por especie, generación eléctrica, rellenos, cemento.
+
+Las actividades con más de la mitad de su multiplicador en asociaciones~C y al menos el 1\,\% de la huella son pocas y conocidas:
+\begin{itemize}
+  \item \textbf{Transporte}: el automotor en Argentina (79\,\% de su multiplicador en~C), el terrestre en Brasil (81\,\%) y el de carga y
+        pasajeros en Uruguay (97\,\%). Depende del reparto del combustible carretero entre flotas, que es el supuesto de mayor peso
+        (sección~\ref{sec:carretero}).
+  \item \textbf{Comercio} en Brasil (60\,\%), por las flotas propias.
+  \item En México, panadería (60\,\%), bebidas (56\,\%), telecomunicaciones (67\,\%) y frutales (77\,\%), que reciben combustión
+        industrial o comercial repartida por compras.
+  \item La soja en Uruguay (78\,\%), por el N\textsubscript{2}O de suelos repartido entre cultivos.
+\end{itemize}
+Sus multiplicadores deben leerse como órdenes de magnitud. La tabla~\ref{tab:top_paises} del anexo da la parte~C de cada una de
+las quince actividades de mayor huella.
+
+\input{resultados_cadenas}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Mensajes principales}
+\label{sec:r_mensajes}
+
+\begin{enumerate}
+  \item \textbf{Dos perfiles de emisión.} Uruguay y Brasil son agropecuarios: el metano y el óxido nitroso del agro dominan. México
+        es energético. Argentina y Colombia combinan los dos. Las políticas de mitigación más eficaces no pueden ser las mismas.
+  \item \textbf{La mayor parte de la huella es indirecta.} Entre el 53 y el 78\,\% de lo que provoca la demanda de un producto se
+        emite en otras actividades de la cadena. Las emisiones directas subestiman el papel de la industria de alimentos, la
+        construcción y los servicios.
+  \item \textbf{La cadena es corta.} Más del 88\,\% de la huella se emite a dos eslabones o menos del producto final, y entre 39 y 57
+        rutas concretas explican entre el 62 y el 85\,\% de la huella de cada país. Es posible seguir la emisión hasta su origen.
+  \item \textbf{La cadena de la carne es el nodo común.} La ganadería tiene el multiplicador más alto en cuatro de los cinco países,
+        y la industria de la carne es la primera actividad por huella en los cinco, aunque su emisión directa es mínima. La ruta
+        ganado $\to$ frigorífico vale el 47\,\% de la huella en Uruguay y el 20\,\% en Brasil, y quitar los frigoríficos quitaría entre
+        el 11 y el 60\,\% de las emisiones de las industrias.
+  \item \textbf{La matriz eléctrica separa a los países.} El multiplicador de la electricidad es 28 veces mayor en México que en
+        Uruguay. Esa diferencia se transmite a los servicios: en México, el 36\,\% de la huella de comercio y servicios es electricidad.
+  \item \textbf{Las exportaciones cargan emisiones.} En Uruguay la mitad del inventario responde a demanda externa, en Brasil una de
+        cada cinco toneladas. Salvo México, exportar es más intensivo en emisiones que consumir internamente.
+  \item \textbf{Un empleo exportador emite el doble.} Cada puesto de trabajo generado lleva entre 8,7 (Colombia) y 13,6~t (Argentina).
+        Un puesto ligado a la exportación emite casi el doble que uno ligado al consumo interno, salvo en México.
+  \item \textbf{Hay margen para un doble dividendo.} Entre el 54 y el 64\,\% del empleo está en actividades que generan más empleo y menos
+        emisión que la media. La tensión está en la ganadería, los lácteos, la carne y el transporte. Varios sectores prioritarios del
+        estudio de empleo (cemento, acero, química, aluminio, generación eléctrica) emiten entre 6 y 20 veces la media por puesto.
+  \item \textbf{Las economías emiten menos por unidad, pero crecen más.} El efecto intensidad es negativo en casi todos los tramos y no
+        compensa el efecto escala. Las emisiones por habitante son casi estables: bajan en México y Uruguay, se mantienen en
+        Argentina y Brasil y suben levemente en Colombia.
+  \item \textbf{Los resultados principales son robustos.} Los rankings de multiplicadores son estables en el tiempo y resisten todos
+        los escenarios de sensibilidad (correlación de rangos de 0,92 o más), y los PCG del AR6 no los cambian. Las cifras de
+        transporte y comercio son las más sensibles a los supuestos: sin flotas propias, el multiplicador del transporte sube hasta
+        47\,\%.
+\end{enumerate}

@@ -1,0 +1,236 @@
+% =====================================================================================================
+%  Rutas estructurales, extracción hipotética, proveedores, empleo y sensibilidad (se incluye en resultados.tex).
+%  Tablas y figuras: scripts/metodologia_resultados_extra.py.
+% =====================================================================================================
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Por dónde viaja la emisión: rutas estructurales}
+\label{sec:r_spa}
+
+El multiplicador dice cuánto arrastra un producto, pero no por qué camino. La inversa de Leontief se puede desarrollar como
+una serie, $\mat{L} = \mat{I} + \mat{A} + \mat{A}^2 + \cdots$, de modo que la huella total se separa por \emph{orden} de la cadena:
+\begin{equation}
+  \sum_j h_j = \underbrace{\vect{\varepsilon}\T\vect{f}}_{\text{orden 0}} + \underbrace{\vect{\varepsilon}\T\mat{A}\vect{f}}_{\text{orden 1}}
+             + \underbrace{\vect{\varepsilon}\T\mat{A}^2\vect{f}}_{\text{orden 2}} + \cdots
+  \label{eq:ordenes}
+\end{equation}
+El orden~0 es lo que emite la propia actividad que vende el producto final. El orden~1 es lo que emiten sus proveedores
+directos, el orden~2 los proveedores de los proveedores, y así sucesivamente. Cada término, a su vez, es una suma de \emph{rutas}:
+la ruta $i \to k \to j$ vale $\varepsilon_i\, a_{ik}\, a_{kj}\, f_j$, es decir, la emisión de $i$ que llega al producto final $j$ pasando
+por $k$. Las rutas se encuentran recorriendo la cadena desde la demanda final hacia atrás y descartando las ramas cuyo
+arrastre total queda por debajo del umbral (análisis de rutas estructurales; Defourny y Thorbecke, 1984; Lenzen y Crawford,
+2009). Aquí el umbral es el 0,2\,\% de la huella total y la profundidad máxima, cinco eslabones.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_spa_ordenes}
+\caption{Huella total por orden de la cadena~\eqref{eq:ordenes}: emisión de la propia actividad que vende el producto final
+(orden~0), de sus proveedores directos (orden~1) y de los proveedores más lejanos.}
+\label{fig:spa_ordenes}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Huella por orden de la cadena (\% de la huella total) y número de rutas que superan el 0,2\,\% de la huella, con la
+parte de la huella que cubren entre paréntesis.}
+\label{tab:spa_ordenes}
+\input{resultados/tab_spa_ordenes}
+\end{table}
+
+\paragraph{La cadena es corta.} Los órdenes 0 y 1 explican entre el 72\,\% (Argentina) y el 84\,\% (México) de la huella, y con el
+orden~2 se pasa del 88\,\% en todos los países (figura~\ref{fig:spa_ordenes} y tabla~\ref{tab:spa_ordenes}). Las emisiones
+relevantes están, como mucho, a dos eslabones del producto final. Hay dos patrones:
+\begin{itemize}
+  \item En \textbf{Uruguay} el orden~1 es el 61\,\% de la huella. Casi todo es un solo eslabón: el ganado que compra el frigorífico.
+  \item En \textbf{Colombia} y \textbf{México} pesa más el orden~0 (42--43\,\%): una parte grande de la huella la emiten actividades que
+        venden directamente al consumidor o al exterior, como la electricidad de los hogares, el petróleo exportado y el
+        transporte de pasajeros.
+\end{itemize}
+
+\paragraph{Pocas rutas explican mucho.} Entre 39 y 57 rutas superan el umbral en cada país y, juntas, cubren entre el 62\,\%
+(Argentina) y el 85\,\% (Uruguay) de la huella. La tabla~\ref{tab:spa} da las doce mayores de cada país. La ruta \emph{ganado
+$\to$ industria de la carne} es la primera en cuatro países: 47\,\% de toda la huella en Uruguay, 20\,\% en Brasil, 15\,\% en Argentina
+y 10\,\% en Colombia. En México es la segunda (7\,\%), detrás de la electricidad que se vende directamente a la demanda final,
+sobre todo a los hogares (10\,\%). En México aparece además \emph{bovinos $\to$ lácteos} (3\,\%). En Argentina, la cuarta ruta es \emph{rellenos
+sanitarios $\to$ administración pública}: el servicio de residuos que paga el gobierno. En Brasil figura \emph{minerales no
+metálicos $\to$ construcción}: el cemento de la obra.
+
+\input{resultados/tab_spa}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Importancia sistémica: extracción hipotética y responsabilidad del proveedor}
+\label{sec:r_hem}
+
+\paragraph{Extracción hipotética.} Una pregunta distinta es cuánto pesa una actividad en el sistema completo: cuánto bajarían
+las emisiones de las industrias si desapareciera, junto con sus compras, sus ventas y su demanda final. Es el método de
+extracción hipotética (Miller y Blair, 2009, §12.2): se elimina la fila y la columna $j$ de $\mat{A}$ y el elemento $j$ de
+$\vect{f}$, se recalcula $\vect{\varepsilon}\T\mat{L}\vect{f}$ y se compara con el caso base. A diferencia de $e_j$ o de $h_j$, la
+extracción suma lo que la actividad emite, lo que su demanda arrastra y lo que su producción permite a otros. Por eso las
+extracciones de varias actividades no se suman: la emisión del ganado aparece tanto al extraer la ganadería como al extraer el
+frigorífico.
+
+Dos resultados se repiten (tabla~\ref{tab:hem}):
+\begin{itemize}
+  \item Para los grandes emisores directos, la extracción apenas supera su emisión propia: la ganadería de Uruguay emite el 72\,\%
+        y su extracción quita el 73\,\%; la electricidad de México emite el 26\,\% y su extracción quita el 27\,\%. Lo que venden a
+        otros ya está contado en su emisión.
+  \item La industria de la carne, que casi no emite, es la segunda actividad de mayor importancia sistémica en Argentina (21\,\%),
+        Brasil (30\,\%), Colombia (16\,\%) y Uruguay (60\,\%), y la tercera en México (11\,\%). Sin frigoríficos no habría demanda para
+        buena parte del ganado.
+\end{itemize}
+
+\paragraph{Responsabilidad del proveedor.} El modelo de Ghosh mira la cadena al revés, desde los insumos primarios hacia
+adelante. Con los coeficientes de distribución $\mat{B} = \diag{x}^{-1}\mat{Z}$ y su inversa $\mat{G} = (\mat{I}-\mat{B})^{-1}$, las
+emisiones de las industrias se pueden atribuir a quien aporta los insumos primarios (trabajo, capital, importaciones) que las
+hacen posibles:
+\begin{equation}
+  s_i = v_i\,(\mat{G}\vect{\varepsilon})_i, \qquad \sum_i s_i = \vect{v}\T\mat{G}\vect{\varepsilon} = \vect{x}\T\vect{\varepsilon} = \sum_j e_j ,
+  \label{eq:ghosh}
+\end{equation}
+donde $v_i = x_i - \sum_k z_{ki}$ son los insumos primarios de $i$. Es la «responsabilidad del proveedor» (Lenzen et al., 2007;
+Marques et al., 2012): quien vende un insumo responde por las emisiones que ocurren aguas abajo al usarlo. No es un modelo de
+comportamiento, porque el supuesto de coeficientes de distribución fijos es fuerte (Oosterhaven, 1988). Es un criterio
+contable más, que cierra igual que los otros dos.
+
+Con este criterio (tabla~\ref{tab:hem}), el ganado sigue primero, pero con menos peso que en $e$, porque buena parte de lo que
+emite se atribuye a quien lo usa. Suben los proveedores de servicios que permiten la actividad de los demás: el comercio
+(Brasil 7\,\%, Colombia 7\,\%, México 4\,\% el minorista y 4\,\% el mayorista), el transporte de carga y la extracción de
+hidrocarburos. En México la electricidad pasa del 26\,\% en $e$ al 23\,\% como proveedor. Leídos juntos, los tres criterios
+(producción, consumo y proveedor) dan una imagen completa: \textbf{quien emite, quien lo demanda y quien lo hace posible}.
+
+\input{resultados/tab_hem}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Emisiones y empleo}
+\label{sec:r_empleo}
+
+El estudio de multiplicadores de empleo del proyecto calculó, con las mismas MIP, los puestos de trabajo por actividad. Se
+recalculó el vector de empleo en el último año ambiental de cada país (Argentina 2022, Brasil 2020, Colombia 2024 y México 2018) con
+las mismas fuentes: puestos de trabajo de cuentas nacionales, repartidos dentro de cada agrupación con la encuesta de hogares
+donde hizo falta. Uruguay no tiene vector de empleo. En Colombia, la Matriz de Trabajo del DANE mide trabajo equivalente a
+tiempo completo, no puestos, de modo que sus cifras por puesto no son del todo comparables con las de los otros países.
+
+Con el requerimiento directo de empleo $l_j = E_j / x_j$, el multiplicador de empleo es $\lambda\T = \vect{l}\T\mat{L}$ (puestos por
+millón de int\$ de demanda final), exactamente igual que el de emisiones. El cociente $m_j/\lambda_j$ da las toneladas de
+CO\textsubscript{2}eq que se emiten en la economía por cada puesto de trabajo que genera la demanda de $j$.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Empleo y emisiones. Multiplicadores medios ponderados por la demanda final; t CO\textsubscript{2}eq por puesto generado, en
+total y según el destino de la demanda final. Colombia: trabajo equivalente a tiempo completo.}
+\label{tab:empleo}
+\setlength{\tabcolsep}{3pt}
+\input{resultados/tab_empleo}
+\end{table}
+
+\paragraph{Cuánto se emite por puesto de trabajo.} En el conjunto de la economía, cada puesto generado lleva asociadas 13,6~t en
+Argentina, 10,8~t en México, 10,7~t en Brasil y 8,7~t en Colombia (tabla~\ref{tab:empleo}). Por construcción, esa cifra es igual a
+las emisiones de las industrias divididas por el empleo total, porque $\sum h = \sum e$ y $\sum \lambda f = \sum E$. Lo informativo es
+cómo cambia según el destino. \textbf{Un puesto ligado a la exportación emite casi el doble que uno ligado al consumo
+interno}: 25,0 frente a 12,0~t en Argentina, 20,6 frente a 9,2 en Brasil y 14,3 frente a 8,4 en Colombia. En México la diferencia
+es menor (13,6 frente a 10,3), por el tipo de exportación ya descrito.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_empleo}
+\caption{Multiplicador de empleo frente a multiplicador de emisiones por actividad (escala logarítmica). Líneas punteadas: medias
+de la economía. El tamaño del punto es proporcional al empleo directo.}
+\label{fig:empleo}
+\end{figure}
+
+\paragraph{Doble dividendo y tensión.} La figura~\ref{fig:empleo} separa cuatro cuadrantes con las medias de la economía. Las
+actividades del cuadrante de \textbf{doble dividendo} generan más empleo y menos emisión que la media por millón de demanda final
+(tabla~\ref{tab:doble}). Son entre 17 y 30 según el país y reúnen entre el 54 y el 64\,\% del empleo. Se repiten:
+\begin{itemize}
+  \item el servicio doméstico, con emisión casi nula;
+  \item la confección, los muebles y la reparación;
+  \item la educación, las actividades artísticas y las organizaciones sociales;
+  \item en Colombia, el cultivo de café; en México, la construcción especializada y los servicios de alimentos.
+\end{itemize}
+Las actividades en \textbf{tensión} generan mucho empleo pero también emiten por encima de la media: la ganadería (Brasil
+69~puestos por millón de int\$ con 5.181~t, México 62 puestos con 4.055~t, Colombia 24 con 1.607~t), los lácteos, la industria de
+la carne, el transporte terrestre y, en México, los cultivos. Son los casos en que una política de empleo y una climática pueden
+chocar, y donde mejorar la intensidad (y no reducir la actividad) es la vía que no sacrifica puestos.
+
+\input{resultados/tab_doble}
+
+\paragraph{Los sectores prioritarios del estudio de empleo.} El estudio de empleo eligió sectores prioritarios con un criterio de la
+MIP: sectores clave por encadenamientos y los de mayor requerimiento total de empleo. Al cruzarlos con las emisiones
+(tabla~\ref{tab:prio}), una parte importante tiene un multiplicador de emisiones por encima de la media: 9 de 27 en Argentina, 10 de
+23 en Brasil, 5 de 16 en Colombia y 19 de 34 en México. Los casos más marcados son la ganadería, el cemento, la siderurgia, la
+química básica, el aluminio y la generación eléctrica. Para esos sectores, cada puesto generado lleva entre 62 y 255~t, entre 6 y 20
+veces la media. Esto no los descalifica, pero sí indica que su promoción debería ir acompañada de metas de intensidad.
+
+\input{resultados/tab_prio}
+
+% ─────────────────────────────────────────────────────────────────────────────────────────────
+\subsection{Sensibilidad de los resultados}
+\label{sec:r_sens}
+
+La sección~\ref{sec:r_robustez} midió cuánto de cada multiplicador depende de asociaciones~C. Aquí se cambian los supuestos
+y se observa cuánto se mueven los resultados. Se usan seis escenarios en el último año de cada país:
+\begin{itemize}
+  \item \textbf{Clave alternativa.} Toda categoría~C con más de un receptor se reparte por producción dentro del mismo grupo de
+        actividades, en lugar de la clave elegida. Es un escenario extremo: para los combustibles, la producción es una clave
+        peor que la compra del combustible, y se usa sólo para ver hasta dónde llega el efecto.
+  \item \textbf{Monte Carlo.} Las participaciones de cada categoría~C se perturban al azar con una distribución de Dirichlet
+        centrada en el valor elegido (concentración 20: una participación del 50\,\% varía, en promedio, unos 11 puntos). Se
+        hacen 300 simulaciones.
+  \item \textbf{Hogares en el autotransporte $\pm 25$\,\%} (dos escenarios). La parte de los hogares en cada categoría de autotransporte se
+        multiplica por 0,75 o 1,25, y la diferencia se compensa con las ramas en proporción a lo que reciben.
+  \item \textbf{Sin flotas propias.} Lo que el autotransporte asigna a ramas que no son de transporte (comercio, servicios, industria)
+        pasa a las ramas de transporte.
+  \item \textbf{PCG del AR6.} Las emisiones de cada categoría se recalculan con los potenciales del Sexto Informe del IPCC,
+        aproximados por el gas dominante de la categoría: CH\textsubscript{4} biogénico 27,0 (entérica, arroz, rellenos),
+        CH\textsubscript{4} fósil 29,8 (fugitivas), N\textsubscript{2}O 273 (suelos, usos de productos) y HFC un 19\,\% más (2.F).
+        No se dispone del detalle por gas de cada categoría en todo el proceso, de modo que es una aproximación.
+\end{itemize}
+
+\input{resultados/tab_sens}
+
+\paragraph{Los rankings resisten.} La correlación de rangos con el caso base es de 0,95 o más en todos los escenarios y países,
+salvo con la clave alternativa en Uruguay (0,92). En el Monte Carlo, la mediana va de 0,98 a 0,997 y aun el percentil~5 está por
+encima de 0,96. Las diez actividades de mayor multiplicador siguen siendo las mismas en casi todos los casos: 8 a 10 de 10
+(tabla~\ref{tab:sens}).
+
+\paragraph{Lo que sí se mueve.} Hay dos cifras sensibles:
+\begin{itemize}
+  \item \textbf{El transporte.} Sin flotas propias, el multiplicador de las ramas de transporte sube entre 16\,\% (Argentina) y 47\,\%
+        (México). Con la clave alternativa, en cambio, baja hasta 87\,\% en Uruguay, porque el combustible se va a ramas que no lo
+        usan. Las cifras de transporte y comercio dependen del supuesto de flotas y deben presentarse con rango.
+  \item \textbf{Los hogares.} Cambiar en un 25\,\% la parte de los hogares en el autotransporte mueve sus emisiones directas entre
+        10 y 19\,\%, según cuánto pesen los vehículos propios en ellas, y el multiplicador medio de la economía entre 1 y 4\,\% en sentido
+        contrario.
+\end{itemize}
+En el Monte Carlo, las bandas más anchas (figura~\ref{fig:mc}) son las de las actividades que reciben combustión repartida por
+compras: el transporte de pasajeros ($\pm$62\,\%) y la soja ($\pm$60\,\%) en Uruguay, la panadería ($\pm$22\,\%) y las bebidas
+($\pm$17\,\%) en México, el comercio y el transporte en Brasil y Argentina ($\pm$16--17\,\%). Para el resto, la banda es de pocos
+puntos.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_mc}
+\caption{Monte Carlo sobre las asociaciones~C: multiplicador base (punto) y percentiles 5 a 95 de 300 simulaciones (barra) para las
+quince actividades de mayor huella de cada país, ordenadas por multiplicador.}
+\label{fig:mc}
+\end{figure}
+
+\paragraph{La métrica casi no importa.} Con los PCG del AR6, el inventario cambia entre $-$1,3\,\% (Uruguay, por el metano biogénico
+del ganado, que baja de 28 a 27) y +0,3\,\% (México, por el metano fósil de las fugitivas, que sube a 29,8). El orden de los
+multiplicadores no cambia (correlación 1,000) y ninguno se mueve más de 5\,\%.
+
+\paragraph{Paridad de poder adquisitivo frente a tipo de cambio.} Las comparaciones entre países usan PPA. A tipo de cambio de
+mercado, todos los multiplicadores son mayores, porque las monedas latinoamericanas compran más bienes dentro del país que lo que
+dice su tipo de cambio: un dólar al cambio oficial equivale a entre 1,6 (Uruguay) y 2,5 (Brasil) dólares PPA. La razón varía entre
+países, así que el orden cambia (tabla~\ref{tab:fx}): Brasil pasa al primer lugar (706~t por millón de dólares) y Uruguay al segundo.
+La PPA es la unidad correcta para comparar intensidades físicas, porque mide volúmenes. El tipo de cambio es la unidad relevante
+para el comercio internacional, por ejemplo para comparar con una huella calculada en dólares corrientes. En Argentina 2022, además,
+el tipo de cambio oficial estaba muy por debajo de los paralelos, de modo que su cifra a tipo de cambio es poco representativa.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Multiplicador medio de la economía con PPA (t por millón de int\$ de 2021) y a tipo de cambio oficial del año (t por millón
+de dólares corrientes). La última columna da la posición del país en cada caso, de mayor a menor.}
+\label{tab:fx}
+\input{resultados/tab_fx}
+\end{table}
