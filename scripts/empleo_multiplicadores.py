@@ -340,13 +340,14 @@ BCU_CIIU = ROOT / "data" / "empleo" / "uruguay_bcu_ciiu4.csv"
 def ech_uruguay(anio: int) -> pd.DataFrame:
     """Personas de la ECH del INE (archivo .sav, .dta o .csv de microdatos en encuestas/uruguay/). Variables del INE:
     pobpcoac (2 = ocupado), f72_2 (CIIU Rev. 4, ocupación principal), f71_2 (CIUO-08), e26 (sexo), f73 (categoría
-    ocupacional), pesoano (ponderador anual), region_4 (4 = rural)."""
+    ocupacional), pesoano (ponderador anual), region_4 (4 = rural), PT2 (ingreso de la
+    ocupación principal)."""
     arch = sorted(p for p in ECH_DIR.glob(f"*{anio}*") if p.suffix.lower() in (".sav", ".dta", ".csv")) if ECH_DIR.exists() else []
     if not arch:
         raise SystemExit(f"Uruguay {anio}: falta la ECH. Bajarla de https://www4.ine.gub.uy/anda/index.php/catalog/720 "
                          f"(requiere registro) y dejar el archivo de personas (.sav) en {ECH_DIR}")
     p = arch[0]
-    cols = ["pobpcoac", "f72_2", "f71_2", "e26", "f73", "pesoano", "region_4"]
+    cols = ["pobpcoac", "f72_2", "f71_2", "e26", "f73", "pesoano", "region_4", "pt2"]
     if p.suffix.lower() == ".sav":
         import pyreadstat
         meta = pyreadstat.read_sav(str(p), metadataonly=True)[1]

@@ -1,0 +1,335 @@
+% =====================================================================================================
+%  Análisis estructural y multiplicadores de las MIP — metodología y resultados
+%  Compilar:  latexmk -pdf metodologia_estructural.tex      (o pdflatex dos veces)
+%  Tablas y figuras: py -3 scripts/estructural_resultados.py
+% =====================================================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,longtable,multirow,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figuras/}}
+
+\definecolor{azul}{HTML}{1F3864}
+\definecolor{gris}{HTML}{595959}
+\definecolor{fondo}{HTML}{F2F5FA}
+
+\captionsetup{font=small,labelfont={bf,color=azul},format=hang}
+\setlist{itemsep=2pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}Análisis estructural y multiplicadores de las MIP}
+\fancyhead[R]{\small\color{gris}Metodología y resultados}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\diag}[1]{\hat{\vect{#1}}}
+\newcommand{\T}{^{\prime}}
+\newcommand{\recuadro}[1]{\par\smallskip\noindent\colorbox{fondo}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
+
+\hypersetup{pdftitle={Análisis estructural y multiplicadores de las MIP — metodología y resultados},
+            pdfauthor={Equipo del proyecto MIP}}
+
+\begin{document}
+
+\begin{titlepage}
+\raggedright
+\vspace*{3cm}
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[0.6cm]
+{\Huge\bfseries\color{azul} Análisis estructural y\\[0.2cm] multiplicadores de las MIP}\\[0.5cm]
+{\Large Encadenamientos, insumos importados, remuneraciones por sexo y área, hogares por\\ grupo de ingreso y modelo tipo II para Argentina, Brasil, Colombia, México y Uruguay}\\[0.4cm]
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[1.2cm]
+{\large\bfseries Metodología y resultados}\\[0.3cm]
+{\large Fuentes, fórmulas, aperturas con encuestas de hogares y balanceo RAS;\\ multiplicadores de producción, Ghosh, ingreso y empleo}
+\vfill
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.5cm}@{}}
+\textbf{Cobertura} & 5 países · un año por país vinculado a la encuesta de presupuestos (2017--2018) \\
+\textbf{Matrices} & MIP industria $\times$ industria, precios básicos, doméstica (libros publicados) \\
+\textbf{Archivos} & \texttt{reports/estructural/}\\ & \texttt{MIP\_analisis\_<País>\_<Año>.xlsx} \\
+\textbf{Fecha} & \today
+\end{tabular}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Alcance}
+
+Este documento responde al plan de trabajo del equipo para el análisis estructural de las matrices insumo-producto (MIP) de Argentina, Brasil, Colombia, México y Uruguay:
+
+\begin{enumerate}
+\item \textbf{Análisis estructural} de todas las actividades: aporte al PIB y a las exportaciones, encadenamientos productivos, insumos importados e identificación de los sectores más encadenados.
+\item \textbf{Apertura de la fila de remuneraciones} de los asalariados por sexo y por área (urbana/rural) con encuestas de hogares.
+\item \textbf{Apertura de la demanda de los hogares} por grupo de ingreso (deciles) con las encuestas de presupuestos de los hogares.
+\item \textbf{Balanceo con RAS} de la apertura anterior, para que respete a la vez las cuentas nacionales y la encuesta.
+\item \textbf{Efectos multiplicadores}: multiplicador de la producción y de la demanda (tipo II, con los hogares endógenos), multiplicador de Ghosh y multiplicador del empleo (vector de requerimientos directos y multiplicador).
+\end{enumerate}
+
+\textbf{Decisiones.} Se analizan \emph{todas} las actividades (no una lista de sectores); los rankings excluyen las que pesan menos del 0,2\,\% de la producción, que se calculan igual y figuran en los libros. Para cada país se usa el año de la MIP que se puede vincular con la encuesta de presupuestos de los hogares (tabla~\ref{tab:fuentes}): Argentina 2018 (ENGHo 2017-18), Brasil 2018 (POF 2017-18), Colombia 2017 (ENPH 2016-17), México 2018 (ENIGH 2018) y Uruguay 2017 (ENGIH 2016-17, no disponible: ver sección~\ref{sec:limites}).
+
+\input{resultados/tab_fuentes}
+
+\textbf{Entregables.} Un libro Excel por país (carpeta \texttt{reports/estructural/}, 14 hojas, sólo valores), este documento (PDF y Word) y un informe HTML. Todas las cifras salen de los scripts listados en la sección~\ref{sec:repro}; ninguna se escribió a mano.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Datos}
+
+\subsection{Las matrices}
+Se usa la MIP industria $\times$ industria a precios básicos y de origen doméstico de cada libro publicado (\texttt{matrices/<País>/}): el consumo intermedio doméstico $\mat{Z}$, la producción $\vect{x}$, la demanda final doméstica por componente (consumo final, formación bruta de capital, exportaciones), el valor agregado bruto $\vect{v}$, los impuestos netos sobre los productos $\vect{\tau}$ y el consumo intermedio importado $\vect{m}$ de cada actividad. Para México se usa la MIP oficial del INEGI 2018 (263 ramas). Las cinco cumplen las identidades de fila y columna a $10^{-9}$ o menos, salvo dos actividades agrícolas de Uruguay que traen un residuo de columna de $\pm$1{,}5\,\% que se compensa entre ellas (el BCU publica una producción negativa de $-$378,77 millones en la actividad A.11, que la MIP netea contra A.6).
+
+\subsection{Remuneraciones y consumo de los hogares}
+Ninguna MIP publicada separa la remuneración de los asalariados (D.1) ni el consumo de los hogares, que vienen dentro del valor agregado y del consumo final. Se tomaron de cuentas nacionales:
+
+\begin{itemize}
+\item \textbf{México}: filas D.1 y columna «consumo privado» de la propia MIP del INEGI.
+\item \textbf{Colombia}: fila «Remuneración de los asalariados» del COU 2017 del DANE (61 actividades, la misma clasificación de la MIP); hogares del COU detallado (6 dígitos CPC).
+\item \textbf{Brasil}: fila «Remunerações» de la Tabela 2 de las TRU 2018 del IBGE (68 actividades); hogares = «Consumo das famílias» del COU.
+\item \textbf{Argentina}: hoja «RTA» de la cuenta de generación del ingreso del INDEC, por sección CIIU Rev.~3; dentro de cada sección se reparte en proporción al VAB de cada actividad de la MIP (supuesto: igual participación salarial dentro de la sección). Hogares = «consumo\_hogares» del COU.
+\item \textbf{Uruguay}: fila «Remuneración de asalariados» del COU agregado del BCU (11 agrupaciones), repartida por VAB dentro de cada agrupación. Hogares = «Gasto de consumo final hogares» del COU.
+\end{itemize}
+
+Cuando el COU da el consumo de los hogares por producto y a precios de comprador, la parte de los hogares en el consumo final de la actividad $j$ se obtiene con la matriz de participaciones de mercado $\mat{D}$ del libro (industrias $\times$ productos):
+\begin{equation}
+s_j = \frac{\sum_p D_{jp}\, h_p}{\sum_p D_{jp}\, c_p}, \qquad h^{\mathrm{MIP}}_j = s_j \cdot \mathrm{P.3}_j ,
+\end{equation}
+donde $h_p$ es el consumo de los hogares y $c_p$ el consumo final total del producto $p$, y $\mathrm{P.3}_j$ el consumo final doméstico a precios básicos de la actividad en la MIP. El supuesto es que, dentro de un producto, hogares y gobierno tienen la misma valoración y el mismo contenido importado; es inocuo porque el gobierno consume casi sólo servicios de no mercado que produce él mismo.
+
+\subsection{Empleo}
+El vector de empleo es el de \texttt{scripts/empleo\_multiplicadores.py}: puestos de trabajo de cuentas nacionales por actividad (INEGI, IBGE, INDEC) y, en Colombia, trabajos equivalentes a tiempo completo de la Matriz de Trabajo del DANE (serie retroproyectada 2015-2021, 25 agrupaciones) repartidos dentro de cada agrupación con la GEIH. En Argentina los puestos del INDEC vienen por sección y se distribuyen con la EPH. Uruguay no publica empleo por actividad en cuentas nacionales: el vector son los ocupados de la ECH 2017 (personas, no puestos). Es el mismo vector de los libros \texttt{MIP\_empleo\_<País>\_<Año>.xlsx}.
+
+\subsection{Encuestas de hogares}
+\begin{itemize}
+\item \textbf{México --- ENIGH 2018} (una sola encuesta para todo): ingreso del trabajo principal subordinado (claves P001--P009), actividad del trabajo (catálogo propio de la ENIGH, basado en el SCIAN), sexo, área rural = localidades de menos de 2\,500 habitantes; deciles de hogares por ingreso corriente; gasto por rubro del concentrado del hogar (15 categorías), con el alquiler estimado de la vivienda propia como en cuentas nacionales.
+\item \textbf{Argentina --- EPH 2018 + ENGHo 2017-18}: EPH (4 trimestres) para el ingreso de los asalariados por rama CAES y sexo, y su decil per cápita familiar; ENGHo para el gasto por división COICOP y el ingreso por decil per cápita. La EPH cubre sólo aglomerados urbanos: la apertura es sólo por sexo.
+\item \textbf{Brasil --- PNAD Contínua 2018 (visita 1) + POF 2017-18}: PNAD para el rendimiento habitual de los empleados por CNAE, sexo y área; POF (Tabela 1.1.1) para el gasto por tipo y \emph{clase de rendimiento familiar}. La POF no publica deciles en sus cuadros: se usan sus siete clases de ingreso como grupos y se aplican los mismos cortes al ingreso del domicilio en la PNAD.
+\item \textbf{Colombia --- GEIH 2017 (empalme) + ENPH 2016-17}: GEIH (12 meses) para el salario de los asalariados por CIIU Rev.~4, sexo y área (cabecera/resto) y el decil de ingreso total del hogar; ENPH (cuadro 17) para el ingreso total y el gasto total por decil. La composición del gasto por decil sólo está en los microdatos de la ENPH (15 archivos por frecuencia de gasto) y no se procesó: todos los deciles comparten la composición de cuentas nacionales.
+\item \textbf{Uruguay --- ECH 2017}: ingreso líquido de la ocupación principal de los asalariados (PT2) por CIIU Rev.~4, sexo y área (zona rural). No hay encuesta de gasto disponible: los hogares quedan como un solo grupo con propensión media a consumir igual a~1.
+\end{itemize}
+
+En los cinco países la rama de la encuesta se lleva a la actividad de la MIP con la correspondencia común del proyecto (\texttt{scripts/empleo\_puente.py}, libro \texttt{Correspondencias\_\allowbreak CIIU\_\allowbreak sector\_\allowbreak MIP.xlsx}), la misma del empleo: código más fino; asignación directa; condicional público o privado; y, si el código abarca varias actividades, reparto por insumo de trabajo, no por producción. Si una actividad tiene menos de 30 casos en la encuesta, se usa la estructura de su grupo (mismo prefijo de código o agrupación del DANE) y, si tampoco alcanza, la nacional; el libro indica qué nivel se usó en cada fila.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Análisis estructural: método}\label{sec:metodo}
+
+Con $\diag{x}$ la matriz diagonal de la producción:
+\begin{align}
+\mat{A} &= \mat{Z} \diag{x}^{-1}, \qquad \mat{L} = (\mat{I} - \mat{A})^{-1} \quad\text{(Leontief)}, \\
+\mat{B} &= \diag{x}^{-1} \mat{Z}, \qquad \mat{G} = (\mat{I} - \mat{B})^{-1} \quad\text{(Ghosh)}.
+\end{align}
+
+\recuadro{\textbf{Indicadores por actividad $j$.}\\[2pt] • Aporte al PIB: $v_j / \sum_i v_i$; aporte a las exportaciones: $e_j/\sum_i e_i$; orientación exportadora: $e_j/x_j$.\\[2pt] • Encadenamientos de Rasmussen: hacia atrás $BL_j = \frac{1}{n}\sum_i L_{ij} \big/ \frac{1}{n^2}\sum_{ij}L_{ij}$; hacia adelante con Ghosh $FL_j = \frac{1}{n}\sum_k G_{jk} \big/ \frac{1}{n^2}\sum_{jk}G_{jk}$ (recomendado por Miller y Blair 2009, §12.2; la versión con Leontief se reporta como referencia).\\[2pt] • Tipología: \emph{clave} ($BL\ge1$, $FL\ge1$), \emph{impulsor} (sólo $BL\ge1$), \emph{base} (sólo $FL\ge1$), \emph{independiente}.\\[2pt] • Chenery-Watanabe: $\sum_i z_{ij}/x_j$ (atrás) y $\sum_k z_{jk}/x_j$ (adelante), con umbral 0,5.\\[2pt] • Dispersión: coeficiente de variación de la columna de $\mat{L}$ (comparable sólo dentro de un país).\\[2pt] • Insumos importados: directo $m_j/x_j$, sobre el consumo intermedio $m_j/(\sum_i z_{ij}+m_j)$ y \emph{total} $(\vect{m}\T\diag{x}^{-1}\mat{L})_j$, que suma los importados de los proveedores domésticos.
+}
+
+\textbf{Una identidad útil.} Por columna, $\vect{\imath}\T\mat{A} + \vect{m}\T\diag{x}^{-1} + \vect{v}\T\diag{x}^{-1} + \vect{\tau}\T\diag{x}^{-1} = \vect{\imath}\T$. Multiplicando por $\mat{L}$:
+\begin{equation}
+\underbrace{\vect{v}\T\diag{x}^{-1}\mat{L}}_{\text{VA doméstico total}} + \underbrace{\vect{m}\T\diag{x}^{-1}\mat{L}}_{\text{importado total}} + \underbrace{\vect{\tau}\T\diag{x}^{-1}\mat{L}}_{\text{impuestos}} = \vect{\imath}\T .
+\end{equation}
+Con las importaciones fuera de $\mat{Z}$, el contenido de valor agregado doméstico de una unidad de demanda final es uno menos su contenido importado y sus impuestos; deja de ser la identidad trivial igual a~1 que da una MIP con el valor agregado y las importaciones juntos.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Aperturas con encuestas de hogares}\label{sec:aperturas}
+
+\subsection{Remuneraciones por sexo y área}
+Sea $s_{jk}$ la participación del grupo de trabajadores $k$ (hombre/mujer $\times$ urbano/rural) en el ingreso laboral de los asalariados de la actividad $j$ según la encuesta de empleo. La fila de remuneraciones se abre así:
+\begin{equation}
+W_{kj} = d_j \, s_{jk}, \qquad \sum_k W_{kj} = d_j ,
+\end{equation}
+con $d_j$ la remuneración de cuentas nacionales. La encuesta sólo reparte: el total por actividad es siempre el de cuentas nacionales.
+
+\subsection{Consumo de los hogares por grupo de ingreso y RAS}
+Sea $h_j$ el consumo de los hogares de producción doméstica de $j$ y $g$ los grupos de ingreso. La encuesta asigna cada actividad a una categoría de gasto $c(j)$ (alimentos, vivienda, transporte, \ldots). El comercio, los servicios a empresas y las actividades sin categoría usan la estructura del gasto total. La estructura inicial es
+\begin{equation}
+C^0_{jg} = h_j \, \frac{G_{c(j),g}}{\sum_{g'} G_{c(j),g'}} ,
+\end{equation}
+donde $G_{cg}$ es el gasto del grupo $g$ en la categoría $c$ en la encuesta. Sus filas ya suman $h_j$, pero sus columnas no tienen por qué coincidir con lo que cada grupo gasta, porque la composición del gasto de la encuesta y la de cuentas nacionales difieren. El \textbf{RAS} (Handbook de la ONU, cap.~11) busca la matriz más parecida a $C^0$ (en el sentido de la información mínima) que cumpla las dos restricciones:
+\begin{equation}
+\mat{C} = \hat{\vect{r}}\,\mat{C}^0 \hat{\vect{s}}, \qquad \mat{C}\vect{\imath} = \vect{h} , \qquad \vect{\imath}\T\mat{C} = \vect{T}\T, \quad T_g = \textstyle\sum_j h_j \cdot \frac{\sum_c G_{cg}}{\sum_{c,g'} G_{cg'}} .
+\end{equation}
+Cuentas nacionales fija \emph{cuánto} se consume de cada actividad; la encuesta, \emph{cuánto} gasta cada grupo. El RAS converge en menos de 10 iteraciones con error $<10^{-12}$ en los cinco países; la hoja «Consumo hogares por grupo» del libro muestra el ajuste por columna.
+
+\subsection{Ingreso de los grupos}
+Para pasar de consumo a ingreso se usa la propensión media a consumir de la encuesta, $apc_g$ = gasto/ingreso, y la parte doméstica a precios básicos del consumo de los hogares, $\delta$:
+\begin{equation}
+Y_g = \frac{T_g / \delta}{apc_g}, \qquad c_{jg} = \frac{C_{jg}}{Y_g} .
+\end{equation}
+El ingreso laboral que recibe cada grupo sale de la misma encuesta de empleo: $P_{gk}$ es la parte del ingreso laboral asalariado del grupo de trabajadores $k$ que va a hogares del grupo $g$, y
+\begin{equation}
+V_{gj} = \frac{1}{x_j}\sum_k P_{gk}\, W_{kj}
+\end{equation}
+es el ingreso laboral del grupo $g$ por unidad producida por $j$.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Multiplicadores}\label{sec:mult}
+
+\recuadro{\textbf{Tipo I (Leontief).} $\sum_i L_{ij}$: producción de toda la economía por una unidad de demanda final de $j$ = 1 (inicial) + $\sum_i A_{ij}$ (directo) + resto (indirecto).\\[3pt]
+\textbf{Ghosh.} $\sum_k G_{jk}$: producción que habilita una unidad de insumo primario en $j$ (lectura de oferta; no es un modelo causal de precios fijos, ver Oosterhaven 1988).\\[3pt]
+\textbf{Empleo.} $l_j = E_j/x_j$ (vector de requerimientos directos), $\varepsilon_j = (\vect{l}\T\mat{L})_j$ (total) y multiplicador tipo I $\varepsilon_j/l_j$.\\[3pt]
+\textbf{Ingreso laboral.} $\vect{w} = \vect{d}\,\diag{x}^{-1}$; tipo I $(\vect{w}\T\mat{L})_j$; por grupo de trabajadores $(\vect{W}_k\diag{x}^{-1}\mat{L})_j$.}
+
+\textbf{Tipo II con los hogares por grupo de ingreso (Miyazawa 1976).} Se cierra el modelo con las filas de ingreso y las columnas de consumo de los grupos:
+\begin{equation}
+\mat{A}^* = \begin{bmatrix} \mat{A} & \mat{c} \\ \mat{V} & \mat{0} \end{bmatrix}, \qquad
+\mat{L}^* = (\mat{I} - \mat{A}^*)^{-1} = \begin{bmatrix} \mat{L}^*_{11} & \mat{L}^*_{12} \\ \mat{L}^*_{21} & \mat{L}^*_{22} \end{bmatrix} .
+\end{equation}
+\begin{itemize}
+\item \textbf{Multiplicador de producción tipo II} (de la demanda): $\sum_i (\mat{L}^*_{11})_{ij}$. El \emph{efecto inducido} es tipo II $-$ tipo I: la producción que genera el gasto de los ingresos laborales creados.
+\item \textbf{Ingreso laboral tipo II}: $\sum_g (\mat{L}^*_{21})_{gj}$, y por grupo de ingreso, cada fila de $\mat{L}^*_{21}$.
+\item \textbf{Empleo tipo II}: $\vect{l}\T\mat{L}^*_{11}$.
+\item \textbf{Producción por unidad de ingreso del grupo $g$}: $\sum_i(\mat{L}^*_{12})_{ig}$; y $\mat{L}^*_{22}$ es la matriz multiplicadora del ingreso entre grupos de Miyazawa.
+\end{itemize}
+El radio espectral de $\mat{A}^*$ va de 0,46 (México) a 0,68 (Brasil): el modelo ampliado está bien definido en los cinco países. El tipo II es un techo: supone que el ingreso adicional se gasta con la propensión media y que no hay restricciones de capacidad ni ahorro adicional. Sólo se endogeniza la remuneración de los asalariados; el ingreso mixto y el excedente quedan exógenos.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Panorama}
+\input{resultados/tab_agregados}
+
+El multiplicador medio de producción ordena las cinco economías por la profundidad de sus cadenas domésticas: Brasil (1,85) y Argentina (1,75) arriba, México (1,43) abajo. México es el caso extremo de apertura: el 38\,\% de sus insumos intermedios es importado y el 24\,\% de cada unidad de demanda final se va en importaciones intermedias, contra 8--11\,\% en los demás. Al cerrar el modelo con los hogares el multiplicador sube entre un 18\,\% (México) y un 49\,\% (Brasil) (figura~\ref{fig:mult}); el efecto inducido es mayor donde la remuneración pesa más en el valor agregado (Brasil 51\,\%, Uruguay y Argentina 47\,\%) y menor donde pesa poco (México 26\,\%, Colombia 33\,\%, países con mucho ingreso mixto y excedente).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_mult}
+\caption{Multiplicador medio de producción tipo I y tipo II (actividades con al menos 0,2\,\% de la producción)}\label{fig:mult}
+\end{figure}
+
+\subsection{Encadenamientos y sectores clave}
+\input{resultados/tab_tipologia}
+
+Los sectores clave son pocos y pesan poco en el PIB (7--13\,\%): son industrias intermedias (refinación, química, metales, papel, energía) y algunos primarios con ventas intermedias grandes (ganadería, cultivos, petróleo en Colombia). Las actividades de mayor peso en el PIB (comercio, inmobiliarias, administración pública) son independientes o base: venden mucho a la demanda final y compran poco. Entre una cuarta y una tercera parte de las actividades cambia de cuadrante si el encadenamiento hacia adelante se mide con Leontief en vez de Ghosh (última columna), por eso se reportan las dos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_cuadrantes}
+\caption{Encadenamientos hacia atrás (BL) y hacia adelante (FL Ghosh); el tamaño del punto es el peso en el PIB}\label{fig:cuadrantes}
+\end{figure}
+
+\input{resultados/tab_clave_argentina}
+\input{resultados/tab_clave_brasil}
+\input{resultados/tab_clave_colombia}
+\input{resultados/tab_clave_mexico}
+\input{resultados/tab_clave_uruguay}
+
+\newpage
+\subsection{Exportaciones e insumos importados}
+\input{resultados/tab_demanda}
+
+En los cinco países la inversión y las exportaciones tienen más contenido importado que el consumo. El caso de México es distinto en grado: sus exportaciones llevan 41\,\% de contenido importado (automotriz, electrónica, maquila), el triple que las de los demás países (12--14\,\%), y por eso su valor agregado doméstico por unidad exportada es el más bajo (58\,\%).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_import}
+\caption{Contenido importado (directo e indirecto) por unidad de demanda final, por componente}\label{fig:import}
+\end{figure}
+
+\input{resultados/tab_import}
+
+\subsection{Remuneraciones por sexo y área}
+\input{resultados/tab_remu}
+
+Las mujeres reciben entre el 37\,\% (México y Argentina) y el 45\,\% (Colombia) de la remuneración de los asalariados; la parte rural va del 3\,\% (Uruguay) al 10\,\% (México). La participación femenina es alta en salud, educación, servicio doméstico, confección y servicios sociales, y baja en construcción, minería, transporte y actividades agropecuarias (tabla~\ref{tab:remu_sect}). Como la apertura se aplica actividad por actividad, los multiplicadores de ingreso por sexo y área de la hoja «Multiplicadores tipo II» dicen \emph{quién} recibe el ingreso laboral que genera la demanda de cada actividad.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_remu}
+\caption{Distribución de la remuneración de los asalariados por sexo y área}\label{fig:remu}
+\end{figure}
+
+\input{resultados/tab_remu_sect}
+
+\subsection{Hogares por grupo de ingreso}
+\input{resultados/tab_grupos}
+
+El ingreso laboral asalariado está muy concentrado: el decil más rico recibe entre el 19,5\,\% (Argentina) y el 41\,\% (Colombia) del total, y el más pobre casi nada en Colombia y México, donde los hogares de menores ingresos viven del trabajo por cuenta propia y de transferencias. La propensión media a consumir cae con el ingreso (de más de 1 a 0,6--0,7), así que una unidad de ingreso en un hogar pobre genera más producción doméstica que en uno rico (figura~\ref{fig:grupos}). La excepción es Brasil, donde la clase más baja de la POF tiene una propensión baja medida contra el rendimiento habitual de la PNAD (que no incluye ingresos no monetarios); su curva debe leerse con esa salvedad. En Colombia el primer decil tiene una propensión de 2,5 (gasta más de lo que declara como ingreso), lo que lleva su multiplicador a 4,3: es un resultado de la encuesta y conviene no sobreinterpretarlo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_grupos}
+\caption{Producción por unidad de ingreso de cada grupo e ingreso laboral asalariado por hogar}\label{fig:grupos}
+\end{figure}
+
+\subsection{Multiplicadores tipo II por actividad}
+Las actividades con mayor multiplicador tipo II son las agroindustriales (carne, lácteos, molinería, azúcar, café) en Argentina, Brasil, Colombia y Uruguay: combinan cadenas domésticas largas con mucho empleo asalariado en sus proveedores. En México, en cambio, encabezan la lista la administración pública y la justicia: su multiplicador tipo I es bajo pero casi todo su valor agregado es remuneración, de modo que el efecto inducido domina.
+
+\input{resultados/tab_mult_argentina}
+\input{resultados/tab_mult_brasil}
+\input{resultados/tab_mult_colombia}
+\input{resultados/tab_mult_mexico}
+\input{resultados/tab_mult_uruguay}
+
+\subsection{Empleo}
+\input{resultados/tab_empleo}
+
+Los mayores requerimientos totales de empleo por unidad de demanda final están en las actividades intensivas en trabajo (agricultura, ganadería, confección, servicios personales, construcción). Con el efecto ingreso (tipo II), el empleo por millón sube en todas las actividades; el aumento relativo es mayor en las que pagan más salarios por unidad producida. El detalle por actividad, con el vector de requerimientos directos, el total tipo I y tipo II, está en las hojas «Sectores» y «Multiplicadores tipo II» de cada libro.
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Limitaciones y pendientes}\label{sec:limites}
+
+\begin{itemize}
+\item \textbf{Uruguay}: falta la ENGIH 2016-17 (se descarga con registro en el portal del INE). Sin ella no hay apertura del consumo por grupo de ingreso: se cierra el modelo con un hogar agregado y propensión~1, lo que tiende a elevar su tipo II. El empleo son personas ocupadas de la ECH 2017, sin un total de cuentas nacionales para contrastarlo.
+\item \textbf{Colombia}: la composición del gasto por decil no se abrió (los cuadros publicados de la ENPH sólo dan el total por decil). Con los microdatos de la ENPH se pasa a la misma estructura que México y Argentina.
+\item \textbf{Argentina}: la EPH es urbana (sin corte rural) y la remuneración de la cuenta de generación del ingreso está por sección; dentro de la sección se reparte con el VAB.
+\item \textbf{Brasil}: los grupos son las siete clases de rendimiento de la POF, no deciles.
+\item \textbf{Modelo tipo II}: sólo endogeniza la remuneración de los asalariados; usa propensiones medias (no marginales) y supone precios fijos y capacidad ociosa. Es un techo del efecto ingreso.
+\item \textbf{Comparabilidad}: los multiplicadores y participaciones son adimensionales y comparables entre países; el empleo por millón está en moneda nacional y no lo es.
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════════════════════
+\section{Archivos y reproducción}\label{sec:repro}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Scripts que reproducen los resultados}\label{tab:scripts}
+\begin{tabular}{@{}p{6.4cm}p{8.4cm}@{}}
+\toprule
+Paso & Script \\
+\midrule
+Análisis estructural (todas las actividades) & \texttt{scripts/estructural.py} \\
+Encuestas de hogares (empleo y presupuestos) & \texttt{scripts/aperturas\_encuestas.py} \\
+Aperturas, RAS y modelo tipo II & \texttt{scripts/aperturas.py} \\
+Libros Excel por país & \texttt{scripts/estructural\_libro.py} \\
+Tablas, figuras y datos del informe & \texttt{scripts/estructural\_resultados.py} \\
+Este documento en Word & \texttt{scripts/build\_metodologia\_ambiental\_docx.py -{}-doc=estructural} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los microdatos de las encuestas quedan en \texttt{MIP V2/data/raw/encuestas/<país>/}; las URL de descarga están en los docstrings de los scripts.
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{itemize}[leftmargin=1.2em]
+\item Chenery, H. y Watanabe, T. (1958). International comparisons of the structure of production. \emph{Econometrica}, 26(4).
+\item Miller, R. y Blair, P. (2009). \emph{Input-Output Analysis: Foundations and Extensions}, 2.ª ed. Cambridge University Press.
+\item Miyazawa, K. (1976). \emph{Input-Output Analysis and the Structure of Income Distribution}. Springer.
+\item Naciones Unidas (2018). \emph{Handbook on Supply, Use and Input-Output Tables with Extensions and Applications}. Series F No.~74, Rev.~1.
+\item Oosterhaven, J. (1988). On the plausibility of the supply-driven input-output model. \emph{Journal of Regional Science}, 28(2).
+\item Rasmussen, P. (1956). \emph{Studies in Inter-Sectoral Relations}. North-Holland.
+\item Fuentes estadísticas: INEGI (MIP 2018, ENIGH 2018), IBGE (TRU 2018, PNAD Contínua 2018, POF 2017-18), INDEC (COU 2018, cuenta de generación del ingreso, EPH 2018, ENGHo 2017-18), DANE (COU 2017, Matriz de Trabajo, GEIH 2017, ENPH 2016-17), BCU (COU 2017).
+\end{itemize}
+
+\end{document}

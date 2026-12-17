@@ -1,0 +1,580 @@
+<title>Extensiones ambiental y de empleo de las MIP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: informe de una columna con índice lateral fijo en escritorio; gráficos SVG a escala con su tabla; tablas con scroll propio */
+:root {
+  --bg: #f6f7f5; --panel: #fcfcfb; --ink: #1d2623; --muted: #5d6b66; --rule: #d9dfdc; --grid: #e1e0d9; --axis: #c3c2b7;
+  --amb: #2f6f5e; --amb-soft: #e3efe9; --emp: #9a5b13; --emp-soft: #f6ead9;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6;
+  --f-display: "IBM Plex Serif", Georgia, serif; --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --panel: #1a1a19; --ink: #e8ede9; --muted: #a3b0aa; --rule: #2e3834; --grid: #2c2c2a; --axis: #383835;
+  --amb: #7cc4ae; --amb-soft: #1f322b; --emp: #e0a35a; --emp-soft: #33281a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --panel: #1a1a19; --ink: #e8ede9; --muted: #a3b0aa; --rule: #2e3834; --grid: #2c2c2a; --axis: #383835;
+  --amb: #7cc4ae; --amb-soft: #1f322b; --emp: #e0a35a; --emp-soft: #33281a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); margin: 0 }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 32px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px }
+@media (max-width: 880px) { .wrap { grid-template-columns: minmax(0, 1fr) } nav.toc { position: static !important } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 13px; max-height: calc(100vh - 48px); overflow-y: auto }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px }
+nav.toc a { color: var(--muted); text-decoration: none; display: block; padding: 3px 8px; border-radius: 4px }
+nav.toc a.sub { padding-left: 20px; font-size: 12.5px }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); background: var(--panel); outline: none }
+nav.toc .parte { font: 600 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 14px 0 4px 8px }
+main { min-width: 0 }
+header.top { border-bottom: 1px solid var(--rule); padding-bottom: 22px }
+.eyebrow { font: 500 12px var(--f-data); color: var(--muted); letter-spacing: .04em }
+h1 { font: 600 clamp(26px, 4vw, 38px)/1.15 var(--f-display); margin: 8px 0 10px; text-wrap: balance }
+header.top p { margin: 0; color: var(--muted); max-width: 72ch }
+section.parte { margin-top: 44px }
+.parte-tag { display: inline-block; font: 600 11px var(--f-body); letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px }
+.amb .parte-tag { background: var(--amb-soft); color: var(--amb) } .emp .parte-tag { background: var(--emp-soft); color: var(--emp) }
+h2 { font: 600 27px/1.2 var(--f-display); margin: 10px 0 4px; text-wrap: balance }
+h3 { font: 600 20px/1.3 var(--f-display); margin: 40px 0 10px; text-wrap: balance; scroll-margin-top: 20px }
+h3 .n { font-family: var(--f-data); font-weight: 500; color: var(--muted); margin-right: 8px; font-size: 15px }
+h4 { font: 600 15px/1.35 var(--f-body); margin: 28px 0 6px; scroll-margin-top: 20px }
+p, li { max-width: 74ch }
+.lede { color: var(--muted) }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); margin: 12px 0 }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px }
+th, td { text-align: left; padding: 7px 11px; border-bottom: 1px solid var(--rule); vertical-align: top }
+th { font-weight: 600; font-size: 12px; color: var(--muted); background: var(--bg) }
+tr:last-child td { border-bottom: 0 }
+td.num, th.num { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap }
+td.sym { font-family: var(--f-data); white-space: nowrap; font-weight: 500 }
+.up { color: #b04a3f } .down { color: var(--amb) }
+.formula { font-family: var(--f-data); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.9; margin: 12px 0 }
+.pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 }
+.paso { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px }
+.paso b { display: block; font-size: 13px; margin-bottom: 4px }
+.paso span { font-size: 13px; color: var(--muted) }
+.amb .paso b { color: var(--amb) } .emp .paso b { color: var(--emp) }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px }
+.tabs button { font: 500 13px var(--f-body); border: 1px solid var(--rule); background: var(--panel); color: var(--ink); padding: 6px 13px; border-radius: 999px; cursor: pointer }
+.tabs button[aria-pressed="true"] { color: var(--panel); border-color: transparent }
+.amb .tabs button[aria-pressed="true"] { background: var(--amb) } .emp .tabs button[aria-pressed="true"] { background: var(--emp) }
+.tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0 }
+.kpi { border-top: 3px solid var(--rule); padding: 8px 0 }
+.kpi .v { font: 500 22px var(--f-data) }
+.kpi .l { font-size: 12px; color: var(--muted) }
+.kpi .d { font-size: 12px; font-family: var(--f-data) }
+.chart { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 12px 6px; margin: 12px 0; position: relative }
+.chart .ttl { font-size: 13px; font-weight: 600 } .chart .sub { font-size: 12px; color: var(--muted) }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible }
+.chart svg text { fill: var(--muted); font: 11px var(--f-body) }
+.chart svg .lbl { fill: var(--ink); font-weight: 500 }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 6px 0 4px }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c) }
+.tip { position: fixed; pointer-events: none; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); z-index: 20; max-width: 280px }
+.tip b { display: block; margin-bottom: 2px }
+.note { font-size: 13px; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 12px }
+.chip { display: inline-block; font: 500 11px var(--f-data); padding: 1px 7px; border-radius: 3px; background: var(--bg); border: 1px solid var(--rule); white-space: nowrap }
+.next { display: grid; gap: 10px; padding: 0; list-style: none }
+.next li { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; max-width: none }
+.next li b { display: block } .next .who { font-size: 12px; color: var(--muted) }
+.hall { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; margin: 12px 0 }
+.hall ul { margin: 6px 0 0; padding-left: 18px } .hall li { margin: 3px 0 }
+details { margin: 8px 0 } summary { cursor: pointer; font-size: 13px; color: var(--muted) }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important } }
+html { scroll-behavior: smooth }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contenido"><ol>
+  <li class="parte">Parte 1 · Ambiental</li>
+  <li><a href="#a1">1. Metodología</a></li><li><a class="sub" href="#a1-var">Variables</a></li>
+  <li><a href="#a2">2. Fuentes</a></li>
+  <li><a href="#a3">3. Homologación de sectores</a></li><li><a class="sub" href="#a3-lista">Criterio de la lista cerrada</a></li>
+  <li><a href="#a4">4. Resultados</a></li>
+  <li><a class="sub" href="#a4-paises">Comparación entre países</a></li><li><a class="sub" href="#a4-tiempo">Evolución por país</a></li>
+  <li><a class="sub" href="#a4-huella">Huella por demanda final</a></li><li><a class="sub" href="#a4-mult">Multiplicadores de emisiones</a></li>
+  <li><a href="#a5">5. Categorías sin emisor evidente</a></li>
+  <li class="parte">Parte 2 · Empleo</li>
+  <li><a href="#e1">1. Metodología</a></li><li><a class="sub" href="#e1-var">Variables</a></li>
+  <li><a href="#e2">2. Fuentes</a></li><li><a href="#e3">3. Resultados</a></li>
+  <li><a class="sub" href="#e3-res">Resumen y evolución</a></li><li><a class="sub" href="#e3-prior">Sectores prioritarios</a></li>
+  <li class="parte">Cierre</li><li><a href="#ref">De dónde sale la metodología</a></li><li><a href="#sig">Siguientes pasos</a></li>
+</ol></nav>
+<main>
+<header class="top">
+  <div class="eyebrow">Argentina · Brasil · Colombia · México · Uruguay — 17 de diciembre de 2026</div>
+  <h1>Extensiones ambiental y de empleo de las matrices insumo-producto</h1>
+  <p>Gases de efecto invernadero de los inventarios oficiales y empleo de cuentas nacionales acoplados a las MIP de cada país, con el mismo tamaño que la matriz publicada. Cada cifra sale de los archivos del repositorio; las series cubren todos los años con MIP y fuente.</p>
+</header>
+
+<section class="parte amb">
+  <span class="parte-tag">Parte 1</span>
+  <h2>Matrices ambientales</h2>
+
+  <h3 id="a1"><span class="n">1</span>Metodología</h3>
+  <p>El punto de partida es el inventario nacional de GEI de cada país, organizado por categorías IPCC (por ejemplo, 1A3b «transporte por carretera» o 3A1 «fermentación entérica»). La MIP está organizada por actividades económicas. El trabajo consiste en llevar cada categoría a las actividades que la generan, sin cambiar su valor, y después usar la matriz de Leontief para saber cuánto emite toda la economía para atender la demanda final de cada producto.</p>
+  <div class="pasos">
+    <div class="paso"><b>1 · Puente</b><span>Cada categoría del inventario, con su valor oficial y la celda de la fuente de donde sale.</span></div>
+    <div class="paso"><b>2 · Reparto</b><span>Cada categoría a una o varias actividades (lista cerrada), o a hogares. Nada queda sin asignar.</span></div>
+    <div class="paso"><b>3 · Vector de emisiones</b><span>Suma por actividad: g<sub>j</sub>. Mismo orden y tamaño que la MIP.</span></div>
+    <div class="paso"><b>4 · Modelo</b><span>Intensidades, multiplicadores y huella por componente de la demanda final.</span></div>
+  </div>
+  <div class="formula">g<sub>j</sub> = Σ<sub>c</sub> V<sub>c</sub> · s<sub>cj</sub> &nbsp;&nbsp;&nbsp; ε<sub>j</sub> = g<sub>j</sub> / x<sub>j</sub> &nbsp;&nbsp;&nbsp; μ′ = ε′ L, &nbsp;L = (I − A)<sup>−1</sup> &nbsp;&nbsp;&nbsp; h<sub>k</sub> = μ′ · f<sub>k</sub><br>
+  Cierre por categoría: V<sub>c</sub> = sectores + hogares + excluida. &nbsp; Cierre del modelo: Σ<sub>k</sub> h<sub>k</sub> = Σ<sub>j</sub> g<sub>j</sub>.</div>
+
+  <p class="note">Base metodológica: Handbook de la ONU sobre COU y MIP (2018), cap. 13.D-E (tablas con extensión ambiental, pp. 449-453), cap. 19.D (tablas extendidas con sistemas satélite, pp. 597-601) y cap. 20 (modelo de cantidades y multiplicadores). El puente inventario → actividades sigue el SEEA y el manual de cuentas de emisiones de Eurostat. Detalle en <a href="#ref">De dónde sale la metodología</a>.</p>
+  <h4 id="a1-var">Qué significa cada variable</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Símbolo</th><th>Nombre</th><th>Qué es</th><th>Unidad</th></tr></thead>
+    <tbody>
+      <tr><td class="sym">c</td><td>Categoría del inventario</td><td>Fuente de emisión según las directrices IPCC 2006 (p. ej. 1A1a generación de electricidad, 3C4 N₂O directo de suelos, 4A rellenos sanitarios).</td><td>—</td></tr>
+      <tr><td class="sym">V<sub>c</sub></td><td>Valor oficial</td><td>Emisión de la categoría c tal como la publica el inventario. Nunca se modifica.</td><td>Gg CO₂e</td></tr>
+      <tr><td class="sym">s<sub>cj</sub></td><td>Participación</td><td>Fracción de la categoría c que recibe la actividad j. Es 1 en una directa; en un reparto sale del mejor dato disponible. Sólo puede ser positiva si j está en la lista cerrada de c.</td><td>0 a 1</td></tr>
+      <tr><td class="sym">g<sub>j</sub></td><td>Emisiones directas de la actividad j</td><td>Lo que emite j en su propio proceso: combustión, procesos industriales, ganado, suelos, residuos.</td><td>Gg CO₂e</td></tr>
+      <tr><td class="sym">g<sub>H</sub></td><td>Emisiones directas de los hogares</td><td>Combustión en la vivienda, vehículos particulares, quema en traspatio, fugas tras el medidor. No pertenecen a ninguna actividad de la MIP; se reportan aparte.</td><td>Gg CO₂e</td></tr>
+      <tr><td class="sym">x<sub>j</sub></td><td>Producción bruta</td><td>Valor de la producción de la actividad j en la MIP.</td><td>millones de moneda corriente</td></tr>
+      <tr><td class="sym">Z<sub>ij</sub></td><td>Consumo intermedio doméstico</td><td>Compras de la actividad j a la actividad i (producción nacional, precios básicos).</td><td>millones</td></tr>
+      <tr><td class="sym">A</td><td>Coeficientes técnicos</td><td>a<sub>ij</sub> = Z<sub>ij</sub> / x<sub>j</sub>: insumo de i por unidad de producción de j.</td><td>—</td></tr>
+      <tr><td class="sym">L</td><td>Matriz de Leontief</td><td>(I − A)<sup>−1</sup>: producción total de i (directa e indirecta) necesaria por cada unidad de demanda final de j.</td><td>—</td></tr>
+      <tr><td class="sym">ε<sub>j</sub></td><td>Intensidad directa</td><td>Emisiones directas por unidad de producción de j.</td><td>Gg por millón</td></tr>
+      <tr><td class="sym">μ<sub>j</sub></td><td>Intensidad total (multiplicador de emisiones)</td><td>Σ<sub>i</sub> ε<sub>i</sub> L<sub>ij</sub>: emisiones de toda la cadena (en j y en sus proveedores nacionales) por unidad de demanda final de j.</td><td>Gg por millón</td></tr>
+      <tr><td class="sym">f<sub>k</sub></td><td>Demanda final por componente</td><td>Consumo final (P.3), formación bruta de capital (P.5) y exportaciones (P.6), por actividad.</td><td>millones</td></tr>
+      <tr><td class="sym">h<sub>k</sub></td><td>Huella de la demanda final</td><td>μ′ f<sub>k</sub>: emisiones de la economía causadas por el componente k. La suma sobre k es igual a Σ g<sub>j</sub>.</td><td>Gg CO₂e</td></tr>
+    </tbody></table></div>
+  <p><strong>Reglas de asignación.</strong> <em>Directa</em>: la categoría corresponde a una sola actividad (por definición IPCC o porque la fuente nombra la industria). <em>Reparto con lista cerrada</em>: corresponde a varias, pero sólo la reciben las actividades donde el proceso ocurre, en proporción al mejor dato: el propio inventario (especie, clase de vehículo), el balance energético, las compras del producto en la MIP, la carga orgánica o, en último caso, la producción. <em>Hogares</em>: emisiones de consumo final de las familias. Cada categoría lleva un grado de confianza: <span class="chip">A</span> dato o definición directa · <span class="chip">B</span> fuente oficial con un supuesto menor · <span class="chip">C</span> grupo conocido, clave aproximada.</p>
+  <p class="note">Gases: CO₂ fósil, CH₄, N₂O y gases fluorados en CO₂ equivalente con el PCG del AR5 (CH₄ = 28, N₂O = 265), la métrica de los cinco inventarios. Quedan fuera el uso de la tierra (UTCUTS) y el CO₂ de biomasa, como en los inventarios. La MIP es doméstica: la huella mide lo que se emite dentro del país, no lo emitido en el exterior para producir las importaciones. Las intensidades están en moneda corriente y no se comparan entre años ni entre países; los totales y las participaciones sí.</p>
+
+  <h3 id="a2"><span class="n">2</span>Fuentes</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>País</th><th>Inventario oficial</th><th>Para repartir dentro de una categoría</th><th>Años</th><th class="num">Actividades</th></tr></thead>
+    <tbody>
+      <tr><td>Argentina</td><td>INGEI, Ministerio de Ambiente (serie 1990-2022, IPCC 2006), con la columna «Descripción» que cita la CIIU de cada categoría</td><td>Balance Energético Nacional (Secretaría de Energía); COU del INDEC</td><td>1997, 2004, 2018-2022</td><td class="num">107-162</td></tr>
+      <tr><td>Brasil</td><td>Estimativas Anuais de Emissões, MCTI, 6.ª ed. (anexo por subcategoría y gas, 1990-2020)</td><td>Balanço Energético Nacional (EPE); TRU del IBGE</td><td>2010-2020</td><td class="num">67-68</td></tr>
+      <tr><td>Colombia</td><td>SINGEI, IDEAM (datos.gov.co, 1990-2024)</td><td>Balance Energético Colombiano (UPME); COU del DANE</td><td>2014-2024</td><td class="num">61</td></tr>
+      <tr><td>México</td><td>INEGyCEI 1990-2019, INECC (IPCC 2006, una hoja por año)</td><td>Balance Nacional de Energía (SENER); MIP de INEGI por clase</td><td>2008, 2013, 2018</td><td class="num">262-263</td></tr>
+      <tr><td>Uruguay</td><td>INGEI 1990-2022 (Folleto y base de datos)</td><td>Balance y Encuesta Industrial del MIEM; COU del BCU; DINACEA (efluentes)</td><td>2012, 2016, 2017</td><td class="num">95-107</td></tr>
+    </tbody></table></div>
+  <p class="note">EDGAR (Comisión Europea) se usó sólo para contrastar: el CO₂ de combustión coincide con los inventarios entre 0,91 y 1,04 según país y año. La correspondencia de clasificaciones y cada valor quedan trazables en las hojas 5 a 7 de cada libro ambiental.</p>
+
+  <h3 id="a3"><span class="n">3</span>Homologación de sectores: fuente ambiental frente a MIP</h3>
+  <p>La homologación decide qué actividades de la MIP reciben cada categoría del inventario. Tras la revisión pedida por el equipo, toda actividad receptora debe tener el proceso: cada categoría tiene una lista cerrada de actividades admitidas, y lo que cae fuera se reparte entre las que quedan sin cambiar el valor de la categoría.</p>
+  <div class="tbl"><table id="t-homolog"></table></div>
+  <p class="note">Año de referencia de cada país. Una «directa» va entera a una sola actividad; un «reparto» se divide entre varias de su lista. La tabla completa (cada categoría con sus actividades, participación, criterio, confianza y justificación, 35 país-año) está en <span class="chip">Homologacion_fuentes_MIP.xlsx</span>.</p>
+  <h4 id="a3-lista">Criterio de la lista cerrada: cómo se hace</h4>
+  <p>La lista cerrada responde una sola pregunta para cada pareja categoría → actividad: <strong>¿ocurre en esta actividad el proceso que genera la emisión?</strong> Si no ocurre, la actividad no puede recibir nada de esa categoría, aunque la clave de reparto le asigne una parte. La lista no cambia cuánto emite el país ni cuánto vale cada categoría: sólo decide quién puede recibirla.</p>
+
+  <h4>El procedimiento, en cinco pasos</h4>
+  <div class="tbl"><table>
+    <thead><tr><th class="num">Paso</th><th>Qué se hace</th><th>Con qué</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><strong>Clasificar la categoría en el estándar común.</strong> Cada país numera distinto (Colombia, Brasil y Argentina usan 3 = agro y 5 = residuos; México y Uruguay usan 3 = AFOLU y 4 = residuos; Colombia y Argentina numeran 1A2g al estilo CRF). Se lleva cada código a la clave IPCC 2006 común: 1A4a, 2D1, «aguas residuales industriales», etc.</td><td>Código del inventario tal como lo publica la fuente</td></tr>
+      <tr><td class="num">2</td><td><strong>Clasificar la actividad de la MIP en CIIU Rev. 4.</strong> Cada actividad se lleva a su sección o división CIIU con un puente por país: ClaNAE (Argentina), CNAE (Brasil), CIIU A.C. (Colombia), SCIAN (México) y el nombre de la actividad (Uruguay).</td><td>Código y nombre de la actividad en la MIP publicada</td></tr>
+      <tr><td class="num">3</td><td><strong>Fijar la lista de cada categoría</strong> según el proceso que la genera (tabla siguiente). La lista se escribe una vez, en sectores CIIU, y vale igual para los cinco países.</td><td>Definición IPCC 2006 y descripción de la fuente</td></tr>
+      <tr><td class="num">4</td><td><strong>Repartir y filtrar.</strong> La regla propia de la categoría reparte con su clave (balance, compras, carga orgánica…). Después se quita toda pareja cuya actividad no está en la lista, y lo que llevaba se reparte entre las actividades que quedan <em>dentro de la misma regla</em>, en proporción a lo que ya tenían.</td><td>Clave de reparto de la categoría</td></tr>
+      <tr><td class="num">5</td><td><strong>Verificar y dejar rastro.</strong> Cada pareja quitada se escribe en una traza con su categoría, actividad, regla y emisión. Una prueba automática recorre las 12.078 parejas de los 35 país-año y falla si alguna queda fuera de su lista.</td><td>trazas/excluidas_*.csv · tests/test_correspondencia.py</td></tr>
+    </tbody></table></div>
+
+  <h4>Cuándo la lista es amplia y cuándo es estrecha</h4>
+  <p>El ancho de la lista depende de <strong>qué tan buena evidencia es la clave de reparto</strong>:</p>
+  <div class="pasos">
+    <div class="paso"><b>La clave es evidencia del proceso</b><span>Si la categoría es combustión y se reparte por compras del mismo combustible, quien compra diésel o gas lo quema. La lista es amplia: entra toda actividad que lo compra. Sólo se excluye a quien no puede operar vehículos ni calderas: el alquiler imputado de vivienda y las inmobiliarias (CIIU L) y los hogares como empleadores (T).</span></div>
+    <div class="paso"><b>La clave es un sustituto</b><span>Si la categoría no es la compra misma (la oxidación del lubricante ocurre en el motor; la parafina se usa en velas y envases), las compras sólo aproximan quién la usa. La lista es estrecha: sólo los sectores donde el proceso es típico.</span></div>
+    <div class="paso"><b>No hay evidencia de quién emite</b><span>Si la fuente no lo dice, se aplica la regla de la literatura (IPCC 2006, Eurostat): quien usa el equipo o el producto. Queda con confianza C (ver punto 5).</span></div>
+  </div>
+
+  <h4>La lista de cada tipo de categoría</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Categoría IPCC</th><th>Clave de reparto</th><th>Sectores admitidos (CIIU Rev. 4)</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>1A1 Industrias de la energía (centrales, refinación, extracción)</td><td>Directa o balance energético</td><td>1A1a: D · 1A1b: C19 · 1A1c: B05, B06, B09, C19</td><td>Definición IPCC: la categoría nombra la industria</td></tr>
+      <tr><td>1A2a-l Industria manufacturera por rama</td><td>Balance energético por rama; compras de combustible dentro de la rama</td><td>La rama que nombra la subcategoría: 1A2a hierro y acero (C241), 1A2c química (C20-C21), 1A2e alimentos (C10-C12), 1A2f minerales no metálicos (C23), 1A2i minería (B), 1A2k construcción (F)…</td><td>Definición IPCC; en Argentina, la columna «Descripción» del INGEI cita la división CIIU</td></tr>
+      <tr><td>1A2m / 1A2gviii Industria no especificada</td><td>Compras de combustible (sin gas de materia prima)</td><td>Manufactura (C), minería (B) y construcción (F)</td><td>Por definición es industria; ver punto abierto de Argentina abajo</td></tr>
+      <tr><td>1A3b Autotransporte, flotas propias</td><td>Compras de gasolina y diésel, por fondo de combustible</td><td>Todas las actividades menos L y T</td><td>La compra de combustible de estación es la evidencia</td></tr>
+      <tr><td>1A3a, c, d, e Aéreo, ferroviario, acuático, ductos</td><td>Directa</td><td>H51 · H49 · H50 · H49, B06, D</td><td>Definición IPCC</td></tr>
+      <tr><td>1A4a Comercial e institucional</td><td>Compras de combustible o balance (sector comercial)</td><td>Servicios (E, G, H52, H53, I, J, K, M, N, O, P, Q, R, S), sin L ni T</td><td>Calderas, cocinas, calefacción y plantas de emergencia de edificios</td></tr>
+      <tr><td>1A4b Residencial</td><td>—</td><td>Sólo hogares</td><td>Combustión de la vivienda</td></tr>
+      <tr><td>1A4c Agropecuario, silvicultura y pesca</td><td>Compras de combustible</td><td>A01, A02, A03</td><td>Maquinaria y bombeo del campo</td></tr>
+      <tr><td>1B Emisiones fugitivas</td><td>Directa o producción</td><td>B05, B06, B09, C19; distribución de gas en D; fugas tras el medidor a hogares</td><td>Definición IPCC</td></tr>
+      <tr><td>2A Minerales (cemento, cal, vidrio, cerámica)</td><td>Directa</td><td>C23</td><td>Definición IPCC</td></tr>
+      <tr><td>2B Química · 2C Metales</td><td>Directa o producción</td><td>C20 (y C19 en petroquímica) · C241, C242</td><td>Definición IPCC; la fuente nombra el producto</td></tr>
+      <tr><td>2D1 Lubricantes</td><td>Compras de lubricantes o de derivados que los incluyen</td><td>Quien opera motores y maquinaria: A, B, C, D, E, F, H49-H53</td><td>El lubricante se oxida en el motor, no en el taller que lo vende</td></tr>
+      <tr><td>2D2 Parafina · 2D3 Solventes</td><td>2D2: ninguna · 2D3: compras del producto</td><td>2D2: hogares · 2D3: C, F, G, S</td><td>El IPCC atribuye la emisión de la parafina a la quema de velas; solventes en pinturas, imprenta y tintorerías</td></tr>
+      <tr><td>2F Gases fluorados</td><td>Compras de electricidad o producción, según la aplicación</td><td>Lista de Eurostat por aplicación (punto 5) y hogares</td><td>Son fugas de equipos en uso: las emite quien usa el equipo, no quien lo fabrica</td></tr>
+      <tr><td>3A Ganado (entérica, estiércol)</td><td>Especie del propio inventario</td><td>A01, actividad pecuaria de cada especie</td><td>El inventario reporta por especie</td></tr>
+      <tr><td>3C/3D Arroz, suelos, urea, encalado, quemas de residuos</td><td>Producción de los cultivos; compras de fertilizante</td><td>Cultivos (A01); arroz, al cultivo de cereales; nunca servicios agropecuarios</td><td>El proceso ocurre en el campo del productor, no en el contratista</td></tr>
+      <tr><td>Residuos: rellenos, tratamiento biológico</td><td>Directa</td><td>E</td><td>Definición IPCC</td></tr>
+      <tr><td>Residuos: quema a cielo abierto, aguas domésticas</td><td>—</td><td>E y hogares</td><td>Quema en traspatio; letrinas</td></tr>
+      <tr><td>Residuos: aguas industriales</td><td>Carga orgánica (producción × kg DQO/t)</td><td>Las industrias que nombra la fuente (alimentos, papel, química, refinación…)</td><td>IPCC 2006, Vol. 5, Cuadro 6.9</td></tr>
+    </tbody></table></div>
+  <p class="note">Excepciones documentadas en la ficha de cada categoría: el INEGyCEI reporta el cemento en 1A2i (minería) y no en 1A2f, lo que el balance de SENER confirma (cemento más minería cuadra a 1,03); en México, el BNE incluye los plásticos en «industria química»; en Argentina, 1B1b es producción de carbón vegetal y va a silvicultura.</p>
+
+  <h4>Ejemplo trabajado: combustión comercial e institucional, México 2008</h4>
+  <p>La categoría 1A4a vale <strong>4,82 Mt CO₂e</strong> en el inventario. Su regla la reparte entre los servicios por sus compras de combustibles (clase 324110 y gas por ducto). Antes de la lista, esa clave le daba a «Alquiler sin intermediación de bienes raíces» (5311) <strong>1,05 Mt, el 22 % de la categoría</strong>: la rama de mayor producción entre los servicios, pero que en la MIP incluye el alquiler imputado de la vivienda propia, sin calderas ni cocinas. La lista excluye L, así que 5311 y otra inmobiliaria salen y su 1,06 Mt se reparte entre las otras 52 actividades en proporción a lo que ya tenían (cada una sube 28 %).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Actividad</th><th class="num">Antes de la lista (Mt)</th><th class="num">Después (Mt)</th></tr></thead>
+    <tbody>
+      <tr><td>Alquiler sin intermediación de bienes raíces (5311)</td><td class="num">1,045</td><td class="num">0</td></tr>
+      <tr><td>Comercio (4311)</td><td class="num">0,694</td><td class="num">0,889</td></tr>
+      <tr><td>Impartición de justicia y seguridad pública (9314)</td><td class="num">0,541</td><td class="num">0,693</td></tr>
+      <tr><td>Administración pública en general (9312)</td><td class="num">0,286</td><td class="num">0,366</td></tr>
+      <tr><td>Hoteles, moteles y similares (7211)</td><td class="num">0,151</td><td class="num">0,194</td></tr>
+      <tr><td><strong>Total de la categoría</strong> (54 → 52 actividades)</td><td class="num"><strong>4,822</strong></td><td class="num"><strong>4,822</strong></td></tr>
+    </tbody></table></div>
+
+  <h4>Cuánto movió el filtro</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>País</th><th class="num">Parejas quitadas (todos los años)</th><th class="num">Mt reubicadas</th><th>Dónde</th></tr></thead>
+    <tbody>
+      <tr><td>México</td><td class="num">8</td><td class="num">1,472</td><td>Inmobiliarias en combustión comercial (1A4a), sobre todo 2008</td></tr>
+      <tr><td>Colombia</td><td class="num">33</td><td class="num">0,439</td><td>Inmobiliarias en combustión comercial; talleres de vehículos en lubricantes</td></tr>
+      <tr><td>Uruguay</td><td class="num">9</td><td class="num">0,053</td><td>Distribución de gas e inmobiliarias en «otros sectores» (1.A.4)</td></tr>
+      <tr><td>Argentina</td><td class="num">500</td><td class="num">1,326</td><td>Usuarios de gas en las fugas tras el medidor (1B2bvi1), que la lista debería admitir: por corregir</td></tr>
+      <tr><td>Brasil</td><td class="num">0</td><td class="num">0</td><td>Sus reglas ya cumplían la lista</td></tr>
+    </tbody></table></div>
+  <p>El filtro mueve poco en toneladas porque la revisión del 5 de noviembre ya había reescrito las reglas de reparto. Su valor está en <strong>garantizar por construcción</strong> que ninguna de las 12.078 parejas quede en una actividad sin el proceso, y en hacerlo con un criterio único y escrito para los cinco países. Varios casos se corrigieron además en la regla de origen (arroz y suelos de Argentina, parafina de Uruguay; ver tabla siguiente).</p>
+
+  <h4>Lo que la lista no hace</h4>
+  <ul>
+    <li><strong>No usa umbrales.</strong> Una actividad con 0,1 % de una categoría se queda si el proceso ocurre en ella; una con 20 % sale si no ocurre. El criterio es la relevancia, no el tamaño.</li>
+    <li><strong>No crea emisiones ni las pierde.</strong> Lo que sale de una actividad va a las demás de la misma regla; el valor de la categoría es idéntico antes y después.</li>
+    <li><strong>No corrige una mala clave dentro de la lista.</strong> Si la clave pondera mal entre actividades admitidas, la lista no lo arregla. Caso abierto: en México, 1A4a usa la clase 324110, que mezcla gasolina de vehículos con gas LP, y por eso el comercio recibe 64 %.</li>
+    <li><strong>No resuelve las categorías amplias por definición.</strong> En Argentina, «industria no especificada» (1A2gviii, 10-13 Mt) llega también a acero, aluminio y química, que tienen categoría propia, porque el INGEI la define como «industrias no incluidas arriba <em>o sin datos por separado</em>». México hace lo contrario en 1A2m. Es una decisión que el equipo tiene que tomar.</li>
+  </ul>
+  <h4>Correcciones que dejó la revisión</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Corrección</th><th>País</th><th class="num">Efecto</th></tr></thead>
+    <tbody>
+      <tr><td>Combustión comercial ya no llega al alquiler de inmuebles</td><td>México</td><td class="num">1,06 Mt en 2008; ≈ 0,2 Mt en 2013 y 2018</td></tr>
+      <tr><td>Hogares y empresas con la misma base de precios en el autotransporte</td><td>Brasil 2010 y 2015</td><td class="num">+4,4 y +5,0 Mt a hogares</td></tr>
+      <tr><td>Arroz al cultivo de cereales; suelos, quemas y urea sin servicios agropecuarios</td><td>Argentina 1997 y 2004</td><td class="num">≈ 0,8 Mt por año</td></tr>
+      <tr><td>Cera de parafina a hogares</td><td>Uruguay</td><td class="num">0,3 Gg</td></tr>
+      <tr><td>Madera sin muebles; equipo de transporte sin alquiler; aguas textiles a textiles</td><td>Argentina, Colombia</td><td class="num">&lt; 0,05 Mt</td></tr>
+    </tbody></table></div>
+
+  <h3 id="a4"><span class="n">4</span>Resultados ambientales</h3>
+  <h4 id="a4-paises">Comparación entre países (año de referencia)</h4>
+  <div class="grid2">
+    <div class="chart"><div class="ttl">Composición del inventario por sector</div><div class="sub">% del total sin uso de la tierra</div><div id="c-paises-blq"></div><div class="legend" id="lg-blq"></div></div>
+    <div class="chart"><div class="ttl">A dónde va cada tonelada</div><div class="sub">% del total: actividades de la MIP y hogares</div><div id="c-paises-dest"></div><div class="legend" id="lg-dest"></div></div>
+  </div>
+  <div class="tbl"><table id="t-paises"></table></div>
+  <div class="hall" id="hall-paises"></div>
+
+  <h4 id="a4-tiempo">Evolución por país</h4>
+  <div class="tabs" id="tabs-tiempo" role="group" aria-label="País"></div>
+  <div id="tiempo"></div>
+
+  <h4 id="a4-huella">Huella por componente de la demanda final</h4>
+  <p>La huella reparte las emisiones de las actividades (no las de los hogares) según qué parte de la demanda final las causa. Muestra cuánto del inventario de cada país se explica por producir para exportar.</p>
+  <div class="chart"><div class="ttl">Emisiones de las actividades según el componente que las causa</div><div class="sub">% de las emisiones de las actividades de la MIP; cada barra es un año</div><div id="c-huella"></div><div class="legend" id="lg-comp"></div></div>
+  <div class="tbl"><table id="t-huella"></table></div>
+  <p class="note">Brasil 2010 y 2015 usan la MIP del IBGE (nivel 67, sin prorrateo de importaciones), y los demás años la TRU (nivel 68). Por eso la parte de las exportaciones salta esos dos años: la diferencia es de fuente, no de economía. Uruguay es el caso extremo: más de la mitad de sus emisiones se explican por exportar, por la carne y los lácteos.</p>
+
+  <h4 id="a4-mult">Multiplicadores de emisiones (año de referencia)</h4>
+  <p>Cuántas veces la intensidad media de la economía emite toda la cadena por cada unidad de demanda final del producto (μ<sub>j</sub> dividido por la intensidad media). La columna «directa» muestra la parte que emite la propia actividad. Actividades con al menos 0,2 % de la producción.</p>
+  <div class="tabs" id="tabs-mult" role="group" aria-label="País"></div>
+  <div class="tbl"><table id="t-mult"></table></div>
+
+  <h3 id="a5"><span class="n">5</span>Categorías sin emisor evidente</h3>
+  <p>El inventario no dice quién emite algunas categorías, sobre todo los gases fluorados. Hasta noviembre quedaban sin asignar (entre 0,7 % y 3,4 % del total en el último año). Desde el 27 de noviembre cada una sigue la regla de la literatura, y en los 35 país-año no queda nada sin asignar. El total de cada inventario no cambia. Todas llevan confianza C, salvo 1.A.5 (B).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Categoría</th><th>A quién va</th><th>Clave</th><th>Regla</th></tr></thead>
+    <tbody>
+      <tr><td>2.F Gases fluorados</td><td>Según la aplicación: comercio, alojamiento, industria de alimentos, transporte, servicios y hogares</td><td>Compras de electricidad o producción; el aire acondicionado de los autos copia el reparto del transporte por carretera</td><td>Eurostat EEEA/2017/01: emite quien usa el equipo</td></tr>
+      <tr><td>2.D.2 Cera de parafina</td><td>Hogares</td><td>—</td><td>IPCC 2006: quema de velas</td></tr>
+      <tr><td>2.A.4.b Ceniza de sosa</td><td>Papel, química, minerales no metálicos, electricidad</td><td>Compras a la química</td><td>IPCC 2006, vol. 3, §2.5.1</td></tr>
+      <tr><td>2.A.4.d Otros carbonatos (y 2A4 en México)</td><td>Metalurgia, electricidad, química, minerales no metálicos</td><td>Compras de caliza y dolomita</td><td>IPCC 2006, vol. 3, §2.5.1 y cuadro 2.7</td></tr>
+      <tr><td>1.A.5 No especificado</td><td>Administración pública y defensa</td><td>—</td><td>Eurostat 2015, §262</td></tr>
+      <tr><td>2.G.3 N₂O de usos de productos</td><td>Salud</td><td>—</td><td>IPCC 2006, vol. 3, §8.4.1</td></tr>
+      <tr><td>1.B.2.b Fugas de gas tras el medidor, no residenciales</td><td>Usuarios no residenciales</td><td>Compras de gas por red</td><td>IPCC 2006, vol. 2, cuadro 4.2.4</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="parte emp">
+  <span class="parte-tag">Parte 2</span>
+  <h2>Empleo</h2>
+
+  <h3 id="e1"><span class="n">1</span>Metodología</h3>
+  <p>Con la misma MIP se mide cuánto empleo genera cada sector, contando el de sus proveedores. Se necesita el empleo de cada actividad con la misma clasificación que la matriz; cuando cuentas nacionales lo publica agregado, se reparte dentro de cada agrupación con la encuesta de hogares. La rama de la encuesta se lleva al sector de la MIP con una sola correspondencia para los cinco países.</p>
+  <div class="formula">l<sub>j</sub> = E<sub>j</sub> / x<sub>j</sub> &nbsp;&nbsp;&nbsp; λ<sub>j</sub> = Σ<sub>i</sub> l<sub>i</sub> L<sub>ij</sub> &nbsp;&nbsp;&nbsp; m<sub>j</sub> = λ<sub>j</sub> / l<sub>j</sub> &nbsp;&nbsp;&nbsp; λ<sub>j</sub> − l<sub>j</sub> = empleo indirecto<br>
+  Control: Σ<sub>j</sub> λ<sub>j</sub> f<sub>j</sub> = Σ<sub>j</sub> E<sub>j</sub> (todo el empleo está sostenido por alguna demanda final).</div>
+  <p class="note">Base metodológica: Handbook de la ONU sobre COU y MIP (2018), cap. 20, sección K «Multipliers», ¶20.87-20.95 y recuadro 20.4 (pp. 629-631), que define el multiplicador de empleo tipo I y tipo II; cap. 19, ¶19.56 (trabajo como sistema satélite). Detalle en <a href="#ref">De dónde sale la metodología</a>.</p>
+  <h4 id="e1-var">Qué significa cada variable</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>Símbolo</th><th>Nombre</th><th>Qué es</th><th>Unidad</th></tr></thead>
+    <tbody>
+      <tr><td class="sym">E<sub>j</sub></td><td>Empleo de la actividad j</td><td>Puestos de trabajo u ocupaciones de cuentas nacionales (en Colombia, trabajo equivalente a tiempo completo; en Uruguay, personas ocupadas de la ECH).</td><td>personas</td></tr>
+      <tr><td class="sym">x<sub>j</sub></td><td>Producción bruta</td><td>La misma de la MIP.</td><td>millones de moneda corriente</td></tr>
+      <tr><td class="sym">l<sub>j</sub></td><td>Requerimiento directo de empleo</td><td>Empleo de j por millón de su producción: el vector de requerimientos directos.</td><td>empleos por millón</td></tr>
+      <tr><td class="sym">L<sub>ij</sub></td><td>Leontief</td><td>Producción de i que hace falta por unidad de demanda final de j.</td><td>—</td></tr>
+      <tr><td class="sym">λ<sub>j</sub></td><td>Requerimiento total de empleo</td><td>Empleo en toda la economía (en j y en sus proveedores) por cada millón de demanda final de j. Es el criterio para priorizar.</td><td>empleos por millón</td></tr>
+      <tr><td class="sym">m<sub>j</sub></td><td>Multiplicador de empleo (tipo I)</td><td>Empleos totales por cada empleo directo en j. No incluye el efecto del gasto de los salarios (tipo II).</td><td>—</td></tr>
+      <tr><td class="sym">BL<sub>j</sub></td><td>Encadenamiento hacia atrás</td><td>Arrastre de j sobre sus proveedores: suma de la columna j de L, normalizada a media 1.</td><td>—</td></tr>
+      <tr><td class="sym">FL<sub>j</sub></td><td>Encadenamiento hacia adelante</td><td>Cuánto depende el resto de la economía de j como proveedor: suma de la fila j de L, normalizada a media 1.</td><td>—</td></tr>
+      <tr><td class="sym">λ<sub>j</sub> f<sub>j,k</sub></td><td>Empleo sostenido</td><td>Empleos que existen en toda la economía para abastecer el componente k (consumo, inversión, exportaciones) de la demanda final de j.</td><td>personas</td></tr>
+    </tbody></table></div>
+  <div class="pasos">
+    <div class="paso"><b>Sectores prioritarios</b><span>Con peso de al menos 0,2 % de la producción: sectores clave (BL &gt; 1 y FL &gt; 1) más los 10 de mayor λ<sub>j</sub>.</span></div>
+    <div class="paso"><b>Por qué λ y no m</b><span>m es alto donde casi no hay empleo directo (refinación, química): mide dependencia de los proveedores, no capacidad de generar empleo.</span></div>
+    <div class="paso"><b>Exclusiones</b><span>Servicio doméstico fuera de los prioritarios. México: aviso sobre la subcontratación (5613) previa a la reforma de 2021.</span></div>
+    <div class="paso"><b>Comparabilidad</b><span>l y λ dependen del nivel de precios: se comparan entre sectores de un país y año. Entre países y años se comparan m y las participaciones.</span></div>
+  </div>
+
+  <h3 id="e2"><span class="n">2</span>Fuentes</h3>
+  <div class="tbl"><table id="t-emp-fuentes"></table></div>
+
+  <h3 id="e3"><span class="n">3</span>Resultados</h3>
+  <h4 id="e3-res">Resumen y evolución</h4>
+  <div class="tbl"><table id="t-emp-res"></table></div>
+  <div class="grid2">
+    <div class="chart"><div class="ttl">Multiplicador de empleo ponderado</div><div class="sub">Promedio de m<sub>j</sub> ponderado por el empleo de cada actividad</div><div id="c-emp-mult"></div><div class="legend" id="lg-pais2"></div></div>
+    <div class="chart"><div class="ttl">Empleo sostenido por las exportaciones</div><div class="sub">% del empleo total</div><div id="c-emp-exp"></div></div>
+  </div>
+  <div class="hall" id="hall-emp"></div>
+
+  <h4 id="e3-prior">Sectores prioritarios por país</h4>
+  <div class="tabs" id="tabs-emp" role="group" aria-label="País"></div>
+  <div id="emp-pais"></div>
+</section>
+
+<section class="parte" id="ref">
+  <h2 style="margin-top:44px">De dónde sale la metodología</h2>
+  <p>La base es el <strong>Handbook on Supply and Use Tables and Input-Output Tables with Extensions and Applications</strong> de Naciones Unidas (Studies in Methods, Series F No. 74, Rev. 1, Nueva York, 2018), el mismo con el que se construyeron las MIP. Las páginas citadas son las impresas en el Handbook.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Paso del método</th><th>Handbook (ONU, 2018)</th><th>Qué dice y cómo lo aplicamos</th></tr></thead>
+    <tbody>
+      <tr><td>MIP de base: industria × industria</td><td>Cap. 12 «Transforming the supply and use tables into input-output tables», desde p. 369; anexo A, sección C «Industry-by-industry IOTs», p. 414</td><td>Tabla industria por industria con el supuesto de estructura fija de ventas de productos («fixed product sales structure»). Es la MIP doméstica sobre la que se acoplan emisiones y empleo.</td></tr>
+      <tr><td>Extensión ambiental: estructura</td><td>Cap. 13, sección D «Environmental extended IOTs», ¶13.68-13.73, pp. 449-451; cuadro 13.6, p. 450</td><td>La tabla extendida combina la tabla monetaria con flujos ambientales en unidades físicas; la tabla «se aumenta con datos ambientales por industria» (vector r), tomados de las cuentas SEEA. Nuestro vector de emisiones g<sub>j</sub> es ese vector r.</td></tr>
+      <tr><td>Extensión ambiental: compilación</td><td>Cap. 13, sección E «Compilation of EE-IOTs», ¶13.79, p. 453; cuadro 13.9, p. 453</td><td>Dos bloques: la tabla monetaria y los datos ambientales por industria, con columnas para la demanda final (consumo, formación de capital, exportaciones). La columna de consumo final es nuestra columna de hogares.</td></tr>
+      <tr><td>Tabla extendida con sistemas satélite (emisiones y trabajo)</td><td>Cap. 19, sección D «Extended input-output tables», ¶19.44-19.60, pp. 597-601; cuadro 19.3, p. 599; ¶19.56, p. 600</td><td>Ejemplo de Alemania 2009: la misma tabla insumo-producto con satélites de trabajo, energía y gases de efecto invernadero en CO₂ equivalente. Seguimos esa estructura. El ejemplo usa los PCG del Segundo Informe del IPCC (CH₄ = 21, N₂O = 310); nosotros usamos los del Quinto (28 y 265), porque es la métrica de los cinco inventarios.</td></tr>
+      <tr><td>Intensidades y huella por demanda final</td><td>Cap. 20, ¶20.7-20.8, p. 604; sección F «Quantity model», pp. 614-616</td><td>Las extensiones (empleo, energía, emisiones) se usan con el modelo de cantidades de Leontief: coeficiente por unidad de producción multiplicado por la inversa de Leontief y la demanda final. Así salen μ<sub>j</sub> y h<sub>k</sub>.</td></tr>
+      <tr><td>Multiplicador de empleo</td><td>Cap. 20, sección K «Multipliers», ¶20.87-20.95, pp. 629-631; recuadro 20.4, p. 631; cuadros 20.11 y 20.12</td><td>Define los multiplicadores de producción, de ingreso y de empleo, tipo I (demanda final exógena) y tipo II (consumo de los hogares endógeno). Aquí se presenta el tipo I; el tipo II está en los libros del análisis estructural (un año por país).</td></tr>
+      <tr><td>Encadenamientos hacia atrás y hacia adelante</td><td>Cap. 20, p. 622</td><td>Uso del modelo para estimar encadenamientos. Los calculamos sobre la inversa de Leontief, normalizados a media 1 (índices de Rasmussen), para identificar los sectores clave.</td></tr>
+    </tbody></table></div>
+  <p><strong>Lo que el Handbook no resuelve y cómo lo cubrimos.</strong> El Handbook da por hecho que los datos ambientales por industria vienen de las cuentas de emisiones del SEEA (¶13.73). Ninguno de los cinco países publica esas cuentas con el detalle de su MIP, así que el vector se construye desde el inventario nacional de GEI, con el puente inventario → actividades que proponen el SEEA y Eurostat. La lista cerrada es un criterio propio, escrito sobre las definiciones de categoría del IPCC.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Documento</th><th>Para qué lo usamos</th></tr></thead>
+    <tbody>
+      <tr><td>Naciones Unidas et al. (2014). <em>System of Environmental-Economic Accounting 2012 — Central Framework</em>, cap. 3, sección 3.6 (cuentas de emisiones)</td><td>Concepto de cuenta de emisiones por industria y hogares, coherente con el SCN; diferencia entre inventario (territorio y proceso) y cuenta (actividad económica).</td></tr>
+      <tr><td>Eurostat (2015). <em>Manual for air emissions accounts</em>, Manuals and guidelines</td><td>Cómo pasar de las categorías del inventario a las actividades económicas: puente categoría por categoría con reglas de asignación, y tratamiento de los hogares.</td></tr>
+      <tr><td>IPCC (2006). <em>2006 IPCC Guidelines for National Greenhouse Gas Inventories</em>, vol. 2 a 5</td><td>Definición de cada categoría, que fija qué actividades pueden recibirla (lista cerrada). Vol. 5, cuadro 6.9: carga orgánica por industria para las aguas residuales industriales.</td></tr>
+      <tr><td>IPCC (2013). Quinto Informe de Evaluación, Grupo de Trabajo I, cap. 8, cuadro 8.A.1</td><td>Potenciales de calentamiento global (CH₄ = 28, N₂O = 265) con que publican los cinco inventarios.</td></tr>
+      <tr><td>Miller, R. E. y Blair, P. D. (2009). <em>Input-Output Analysis: Foundations and Extensions</em>, 2.ª ed., Cambridge University Press, cap. 6 (multiplicadores) y cap. 10 (análisis ambiental)</td><td>Fórmulas del multiplicador de empleo tipo I y del modelo insumo-producto con extensión ambiental.</td></tr>
+      <tr><td>Rasmussen, P. N. (1956). <em>Studies in Inter-Sectoral Relations</em>, Copenhague</td><td>Índices de encadenamiento hacia atrás y hacia adelante.</td></tr>
+      <tr><td>Metodologías de los institutos: DANE (Matriz de Trabajo), INDEC (Cuenta de generación del ingreso e insumo de mano de obra), IBGE (Tabelas de Recursos e Usos), INEGI (MIP 2018)</td><td>Definición de empleo de cada fuente: puestos de trabajo, ocupaciones o trabajo equivalente a tiempo completo.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="parte" id="sig">
+  <h2 style="margin-top:44px">Siguientes pasos</h2>
+  <ol class="next">
+    <li><b>Validar con el equipo las decisiones de criterio de la parte ambiental</b>México 5622 (rellenos, 27,9 Mt en una rama de producción muy pequeña), Argentina 1A2gviii («industria no especificada»), México 2A4 (6,6 Mt, asignadas a los compradores de caliza), fugas de gas tras el medidor en Argentina (1B2bvi1, hasta 0,24 Mt al año: la lista deja fuera a usuarios que sí compran gas), diésel de hogares en Argentina y el NIR 2024 de Brasil que falta archivar.<span class="who">Equipo · ambiental</span></li>
+    <li><b>Validar la correspondencia CIIU → sector de la MIP</b>El libro Correspondencias_CIIU_sector_MIP.xlsx está en revisión del equipo. Las de Argentina y México son propias, sin una correlativa oficial.<span class="who">Equipo · empleo</span></li>
+    <li><b>Comparar una muestra de la correspondencia de Uruguay con el original</b>El anexo del BCU es un PDF escaneado que se leyó con reconocimiento de texto.<span class="who">Datos · empleo</span></li>
+    <li><b>Encuestas para los demás años de Colombia</b>Todos los años usan la estructura interna de la GEIH 2023 dentro de cada agrupación.<span class="who">Datos · empleo</span></li>
+  </ol>
+</section>
+</main>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = __DATOS__;
+const nf = (v, d = 1) => Number(v).toLocaleString("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => nf(100 * v, d) + " %";
+const PA = Object.keys(D.ambiental);
+const PCOL = { "Argentina": "var(--s1)", "Brasil": "var(--s2)", "Colombia": "var(--s3)", "México": "var(--s4)", "Uruguay": "var(--s5)" };
+const BLQ = [["Energía", "var(--s1)"], ["IPPU", "var(--s2)", "Procesos industriales y uso de productos"], ["Agropecuario", "var(--s3)"], ["Residuos", "var(--s4)"]];
+const COMP = [["Consumo final", "var(--s1)"], ["Inversión (FBK)", "var(--s2)"], ["Exportaciones", "var(--s3)"]];
+const ref = p => D.ambiental[p].find(r => r.anio === D.ref[p]) || D.ambiental[p].at(-1);
+const tip = document.getElementById("tip");
+function hoverable(el) {
+  el.addEventListener("mousemove", ev => { const t = ev.target.closest("[data-tip]"); if (!t) { tip.hidden = true; return; }
+    tip.innerHTML = t.dataset.tip; tip.hidden = false;
+    const w = tip.offsetWidth, x = Math.min(ev.clientX + 14, window.innerWidth - w - 8); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px"; });
+  el.addEventListener("mouseleave", () => tip.hidden = true);
+}
+function legend(id, items) { document.getElementById(id).innerHTML = items.map(([n, c, l]) => `<span style="--c:${c}">${l || n}</span>`).join(""); }
+function tabs(id, lista, render) {
+  const box = document.getElementById(id);
+  lista.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = p; b.setAttribute("aria-pressed", i ? "false" : "true");
+    b.onclick = () => { box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); render(p); }; box.appendChild(b); });
+  render(lista[0]);
+}
+// Barras apiladas horizontales al 100 % (una por categoría)
+function hstack(el, rows, series) {
+  const W = 560, rh = 26, pad = 86, H = rows.length * (rh + 10) + 18;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [0, .25, .5, .75, 1].forEach(t => { const x = pad + t * (W - pad - 8); s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 16}" stroke="var(--grid)"/><text x="${x}" y="${H - 3}" text-anchor="middle">${t * 100}%</text>`; });
+  rows.forEach((r, i) => { const y = i * (rh + 10) + 4; let x = pad; const tot = series.reduce((a, [k]) => a + Math.max(0, r.v[k] || 0), 0);
+    s += `<text x="${pad - 8}" y="${y + rh / 2 + 4}" text-anchor="end" class="lbl">${r.n}</text>`;
+    series.forEach(([k, c, l]) => { const v = Math.max(0, r.v[k] || 0) / tot, w = v * (W - pad - 8); if (w <= 0) return;
+      s += `<rect x="${x}" y="${y}" width="${Math.max(0, w - 2)}" height="${rh}" fill="${c}" rx="2" data-tip="<b>${r.n} · ${l || k}</b>${pct(v)} · ${nf(r.v[k])} ${r.u || ''}"/>`; x += w; }); });
+  el.innerHTML = s + "</svg>"; hoverable(el);
+}
+// Barras apiladas verticales por año (valores o %)
+function vstack(el, years, series, opt = {}) {
+  const W = 620, H = 230, L = 48, B = 22, T = 8, n = years.length, bw = Math.min(46, (W - L - 10) / n * .7), step = (W - L - 10) / n;
+  const tot = years.map((_, i) => series.reduce((a, s) => a + Math.max(0, s.v[i]), 0));
+  const max = opt.pct ? 1 : niceMax(Math.max(...tot));
+  const yv = v => T + (H - T - B) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  ticks(max).forEach(t => { const y = yv(t); s += `<line x1="${L}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${opt.pct ? nf(100 * t, 0) + "%" : nf(t, t < 10 ? 1 : 0)}</text>`; });
+  years.forEach((yr, i) => { const cx = L + step * i + step / 2; let acc = 0;
+    series.forEach(sr => { const v = Math.max(0, sr.v[i]) / (opt.pct ? tot[i] : 1); if (v <= 0) return; const y1 = yv(acc + v), y0 = yv(acc);
+      s += `<rect x="${cx - bw / 2}" y="${y1}" width="${bw}" height="${Math.max(0, y0 - y1 - 2)}" fill="${sr.c}" rx="2" data-tip="<b>${yr} · ${sr.l || sr.n}</b>${opt.pct ? pct(v) + ' · ' + nf(sr.v[i]) + ' ' + (opt.u || '') : nf(sr.v[i]) + ' ' + (opt.u || '') + ' · ' + pct(sr.v[i] / tot[i])}"/>`; acc += v; });
+    s += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${yr}</text>`; });
+  s += `<line x1="${L}" x2="${W - 4}" y1="${yv(0)}" y2="${yv(0)}" stroke="var(--axis)"/>`;
+  el.innerHTML = s + "</svg>"; hoverable(el);
+}
+// Líneas (una por serie), eje x = años
+function lines(el, series, opt = {}) {
+  const W = 560, H = 220, L = 44, R = 70, B = 22, T = 10;
+  const xs = [...new Set(series.flatMap(s => s.p.map(p => p[0])))].sort((a, b) => a - b);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), all = series.flatMap(s => s.p.map(p => p[1]));
+  const lo = opt.min ?? 0, hi = niceMax(Math.max(...all) * 1.05);
+  const xv = x => L + (W - L - R) * (x1 === x0 ? .5 : (x - x0) / (x1 - x0)), yv = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  ticks(hi).forEach(t => { if (t < lo) return; const y = yv(t); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${opt.f ? opt.f(t) : nf(t, 1)}</text>`; });
+  const step = x1 - x0 > 12 ? 4 : x1 - x0 > 6 ? 2 : 1;
+  for (let x = x0; x <= x1; x++) if ((x - x0) % step === 0 || x === x1) s += `<text x="${xv(x)}" y="${H - 5}" text-anchor="middle">${x}</text>`;
+  const labs = [];
+  series.forEach(sr => { const d = sr.p.map((p, i) => `${i ? "L" : "M"}${xv(p[0])},${yv(p[1])}`).join("");
+    s += `<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="2"/>`;
+    sr.p.forEach(p => s += `<circle cx="${xv(p[0])}" cy="${yv(p[1])}" r="4" fill="${sr.c}" stroke="var(--panel)" stroke-width="2"/><circle cx="${xv(p[0])}" cy="${yv(p[1])}" r="10" fill="transparent" data-tip="<b>${sr.n} · ${p[0]}</b>${opt.f ? opt.f(p[1]) : nf(p[1], 2)}"/>`);
+    const last = sr.p.at(-1); labs.push({ y: yv(last[1]), x: xv(last[0]), n: sr.n }); });
+  labs.sort((a, b) => a.y - b.y); for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 12) labs[i].y = labs[i - 1].y + 12;
+  labs.forEach(l => s += `<text x="${l.x + 8}" y="${l.y + 4}" class="lbl">${l.n}</text>`);
+  el.innerHTML = s + "</svg>"; hoverable(el);
+}
+function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
+function ticks(max) { const st = max / 4; return [0, st, 2 * st, 3 * st, max]; }
+
+// ── 3. Homologación
+(function () {
+  let h = `<thead><tr><th>País</th><th class="num">Año</th><th class="num">Categorías con emisión</th><th class="num">Directas</th><th class="num">Repartos</th><th class="num">Hogares</th><th class="num">Uso de la tierra</th><th class="num">Parejas categoría → actividad</th><th class="num">Actividades MIP</th></tr></thead><tbody>`;
+  PA.forEach(p => { const k = D.homolog[p], r = ref(p);
+    h += `<tr><td>${p}</td><td class="num">${r.anio}</td><td class="num">${k.cats}</td><td class="num">${k.directas}</td><td class="num">${k.repartos}</td><td class="num">${k.hogares}</td><td class="num">${k.excl}</td><td class="num">${k.parejas}</td><td class="num">${r.n_act}</td></tr>`; });
+  document.getElementById("t-homolog").innerHTML = h + "</tbody>";
+})();
+
+// ── 4a. Comparación entre países
+(function () {
+  hstack(document.getElementById("c-paises-blq"), PA.map(p => ({ n: p, v: ref(p).bloques, u: "Mt" })), BLQ.map(([k, c, l]) => [k, c, l]));
+  legend("lg-blq", BLQ.map(([k, c, l]) => [k, c, l || k]));
+  const DEST = [["sectores", "var(--s1)", "Actividades de la MIP"], ["hogares", "var(--s7)", "Hogares"]];
+  hstack(document.getElementById("c-paises-dest"), PA.map(p => { const r = ref(p); return { n: p, v: { sectores: r.sectores, hogares: r.hogares }, u: "Mt" }; }), DEST);
+  legend("lg-dest", DEST);
+  let h = `<thead><tr><th>País</th><th class="num">Año</th><th class="num">Total (Mt)</th><th class="num">Energía</th><th class="num">IPPU</th><th class="num">Agropecuario</th><th class="num">Residuos</th><th class="num">Hogares</th><th class="num">Confianza A+B</th><th class="num">Exportaciones (% huella)</th></tr></thead><tbody>`;
+  PA.forEach(p => { const r = ref(p), b = r.bloques, t = r.total, hc = Object.values(r.comp).reduce((a, v) => a + Math.max(0, v), 0);
+    h += `<tr><td>${p}</td><td class="num">${r.anio}</td><td class="num">${nf(t)}</td>${["Energía", "IPPU", "Agropecuario", "Residuos"].map(k => `<td class="num">${pct((b[k] || 0) / t)}</td>`).join("")}<td class="num">${pct(r.hogares / t)}</td><td class="num">${pct((r.conf.A || 0) + (r.conf.B || 0))}</td><td class="num">${pct((r.comp["Exportaciones"] || 0) / hc)}</td></tr>`; });
+  document.getElementById("t-paises").innerHTML = h + "</tbody>";
+  const agro = PA.map(p => [p, (ref(p).bloques.Agropecuario || 0) / ref(p).total]).sort((a, b) => b[1] - a[1]);
+  const hog = PA.map(p => [p, ref(p).hogares / ref(p).total]).sort((a, b) => b[1] - a[1]);
+  document.getElementById("hall-paises").innerHTML = `<b>Lo que muestra la comparación</b><ul>
+    <li>El agropecuario pesa más en ${agro[0][0]} (${pct(agro[0][1], 0)}) y ${agro[1][0]} (${pct(agro[1][1], 0)}), por la ganadería; la energía domina en ${PA.filter(p => (ref(p).bloques["Energía"] || 0) / ref(p).total > .5).join(" y ")}.</li>
+    <li>Los hogares emiten directamente entre ${pct(hog.at(-1)[1], 0)} (${hog.at(-1)[0]}) y ${pct(hog[0][1], 0)} (${hog[0][0]}) del total, sobre todo por sus vehículos.</li>
+    <li>${(() => { const c = PA.map(p => [p, (ref(p).conf.A || 0) + (ref(p).conf.B || 0)]).sort((a, b) => a[1] - b[1]);
+      return `La parte de las emisiones con confianza A o B va de ${pct(c[0][1], 0)} (${c[0][0]}) a ${pct(c.at(-1)[1], 0)} (${c.at(-1)[0]}); el resto es reparto por clave aproximada. En Uruguay pesa el N₂O de suelos en pastoreo, que el inventario no separa entre cultivos y ganadería.`; })()}</li></ul>`;
+})();
+
+// ── 4b. Evolución por país
+tabs("tabs-tiempo", PA, p => {
+  const S = D.ambiental[p], yrs = S.map(r => r.anio), a = S[0], z = S.at(-1);
+  const box = document.getElementById("tiempo");
+  const dPct = (v0, v1) => { const d = 100 * (v1 / v0 - 1); return `<span class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${nf(d)} %</span>`; };
+  // actividades: las 10 mayores del último año
+  const top = Object.entries(z.acts).sort((x, y) => y[1][1] - x[1][1]).slice(0, 10);
+  let t = `<thead><tr><th>Actividad (10 mayores en ${z.anio})</th>${yrs.length > 1 ? `<th class="num">${a.anio} (Mt)</th>` : ""}<th class="num">${z.anio} (Mt)</th>${yrs.length > 1 ? `<th class="num">Cambio</th><th class="num">Peso ${a.anio}</th>` : ""}<th class="num">Peso ${z.anio}</th></tr></thead><tbody>`;
+  top.forEach(([c, [n, v]]) => { const v0 = a.acts[c] ? a.acts[c][1] : null;
+    t += `<tr><td>${n}</td>${yrs.length > 1 ? `<td class="num">${v0 == null ? "—" : nf(v0)}</td>` : ""}<td class="num">${nf(v)}</td>${yrs.length > 1 ? `<td class="num">${v0 ? dPct(v0, v) : "—"}</td><td class="num">${v0 == null ? "—" : pct(v0 / a.total)}</td>` : ""}<td class="num">${pct(v / z.total)}</td></tr>`; });
+  box.innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="v">${nf(z.total)}</div><div class="l">Total ${z.anio} (Mt CO₂e)</div>${yrs.length > 1 ? `<div class="d">${dPct(a.total, z.total)} desde ${a.anio}</div>` : ""}</div>
+      <div class="kpi"><div class="v">${pct(z.hogares / z.total)}</div><div class="l">Hogares, ${z.anio}</div>${yrs.length > 1 ? `<div class="d">${pct(a.hogares / a.total)} en ${a.anio}</div>` : ""}</div>
+      <div class="kpi"><div class="v">${z.n_act}</div><div class="l">Actividades de la MIP</div></div>
+    </div>
+    <div class="grid2">
+      <div class="chart"><div class="ttl">Emisiones por sector del inventario</div><div class="sub">Mt CO₂e, sin uso de la tierra</div><div id="c-t-blq"></div></div>
+      <div class="chart"><div class="ttl">Destino de las emisiones</div><div class="sub">Mt CO₂e: actividades y hogares</div><div id="c-t-dest"></div></div>
+    </div>
+    <div class="legend">${BLQ.map(([k, c, l]) => `<span style="--c:${c}">${l || k}</span>`).join("")}<span style="--c:var(--s7)">Hogares</span></div>
+    <div class="tbl"><table>${t}</tbody></table></div>
+    <p class="note">${yrs.length > 1 ? `Entre ${a.anio} y ${z.anio} hay ${yrs.length} años con MIP. ` : ""}Las clasificaciones de la MIP pueden cambiar entre años (Argentina 1997 y 2004 frente a 2018; SCIAN 2007 en México 2008): una actividad sin valor en el primer año aparece con «—».</p>`;
+  vstack(document.getElementById("c-t-blq"), yrs, BLQ.map(([k, c, l]) => ({ n: k, l: l || k, c, v: S.map(r => r.bloques[k] || 0) })), { u: "Mt" });
+  vstack(document.getElementById("c-t-dest"), yrs, [{ n: "Actividades", c: "var(--s1)", v: S.map(r => r.sectores) }, { n: "Hogares", c: "var(--s7)", v: S.map(r => r.hogares) }], { u: "Mt" });
+});
+
+// ── 4c. Huella por componente
+(function () {
+  const cols = [], tot = [];
+  PA.forEach(p => D.ambiental[p].forEach(r => cols.push([p, r])));
+  const el = document.getElementById("c-huella");
+  const W = 900, H = 240, L = 40, B = 40, T = 8, n = cols.length, step = (W - L - 6) / (n + PA.length - 1), bw = step * .74;
+  const yv = v => T + (H - T - B) * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [0, .25, .5, .75, 1].forEach(t => s += `<line x1="${L}" x2="${W - 4}" y1="${yv(t)}" y2="${yv(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${yv(t) + 4}" text-anchor="end">${t * 100}%</text>`);
+  let i = 0, prev = null;
+  cols.forEach(([p, r]) => { if (prev && prev !== p) i++; const cx = L + step * i + step / 2;
+    const tt = COMP.reduce((a, [k]) => a + Math.max(0, r.comp[k] || 0), 0); let acc = 0;
+    COMP.forEach(([k, c]) => { const v = Math.max(0, r.comp[k] || 0) / tt; s += `<rect x="${cx - bw / 2}" y="${yv(acc + v)}" width="${bw}" height="${Math.max(0, (H - T - B) * v - 2)}" fill="${c}" rx="1.5" data-tip="<b>${p} ${r.anio} · ${k}</b>${pct(v)} · ${nf(r.comp[k])} Mt"/>`; acc += v; });
+    if (prev !== p) s += `<text x="${cx - bw / 2}" y="${H - 22}" class="lbl">${p}</text>`;
+    if (r === D.ambiental[p][0] || r === D.ambiental[p].at(-1)) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${String(r.anio).slice(2)}</text>`;
+    prev = p; i++; });
+  el.innerHTML = s + "</svg>"; hoverable(el);
+  legend("lg-comp", COMP);
+  let h = `<thead><tr><th>País</th><th class="num">Primer año</th><th class="num">Exportaciones</th><th class="num">Inversión</th><th class="num">Último año</th><th class="num">Exportaciones</th><th class="num">Inversión</th></tr></thead><tbody>`;
+  PA.forEach(p => { const S = D.ambiental[p], f = r => { const tt = COMP.reduce((a, [k]) => a + Math.max(0, r.comp[k] || 0), 0); return [r.comp["Exportaciones"] / tt, r.comp["Inversión (FBK)"] / tt]; };
+    const [e0, i0] = f(S[0]), [e1, i1] = f(S.at(-1));
+    h += `<tr><td>${p}</td><td class="num">${S[0].anio}</td><td class="num">${pct(e0)}</td><td class="num">${pct(i0)}</td><td class="num">${S.at(-1).anio}</td><td class="num">${pct(e1)}</td><td class="num">${pct(i1)}</td></tr>`; });
+  document.getElementById("t-huella").innerHTML = h + "</tbody>";
+})();
+
+// ── 4d. Multiplicadores de emisiones
+tabs("tabs-mult", PA, p => {
+  const r = ref(p);
+  let h = `<thead><tr><th>Actividad</th><th class="num">Total (veces la media)</th><th class="num">Directa</th><th class="num">Indirecta (proveedores)</th></tr></thead><tbody>`;
+  r.mult.forEach(m => h += `<tr><td>${m.act}</td><td class="num">${nf(m.rel)}</td><td class="num">${nf(m.direct)}</td><td class="num">${nf(m.rel - m.direct)}</td></tr>`);
+  document.getElementById("t-mult").innerHTML = h + `</tbody><tfoot><tr><td colspan="4" class="note" style="border:0">${p} ${r.anio}. Una actividad con total 10 emite, por cada unidad de su demanda final, diez veces lo que emite en promedio la economía por unidad de producción.</td></tr></tfoot>`;
+});
+
+// ── Parte 2
+const PE = Object.keys(D.empleo).sort((a, b) => a.localeCompare(b, "es"));
+(function () {
+  let f = `<thead><tr><th>País</th><th>Años</th><th>Empleo por actividad (año foco)</th></tr></thead><tbody>`;
+  PE.forEach(p => { const e = D.empleo[p], r = e.serie.find(s => s.anio === e.ref) || e.serie.at(-1); f += `<tr><td>${p}</td><td>${e.serie.map(s => s.anio).join(", ")}</td><td>${r.fuente}</td></tr>`; });
+  document.getElementById("t-emp-fuentes").innerHTML = f + "</tbody>";
+  let r = `<thead><tr><th>País</th><th class="num">Año foco</th><th class="num">Empleo</th><th class="num">Multiplicador mediano</th><th class="num">Ponderado</th><th class="num">Prioritarios</th><th class="num">Empleo por exportaciones</th><th class="num">Cambio del ponderado en la serie</th></tr></thead><tbody>`;
+  PE.forEach(p => { const e = D.empleo[p], s = e.serie, z = s.find(x => x.anio === e.ref) || s.at(-1), tt = Object.values(z.comp).reduce((a, v) => a + Math.max(0, v), 0);
+    r += `<tr><td>${p}</td><td class="num">${z.anio}</td><td class="num">${nf(z.empleo / 1e6)} M${p === "Colombia" ? "*" : ""}</td><td class="num">${nf(z.mult_mediano, 2)}</td><td class="num">${nf(z.mult_pond, 2)}</td><td class="num">${z.prioritarios}</td><td class="num">${pct(z.comp["Exportaciones"] / tt)}</td><td class="num">${s.length > 1 ? `${nf(s[0].mult_pond, 2)} (${s[0].anio}) → ${nf(s.at(-1).mult_pond, 2)} (${s.at(-1).anio})` : "—"}</td></tr>`; });
+  document.getElementById("t-emp-res").innerHTML = r + `</tbody><tfoot><tr><td colspan="8" class="note" style="border:0">* Colombia: trabajo equivalente a tiempo completo; Uruguay: personas ocupadas; los demás, puestos u ocupaciones. Colombia reparte dentro de las agrupaciones con la estructura de la GEIH 2023 en todos los años.</td></tr></tfoot>`;
+  lines(document.getElementById("c-emp-mult"), PE.map(p => ({ n: p, c: PCOL[p], p: D.empleo[p].serie.map(s => [s.anio, s.mult_pond]) })), { f: v => nf(v, 2), min: 1 });
+  lines(document.getElementById("c-emp-exp"), PE.map(p => ({ n: p, c: PCOL[p], p: D.empleo[p].serie.map(s => { const tt = Object.values(s.comp).reduce((a, v) => a + Math.max(0, v), 0); return [s.anio, 100 * s.comp["Exportaciones"] / tt]; }) })), { f: v => nf(v, 1) + "%" });
+  legend("lg-pais2", PE.map(p => [p, PCOL[p]]));
+  const ex = PE.map(p => { const z = D.empleo[p].serie.find(x => x.anio === D.empleo[p].ref); const tt = Object.values(z.comp).reduce((a, v) => a + Math.max(0, v), 0); return [p, z.comp["Exportaciones"] / tt]; }).sort((a, b) => b[1] - a[1]);
+  document.getElementById("hall-emp").innerHTML = `<b>Lo que muestra la serie</b><ul>
+    <li>Por cada empleo directo, la economía genera en promedio entre ${nf(Math.min(...PE.map(p => D.empleo[p].serie.at(-1).mult_pond)), 2)} y ${nf(Math.max(...PE.map(p => D.empleo[p].serie.at(-1).mult_pond)), 2)} empleos en total (último año de cada país).</li>
+    <li>Las exportaciones sostienen ${pct(ex[0][1], 0)} del empleo en ${ex[0][0]} y ${pct(ex.at(-1)[1], 0)} en ${ex.at(-1)[0]} (año foco).</li>
+    <li>Los mayores generadores de empleo por millón de demanda final son actividades intensivas en trabajo (agro, confección, comercio, restaurantes, servicios personales); los sectores clave por encadenamientos son industria básica y energía, que emplean poco directamente.</li></ul>`;
+})();
+tabs("tabs-emp", PE, p => {
+  const e = D.empleo[p], yrs = e.serie.map(s => String(s.anio));
+  let t = `<thead><tr><th>Sector prioritario (año ${e.ref})</th><th class="num">λ (por millón)</th><th class="num">l directo</th><th class="num">BL</th><th class="num">FL</th>${yrs.map(y => `<th class="num">m ${y}</th>`).join("")}<th>Motivo</th></tr></thead><tbody>`;
+  e.prioritarios.forEach(x => t += `<tr><td>${x.act}</td><td class="num">${nf(x.e, 3)}</td><td class="num">${nf(x.l, 3)}</td><td class="num">${nf(x.BL, 2)}</td><td class="num">${nf(x.FL, 2)}</td>${yrs.map(y => `<td class="num">${x.mult[y] == null ? "—" : nf(x.mult[y], 2)}</td>`).join("")}<td>${x.motivo}</td></tr>`);
+  const gen = e.top.map(x => `<tr><td>${x.act}${x.prior ? "" : " <span class='chip'>no prioritario</span>"}</td><td class="num">${nf(x.e, 3)}</td><td class="num">${nf(x.l, 3)}</td><td class="num">${nf(x.m, 2)}</td></tr>`).join("");
+  document.getElementById("emp-pais").innerHTML = `
+    <div class="chart"><div class="ttl">Empleo sostenido por componente de la demanda final, ${p}</div><div class="sub">% del empleo total, cada barra un año</div><div id="c-emp-comp"></div><div class="legend">${COMP.map(([k, c]) => `<span style="--c:${c}">${k}</span>`).join("")}</div></div>
+    <p class="lede">${e.prioritarios.length} sectores prioritarios en ${e.ref}. La columna m de cada año permite ver si la cadena de proveedores del sector se alarga o se acorta.</p>
+    <div class="tbl"><table>${t}</tbody></table></div>
+    <details><summary>Los 12 mayores generadores de empleo por millón de demanda final (${e.ref})</summary>
+    <div class="tbl"><table><thead><tr><th>Actividad</th><th class="num">λ</th><th class="num">l directo</th><th class="num">m</th></tr></thead><tbody>${gen}</tbody></table></div></details>`;
+  vstack(document.getElementById("c-emp-comp"), e.serie.map(s => s.anio), COMP.map(([k, c]) => ({ n: k, c, v: e.serie.map(s => s.comp[k] || 0) })), { pct: true, u: "empleos" });
+});
+</script>

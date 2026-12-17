@@ -1,0 +1,313 @@
+<title>Estructura productiva y multiplicadores</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: informe de una columna con índice lateral; comparación entre países arriba, explorador por país abajo; SVG a escala */
+:root {
+  --bg: #f6f7f5; --panel: #fcfcfb; --ink: #1d2623; --muted: #5d6b66; --rule: #d9dfdc; --grid: #e4e6e2; --axis: #b9beb8;
+  --accent: #1f4e78; --accent-soft: #e2ebf4;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
+  --t-clave: #d9483b; --t-imp: #2a78d6; --t-base: #1baf7a; --t-ind: #b3b8b2;
+  --f-display: "IBM Plex Serif", Georgia, serif; --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --panel: #1a1d1b; --ink: #e8ede9; --muted: #a3b0aa; --rule: #2e3834; --grid: #2a2f2c; --axis: #4a524e;
+  --accent: #8db8e3; --accent-soft: #1d2a37;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --t-clave: #e5675a; --t-imp: #3987e5; --t-base: #199e70; --t-ind: #59615c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --panel: #1a1d1b; --ink: #e8ede9; --muted: #a3b0aa; --rule: #2e3834; --grid: #2a2f2c; --axis: #4a524e;
+  --accent: #8db8e3; --accent-soft: #1d2a37;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
+  --t-clave: #e5675a; --t-imp: #3987e5; --t-base: #199e70; --t-ind: #59615c; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); margin: 0 }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 32px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px }
+@media (max-width: 880px) { .wrap { grid-template-columns: minmax(0, 1fr) } nav.toc { position: static !important } }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 13px }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px }
+nav.toc a { color: var(--muted); text-decoration: none; display: block; padding: 3px 8px; border-radius: 4px }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); background: var(--panel); outline: none }
+main { min-width: 0 }
+header.top { border-bottom: 1px solid var(--rule); padding-bottom: 22px }
+.eyebrow { font: 500 12px var(--f-data); color: var(--muted); letter-spacing: .04em }
+h1 { font: 600 clamp(26px, 4vw, 38px)/1.15 var(--f-display); margin: 8px 0 10px; text-wrap: balance }
+h2 { font: 600 24px/1.25 var(--f-display); margin: 48px 0 6px; text-wrap: balance }
+h3 { font: 600 16px/1.3 var(--f-body); margin: 26px 0 6px }
+p { max-width: 74ch }
+.lead { color: var(--muted); margin: 0 }
+.muted { color: var(--muted) }
+.small { font-size: 13px }
+figure { margin: 14px 0 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 10px }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px }
+svg text { fill: var(--muted); font: 11px var(--f-body) }
+svg .lbl { fill: var(--ink); font: 500 11px var(--f-data) }
+.tbl-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel) }
+table { border-collapse: collapse; width: 100%; font-size: 13px }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+th { font-weight: 600; color: var(--muted); font-size: 12px; background: var(--panel); position: sticky; top: 0 }
+th.sort { cursor: pointer; user-select: none }
+th.sort:hover { color: var(--ink) }
+#t-sect td:nth-child(2) { min-width: 240px }
+td.num, th.num { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap }
+tr:last-child td { border-bottom: 0 }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; margin: 4px 0 6px }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px }
+.tabs button, .chips button { font: 500 13px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 5px 14px; cursor: pointer }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.chips button { padding: 3px 10px; font-size: 12px }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent) }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px }
+input[type="search"] { font: 13px var(--f-body); padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel);
+  color: var(--ink); min-width: 0; width: 260px; max-width: 100% }
+.pill { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; font-weight: 500 }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.grid2 > * { min-width: 0 }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 6px;
+  max-width: 280px; z-index: 20; line-height: 1.4 }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 14px; max-width: 80ch }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <ol>
+    <li><a href="#panorama">Panorama</a></li>
+    <li><a href="#mult">Multiplicadores</a></li>
+    <li><a href="#comercio">Comercio exterior</a></li>
+    <li><a href="#remu">Remuneraciones</a></li>
+    <li><a href="#hogares">Hogares por ingreso</a></li>
+    <li><a href="#explorador">Explorador por país</a></li>
+    <li><a href="#metodo">Método y fuentes</a></li>
+  </ol>
+</nav>
+<main>
+<header class="top">
+  <div class="eyebrow">MIP industria × industria · precios básicos · doméstica · __FECHA__</div>
+  <h1>Estructura productiva y multiplicadores de cinco economías</h1>
+  <p class="lead">Argentina 2018, Brasil 2018, Colombia 2017, México 2018 y Uruguay 2017. Encadenamientos, insumos importados, remuneraciones por sexo y área, hogares por grupo de ingreso y multiplicadores tipo I y tipo II. Todas las cifras son adimensionales y comparables entre países, salvo el empleo por millón.</p>
+</header>
+
+<h2 id="panorama">Panorama</h2>
+<p class="muted small">Promedios de las actividades con al menos 0,2 % de la producción, salvo donde se indica.</p>
+<div class="tbl-wrap"><table id="t-panorama"></table></div>
+
+<h2 id="mult">Multiplicadores tipo I y tipo II</h2>
+<p>El tipo I suma la producción directa e indirecta por unidad de demanda final. El tipo II agrega la producción que genera el gasto de los salarios creados, con los hogares de cada grupo de ingreso dentro del modelo. El efecto inducido es mayor donde la remuneración pesa más en el valor agregado.</p>
+<figure><div class="legend" id="lg-mult"></div><svg id="g-mult" role="img" aria-label="Multiplicador medio tipo I y tipo II por país"></svg>
+<figcaption>Multiplicador medio de producción por país.</figcaption></figure>
+
+<h2 id="comercio">Comercio exterior e insumos importados</h2>
+<p>Contenido importado directo e indirecto por unidad de demanda final de cada componente. La inversión y las exportaciones llevan más importaciones que el consumo en los cinco países; México exporta con un contenido importado del triple que los demás.</p>
+<figure><div class="legend" id="lg-imp"></div><svg id="g-imp" role="img" aria-label="Contenido importado por componente y país"></svg>
+<figcaption>Importaciones intermedias que activa una unidad de cada componente de la demanda final.</figcaption></figure>
+
+<h2 id="remu">Remuneración de los asalariados por sexo y área</h2>
+<p>La fila de remuneraciones de cuentas nacionales se abre con la encuesta de empleo de cada país, actividad por actividad. La EPH de Argentina cubre sólo zonas urbanas.</p>
+<figure><div class="legend" id="lg-remu"></div><svg id="g-remu" role="img" aria-label="Remuneración por sexo y área"></svg>
+<figcaption>Parte de la remuneración total de los asalariados.</figcaption></figure>
+
+<h2 id="hogares">Hogares por grupo de ingreso</h2>
+<p>El consumo de los hogares se abre por decil (Brasil: las siete clases de ingreso de la POF) y se balancea con RAS. La propensión a consumir cae con el ingreso, por eso una unidad de ingreso en un hogar pobre genera más producción doméstica. El ingreso laboral asalariado se concentra en los grupos altos.</p>
+<div class="grid2">
+<figure><div class="legend" id="lg-hog"></div><svg id="g-hog1" role="img" aria-label="Producción por unidad de ingreso del grupo"></svg>
+<figcaption>Producción doméstica por unidad de ingreso del grupo (directa, indirecta e inducida).</figcaption></figure>
+<figure><svg id="g-hog2" role="img" aria-label="Ingreso laboral por hogar"></svg>
+<figcaption>Ingreso laboral asalariado por hogar, promedio del país = 1.</figcaption></figure>
+</div>
+
+<h2 id="explorador">Explorador por país</h2>
+<div class="tabs" id="tabs" role="group" aria-label="País"></div>
+<p class="muted small" id="pais-resumen"></p>
+<div class="grid2">
+<figure><div class="legend" id="lg-tipo"></div><svg id="g-cuad" role="img" aria-label="Encadenamientos hacia atrás y hacia adelante"></svg>
+<figcaption>BL de Rasmussen (atrás) y FL con la inversa de Ghosh (adelante). Tamaño del punto: peso en el PIB.</figcaption></figure>
+<div><h3 style="margin-top:14px">Tipología</h3><div class="tbl-wrap"><table id="t-tipo"></table></div>
+<p class="small muted">Clave: arrastra y abastece más que el promedio. Impulsor: sólo arrastra. Base: sólo abastece. Independiente: ninguno.</p></div>
+</div>
+<div class="tools">
+  <input type="search" id="buscar" placeholder="Buscar actividad o código" aria-label="Buscar actividad">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipología"></div>
+  <label class="small"><input type="checkbox" id="relevantes" checked> sólo ≥ 0,2 % de la producción</label>
+</div>
+<div class="tbl-wrap" style="max-height: 560px"><table id="t-sect"></table></div>
+<p class="small muted" id="n-filas"></p>
+
+<h2 id="metodo">Método y fuentes</h2>
+<p><strong>Encadenamientos.</strong> A = Z·x̂⁻¹, L = (I − A)⁻¹; B = x̂⁻¹·Z, G = (I − B)⁻¹. BL y FL se normalizan por el promedio de la inversa. <strong>Contenido importado total</strong> = m′L, con m = insumos importados por unidad producida. <strong>Tipo II</strong>: A* = [A c; V 0], donde V es el ingreso laboral que recibe cada grupo de hogares por unidad producida y c el consumo doméstico por unidad de ingreso del grupo (Miyazawa).</p>
+<p><strong>Fuentes.</strong> MIP de cada país (INDEC, IBGE, DANE, INEGI, BCU) y sus cuentas de remuneraciones; encuestas ENIGH 2018, EPH 2018 y ENGHo 2017-18, PNAD Contínua 2018 y POF 2017-18, GEIH 2017 y ENPH 2016-17, y ECH 2017. La rama de la encuesta se lleva al sector de la MIP con la misma correspondencia del empleo. Detalle completo en el documento «Análisis estructural y multiplicadores de las MIP» y en los libros <code>MIP_analisis_&lt;País&gt;_&lt;Año&gt;.xlsx</code>.</p>
+<div class="note"><strong>Límites.</strong> Uruguay: sin la encuesta de gasto (ENGIH 2016-17) no se abre el consumo por grupo de ingreso, así que se usa un solo hogar agregado; su empleo son personas ocupadas de la ECH 2017. Colombia: la composición del gasto por decil no se abrió (sólo el total por decil de la ENPH). El tipo II usa propensiones medias y es un techo del efecto ingreso.</div>
+</main>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = __DATOS__;
+const ORDEN = ["argentina", "brasil", "colombia", "mexico", "uruguay"];
+const CS = ["--s1", "--s2", "--s3", "--s4", "--s5"];
+const TIPOS = [["Clave", "--t-clave"], ["Impulsor (atrás)", "--t-imp"], ["Base (adelante)", "--t-base"], ["Independiente", "--t-ind"]];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const nf = (v, d = 2) => v == null || !isFinite(v) ? "—" : v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pf = (v, d = 1) => v == null || !isFinite(v) ? "—" : nf(100 * v, d) + " %";
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(ev.clientX + 14, innerWidth - 290); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+function legend(id, items) { document.getElementById(id).innerHTML = items.map(([t, c]) => `<span><i class="sw" style="background:var(${c})"></i>${t}</span>`).join(""); }
+function ticks(max, n = 5) { const step = Math.pow(10, Math.floor(Math.log10(max / n))); const m = [1, 2, 2.5, 5, 10].find(k => max / (k * step) <= n) * step; const out = []; for (let v = 0; v <= max + 1e-9; v += m) out.push(+v.toFixed(10)); return out; }
+
+// ── tabla panorama ──
+(function () {
+  const filas = [
+    ["Multiplicador de producción medio", c => nf(D[c].tot.mult_medio, 3)],
+    ["Multiplicador tipo II medio", c => nf(D[c].mult2, 3)],
+    ["Multiplicador de Ghosh medio", c => nf(D[c].tot.ghosh_medio, 3)],
+    ["Insumos importados / consumo intermedio", c => pf(D[c].tot.zm / (D[c].tot.zm + D[c].tot.ci_dom))],
+    ["Contenido importado de la demanda final", c => pf(D[c].tot.m_tot_pond)],
+    ["Exportaciones / producción", c => pf(D[c].tot.ex / D[c].tot.x)],
+    ["Remuneración / VAB", c => pf(D[c].d1_va)],
+    ["Ingreso laboral por unidad de demanda (tipo I)", c => nf(D[c].ing1, 3)],
+    ["Ingreso laboral por unidad de demanda (tipo II)", c => nf(D[c].ing2, 3)],
+    ["Actividades", c => D[c].n],
+    ["Sectores clave", c => D[c].tipos["Clave"].n + " (" + pf(D[c].tipos["Clave"].pib, 0) + " del PIB)"],
+  ];
+  const t = document.getElementById("t-panorama");
+  t.innerHTML = `<thead><tr><th>Indicador</th>${ORDEN.map((c, i) => `<th class="num"><i class="sw" style="background:var(${CS[i]});margin-right:6px"></i>${D[c].nombre} ${D[c].anio}</th>`).join("")}</tr></thead>` +
+    `<tbody>${filas.map(([t, f]) => `<tr><td>${t}</td>${ORDEN.map(c => `<td class="num">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+})();
+
+// ── barras agrupadas ──
+function barras(id, cats, series, opts = {}) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const W = 760, H = 260, m = { l: 46, r: 10, t: 14, b: 30 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%";
+  const max = Math.max(...series.flatMap(s => s.v)) * 1.12, y0 = opts.base || 0;
+  const y = v => m.t + (H - m.t - m.b) * (1 - (v - y0) / (max - y0));
+  for (const tv of ticks(max - y0).map(v => v + y0)) { if (tv > max) continue; el("line", { x1: m.l, x2: W - m.r, y1: y(tv), y2: y(tv), stroke: css("--grid") }, svg); el("text", { x: m.l - 6, y: y(tv) + 4, "text-anchor": "end" }, svg, opts.pct ? nf(100 * tv, 0) + "%" : nf(tv, 1)); }
+  const gw = (W - m.l - m.r) / cats.length, bw = Math.min(30, gw * 0.7 / series.length);
+  cats.forEach((c, i) => {
+    const x0 = m.l + gw * i + (gw - bw * series.length - 2 * (series.length - 1)) / 2;
+    series.forEach((s, k) => {
+      const v = s.v[i], x = x0 + k * (bw + 2);
+      const r = el("rect", { x, y: y(v), width: bw, height: y(y0) - y(v), rx: 3, fill: css(s.c) }, svg);
+      r.addEventListener("mousemove", ev => showTip(ev, `<b>${c}</b><br>${s.n}: ${opts.pct ? pf(v) : nf(v, 3)}`)); r.addEventListener("mouseleave", hideTip);
+      if (opts.etiquetas) el("text", { x: x + bw / 2, y: y(v) - 4, "text-anchor": "middle", class: "lbl" }, svg, opts.pct ? nf(100 * v, 0) + "%" : nf(v, 2));
+    });
+    el("text", { x: m.l + gw * i + gw / 2, y: H - 10, "text-anchor": "middle" }, svg, c);
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: y(y0), y2: y(y0), stroke: css("--axis") }, svg);
+}
+function dibujarGlobal() {
+  const cats = ORDEN.map(c => D[c].nombre);
+  legend("lg-mult", [["Tipo I (Leontief)", "--s1"], ["Tipo II (hogares endógenos)", "--s2"]]);
+  barras("g-mult", cats, [{ n: "Tipo I", c: "--s1", v: ORDEN.map(c => D[c].mult1) }, { n: "Tipo II", c: "--s2", v: ORDEN.map(c => D[c].mult2) }], { etiquetas: true, base: 1 });
+  const comps = [["Consumo", "Consumo final", "--s1"], ["Inversión", "Formación bruta", "--s2"], ["Exportaciones", "Exportaciones", "--s3"]];
+  legend("lg-imp", comps.map(([n, , c]) => [n, c]));
+  barras("g-imp", cats, comps.map(([n, k, c]) => ({ n, c, v: ORDEN.map(p => { const e = Object.entries(D[p].comp).find(([kk]) => kk.startsWith(k)); return e ? e[1].m : 0; }) })), { pct: true, etiquetas: true });
+  // remuneraciones apiladas
+  const R = [["Hombre urbano", "--s1", 1], ["Hombre rural", "--s1", .45], ["Mujer urbano", "--s2", 1], ["Mujer rural", "--s2", .45]];
+  legend("lg-remu", R.map(([n, c]) => [n.replace("Mujer urbano", "Mujer urbana"), c]));
+  document.querySelectorAll("#lg-remu .sw").forEach((s, i) => s.style.opacity = R[i][2]);
+  const svg = document.getElementById("g-remu"); svg.innerHTML = "";
+  const ps = ORDEN.filter(c => !("Total" in D[c].remu)), W = 760, rowH = 34, m = { l: 150, r: 14, t: 6 };
+  const H = m.t + ps.length * rowH + 24; svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%";
+  const x = v => m.l + (W - m.l - m.r) * v;
+  [0, .25, .5, .75, 1].forEach(v => { el("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - 22, stroke: css("--grid") }, svg); el("text", { x: x(v), y: H - 6, "text-anchor": "middle" }, svg, nf(100 * v, 0) + "%"); });
+  ps.forEach((c, i) => {
+    const r = D[c].remu, sh = "Hombre" in r ? { "Hombre urbano": r.Hombre, "Mujer urbano": r.Mujer } : r;
+    let acc = 0; const yy = m.t + i * rowH + 5;
+    el("text", { x: m.l - 8, y: yy + 15, "text-anchor": "end", class: "lbl" }, svg, D[c].nombre + (c === "argentina" ? " (urbana)" : ""));
+    R.forEach(([k, col, op]) => { const v = sh[k] || 0; if (!v) return; const re = el("rect", { x: x(acc) + 1, y: yy, width: Math.max(0, x(acc + v) - x(acc) - 2), height: rowH - 10, rx: 3, fill: css(col), "fill-opacity": op }, svg);
+      re.addEventListener("mousemove", ev => showTip(ev, `<b>${D[c].nombre}</b><br>${k.replace("Mujer urbano", "Mujer urbana")}: ${pf(v)}`)); re.addEventListener("mouseleave", hideTip);
+      if (v > .07) el("text", { x: x(acc + v / 2), y: yy + 16, "text-anchor": "middle", class: "lbl" }, svg, nf(100 * v, 0) + "%"); acc += v; });
+  });
+  // hogares
+  const hp = ORDEN.filter(c => D[c].grupos.length);
+  legend("lg-hog", hp.map(c => [D[c].nombre, CS[ORDEN.indexOf(c)]]));
+  linea("g-hog1", hp, g => g.mult, false);
+  linea("g-hog2", hp, g => g.lab / g.hog, true);
+}
+function linea(id, ps, f, refUno) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const W = 420, H = 250, m = { l: 36, r: 20, t: 10, b: 34 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%";
+  const pts = ps.map(c => { let acc = 0; return D[c].grupos.map(g => { const xm = acc + g.hog / 2; acc += g.hog; return [xm, f(g), g.grupo, c]; }); });
+  const max = Math.max(...pts.flat().map(p => p[1])) * 1.08;
+  const x = v => m.l + (W - m.l - m.r) * v, y = v => m.t + (H - m.t - m.b) * (1 - v / max);
+  for (const tv of ticks(max)) { el("line", { x1: m.l, x2: W - m.r, y1: y(tv), y2: y(tv), stroke: css("--grid") }, svg); el("text", { x: m.l - 5, y: y(tv) + 4, "text-anchor": "end" }, svg, nf(tv, tv % 1 ? 1 : 0)); }
+  [0, .25, .5, .75, 1].forEach(v => el("text", { x: x(v), y: H - 16, "text-anchor": "middle" }, svg, nf(100 * v, 0) + "%"));
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, svg, "hogares acumulados, de menor a mayor ingreso");
+  if (refUno) el("line", { x1: m.l, x2: W - m.r, y1: y(1), y2: y(1), stroke: css("--axis"), "stroke-dasharray": "3 3" }, svg);
+  pts.forEach(serie => { const col = css(CS[ORDEN.indexOf(serie[0][3])]);
+    el("polyline", { points: serie.map(p => `${x(p[0])},${y(p[1])}`).join(" "), fill: "none", stroke: col, "stroke-width": 2 }, svg);
+    serie.forEach(p => { el("circle", { cx: x(p[0]), cy: y(p[1]), r: 4, fill: col, stroke: css("--panel"), "stroke-width": 2 }, svg);
+      const hit = el("circle", { cx: x(p[0]), cy: y(p[1]), r: 10, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", ev => showTip(ev, `<b>${D[p[3]].nombre} · ${p[2]}</b><br>${nf(p[1], 2)}`)); hit.addEventListener("mouseleave", hideTip); }); });
+}
+
+// ── explorador ──
+let PAIS = "argentina", FILTRO = new Set(TIPOS.map(t => t[0])), ORDENCOL = ["peso_pib", -1];
+const COLS = [["codigo", "Código", 0], ["actividad", "Actividad", 0], ["tipo", "Tipología", 0], ["peso_pib", "PIB", "p"], ["peso_export", "Export.", "p"],
+  ["BL", "BL", 2], ["FL_ghosh", "FL", 2], ["mult_prod", "Mult. I", 2], ["mult_II", "Mult. II", 2], ["mult_ghosh", "Ghosh", 2], ["m_tot", "Cont. imp.", "p"],
+  ["ingreso_II", "Ingreso II", 3], ["e_tot", "Empleo/millón", 3]];
+function pill(t) { const c = (TIPOS.find(x => x[0] === t) || [, "--t-ind"])[1]; return `<span class="pill" style="background:color-mix(in srgb, var(${c}) 22%, transparent);color:var(--ink)">${t}</span>`; }
+function tabs() {
+  document.getElementById("tabs").innerHTML = ORDEN.map(c => `<button type="button" id="tab-${c}" aria-pressed="${c === PAIS}">${D[c].nombre} ${D[c].anio}</button>`).join("");
+  ORDEN.forEach(c => document.getElementById("tab-" + c).onclick = () => { PAIS = c; tabs(); explorar(); });
+  document.getElementById("chips").innerHTML = TIPOS.map(([t]) => `<button type="button" aria-pressed="${FILTRO.has(t)}" data-t="${t}">${t}</button>`).join("");
+  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { const t = b.dataset.t; FILTRO.has(t) ? FILTRO.delete(t) : FILTRO.add(t); if (!FILTRO.size) TIPOS.forEach(x => FILTRO.add(x[0])); tabs(); explorar(); });
+}
+function explorar() {
+  const d = D[PAIS];
+  document.getElementById("pais-resumen").textContent = `${d.n} actividades · multiplicador medio ${nf(d.tot.mult_medio, 3)} · tipo II ${nf(d.mult2, 3)} · contenido importado de la demanda final ${pf(d.tot.m_tot_pond)}`;
+  legend("lg-tipo", TIPOS);
+  // cuadrantes
+  const svg = document.getElementById("g-cuad"); svg.innerHTML = "";
+  const S = d.sectores.filter(s => s.relevante), W = 440, H = 320, m = { l: 40, r: 10, t: 10, b: 34 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.width = "100%";
+  const bx = [Math.min(...S.map(s => s.BL)) * .97, Math.max(...S.map(s => s.BL)) * 1.03], by = [Math.min(...S.map(s => s.FL_ghosh)) * .97, Math.max(...S.map(s => s.FL_ghosh)) * 1.03];
+  const x = v => m.l + (W - m.l - m.r) * (v - bx[0]) / (bx[1] - bx[0]), y = v => m.t + (H - m.t - m.b) * (1 - (v - by[0]) / (by[1] - by[0]));
+  const tk = (a, b) => { const out = []; for (let v = Math.ceil(a * 10) / 10; v <= b; v += .2) out.push(+v.toFixed(1)); return out; };
+  tk(...bx).forEach(v => { el("line", { x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: css("--grid") }, svg); el("text", { x: x(v), y: H - m.b + 14, "text-anchor": "middle" }, svg, nf(v, 1)); });
+  tk(...by).forEach(v => { el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css("--grid") }, svg); el("text", { x: m.l - 5, y: y(v) + 4, "text-anchor": "end" }, svg, nf(v, 1)); });
+  el("line", { x1: x(1), x2: x(1), y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-width": 1.2 }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: y(1), y2: y(1), stroke: css("--axis"), "stroke-width": 1.2 }, svg);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle" }, svg, "BL (hacia atrás)");
+  const ty = el("text", { x: 11, y: (m.t + H - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 11 ${(m.t + H - m.b) / 2})` }, svg, "FL Ghosh (hacia adelante)");
+  [...S].sort((a, b) => b.peso_pib - a.peso_pib).forEach(s => {
+    const c = el("circle", { cx: x(s.BL), cy: y(s.FL_ghosh), r: 3 + 26 * Math.sqrt(s.peso_pib), fill: css((TIPOS.find(t => t[0] === s.tipo) || [, "--t-ind"])[1]), "fill-opacity": FILTRO.has(s.tipo) ? .8 : .12, stroke: css("--panel"), "stroke-width": 1.5 }, svg);
+    c.addEventListener("mousemove", ev => showTip(ev, `<b>${s.codigo} · ${s.actividad}</b><br>${s.tipo}<br>BL ${nf(s.BL)} · FL ${nf(s.FL_ghosh)}<br>PIB ${pf(s.peso_pib)} · mult. II ${nf(s.mult_II)}`)); c.addEventListener("mouseleave", hideTip);
+  });
+  // tipología
+  document.getElementById("t-tipo").innerHTML = `<thead><tr><th>Tipología</th><th class="num">Actividades</th><th class="num">% del PIB</th></tr></thead><tbody>` +
+    TIPOS.map(([t]) => `<tr><td>${pill(t)}</td><td class="num">${d.tipos[t].n}</td><td class="num">${pf(d.tipos[t].pib)}</td></tr>`).join("") + "</tbody>";
+  tabla();
+}
+function tabla() {
+  const d = D[PAIS], q = document.getElementById("buscar").value.trim().toLowerCase(), rel = document.getElementById("relevantes").checked;
+  const cols = COLS.filter(c => c[0] !== "e_tot" || d.sectores.some(s => s.e_tot != null));
+  let S = d.sectores.filter(s => FILTRO.has(s.tipo) && (!rel || s.relevante) && (!q || (s.actividad + " " + s.codigo).toLowerCase().includes(q)));
+  const [k, dir] = ORDENCOL; S.sort((a, b) => (typeof a[k] === "string" ? a[k].localeCompare(b[k]) : (a[k] ?? -1e9) - (b[k] ?? -1e9)) * dir);
+  const t = document.getElementById("t-sect");
+  t.innerHTML = `<thead><tr>${cols.map(([c, h, f]) => `<th class="sort ${f ? "num" : ""}" data-k="${c}" aria-sort="${k === c ? (dir > 0 ? "ascending" : "descending") : "none"}">${h}${k === c ? (dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead>` +
+    `<tbody>${S.map(s => `<tr>${cols.map(([c, , f]) => c === "tipo" ? `<td>${pill(s.tipo)}</td>` : f ? `<td class="num">${f === "p" ? pf(s[c], 2) : nf(s[c], f)}</td>` : `<td>${s[c]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  t.querySelectorAll("th.sort").forEach(th => th.onclick = () => { const kk = th.dataset.k; ORDENCOL = [kk, ORDENCOL[0] === kk ? -ORDENCOL[1] : -1]; tabla(); });
+  document.getElementById("n-filas").textContent = `${S.length} actividades. Empleo por millón de moneda nacional (Colombia: trabajos equivalentes a tiempo completo; Uruguay: personas ocupadas); no comparable entre países.`;
+}
+document.getElementById("buscar").addEventListener("input", tabla);
+document.getElementById("relevantes").addEventListener("change", tabla);
+function todo() { dibujarGlobal(); tabs(); explorar(); }
+todo();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", todo);
+new MutationObserver(todo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
