@@ -109,7 +109,7 @@ def sabor(t: str) -> str:
     t = re.sub(r"\\markboth\{[^}]*\}\{[^}]*\}", "", t)
     t = re.sub(r"\\(noindent|clearpage|smallskip|medskip|bigskip)\b", lambda m: "\\newpage" if m.group(1) == "clearpage" else "", t)
     t = re.sub(r"\\[vh]space\*?\{[^}]*\}", "", t)
-    t = t.replace("\\textwidth", "\\linewidth")
+    t = t.replace("\\textwidth", "\\linewidth").replace("\\allowbreak{}", "")
     t = re.sub(r"\{\\small\s*(\\begin\{longtable\})", r"\1", t)
     t = t.replace("\\end{longtable}}", "\\end{longtable}")
 

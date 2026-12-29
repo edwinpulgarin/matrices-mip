@@ -753,28 +753,31 @@ Parte & Símbolo & Significado \\
 
 def anexo_entregables() -> str:
     filas = [
-        ("01\\_Matrices\\_MIP", "39 libros MIP y la serie de México estimada por el INEGI (16 libros)", "Matriz, coeficientes, Leontief, Ghosh y auditoría contra la fuente"),
-        ("03\\_Metodologia", "Este informe y las cuatro notas metodológicas, en Word y PDF", "Método, fuentes y limitaciones"),
-        ("04\\_Informes\\_HTML", "Informes interactivos", "Explorar los resultados en el navegador"),
-        ("05\\_Libros\\_auxiliares", "Auditorías y contrastes", "Revisar el balanceo y las comparaciones con las matrices oficiales"),
-        ("06\\_Matrices\\_Ambientales", "36 libros ambientales y la homologación de fuentes", "Emisiones por actividad, huella y trazabilidad de cada categoría"),
-        ("07\\_Analisis\\_estructural", "5 libros, uno por país", "Encadenamientos, tipo II, remuneraciones por sexo y área, grupos de ingreso"),
-        ("08\\_Presentacion", "Presentación del proyecto (PowerPoint y PDF)", "Exponer el proyecto"),
-        ("empleo", "35 libros MIP\\_empleo, 16 de la serie estimada, correspondencias y el libro de multiplicadores", "Empleo por sexo, calificación y ocupación; numerador y denominador del multiplicador"),
+        ("01_Informe_final_y_presentacion", "Este informe (Word y PDF) y la presentación (PowerPoint y PDF)", "Empezar aquí: método, resultados y conclusiones"),
+        ("02_Matrices_MIP", "39 libros MIP oficiales, por país; aparte, la serie de México estimada por el INEGI (16 libros)", "Matriz, coeficientes, Leontief, Ghosh y auditoría contra la fuente"),
+        ("03_Emisiones_GEI", "36 libros de emisiones, por país, y la homologación de fuentes", "Emisiones por actividad, huella y trazabilidad de cada categoría"),
+        ("04_Empleo", "Libro de multiplicadores, 35 MIP con empleo (16 más de la serie estimada) y correspondencias", "Empleo directo por sector; numerador y denominador del multiplicador; sexo, calificación y ocupación"),
+        ("05_Analisis_estructural", "5 libros, uno por país", "Encadenamientos, tipo II, remuneraciones por sexo y área, grupos de ingreso"),
+        ("06_Notas_metodologicas", "Las cuatro notas metodológicas, en Word y PDF", "Detalle técnico de cada componente"),
+        ("07_Informes_interactivos", "Informes HTML que se abren en el navegador", "Explorar los resultados con gráficos y filtros"),
+        ("08_Auditorias_y_contrastes", "Libros de control", "Revisar el balanceo y las comparaciones con las matrices oficiales"),
     ]
-    rows = "\n".join(f"\\texttt{{{a}}} & {b} & {c} \\\\" for a, b, c in filas)
+    corta = lambda a: a.replace("_", "\\_\\allowbreak{}")  # los nombres largos pueden partirse en los guiones bajos
+    rows = "\n".join(f"\\texttt{{{corta(a)}}} & {b} & {c} \\\\" for a, b, c in filas)
     return rf"""
 \chapter{{Mapa de entregables}}\label{{anx:entregables}}
 
-La carpeta de entrega conserva la estructura que usa el equipo. La tabla~\ref{{tab:entregables}} resume qué contiene cada
-carpeta y para qué sirve. Los microdatos de las encuestas no se distribuyen: quedan en el equipo del proyecto y las
+La carpeta de entrega está ordenada por tema, con una subcarpeta por país donde corresponde. En la raíz,
+\texttt{{LEEME.txt}} indica por dónde empezar e \texttt{{INDICE\_de\_archivos.xlsx}} describe cada archivo (país, año y
+contenido); cada carpeta trae además su propio \texttt{{\_LEEME.txt}}. La tabla~\ref{{tab:entregables}} resume qué contiene
+cada carpeta y para qué sirve. Los microdatos de las encuestas no se distribuyen: quedan en el equipo del proyecto y las
 direcciones de descarga están documentadas en los scripts.
 
 \begin{{table}}[H]
 \centering
 \small
 \caption{{Carpetas de la entrega}}\label{{tab:entregables}}
-\begin{{tabular}}{{@{{}}P{{4.4cm}}P{{5.2cm}}P{{5.2cm}}@{{}}}}
+\begin{{tabular}}{{@{{}}P{{4.2cm}}P{{5.3cm}}P{{5.3cm}}@{{}}}}
 \toprule
 Carpeta & Qué contiene & Para qué sirve \\
 \midrule

@@ -5154,26 +5154,28 @@ V & $X_j$, $Y_j$ & Índices de los cuadrantes, relativos al promedio de los sect
 
 \chapter{Mapa de entregables}\label{anx:entregables}
 
-La carpeta de entrega conserva la estructura que usa el equipo. La tabla~\ref{tab:entregables} resume qué contiene cada
-carpeta y para qué sirve. Los microdatos de las encuestas no se distribuyen: quedan en el equipo del proyecto y las
+La carpeta de entrega está ordenada por tema, con una subcarpeta por país donde corresponde. En la raíz,
+\texttt{LEEME.txt} indica por dónde empezar e \texttt{INDICE\_de\_archivos.xlsx} describe cada archivo (país, año y
+contenido); cada carpeta trae además su propio \texttt{\_LEEME.txt}. La tabla~\ref{tab:entregables} resume qué contiene
+cada carpeta y para qué sirve. Los microdatos de las encuestas no se distribuyen: quedan en el equipo del proyecto y las
 direcciones de descarga están documentadas en los scripts.
 
 \begin{table}[H]
 \centering
 \small
 \caption{Carpetas de la entrega}\label{tab:entregables}
-\begin{tabular}{@{}P{4.4cm}P{5.2cm}P{5.2cm}@{}}
+\begin{tabular}{@{}P{4.2cm}P{5.3cm}P{5.3cm}@{}}
 \toprule
 Carpeta & Qué contiene & Para qué sirve \\
 \midrule
-\texttt{01\_Matrices\_MIP} & 39 libros MIP y la serie de México estimada por el INEGI (16 libros) & Matriz, coeficientes, Leontief, Ghosh y auditoría contra la fuente \\
-\texttt{03\_Metodologia} & Este informe y las cuatro notas metodológicas, en Word y PDF & Método, fuentes y limitaciones \\
-\texttt{04\_Informes\_HTML} & Informes interactivos & Explorar los resultados en el navegador \\
-\texttt{05\_Libros\_auxiliares} & Auditorías y contrastes & Revisar el balanceo y las comparaciones con las matrices oficiales \\
-\texttt{06\_Matrices\_Ambientales} & 36 libros ambientales y la homologación de fuentes & Emisiones por actividad, huella y trazabilidad de cada categoría \\
-\texttt{07\_Analisis\_estructural} & 5 libros, uno por país & Encadenamientos, tipo II, remuneraciones por sexo y área, grupos de ingreso \\
-\texttt{08\_Presentacion} & Presentación del proyecto (PowerPoint y PDF) & Exponer el proyecto \\
-\texttt{empleo} & 35 libros MIP\_empleo, 16 de la serie estimada, correspondencias y el libro de multiplicadores & Empleo por sexo, calificación y ocupación; numerador y denominador del multiplicador \\
+\texttt{01\_\allowbreak{}Informe\_\allowbreak{}final\_\allowbreak{}y\_\allowbreak{}presentacion} & Este informe (Word y PDF) y la presentación (PowerPoint y PDF) & Empezar aquí: método, resultados y conclusiones \\
+\texttt{02\_\allowbreak{}Matrices\_\allowbreak{}MIP} & 39 libros MIP oficiales, por país; aparte, la serie de México estimada por el INEGI (16 libros) & Matriz, coeficientes, Leontief, Ghosh y auditoría contra la fuente \\
+\texttt{03\_\allowbreak{}Emisiones\_\allowbreak{}GEI} & 36 libros de emisiones, por país, y la homologación de fuentes & Emisiones por actividad, huella y trazabilidad de cada categoría \\
+\texttt{04\_\allowbreak{}Empleo} & Libro de multiplicadores, 35 MIP con empleo (16 más de la serie estimada) y correspondencias & Empleo directo por sector; numerador y denominador del multiplicador; sexo, calificación y ocupación \\
+\texttt{05\_\allowbreak{}Analisis\_\allowbreak{}estructural} & 5 libros, uno por país & Encadenamientos, tipo II, remuneraciones por sexo y área, grupos de ingreso \\
+\texttt{06\_\allowbreak{}Notas\_\allowbreak{}metodologicas} & Las cuatro notas metodológicas, en Word y PDF & Detalle técnico de cada componente \\
+\texttt{07\_\allowbreak{}Informes\_\allowbreak{}interactivos} & Informes HTML que se abren en el navegador & Explorar los resultados con gráficos y filtros \\
+\texttt{08\_\allowbreak{}Auditorias\_\allowbreak{}y\_\allowbreak{}contrastes} & Libros de control & Revisar el balanceo y las comparaciones con las matrices oficiales \\
 \bottomrule
 \end{tabular}
 \end{table}
