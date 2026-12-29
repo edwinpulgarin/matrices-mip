@@ -97,8 +97,8 @@ huella solo cuenta lo emitido dentro de cada país.
 
 El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica qué es una matriz insumo-producto, cómo se
 construyeron las 39 matrices desde los cuadros de oferta y utilización, cómo se comprobaron y qué muestran: los
-multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cuáles son sus sectores
-clave. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
+multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cómo se reparten sus
+sectores entre clave, impulsores, base e independientes. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
 actividades de la matriz y mide quién emite y quién arrastra emisiones por su cadena. La \textbf{Parte~\ref{parte:emp}}
 hace lo mismo con el empleo y explica el multiplicador de empleo paso a paso, con su numerador y su denominador. La
 \textbf{Parte~\ref{parte:est}} profundiza en la estructura productiva: encadenamientos, insumos importados,
@@ -660,10 +660,334 @@ su demanda vuelve al campo. Los mayores encadenamientos hacia adelante son más 
 Argentina, medios audiovisuales en Brasil, almacenamiento y transporte en Colombia, servicios corporativos en México y
 cereales en Uruguay.
 
-En el otro extremo están las actividades independientes, que compran y venden poco a las demás. Es el grupo que más pesa
-en la economía, con entre 43\,\% y 61\,\% del PIB, y lo encabezan el comercio, la
-administración pública y los servicios inmobiliarios. Su efecto sobre el resto llega sobre todo por los salarios que
-pagan, que es lo que mide el multiplicador tipo II de la Parte~\ref{parte:est}.
+El capítulo~\ref{mip:cap:tipologia} mira por dentro cada uno de los cuatro grupos.
+
+
+\chapter{Los sectores según su tipología}\label{mip:cap:tipologia}
+
+La tipología de la tabla~\ref{mip:tab:tipos} reparte los sectores en cuatro grupos según cuánto compran y cuánto venden a
+las demás actividades. Este capítulo mira cada grupo por dentro: cuánto pesa en el PIB, en las exportaciones y en el
+empleo, qué tan grande es su arrastre y qué sectores lo forman en cada país. Se usa el mismo año y los mismos sectores
+relevantes de la sección~\ref{mip:sec:clave}; las participaciones se calculan sobre esos sectores, que en México son
+100 de 263 ramas y suman el 91\,\% del PIB, y en los demás países, más del 97\,\%.
+
+\section{Cuánto pesa cada grupo}\label{mip:sec:pesos}
+
+La figura~\ref{mip:fig:tipologia} y la tabla~\ref{mip:tab:perfil} muestran el resultado central: \textbf{el tamaño y el
+arrastre van en sentido contrario}. Los sectores independientes son la mitad de la economía (entre 43\,\% y 61\,\%
+del PIB y entre 47\,\% y 60\,\% del empleo), pero tienen los multiplicadores más bajos, entre
+1,24 y 1,48. Los sectores clave pesan poco, entre 6\,\% y 13\,\% del PIB, y son los que más
+arrastran: entre 1,57 y 2,12 unidades de producción por unidad de demanda final.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{nuevas/fig_mip_tipologia}
+\caption{Peso de cada grupo en el PIB, las exportaciones y el empleo de los sectores relevantes (\%)}\label{mip:fig:tipologia}
+\end{figure}
+
+La razón está en la estructura de costos. Un sector independiente agrega mucho valor por cada peso que produce (entre
+63\,\% y 69\,\% de su producción es valor agregado) y compra pocos insumos; su efecto sobre el resto pasa por los
+salarios que paga más que por sus compras. Un sector clave hace lo contrario: su valor agregado es apenas entre
+27\,\% y 38\,\% de la producción y el resto son insumos, de modo que cada peso de su demanda se reparte por la cadena.
+Ese mismo rasgo lo hace más dependiente de afuera: es el grupo con más contenido importado, entre 15\,\% y 32\,\% de su
+demanda final se va en importaciones, frente a 5\,\% y 22\,\% en los independientes.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Perfil de cada grupo de sectores, por país}\label{mip:tab:perfil}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Participación} & & & & \\ \cmidrule(lr){4-6}
+País & Grupo & Sectores & PIB & Export. & Empleo & Mult. & VA/VBP & Importado & Mult. empleo \\
+\midrule
+Argentina & Clave & 20 & 12\,\% & 25\,\% & 11\,\% & 1,96 & 35\,\% & 15\,\% & 2,00 \\
+ & Impulsor & 23 & 15\,\% & 39\,\% & 12\,\% & 1,99 & 33\,\% & 13\,\% & 2,55 \\
+ & Base & 19 & 26\,\% & 18\,\% & 17\,\% & 1,51 & 63\,\% & 7\,\% & 1,49 \\
+ & Independiente & 18 & 46\,\% & 17\,\% & 60\,\% & 1,44 & 69\,\% & 5\,\% & 1,20 \\
+\addlinespace[3pt]
+Brasil & Clave & 19 & 12\,\% & 23\,\% & 9\,\% & 2,12 & 27\,\% & 18\,\% & 2,63 \\
+ & Impulsor & 16 & 13\,\% & 21\,\% & 25\,\% & 2,10 & 31\,\% & 14\,\% & 1,91 \\
+ & Base & 11 & 20\,\% & 17\,\% & 11\,\% & 1,51 & 63\,\% & 6\,\% & 1,57 \\
+ & Independiente & 16 & 55\,\% & 39\,\% & 55\,\% & 1,48 & 67\,\% & 5\,\% & 1,29 \\
+\addlinespace[3pt]
+Colombia & Clave & 12 & 13\,\% & 45\,\% & 8\,\% & 1,94 & 35\,\% & 18\,\% & 2,90 \\
+ & Impulsor & 12 & 18\,\% & 17\,\% & 20\,\% & 1,86 & 41\,\% & 12\,\% & 2,14 \\
+ & Base & 13 & 26\,\% & 14\,\% & 25\,\% & 1,55 & 55\,\% & 12\,\% & 1,52 \\
+ & Independiente & 16 & 43\,\% & 25\,\% & 47\,\% & 1,45 & 66\,\% & 7\,\% & 1,34 \\
+\addlinespace[3pt]
+México & Clave & 20 & 7\,\% & 7\,\% & 5\,\% & 1,57 & 33\,\% & 32\,\% & 2,63 \\
+ & Impulsor & 26 & 19\,\% & 24\,\% & 17\,\% & 1,62 & 42\,\% & 23\,\% & 2,32 \\
+ & Base & 14 & 13\,\% & 8\,\% & 22\,\% & 1,27 & 69\,\% & 16\,\% & 1,16 \\
+ & Independiente & 40 & 61\,\% & 61\,\% & 56\,\% & 1,24 & 63\,\% & 22\,\% & 1,27 \\
+\addlinespace[3pt]
+Uruguay & Clave & 14 & 6\,\% & 12\,\% & 8\,\% & 1,87 & 38\,\% & 19\,\% & 1,85 \\
+ & Impulsor & 21 & 14\,\% & 40\,\% & 16\,\% & 1,88 & 37\,\% & 14\,\% & 2,05 \\
+ & Base & 23 & 26\,\% & 20\,\% & 20\,\% & 1,41 & 61\,\% & 11\,\% & 1,45 \\
+ & Independiente & 22 & 53\,\% & 28\,\% & 56\,\% & 1,38 & 68\,\% & 7\,\% & 1,27 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Participaciones sobre los sectores relevantes. Mult.: multiplicador de producción,
+promedio ponderado por la producción. VA/VBP: valor agregado sobre producción. Importado: contenido importado directo e
+indirecto por unidad de demanda final, ponderado por la producción. Mult. empleo: multiplicador de empleo tipo~I,
+ponderado por el empleo (Parte~\ref{parte:emp}).\par}
+\end{table}
+
+Las exportaciones separan a los países. En \textbf{Colombia} los sectores clave concentran el 45\,\% de las
+exportaciones, porque el petróleo y la refinación son a la vez clave y exportadores. En \textbf{Argentina} y
+\textbf{Uruguay} el grupo exportador son los impulsores (39\,\% y 40\,\%): aceites
+vegetales, carne, papel y turismo, que compran mucho a la cadena nacional y venden afuera. En \textbf{Brasil} las
+exportaciones se reparten entre los cuatro grupos, con la agricultura del lado independiente. \textbf{México} es el
+caso aparte: el 61\,\% de sus exportaciones sale de sectores independientes, sobre todo
+autopartes, comercio y transporte de carga, que exportan mucho pero compran poco a la cadena nacional porque sus
+insumos son importados.
+
+Con el empleo pasa algo parecido a lo que pasa con la producción. Los independientes concentran el trabajo, pero cada
+empleo suyo arrastra poco empleo en otros sectores (multiplicador entre 1,20 y 1,34). En los
+sectores clave cada empleo directo viene acompañado de mucho empleo en la cadena: el multiplicador está entre
+1,85 y 2,90. Por eso una política que busque empleo de forma directa mira a los independientes, y una que
+busque arrastre mira a los clave e impulsores.
+
+\section{Los sectores clave: el núcleo de la cadena}
+
+Son los que compran y venden por encima del promedio, y por eso cualquier cambio en ellos se siente en ambas
+direcciones. La tabla~\ref{mip:tab:g_clave} muestra los de mayor peso. Se repite la energía: la electricidad es clave en
+Argentina, Brasil y Colombia, y la refinación del petróleo, en los cuatro países que refinan a escala (en México, como
+derivados del petróleo). Con ella aparecen insumos industriales de uso general: minerales no metálicos, siderurgia,
+químicos básicos, plásticos.
+
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sectores clave de mayor peso en el PIB, por país}\label{mip:tab:g_clave}
+\begin{tabular}{@{}lP{5.6cm}rrrrr@{}}
+\toprule
+País & Sector & PIB & $BL$ & $FL$ & Mult. & Exporta \\
+\midrule
+Argentina & Cultivos agrícolas & 3,1\,\% & 1,10 & 1,04 & 1,92 & 26\,\% \\
+ & Electricidad & 1,6\,\% & 1,10 & 1,47 & 1,92 & 0\,\% \\
+ & Cría de animales & 1,6\,\% & 1,09 & 1,30 & 1,90 & 1\,\% \\
+ & Minerales no metálicos & 0,7\,\% & 1,03 & 1,25 & 1,80 & 2\,\% \\
+ & Refinación del petróleo & 0,6\,\% & 1,33 & 1,09 & 2,32 & 9\,\% \\
+\addlinespace[3pt]
+Brasil & Transporte terrestre & 2,7\,\% & 1,11 & 1,15 & 2,05 & 3\,\% \\
+ & Electricidad y gas & 2,0\,\% & 1,07 & 1,28 & 1,97 & 0\,\% \\
+ & Refinación del petróleo & 0,7\,\% & 1,29 & 1,36 & 2,38 & 3\,\% \\
+ & Otros servicios profesionales & 0,6\,\% & 1,09 & 1,41 & 2,01 & 3\,\% \\
+ & Siderurgia & 0,6\,\% & 1,17 & 1,20 & 2,16 & 27\,\% \\
+\addlinespace[3pt]
+Colombia & Petróleo y gas & 3,3\,\% & 1,08 & 1,04 & 1,83 & 56\,\% \\
+ & Electricidad & 2,0\,\% & 1,19 & 1,36 & 2,03 & 0\,\% \\
+ & Obras especializadas & 1,9\,\% & 1,10 & 1,30 & 1,87 & 0\,\% \\
+ & Ganadería & 1,8\,\% & 1,04 & 1,23 & 1,78 & 1\,\% \\
+ & Refinación del petróleo & 1,3\,\% & 1,27 & 1,38 & 2,16 & 19\,\% \\
+\addlinespace[3pt]
+México & Derivados del petróleo & 0,7\,\% & 1,08 & 1,12 & 1,55 & 6\,\% \\
+ & Corporativos & 0,6\,\% & 1,06 & 1,70 & 1,52 & 0\,\% \\
+ & Bovinos & 0,6\,\% & 1,11 & 1,24 & 1,59 & 4\,\% \\
+ & Productos de plástico & 0,5\,\% & 1,04 & 1,06 & 1,48 & 29\,\% \\
+ & Químicos básicos & 0,5\,\% & 1,16 & 1,18 & 1,66 & 14\,\% \\
+\addlinespace[3pt]
+Uruguay & Ganado vacuno y ovino & 1,9\,\% & 1,06 & 1,23 & 1,71 & 13\,\% \\
+ & Leche en predio & 0,9\,\% & 1,15 & 1,28 & 1,84 & 4\,\% \\
+ & Silvicultura & 0,7\,\% & 1,20 & 1,53 & 1,93 & 7\,\% \\
+ & Soja & 0,7\,\% & 1,23 & 1,02 & 1,98 & 73\,\% \\
+ & Otros cereales y cultivos & 0,4\,\% & 1,24 & 1,80 & 1,99 & 2\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright PIB: peso en el PIB del país. Mult.: multiplicador de producción. Exporta: parte de su producción que se exporta.\par}
+\end{table}
+
+
+Lo que cambia entre países es el lugar del campo. En \textbf{Uruguay} los sectores clave son casi todos agropecuarios:
+la ganadería, la lechería, la silvicultura, la soja y los cereales, que compran insumos y servicios y venden a la
+agroindustria. En \textbf{Argentina} los cultivos y la cría de animales encabezan la lista, junto a la electricidad. En
+\textbf{Colombia} la ganadería entra como clave y el petróleo, que exporta más de la mitad de lo que produce, lidera el
+grupo. \textbf{Brasil} tiene el núcleo más industrial y de servicios de transporte, y \textbf{México} el más pequeño
+en peso (7\,\% del PIB relevante), aunque incluye a los bovinos y los servicios corporativos.
+
+\section{Los impulsores: arrastran a sus proveedores}
+
+Compran mucho a la cadena nacional, pero venden casi todo a la demanda final. Son la puerta de entrada de los
+estímulos: lo que se gasta en ellos se reparte entre sus proveedores. Su multiplicador de producción está entre
+1,62 y 2,10, casi igual al de los clave, y su multiplicador de empleo es el más alto en Argentina
+(2,55) y Uruguay (2,05).
+
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sectores impulsores de mayor peso en el PIB, por país}\label{mip:tab:g_impulsor}
+\begin{tabular}{@{}lP{5.6cm}rrrrr@{}}
+\toprule
+País & Sector & PIB & $BL$ & $FL$ & Mult. & Exporta \\
+\midrule
+Argentina & Restaurantes y bares & 2,0\,\% & 1,16 & 0,69 & 2,02 & 4\,\% \\
+ & Telecomunicaciones & 2,0\,\% & 1,02 & 0,96 & 1,78 & 1\,\% \\
+ & Transporte automotor & 1,9\,\% & 1,12 & 0,95 & 1,96 & 2\,\% \\
+ & Aceites vegetales & 1,5\,\% & 1,18 & 0,65 & 2,06 & 45\,\% \\
+ & Otros productos químicos & 1,2\,\% & 1,10 & 0,93 & 1,92 & 11\,\% \\
+\addlinespace[3pt]
+Brasil & Construcción & 4,0\,\% & 1,04 & 0,67 & 1,92 & 1\,\% \\
+ & Alimentación fuera del hogar & 2,2\,\% & 1,01 & 0,63 & 1,87 & 2\,\% \\
+ & Ganadería & 1,2\,\% & 1,03 & 0,99 & 1,90 & 5\,\% \\
+ & Otros alimentos & 1,1\,\% & 1,27 & 0,78 & 2,34 & 11\,\% \\
+ & Carne, lácteos y pesca & 0,8\,\% & 1,36 & 0,65 & 2,52 & 14\,\% \\
+\addlinespace[3pt]
+Colombia & Alojamiento y comida & 4,4\,\% & 1,02 & 0,70 & 1,74 & 7\,\% \\
+ & Salud y servicios sociales & 4,3\,\% & 1,01 & 0,83 & 1,71 & 0\,\% \\
+ & Edificaciones & 3,8\,\% & 1,09 & 0,59 & 1,85 & 0\,\% \\
+ & Carreteras y vías & 2,0\,\% & 1,11 & 0,59 & 1,88 & 0\,\% \\
+ & Carne & 0,8\,\% & 1,35 & 0,74 & 2,29 & 3\,\% \\
+\addlinespace[3pt]
+México & Edificación residencial & 3,6\,\% & 1,07 & 0,65 & 1,53 & 0\,\% \\
+ & Automóviles y camiones & 2,5\,\% & 1,05 & 0,65 & 1,50 & 67\,\% \\
+ & Panadería y tortillas & 1,1\,\% & 1,07 & 0,67 & 1,53 & 4\,\% \\
+ & Carne & 1,1\,\% & 1,42 & 0,73 & 2,03 & 5\,\% \\
+ & Edificación no residencial & 1,0\,\% & 1,22 & 0,66 & 1,75 & 0\,\% \\
+\addlinespace[3pt]
+Uruguay & Médicos y odontólogos & 1,7\,\% & 1,10 & 0,93 & 1,77 & 0\,\% \\
+ & Restaurantes & 1,5\,\% & 1,07 & 0,63 & 1,71 & 27\,\% \\
+ & Carne vacuna & 1,2\,\% & 1,39 & 0,71 & 2,23 & 47\,\% \\
+ & Alojamiento & 1,1\,\% & 1,06 & 0,64 & 1,71 & 45\,\% \\
+ & Papel & 1,1\,\% & 1,23 & 0,83 & 1,97 & 69\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright PIB: peso en el PIB del país. Mult.: multiplicador de producción. Exporta: parte de su producción que se exporta.\par}
+\end{table}
+
+
+Hay dos familias. La primera es la \textbf{agroindustria}: la industria de la carne aparece en los cinco países, y la
+acompañan los aceites vegetales en Argentina, los alimentos en Brasil y el papel en Uruguay; transforman materias
+primas nacionales y muchas exportan buena parte de su producción. La segunda son \textbf{la construcción y los servicios
+al consumidor}: edificaciones y carreteras, restaurantes, alojamiento y salud. No exportan, pero cada peso que reciben
+se convierte en compras de cemento, alimentos, transporte y servicios. En México el impulsor de más peso, después de
+la edificación, es la fabricación de automóviles, que exporta dos tercios de lo que produce.
+
+\section{Los sectores base: proveen a todos}
+
+Venden una parte grande de su producción como insumo a otras actividades, pero compran relativamente poco. Son la
+infraestructura de servicios de la economía. Su multiplicador es moderado (entre 1,27 y 1,55) y su
+valor agregado, alto (entre 55\,\% y 69\,\% de la producción).
+
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sectores base de mayor peso en el PIB, por país}\label{mip:tab:g_base}
+\begin{tabular}{@{}lP{5.6cm}rrrrr@{}}
+\toprule
+País & Sector & PIB & $BL$ & $FL$ & Mult. & Exporta \\
+\midrule
+Argentina & Comercio mayorista & 6,1\,\% & 0,80 & 1,00 & 1,40 & 8\,\% \\
+ & Servicios a empresas & 5,0\,\% & 0,84 & 1,27 & 1,47 & 6\,\% \\
+ & Petróleo y gas & 3,0\,\% & 0,92 & 1,25 & 1,61 & 6\,\% \\
+ & Intermediación monetaria & 2,5\,\% & 0,83 & 1,05 & 1,45 & 1\,\% \\
+ & Comercio y reparación de vehículos & 1,3\,\% & 0,84 & 1,25 & 1,47 & 0\,\% \\
+\addlinespace[3pt]
+Brasil & Finanzas y seguros & 7,0\,\% & 0,80 & 1,01 & 1,47 & 1\,\% \\
+ & Servicios administrativos & 2,9\,\% & 0,80 & 1,20 & 1,47 & 3\,\% \\
+ & Servicios jurídicos y contables & 2,6\,\% & 0,78 & 1,41 & 1,44 & 6\,\% \\
+ & Desarrollo de sistemas e informática & 1,8\,\% & 0,78 & 1,01 & 1,43 & 4\,\% \\
+ & Extracción de petróleo y gas & 1,7\,\% & 0,93 & 1,37 & 1,72 & 36\,\% \\
+\addlinespace[3pt]
+Colombia & Finanzas y seguros & 4,7\,\% & 0,93 & 1,19 & 1,59 & 1\,\% \\
+ & Servicios administrativos & 4,1\,\% & 0,77 & 1,47 & 1,31 & 4\,\% \\
+ & Transporte terrestre & 3,8\,\% & 0,97 & 1,26 & 1,65 & 0\,\% \\
+ & Actividades profesionales & 3,5\,\% & 0,84 & 1,38 & 1,43 & 3\,\% \\
+ & Información y comunicaciones & 3,2\,\% & 0,93 & 1,10 & 1,58 & 3\,\% \\
+\addlinespace[3pt]
+México & Petróleo y gas & 2,7\,\% & 0,91 & 1,15 & 1,31 & 56\,\% \\
+ & Servicios de empleo & 2,4\,\% & 0,74 & 1,56 & 1,06 & 0\,\% \\
+ & Electricidad & 1,7\,\% & 0,85 & 1,22 & 1,22 & 1\,\% \\
+ & Contabilidad y auditoría & 0,9\,\% & 0,83 & 1,51 & 1,18 & 7\,\% \\
+ & Minería de minerales metálicos & 0,8\,\% & 1,00 & 1,32 & 1,43 & 31\,\% \\
+\addlinespace[3pt]
+Uruguay & Servicios profesionales & 5,1\,\% & 0,88 & 1,21 & 1,41 & 13\,\% \\
+ & Servicios financieros & 4,1\,\% & 0,86 & 1,04 & 1,38 & 6\,\% \\
+ & Servicios de apoyo a empresas & 2,7\,\% & 0,74 & 1,21 & 1,20 & 14\,\% \\
+ & Electricidad & 2,4\,\% & 0,94 & 1,11 & 1,51 & 7\,\% \\
+ & Informática & 1,7\,\% & 0,80 & 1,17 & 1,29 & 13\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright PIB: peso en el PIB del país. Mult.: multiplicador de producción. Exporta: parte de su producción que se exporta.\par}
+\end{table}
+
+
+El grupo es muy parecido en los cinco países: finanzas y seguros, servicios profesionales y administrativos,
+informática, transporte y almacenamiento. Las diferencias están en la energía primaria. El petróleo y el gas son base en
+Argentina, Brasil y México, donde se venden sobre todo a la refinación y a la generación eléctrica; en México la
+electricidad también es base, y en Uruguay lo es la generación eléctrica, que en 2017 era casi toda renovable y compraba
+pocos insumos. Un shock en estos sectores, como una suba de tarifas o del costo del crédito, no se nota en su propio
+multiplicador: se nota en los costos de todos sus clientes.
+
+\section{Los independientes: el grueso de la economía}
+
+Compran y venden poco a las demás actividades. Son el comercio, la vivienda, la administración pública, la educación
+y la salud: sectores grandes, intensivos en trabajo, que venden casi todo a los hogares y al gobierno.
+
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sectores independientes de mayor peso en el PIB, por país}\label{mip:tab:g_independiente}
+\begin{tabular}{@{}lP{5.6cm}rrrrr@{}}
+\toprule
+País & Sector & PIB & $BL$ & $FL$ & Mult. & Exporta \\
+\midrule
+Argentina & Comercio minorista & 9,8\,\% & 0,81 & 0,91 & 1,42 & 9\,\% \\
+ & Administración pública & 8,3\,\% & 0,80 & 0,56 & 1,39 & 0\,\% \\
+ & Construcción & 4,7\,\% & 0,95 & 0,65 & 1,67 & 0\,\% \\
+ & Enseñanza pública & 4,7\,\% & 0,62 & 0,55 & 1,08 & 0\,\% \\
+ & Salud y servicios sociales públicos & 4,3\,\% & 0,87 & 0,70 & 1,52 & 0\,\% \\
+\addlinespace[3pt]
+Brasil & Comercio & 11,4\,\% & 0,86 & 0,91 & 1,58 & 8\,\% \\
+ & Administración pública & 10,2\,\% & 0,76 & 0,55 & 1,40 & 0\,\% \\
+ & Inmobiliarias & 9,8\,\% & 0,60 & 0,65 & 1,11 & 0\,\% \\
+ & Educación pública & 4,9\,\% & 0,67 & 0,53 & 1,23 & 0\,\% \\
+ & Agricultura & 3,5\,\% & 0,95 & 0,91 & 1,75 & 37\,\% \\
+\addlinespace[3pt]
+Colombia & Inmobiliarias & 9,7\,\% & 0,67 & 0,76 & 1,15 & 0\,\% \\
+ & Comercio & 8,9\,\% & 0,90 & 0,93 & 1,53 & 0\,\% \\
+ & Administración pública y defensa & 6,6\,\% & 0,93 & 0,61 & 1,59 & 0\,\% \\
+ & Cultivos agrícolas & 4,1\,\% & 0,80 & 0,98 & 1,36 & 15\,\% \\
+ & Educación de mercado & 2,7\,\% & 0,80 & 0,64 & 1,37 & 1\,\% \\
+\addlinespace[3pt]
+México & Comercio al por mayor & 9,9\,\% & 0,85 & 0,90 & 1,22 & 15\,\% \\
+ & Comercio al por menor & 9,8\,\% & 0,84 & 0,90 & 1,21 & 15\,\% \\
+ & Alquiler de inmuebles & 8,6\,\% & 0,74 & 0,80 & 1,07 & 1\,\% \\
+ & Autotransporte de carga & 3,7\,\% & 0,88 & 0,84 & 1,27 & 21\,\% \\
+ & Escuelas de educación básica & 2,7\,\% & 0,77 & 0,65 & 1,10 & 0\,\% \\
+\addlinespace[3pt]
+Uruguay & Inmobiliarias & 12,6\,\% & 0,74 & 0,74 & 1,19 & 6\,\% \\
+ & Comercio & 8,4\,\% & 0,93 & 0,94 & 1,49 & 16\,\% \\
+ & Administración pública & 5,5\,\% & 0,88 & 0,64 & 1,41 & 2\,\% \\
+ & Servicios hospitalarios & 4,6\,\% & 0,97 & 0,61 & 1,56 & 0\,\% \\
+ & Construcción de edificios & 4,3\,\% & 0,95 & 0,78 & 1,52 & 0\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright PIB: peso en el PIB del país. Mult.: multiplicador de producción. Exporta: parte de su producción que se exporta.\par}
+\end{table}
+
+
+Que un sector sea independiente no quiere decir que sea poco importante. Es el grupo que más empleo genera de forma
+directa y el que más valor agregado genera; su efecto sobre el resto llega por el gasto de esos salarios, que el multiplicador
+tipo~II de la Parte~\ref{parte:est} sí recoge. Dos casos se apartan del patrón: la agricultura de Brasil y los cultivos de
+Colombia caen en este grupo porque venden mucho a la exportación y a los hogares y compran poco, y en México las
+autopartes y el transporte de carga lo hacen porque sus insumos vienen de afuera.
+
+\section{Lo que dice la tipología de cada país}
+
+\begin{description}
+\item[Argentina.] Tiene la cadena interna más agroindustrial: el campo es clave, la agroindustria es impulsora y exportadora, y
+la energía conecta todo. Los impulsores dan el 39\,\% de las exportaciones.
+\item[Brasil.] Es la economía más integrada: sus sectores clave tienen el multiplicador más alto (2,12) y
+sus impulsores, 2,10. El núcleo es industrial y de transporte.
+\item[Colombia.] Sus exportaciones pasan por el núcleo de la cadena: el 45\,\% sale de sectores clave, sobre
+todo petróleo y refinación, lo que hace que los choques externos se transmitan rápido al resto.
+\item[México.] Tiene los multiplicadores más bajos en todos los grupos y el contenido importado más alto (de
+16\,\% en los sectores base a 32\,\% en los clave). Su sector exportador
+está desconectado de la cadena nacional.
+\item[Uruguay.] Es la economía más pequeña y la más agropecuaria en su núcleo: los clave son el campo, los impulsores son la
+agroindustria y el turismo, y entre los dos dan más de la mitad de las exportaciones.
+\end{description}
+
 
 \section{Cuidados al usar las matrices}
 

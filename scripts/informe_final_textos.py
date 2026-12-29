@@ -138,8 +138,8 @@ def guia() -> str:
 
 El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica qué es una matriz insumo-producto, cómo se
 construyeron las 39 matrices desde los cuadros de oferta y utilización, cómo se comprobaron y qué muestran: los
-multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cuáles son sus sectores
-clave. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
+multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cómo se reparten sus
+sectores entre clave, impulsores, base e independientes. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
 actividades de la matriz y mide quién emite y quién arrastra emisiones por su cadena. La \textbf{Parte~\ref{parte:emp}}
 hace lo mismo con el empleo y explica el multiplicador de empleo paso a paso, con su numerador y su denominador. La
 \textbf{Parte~\ref{parte:est}} profundiza en la estructura productiva: encadenamientos, insumos importados,

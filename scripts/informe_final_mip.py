@@ -15,7 +15,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from informe_final import AZ, CIE, COLOR, GRI, MAR, NAR, PA, QD, ROOT, _mpl, es, guardar, pc, tx
+import pickle
+
+from informe_final import AZ, CIE, COLOR, GRI, KE, MAR, NAR, PA, QCOL, QD, ROOT, _mpl, es, guardar, pc, tx
 
 R = ROOT / "reports"
 D = pd.read_csv(R / "comparacion_dom_total.csv")
@@ -40,6 +42,60 @@ ORIGEN = {"Argentina": "Medido en 1997 (MIPAr97); proporcionalidad en 2004 y 201
           "Colombia": "Medido en 2014--2023 (matriz de utilización nacional e importada del DANE); 2024 con la estructura de 2023",
           "México": "Medido: las cuatro MIP oficiales del INEGI y el COU 2013, que separa el origen",
           "Uruguay": "Medido en 2017 (BCU); proporcionalidad en 2012 y 2016"}
+
+
+# ─── tipología de los sectores: año del análisis estructural, sectores relevantes (≥ 0,2 % de la producción) ───
+GRUPOS = ["Clave", "Impulsor", "Base", "Independiente"]
+PLURAL = {"Clave": "Sectores clave", "Impulsor": "Sectores impulsores", "Base": "Sectores base", "Independiente": "Sectores independientes"}
+# nombres que en la fuente vienen en mayúsculas, en portugués o cortados sin sentido
+NOMBRE = {"ACTIVIDADES DE TRANSPORTE…": "Actividades de transporte", "Fabricação de produtos de metal…": "Productos de metal",
+          "SERVICIOS SOCIALES Y DE SALUD -…": "Salud y servicios sociales públicos", "Enseñanza Pública - Todos los…": "Enseñanza pública",
+          "Fabricação de máquinas e…": "Máquinas y equipos", "Desenvolvimento de sistemas e…": "Desarrollo de sistemas e informática",
+          "Extração de petróleo e gás…": "Extracción de petróleo y gas", "Armazenamento, atividades…": "Almacenamiento y apoyo al transporte",
+          "Atividades imobiliárias": "Inmobiliarias", "Educação pública": "Educación pública", "Saúde privada": "Salud privada",
+          "Comercios por mayor y menor…": "Comercio y reparación de vehículos", "Alquiler sin intermediación de…": "Alquiler de inmuebles",
+          "Escuelas de educación básica…": "Escuelas de educación básica", "Fabricación de partes para…": "Autopartes",
+          "Servicios de contabilidad…": "Contabilidad y auditoría", "Cultivo de semillas oleaginosas…": "Oleaginosas y granos",
+          "Actividades profesionales…": "Actividades profesionales", "Construcción de carreteras y vías…": "Carreteras y vías",
+          "Impartición de justicia…": "Justicia y seguridad", "Captación, tratamiento…": "Agua: captación y distribución",
+          "Actividades de servicios…": "Servicios de apoyo a empresas", "Generación, transmisión…": "Electricidad",
+          "Actividades de informática…": "Informática", "Actividades complementarias de…": "Servicios complementarios del transporte",
+          "Elaboración de productos de…": "Productos de panadería", "Construcción de edificios y otras…": "Construcción de edificios",
+          "Enseñanza primaria y preescolar": "Enseñanza primaria y preescolar"}
+
+
+def _tipologia() -> dict[str, pd.DataFrame]:
+    S = pickle.loads((R / "estructural" / "_cache.pkl").read_bytes())
+    out = {}
+    for p in PA:
+        T = S[KE[p]]["T"].copy()
+        T["codigo"] = T.codigo.astype(str)
+        pts = pd.DataFrame(QD[p]["mip"]["puntos"]).rename(columns={"c": "codigo", "n": "nombre", "q": "grupo"})
+        r = T.merge(pts[["codigo", "nombre", "grupo"]], on="codigo", validate="one_to_one")
+        assert len(r) == QD[p]["mip"]["n"], p
+        r["nombre"] = r.nombre.map(lambda s: NOMBRE.get(s, s))
+        out[p] = r
+    return out
+
+
+TIP = _tipologia()
+
+
+def perfil(p: str) -> pd.DataFrame:
+    """Peso y rasgos medios de cada grupo; las participaciones son sobre los sectores relevantes del país."""
+    r = TIP[p]
+    filas = {}
+    for q in GRUPOS:
+        d = r[r.grupo == q]
+        w = d.peso_x
+        filas[q] = {"n": len(d), "pib": d.peso_pib.sum() / r.peso_pib.sum(), "exp": d.peso_export.sum() / r.peso_export.sum(),
+                    "emp": d.empleo.sum() / r.empleo.sum(), "mult": (d.mult_prod * w).sum() / w.sum(), "vax": d.va.sum() / d.x.sum(),
+                    "imp": (d.m_tot * w).sum() / w.sum(), "orient": d.ex.sum() / d.x.sum(),
+                    "memp": (d.mult_empleo * d.empleo).sum() / d.empleo.sum()}
+    return pd.DataFrame(filas).T
+
+
+PERF = {p: perfil(p) for p in PA}
 
 
 def anios(p: str) -> str:
@@ -100,9 +156,49 @@ def fig_multiplicadores():
     plt.close(fig)
 
 
+def fig_tipologia():
+    """Peso de cada grupo en el PIB, las exportaciones y el empleo de los sectores relevantes, por país."""
+    plt = _mpl()
+    med = [("pib", "PIB"), ("exp", "Exportaciones"), ("emp", "Empleo")]
+    fig, ax = plt.subplots(figsize=(7.0, 5.2))
+    y, yt, yl, ypais = 0.0, [], [], []
+    for p in PA:
+        ini = y
+        for k, et in med:
+            izq = 0.0
+            for q, c in zip(GRUPOS, QCOL):
+                v = PERF[p].loc[q, k]
+                ax.barh(y, v, left=izq, height=0.72, color=c, edgecolor="white", linewidth=0.8)
+                if v >= 0.09:
+                    ax.text(izq + v / 2, y, es(100 * v, 0), ha="center", va="center", fontsize=7.4,
+                            color="white" if q != "Independiente" else "#22313F")
+                izq += v
+            yt.append(y)
+            yl.append(et)
+            y += 1
+        ypais.append(((ini + y - 1) / 2, p))
+        y += 0.7
+    ax.set_yticks(yt, yl, fontsize=7.8)
+    ax.invert_yaxis()
+    for yc, p in ypais:
+        ax.text(-0.215, yc, p, ha="right", va="center", fontsize=9, fontweight="bold", color=COLOR[p], transform=ax.get_yaxis_transform())
+    ax.set_xlim(0, 1)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "25", "50", "75", "100 %"])
+    for s_ in ("top", "right", "left"):
+        ax.spines[s_].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    from matplotlib.patches import Patch
+    ax.legend([Patch(color=c) for c in QCOL], GRUPOS, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.45, 1.07),
+              fontsize=8.2, handlelength=1.0, columnspacing=1.4)
+    fig.subplots_adjust(left=0.27, right=0.98, top=0.93, bottom=0.06)
+    guardar(fig, "fig_mip_tipologia")
+    plt.close(fig)
+
+
 def figuras():
     fig_flujo()
     fig_multiplicadores()
+    fig_tipologia()
 
 
 # ═══════════════════════════════════════════ tablas ═══════════════════════════════════════════
@@ -144,6 +240,193 @@ def tabla_cuadrante() -> str:
         filas.append(f"{p} {v['anio']} & {r['n']} de {v['mip']['n']} & {pc(r['peso'])} & {', '.join(tx(t['n']) for t in claves)} & "
                      f"{tx(bl['n'])} ({es(bl['x'], 2)}) & {tx(fl['n'])} ({es(fl['y'], 2)}) \\\\")
     return "\n".join(filas)
+
+
+def tabla_perfil() -> str:
+    filas = []
+    for p in PA:
+        for q in GRUPOS:
+            v = PERF[p].loc[q]
+            filas.append(f"{p if q == 'Clave' else ''} & {q} & {int(v.n)} & {pc(v.pib)} & {pc(v.exp)} & {pc(v.emp)} & "
+                         f"{es(v.mult, 2)} & {pc(v.vax)} & {pc(v.imp)} & {es(v.memp, 2)} \\\\")
+        filas.append("\\addlinespace[3pt]")
+    return "\n".join(filas[:-1])
+
+
+def tabla_grupo(q: str, k: int = 5) -> str:
+    filas = []
+    for p in PA:
+        d = TIP[p][TIP[p].grupo == q].sort_values("peso_pib", ascending=False).head(k)
+        for i, (_, s) in enumerate(d.iterrows()):
+            filas.append(f"{p if i == 0 else ''} & {tx(s.nombre)} & {pc(s.peso_pib, 1)} & {es(s.BL, 2)} & {es(s.FL_ghosh, 2)} & "
+                         f"{es(s.mult_prod, 2)} & {pc(s.orient_export)} \\\\")
+        filas.append("\\addlinespace[3pt]")
+    return rf"""
+\begin{{table}}[H]
+\centering\footnotesize\setlength{{\tabcolsep}}{{4pt}}
+\caption{{{PLURAL[q]} de mayor peso en el PIB, por país}}\label{{mip:tab:g_{q.lower()}}}
+\begin{{tabular}}{{@{{}}lP{{5.6cm}}rrrrr@{{}}}}
+\toprule
+País & Sector & PIB & $BL$ & $FL$ & Mult. & Exporta \\
+\midrule
+{chr(10).join(filas[:-1])}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright PIB: peso en el PIB del país. Mult.: multiplicador de producción. Exporta: parte de su producción que se exporta.\par}}
+\end{{table}}
+"""
+
+
+def cap_tipologia() -> str:
+    def rg(q, c, f=pc, d=0):
+        v = [PERF[p].loc[q, c] for p in PA]
+        return f"{f(min(v), d) if f is pc else es(min(v), d)} y {f(max(v), d) if f is pc else es(max(v), d)}"
+
+    def de(q, c):
+        return {p: PERF[p].loc[q, c] for p in PA}
+    exp_cl, exp_im = de("Clave", "exp"), de("Impulsor", "exp")
+    mx_rel = TIP["México"].peso_pib.sum()
+    v = lambda p, q, c, d=0: pc(PERF[p].loc[q, c], d)  # noqa: E731
+    n = lambda p, q, c, d=2: es(PERF[p].loc[q, c], d)  # noqa: E731
+    return rf"""
+\chapter{{Los sectores según su tipología}}\label{{mip:cap:tipologia}}
+
+La tipología de la tabla~\ref{{mip:tab:tipos}} reparte los sectores en cuatro grupos según cuánto compran y cuánto venden a
+las demás actividades. Este capítulo mira cada grupo por dentro: cuánto pesa en el PIB, en las exportaciones y en el
+empleo, qué tan grande es su arrastre y qué sectores lo forman en cada país. Se usa el mismo año y los mismos sectores
+relevantes de la sección~\ref{{mip:sec:clave}}; las participaciones se calculan sobre esos sectores, que en México son
+{QD['México']['mip']['n']} de 263 ramas y suman el {pc(mx_rel)} del PIB, y en los demás países, más del 97\,\%.
+
+\section{{Cuánto pesa cada grupo}}\label{{mip:sec:pesos}}
+
+La figura~\ref{{mip:fig:tipologia}} y la tabla~\ref{{mip:tab:perfil}} muestran el resultado central: \textbf{{el tamaño y el
+arrastre van en sentido contrario}}. Los sectores independientes son la mitad de la economía (entre {rg('Independiente', 'pib')}
+del PIB y entre {rg('Independiente', 'emp')} del empleo), pero tienen los multiplicadores más bajos, entre
+{rg('Independiente', 'mult', es, 2)}. Los sectores clave pesan poco, entre {rg('Clave', 'pib')} del PIB, y son los que más
+arrastran: entre {rg('Clave', 'mult', es, 2)} unidades de producción por unidad de demanda final.
+
+\begin{{figure}}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{{nuevas/fig_mip_tipologia}}
+\caption{{Peso de cada grupo en el PIB, las exportaciones y el empleo de los sectores relevantes (\%)}}\label{{mip:fig:tipologia}}
+\end{{figure}}
+
+La razón está en la estructura de costos. Un sector independiente agrega mucho valor por cada peso que produce (entre
+{rg('Independiente', 'vax')} de su producción es valor agregado) y compra pocos insumos; su efecto sobre el resto pasa por los
+salarios que paga más que por sus compras. Un sector clave hace lo contrario: su valor agregado es apenas entre
+{rg('Clave', 'vax')} de la producción y el resto son insumos, de modo que cada peso de su demanda se reparte por la cadena.
+Ese mismo rasgo lo hace más dependiente de afuera: es el grupo con más contenido importado, entre {rg('Clave', 'imp')} de su
+demanda final se va en importaciones, frente a {rg('Independiente', 'imp')} en los independientes.
+
+\begin{{table}}[H]
+\centering\footnotesize\setlength{{\tabcolsep}}{{4pt}}
+\caption{{Perfil de cada grupo de sectores, por país}}\label{{mip:tab:perfil}}
+\begin{{tabular}}{{@{{}}llrrrrrrrr@{{}}}}
+\toprule
+& & & \multicolumn{{3}}{{c}}{{Participación}} & & & & \\ \cmidrule(lr){{4-6}}
+País & Grupo & Sectores & PIB & Export. & Empleo & Mult. & VA/VBP & Importado & Mult. empleo \\
+\midrule
+{tabla_perfil()}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Participaciones sobre los sectores relevantes. Mult.: multiplicador de producción,
+promedio ponderado por la producción. VA/VBP: valor agregado sobre producción. Importado: contenido importado directo e
+indirecto por unidad de demanda final, ponderado por la producción. Mult. empleo: multiplicador de empleo tipo~I,
+ponderado por el empleo (Parte~\ref{{parte:emp}}).\par}}
+\end{{table}}
+
+Las exportaciones separan a los países. En \textbf{{Colombia}} los sectores clave concentran el {pc(exp_cl['Colombia'])} de las
+exportaciones, porque el petróleo y la refinación son a la vez clave y exportadores. En \textbf{{Argentina}} y
+\textbf{{Uruguay}} el grupo exportador son los impulsores ({pc(exp_im['Argentina'])} y {pc(exp_im['Uruguay'])}): aceites
+vegetales, carne, papel y turismo, que compran mucho a la cadena nacional y venden afuera. En \textbf{{Brasil}} las
+exportaciones se reparten entre los cuatro grupos, con la agricultura del lado independiente. \textbf{{México}} es el
+caso aparte: el {v('México', 'Independiente', 'exp')} de sus exportaciones sale de sectores independientes, sobre todo
+autopartes, comercio y transporte de carga, que exportan mucho pero compran poco a la cadena nacional porque sus
+insumos son importados.
+
+Con el empleo pasa algo parecido a lo que pasa con la producción. Los independientes concentran el trabajo, pero cada
+empleo suyo arrastra poco empleo en otros sectores (multiplicador entre {rg('Independiente', 'memp', es, 2)}). En los
+sectores clave cada empleo directo viene acompañado de mucho empleo en la cadena: el multiplicador está entre
+{rg('Clave', 'memp', es, 2)}. Por eso una política que busque empleo de forma directa mira a los independientes, y una que
+busque arrastre mira a los clave e impulsores.
+
+\section{{Los sectores clave: el núcleo de la cadena}}
+
+Son los que compran y venden por encima del promedio, y por eso cualquier cambio en ellos se siente en ambas
+direcciones. La tabla~\ref{{mip:tab:g_clave}} muestra los de mayor peso. Se repite la energía: la electricidad es clave en
+Argentina, Brasil y Colombia, y la refinación del petróleo, en los cuatro países que refinan a escala (en México, como
+derivados del petróleo). Con ella aparecen insumos industriales de uso general: minerales no metálicos, siderurgia,
+químicos básicos, plásticos.
+
+{tabla_grupo('Clave')}
+
+Lo que cambia entre países es el lugar del campo. En \textbf{{Uruguay}} los sectores clave son casi todos agropecuarios:
+la ganadería, la lechería, la silvicultura, la soja y los cereales, que compran insumos y servicios y venden a la
+agroindustria. En \textbf{{Argentina}} los cultivos y la cría de animales encabezan la lista, junto a la electricidad. En
+\textbf{{Colombia}} la ganadería entra como clave y el petróleo, que exporta más de la mitad de lo que produce, lidera el
+grupo. \textbf{{Brasil}} tiene el núcleo más industrial y de servicios de transporte, y \textbf{{México}} el más pequeño
+en peso ({v('México', 'Clave', 'pib')} del PIB relevante), aunque incluye a los bovinos y los servicios corporativos.
+
+\section{{Los impulsores: arrastran a sus proveedores}}
+
+Compran mucho a la cadena nacional, pero venden casi todo a la demanda final. Son la puerta de entrada de los
+estímulos: lo que se gasta en ellos se reparte entre sus proveedores. Su multiplicador de producción está entre
+{rg('Impulsor', 'mult', es, 2)}, casi igual al de los clave, y su multiplicador de empleo es el más alto en Argentina
+({n('Argentina', 'Impulsor', 'memp')}) y Uruguay ({n('Uruguay', 'Impulsor', 'memp')}).
+
+{tabla_grupo('Impulsor')}
+
+Hay dos familias. La primera es la \textbf{{agroindustria}}: la industria de la carne aparece en los cinco países, y la
+acompañan los aceites vegetales en Argentina, los alimentos en Brasil y el papel en Uruguay; transforman materias
+primas nacionales y muchas exportan buena parte de su producción. La segunda son \textbf{{la construcción y los servicios
+al consumidor}}: edificaciones y carreteras, restaurantes, alojamiento y salud. No exportan, pero cada peso que reciben
+se convierte en compras de cemento, alimentos, transporte y servicios. En México el impulsor de más peso, después de
+la edificación, es la fabricación de automóviles, que exporta dos tercios de lo que produce.
+
+\section{{Los sectores base: proveen a todos}}
+
+Venden una parte grande de su producción como insumo a otras actividades, pero compran relativamente poco. Son la
+infraestructura de servicios de la economía. Su multiplicador es moderado (entre {rg('Base', 'mult', es, 2)}) y su
+valor agregado, alto (entre {rg('Base', 'vax')} de la producción).
+
+{tabla_grupo('Base')}
+
+El grupo es muy parecido en los cinco países: finanzas y seguros, servicios profesionales y administrativos,
+informática, transporte y almacenamiento. Las diferencias están en la energía primaria. El petróleo y el gas son base en
+Argentina, Brasil y México, donde se venden sobre todo a la refinación y a la generación eléctrica; en México la
+electricidad también es base, y en Uruguay lo es la generación eléctrica, que en 2017 era casi toda renovable y compraba
+pocos insumos. Un shock en estos sectores, como una suba de tarifas o del costo del crédito, no se nota en su propio
+multiplicador: se nota en los costos de todos sus clientes.
+
+\section{{Los independientes: el grueso de la economía}}
+
+Compran y venden poco a las demás actividades. Son el comercio, la vivienda, la administración pública, la educación
+y la salud: sectores grandes, intensivos en trabajo, que venden casi todo a los hogares y al gobierno.
+
+{tabla_grupo('Independiente')}
+
+Que un sector sea independiente no quiere decir que sea poco importante. Es el grupo que más empleo genera de forma
+directa y el que más valor agregado genera; su efecto sobre el resto llega por el gasto de esos salarios, que el multiplicador
+tipo~II de la Parte~\ref{{parte:est}} sí recoge. Dos casos se apartan del patrón: la agricultura de Brasil y los cultivos de
+Colombia caen en este grupo porque venden mucho a la exportación y a los hogares y compran poco, y en México las
+autopartes y el transporte de carga lo hacen porque sus insumos vienen de afuera.
+
+\section{{Lo que dice la tipología de cada país}}
+
+\begin{{description}}
+\item[Argentina.] Tiene la cadena interna más agroindustrial: el campo es clave, la agroindustria es impulsora y exportadora, y
+la energía conecta todo. Los impulsores dan el {v('Argentina', 'Impulsor', 'exp')} de las exportaciones.
+\item[Brasil.] Es la economía más integrada: sus sectores clave tienen el multiplicador más alto ({n('Brasil', 'Clave', 'mult')}) y
+sus impulsores, {n('Brasil', 'Impulsor', 'mult')}. El núcleo es industrial y de transporte.
+\item[Colombia.] Sus exportaciones pasan por el núcleo de la cadena: el {pc(exp_cl['Colombia'])} sale de sectores clave, sobre
+todo petróleo y refinación, lo que hace que los choques externos se transmitan rápido al resto.
+\item[México.] Tiene los multiplicadores más bajos en todos los grupos y el contenido importado más alto (de
+{v('México', 'Base', 'imp')} en los sectores base a {v('México', 'Clave', 'imp')} en los clave). Su sector exportador
+está desconectado de la cadena nacional.
+\item[Uruguay.] Es la economía más pequeña y la más agropecuaria en su núcleo: los clave son el campo, los impulsores son la
+agroindustria y el turismo, y entre los dos dan más de la mitad de las exportaciones.
+\end{{description}}
+"""
 
 
 def tabla_oficiales() -> str:
@@ -653,10 +936,9 @@ su demanda vuelve al campo. Los mayores encadenamientos hacia adelante son más 
 Argentina, medios audiovisuales en Brasil, almacenamiento y transporte en Colombia, servicios corporativos en México y
 cereales en Uruguay.
 
-En el otro extremo están las actividades independientes, que compran y venden poco a las demás. Es el grupo que más pesa
-en la economía, con entre {pc(min(ind.values()))} y {pc(max(ind.values()))} del PIB, y lo encabezan el comercio, la
-administración pública y los servicios inmobiliarios. Su efecto sobre el resto llega sobre todo por los salarios que
-pagan, que es lo que mide el multiplicador tipo II de la Parte~\ref{{parte:est}}.
+El capítulo~\ref{{mip:cap:tipologia}} mira por dentro cada uno de los cuatro grupos.
+
+{cap_tipologia()}
 
 \section{{Cuidados al usar las matrices}}
 

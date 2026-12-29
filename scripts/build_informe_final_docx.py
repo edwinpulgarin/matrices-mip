@@ -474,6 +474,17 @@ class R(B.Renderer):
         p._p.append(B.w_run(titulo, B.base_fmt(20, b=True, color=MAR)))
         borde_inferior(p)
         toc = self.par()
+        # Word deja al final del índice un párrafo vacío con el formato de este: se hace mínimo para que no caiga
+        # solo en una hoja cuando el índice llena la página justo
+        pf = toc.paragraph_format
+        pf.space_before = pf.space_after = Pt(0)
+        pf.line_spacing = Pt(1)
+        from docx.enum.text import WD_LINE_SPACING
+        pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+        rpr = toc._p.get_or_add_pPr().makeelement(qn("w:rPr"), {})
+        sz = rpr.makeelement(qn("w:sz"), {qn("w:val"): "2"})
+        rpr.append(sz)
+        toc._p.get_or_add_pPr().append(rpr)
         fld = B.m_el("w:fldSimple", **{"w:instr": instr})
         fld.append(B.w_run("Actualice el índice (clic derecho → Actualizar campo).", B.base_fmt()))
         toc._p.append(fld)
