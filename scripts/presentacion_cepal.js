@@ -11,7 +11,7 @@ const fs = require("fs"), path = require("path"), pptxgen = require("pptxgenjs")
 const ROOT = path.resolve(__dirname, ".."), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const EXT = J("output/informes_html/extensiones_datos.json"), EST = J("reports/metodologia_estructural/datos.json"),
   EMP = J("reports/metodologia_empleo/datos.json"), QD = J("output/presentacion/cuadrantes.json"), // QD: scripts/presentacion_cuadrantes.py
-  MEJ = J("output/presentacion/multemp_ejemplo.json"); // ejemplo del capítulo del multiplicador (scripts/informe_final_textos.py)
+  MEJ = J("output/presentacion/multemp_ejemplo.json"), MR = J("output/presentacion/mip_resultados.json"); // ejemplo del capítulo del multiplicador (scripts/informe_final_textos.py)
 const OUT = path.join(ROOT, "output/presentacion/Presentacion_MIP_CEPAL.pptx");
 const PA = ["Argentina", "Brasil", "Colombia", "México", "Uruguay"];
 const KE = { Argentina: "argentina", Brasil: "brasil", Colombia: "colombia", "México": "mexico", Uruguay: "uruguay" };
@@ -57,6 +57,12 @@ async function tema(f) {
     const x = await z.file(n).async("string");
     if (x.includes("<c:scatterChart>")) z.file(n, x.replace(/<c:pt idx="\d+"><c:v><\/c:v><\/c:pt>/g, ""));
   }
+  // número de lámina nativo: pptxgenjs deja el marcador sin enlazar (idx 4294967295) y el patrón con sldNum="0",
+  // así que «Insertar › Número de diapositiva» no lo reconocía. Se enlaza con idx 12, como hace PowerPoint.
+  for (const n of Object.keys(z.files).filter(n => /^ppt\/(slides\/slide|slideLayouts\/slideLayout|slideMasters\/slideMaster)\d+\.xml$/.test(n))) {
+    const x = await z.file(n).async("string");
+    z.file(n, x.replace(/<p:ph type="sldNum" sz="quarter" idx="4294967295"\/>/g, '<p:ph type="sldNum" sz="quarter" idx="12"/>').replace(/<p:hf sldNum="0" /, "<p:hf "));
+  }
   const o = new JSZip(); // sin entradas de carpeta: algunos servicios en la nube rechazan el archivo
   for (const [n, e] of Object.entries(z.files)) if (!e.dir) o.file(n, await e.async("nodebuffer"), { createFolders: false });
   fs.writeFileSync(f, await o.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
@@ -71,22 +77,23 @@ async function tema(f) {
   const mPortada = await png(matriz(9, (i, j) => i === j ? ["E08A1E", 1] : ["FFFFFF", (0.1 + 0.55 * rnd(i, j)).toFixed(2)]), 1100);
   const mAgenda = await png(matriz(8, (i, j) => i === j ? ["FFFFFF", 1] : ["6FB8E0", (0.12 + 0.6 * rnd(i + 3, j)).toFixed(2)]), 900);
   const mEsq = await png(matriz(4, (i, j) => i === j ? ["FFFFFF", 0.55] : ["FFFFFF", (0.06 + 0.2 * rnd(i, j + 5)).toFixed(2)]), 500);
-  const LOGO = path.join(ROOT, "assets/cepal_logo.png"), MARCA = path.join(ROOT, "assets/cepal_marca.png");
+  const LOGO = path.join(ROOT, "assets/cepal_logo.png"), LOGO_B = path.join(ROOT, "assets/cepal_logo_blanco.png");
 
   // ── diseños ────────────────────────────────────────────────────────────────────────────────────────
   const titulo = (c, w) => ({ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.62, w, h: 0.98, fontSize: 26, bold: true, color: c, align: "left", valign: "top", margin: 0 }, text: "" } });
-  const num = c => ({ x: 12.3, y: 6.91, w: 0.5, h: 0.3, fontSize: 10, color: c, align: "right" });
-  const marca = { image: { path: MARCA, x: 11.2, y: 6.88, w: 0.98, h: 0.37 } };
+  const num = c => ({ x: 12.25, y: 6.96, w: 0.55, h: 0.3, fontSize: 11, color: c, align: "right" });
+  // logotipo completo (emblema, «Naciones Unidas» y CEPAL), sin recortes: 544 × 668 px
+  const marca = { image: { path: LOGO, x: 11.66, y: 6.78, w: 0.513, h: 0.63 } }, marcaB = { image: { path: LOGO_B, x: 11.66, y: 6.78, w: 0.513, h: 0.63 } };
   pres.defineSlideMaster({ title: "Portada", background: { color: BL }, objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 2.45, w: 6.1, h: 1.95, fontSize: 38, bold: true, color: MAR, align: "left", valign: "top", margin: 0 }, text: "" } }] });
   pres.defineSlideMaster({ title: "Agenda", background: { color: AZ }, objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 6.4, y: 0.6, w: 6.2, h: 0.95, fontSize: 48, bold: true, color: BL, align: "left", valign: "middle", margin: 0 }, text: "" } }, marca], slideNumber: num(BL) });
+    { placeholder: { options: { name: "title", type: "title", x: 6.4, y: 0.6, w: 6.2, h: 0.95, fontSize: 48, bold: true, color: BL, align: "left", valign: "middle", margin: 0 }, text: "" } }, marcaB], slideNumber: num(BL) });
   pres.defineSlideMaster({ title: "Contenido", background: { color: BL }, objects: [titulo(MAR, 12.1), marca], slideNumber: num(GRI) });
-  pres.defineSlideMaster({ title: "Contraste", background: { color: AZ }, objects: [titulo(BL, 10.4), marca], slideNumber: num(BL) });
+  pres.defineSlideMaster({ title: "Contraste", background: { color: AZ }, objects: [titulo(BL, 10.4), marcaB], slideNumber: num(BL) });
   pres.defineSlideMaster({ title: "Divisor", background: { color: AZ }, objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 3.0, w: 6.6, h: 1.5, fontSize: 40, bold: true, color: BL, align: "left", valign: "top", margin: 0 }, text: "" } }, marca], slideNumber: num(BL) });
+    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 3.0, w: 6.6, h: 1.5, fontSize: 40, bold: true, color: BL, align: "left", valign: "top", margin: 0 }, text: "" } }, marcaB], slideNumber: num(BL) });
 
-  const SEC = ["Panorama", "Las matrices", "Método y fórmulas", "Emisiones", "Empleo", "Estructura productiva y hogares", "Sectores dominantes", "Validación y cierre", "Anexo"];
+  const SEC = ["Panorama", "Las matrices", "Método y fórmulas", "Resultados de la MIP", "Emisiones", "Empleo", "Estructura productiva y hogares", "Sectores dominantes", "Alcance y cierre", "Anexo"];
   SEC.forEach(t => pres.addSection({ title: t }));
   const nb = t => typeof t === "string" ? t.replace(/(\d) (%|M\b|Mt)/g, "$1\u00A0$2") : Array.isArray(t) ? t.map(q => ({ ...q, text: nb(q.text) })) : t;
   const T = (s, t, o) => s.addText(nb(t), { isTextBox: true, margin: 0, color: TXT, fontSize: 14, valign: "top", align: "left", ...o });
@@ -123,6 +130,8 @@ async function tema(f) {
   const fila = (cs, al = []) => cs.map((c, i) => { const o = typeof c === "object" ? c : { text: String(c) };
     return { text: o.text, options: { align: al[i] || "left", bold: i === 0, border: [NO, NO, LIN, NO], ...(o.options || {}) } }; });
   const MN = "+mn-lt";
+  const FQ = "matrices de análisis estructural y ambientales del proyecto. Argentina, Brasil y México 2018; Colombia y Uruguay 2017.";
+  const LOG = "Escala logarítmica en base 2; el cruce de las líneas es el promedio (= 1). Los valores extremos se dibujan en el borde.";
   const ej = { catAxisLabelColor: TXT, valAxisLabelColor: GRI, catAxisLabelFontSize: 12, valAxisLabelFontSize: 11, catAxisLabelFontFace: MN, valAxisLabelFontFace: MN,
     dataLabelFontFace: MN, dataLabelFontSize: 11, legendFontFace: MN, legendFontSize: 12, legendColor: TXT, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisHidden: true, valAxisLineShow: false };
   const tarjeta = (s, x, y, w, h, color, n) => s.addShape(S.roundRect, { x, y, w, h, rectRadius: 0.14, fill: { color }, line: { type: "none" }, objectName: n });
@@ -231,19 +240,19 @@ async function tema(f) {
     s.addText("Matrices insumo-producto de cinco países de América Latina", { placeholder: "title" });
     T(s, "Emisiones, empleo y estructura productiva de Argentina, Brasil, Colombia, México y Uruguay", { x: 0.7, y: 4.55, w: 5.9, h: 0.9, fontSize: 18 });
     T(s, "Informe de cierre del proyecto · diciembre de 2026", { x: 0.7, y: 6.45, w: 5.8, h: 0.3, fontSize: 13, color: GRI });
-    s.addNotes("Presentación del proyecto completo. Las correspondencias de empleo y algunos criterios ambientales están en validación por el equipo.");
+    s.addNotes("Presentación de cierre del proyecto: método y resultados de las matrices insumo-producto, la extensión ambiental, el empleo y el análisis estructural de cinco países.");
   }
   // ── 2. Agenda ──────────────────────────────────────────────────────────────────────────────────────
   {
     const s = pres.addSlide({ masterName: "Agenda", sectionTitle: SEC[0] });
     s.addImage({ data: mAgenda, x: 0.75, y: 1.35, w: 4.8, h: 4.8, altText: "Motivo de matriz", objectName: "Matriz" });
     s.addText("Agenda", { placeholder: "title" });
-    ["Las matrices: qué construimos y cómo", "Método y fórmulas", "Emisiones de gases de efecto invernadero", "Empleo y ocupaciones", "Estructura productiva y hogares", "Sectores dominantes: los cuadrantes", "Validación y cierre"].forEach((t, i) => {
-      const y = 1.78 + i * 0.7;
-      s.addShape(S.roundRect, { x: 6.4, y, w: 6.3, h: 0.58, rectRadius: 0.29, fill: { color: BL }, line: { type: "none" }, objectName: "Fila " + (i + 1) });
-      T(s, t, { x: 6.8, y, w: 4.95, h: 0.58, fontSize: 17, color: MAR, valign: "middle" });
-      s.addShape(S.ellipse, { x: 12.1, y: y + 0.06, w: 0.46, h: 0.46, fill: { color: AZ }, line: { type: "none" }, objectName: "Círculo" });
-      T(s, String(i + 1), { x: 12.1, y: y + 0.06, w: 0.46, h: 0.46, fontSize: 16, bold: true, color: BL, align: "center", valign: "middle" });
+    ["Las matrices: qué construimos y cómo", "Método y fórmulas", "Resultados de la MIP", "Emisiones de gases de efecto invernadero", "Empleo y ocupaciones", "Estructura productiva y hogares", "Sectores dominantes: los cuadrantes", "Alcance y cierre"].forEach((t, i) => {
+      const y = 1.72 + i * 0.62;
+      s.addShape(S.roundRect, { x: 6.4, y, w: 6.3, h: 0.52, rectRadius: 0.26, fill: { color: BL }, line: { type: "none" }, objectName: "Fila " + (i + 1) });
+      T(s, t, { x: 6.8, y, w: 4.95, h: 0.52, fontSize: 17, color: MAR, valign: "middle" });
+      s.addShape(S.ellipse, { x: 12.12, y: y + 0.05, w: 0.42, h: 0.42, fill: { color: AZ }, line: { type: "none" }, objectName: "Círculo" });
+      T(s, String(i + 1), { x: 12.12, y: y + 0.05, w: 0.42, h: 0.42, fontSize: 15, bold: true, color: BL, align: "center", valign: "middle" });
     });
   }
   // ── 3. Lo esencial ─────────────────────────────────────────────────────────────────────────────────
@@ -291,7 +300,7 @@ async function tema(f) {
   }
   // ── 6. Contraste con oficiales ─────────────────────────────────────────────────────────────────────
   {
-    const s = slide(1, "Contrastamos siete matrices con las oficiales: las diferencias que quedan tienen causa conocida", { fuente: "reports/validacion_oficiales.md, uruguay_validacion.md y sesgo_proporcionalidad.md.", nota: "Brasil: matriz A contra la del IBGE (desvío 0,03 % en 2010 y 0,01 % en 2015). México 2013: matriz Z reconstruida desde el COU. Colombia 2019 y 2021: inversa de Leontief doméstica reconstruida solo con el COU (3,9 % y 4,2 %); el libro de 2019 que se entrega usa el origen importado medido por el DANE y reproduce su Cuadro 5. Argentina 1997: las columnas cierran exactas y la diferencia queda en las filas. Uruguay 2016: no hay correlación calculada; se compara a 11 sectores. Origen importado medido: Argentina 1997, Brasil 2010 y 2015, Colombia 2014–2023, Uruguay 2017 y los cinco libros de México: 19 de los 39." });
+    const s = slide(1, "Contrastamos siete matrices con las oficiales: las diferencias que quedan tienen causa conocida", { fuente: "contraste con las matrices publicadas por INDEC, IBGE, DANE, INEGI y BCU.", nota: "Brasil: matriz A contra la del IBGE (desvío 0,03 % en 2010 y 0,01 % en 2015). México 2013: matriz Z reconstruida desde el COU. Colombia 2019 y 2021: inversa de Leontief doméstica reconstruida solo con el COU (3,9 % y 4,2 %); el libro de 2019 que se entrega usa el origen importado medido por el DANE y reproduce su Cuadro 5. Argentina 1997: las columnas cierran exactas y la diferencia queda en las filas. Uruguay 2016: no hay correlación calculada; se compara a 11 sectores. Origen importado medido: Argentina 1997, Brasil 2010 y 2015, Colombia 2014–2023, Uruguay 2017 y los cinco libros de México: 19 de los 39." });
     const al = ["left", "left", "center", "center", "left"];
     const r = [[H("Caso"), H("Qué se compara"), HC("Correlación"), HC("Desvío"), H("Qué explica la diferencia")],
       ...[["Brasil 2010, 2015", "Coeficientes técnicos", "1,0000", "0,03 %", "Redondeo de la publicación"], ["México 2013", "Consumo intermedio", "0,9998", "3,2 %", "Detalle de los productos"],
@@ -378,7 +387,7 @@ async function tema(f) {
   }
   // ── F7. Cuadrantes ─────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(2, "Los cuadrantes cruzan lo que un sector genera por sí mismo con lo que genera a través de su cadena", { fuente: "scripts/presentacion_cuadrantes.py sobre los libros de análisis estructural y ambientales.", nota: "Los sectores son los relevantes de cada país: al menos 0,2 % de la producción. Cada índice se divide por su promedio simple entre esos sectores, así que el promedio vale 1 y el cruce de los ejes es el promedio. En producción se usan BL y FL tal como están en los libros (normalizados con todas las actividades). Del empleo se excluye el servicio doméstico, que no compra insumos y cuyo empleo es todo directo. Dentro de cada cuadrante los sectores se ordenan por su peso: PIB, emisión directa o empleo. Años: Argentina, Brasil y México 2018; Colombia y Uruguay 2017." });
+    const s = slide(2, "Los cuadrantes cruzan lo que un sector genera por sí mismo con lo que genera a través de su cadena", { fuente: FQ, nota: "Los sectores son los relevantes de cada país: al menos 0,2 % de la producción. Cada índice se divide por su promedio simple entre esos sectores, así que el promedio vale 1 y el cruce de los ejes es el promedio. En producción se usan BL y FL tal como están en los libros (normalizados con todas las actividades). Del empleo se excluye el servicio doméstico, que no compra insumos y cuyo empleo es todo directo. Dentro de cada cuadrante los sectores se ordenan por su peso: PIB, emisión directa o empleo. Años: Argentina, Brasil y México 2018; Colombia y Uruguay 2017." });
     diagrama(s, 1.0, 1.75, 5.1, 4.5, [[MAR, BL, "Por la cadena", "Base, en producción", "Poco por sí mismo, mucho a través de sus proveedores o clientes"], [NAR, TXT, "Dominante", "Clave, en producción", "Mucho por sí mismo y por su cadena"], ["D3DCE4", TXT, "Bajo", "Independiente, en producción", "Poco en las dos dimensiones"], [AZ, BL, "Directo", "Impulsor, en producción", "Mucho por sí mismo, poco por la cadena"]], "Por sí mismo · en producción, hacia atrás (BL) →", "Por la cadena · en producción, hacia adelante (FL) →");
     const c = t => ({ text: fx(t), options: { color: MAR, fontSize: 15 } });
     tabla(s, [[H("Dominio"), H("Horizontal"), H("Vertical"), H("Peso")],
@@ -387,10 +396,87 @@ async function tema(f) {
       fila(["Empleo", c("l_{j} ⁄ l̄"), c("(λ_{j} − l_{j}) ⁄ promedio"), "Empleo"])], { x: 6.75, y: 1.75, w: 5.95, colW: [1.3, 1.25, 2.2, 1.2], rowH: [0.45, 0.62, 0.62, 0.62], fontSize: 14 });
     T(s, rico(["**El promedio vale 1** y es el cruce de los ejes: se toma entre los sectores con al menos 0,2 % de la producción.", "**«Dominante»** es el cuadrante alto en las dos dimensiones. Dentro de cada cuadrante, los sectores se ordenan por su peso.", "**Un año por país,** el del análisis estructural: Argentina, Brasil y México 2018; Colombia y Uruguay 2017."], TXT), { x: 6.75, y: 4.3, w: 5.95, h: 2.4, fontSize: 15, paraSpaceAfter: 10 });
   }
-  divisor(3, "Emisiones", "Cada tonelada del inventario oficial, asignada a la actividad donde ocurre y seguida a lo largo de la cadena.");
+  // ══ RESULTADOS DE LA MIP ═══════════════════════════════════════════════════════════════════════════
+  // datos: output/presentacion/mip_resultados.json (Parte I del informe final)
+  const GR = ["Clave", "Impulsor", "Base", "Independiente"], GRN = ["Clave", "Impulsor: compra más", "Base: vende más", "Independiente"];
+  const ult = p => MR.serie[p][MR.serie[p].length - 1], PF = (p, q, k) => MR.perfil[p][q][k];
+  const rgo = f => { const v = PA.map(f); return [Math.min(...v), Math.max(...v)]; };
+  divisor(3, "Resultados de la MIP", "Cuánto arrastra cada economía, cuánto de ese arrastre se va en importaciones y cómo se reparten sus sectores entre clave, impulsores, base e independientes.",
+    "Esta sección resume la Parte I del informe final. Los mapas y la tipología usan el año del análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017) y los sectores con al menos 0,2 % de la producción.");
+  // ── M1. Multiplicadores en el tiempo ───────────────────────────────────────────────────────────────
+  {
+    const br = MR.serie.Brasil.map(r => r.dom), mx = MR.serie["México"];
+    const s = slide(3, "Brasil y Argentina tienen las cadenas internas más largas; México, la más corta y en descenso", { fuente: "39 matrices insumo-producto del proyecto, versión doméstica. Promedio simple de las actividades de cada matriz.", nota: `Multiplicador medio de producción: cuánta producción nacional genera, en promedio, una unidad de demanda final. Brasil va de ${es(Math.min(...br), 2)} a ${es(Math.max(...br), 2)}. México baja de ${es(mx[0].dom, 2)} en 2008 a ${es(mx[mx.length - 1].dom, 2)} en 2018, mientras el insumo importado sube de ${pc(mx[0].imp)} a ${pc(mx[mx.length - 1].imp)} del consumo intermedio. Los años sin matriz no se dibujan; las líneas unen los años que sí la tienen.` });
+    subt(s, "**Multiplicador medio de producción**, versión doméstica", 0.6, 1.75, 8.3);
+    const xs = PA.flatMap(p => MR.serie[p].map(r => r.anio));
+    s.addChart(CH.scatter, [{ name: "Año", values: xs }, ...PA.map(p => ({ name: p, values: PA.flatMap(q => MR.serie[q].map(r => q === p ? Math.round(1000 * r.dom) / 10 : null)) }))], {
+      x: 0.5, y: 2.05, w: 8.5, h: 4.65, chartColors: PA.map(p => HEXP[p]), lineSize: 2.25, lineDataSymbol: "circle", lineDataSymbolSize: 7, lineDataSymbolLineColor: "FFFFFF", lineDataSymbolLineSize: 0.75, displayBlanksAs: "span",
+      ...ej, valAxisHidden: false, valAxisMinVal: 140, valAxisMaxVal: 195, valAxisMajorUnit: 10, valAxisLabelFormatCode: "0\\,00", valGridLine: { color: "E3EAF0", size: 0.75 },
+      catAxisMinVal: 1996, catAxisMaxVal: 2025, catAxisMajorUnit: 4, catAxisLabelFormatCode: "0", showLegend: true, legendPos: "b", altText: "Multiplicador medio de producción por país y año", objectName: "Gráfico" });
+    panel(s, 9.45, 2.05, 3.25, 4.4, [`**El orden casi no cambia.** Brasil, de ${es(Math.min(...br), 2)} a ${es(Math.max(...br), 2)}; Argentina, estable alrededor de ${es(ult("Argentina").dom, 2)}.`, `**México se acorta:** de ${es(mx[0].dom, 2)} a ${es(mx[mx.length - 1].dom, 2)}, mientras sus insumos importados pasan de ${pc(mx[0].imp)} a ${pc(mx[mx.length - 1].imp)}.`]);
+  }
+  // ── M2. Doméstica frente a total ───────────────────────────────────────────────────────────────────
+  {
+    const [a, b] = rgo(p => ult(p).dif);
+    const s = slide(3, `Si los insumos importados quedaran dentro de la matriz, el arrastre parecería entre ${pc(a)} y ${pc(b)} mayor`, { fuente: "matrices del proyecto, último año de cada país (Argentina 2023, Brasil 2021, Colombia 2024, México 2018, Uruguay 2017).", nota: `Versión total: los insumos importados quedan dentro de la matriz, como si se produjeran en el país. Versión doméstica: van en una fila aparte, junto al valor agregado. La diferencia entre los dos multiplicadores mide cuánto del arrastre de la demanda se filtra en importaciones. Por eso todos los resultados usan la versión doméstica. Insumo importado: parte importada del consumo intermedio de toda la economía.` });
+    subt(s, "**Multiplicador medio**, versión doméstica y total", 0.6, 1.75, 4.6);
+    s.addChart(CH.bar, [{ name: "Doméstica", labels: PA, values: PA.map(p => Math.round(100 * ult(p).dom)) }, { name: "Total", labels: PA, values: PA.map(p => Math.round(100 * ult(p).tot)) }], { x: 0.5, y: 2.05, w: 4.6, h: 4.65, barDir: "col", barGrouping: "clustered", barGapWidthPct: 40, chartColors: [AZ, CIE], ...ej, catAxisLabelFontSize: 11, valAxisMinVal: 0, showLegend: true, legendPos: "b", legendFontSize: 11, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\,00", dataLabelColor: TXT, altText: "Multiplicador doméstico y total", objectName: "Gráfico" });
+    subt(s, "**Insumo importado**, % del consumo intermedio", 5.1, 1.75, 4.1);
+    s.addChart(CH.bar, [{ name: "Insumo importado", labels: PA, values: PA.map(p => ult(p).imp) }], { x: 5.0, y: 2.05, w: 4.1, h: 4.65, barDir: "col", barGapWidthPct: 55, chartColors: [NAR], ...ej, catAxisLabelFontSize: 11, valAxisMinVal: 0, showLegend: false, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\ %", dataLabelColor: TXT, altText: "Insumo importado", objectName: "Gráfico" });
+    panel(s, 9.6, 2.05, 3.1, 4.4, [`**México retiene menos:** ${pc(ult("México").imp)} de sus insumos intermedios es importado, y su versión total exagera el arrastre en ${pc(ult("México").dif)}.`, "**Por eso medimos la versión doméstica:** cuenta solo lo que se produce dentro del país."]);
+  }
+  // ── Q1. Producción: mapa ───────────────────────────────────────────────────────────────────────────
+  {
+    const [a, b] = rango(p => QD[p].mip.resumen.Clave.n);
+    const s = slide(3, `Entre ${a} y ${b} sectores por país son clave: compran y venden por encima del promedio`, { fuente: FQ, nota: "Cada punto es una actividad con al menos 0,2 % de la producción. Horizontal: encadenamiento hacia atrás de Rasmussen (BL). Vertical: hacia adelante con Ghosh (FL). Los dos están normalizados con el promedio de todas las actividades de la matriz, como en los libros. Las etiquetas marcan los dos sectores clave de mayor peso en el PIB. México tiene más actividades (100 relevantes) y por eso más sectores clave, pero pesan menos: 7 % del PIB de las relevantes." });
+    multiples(s, "mip", v => `${v.resumen.Clave.n} clave de ${v.n}`, { n: ["Clave", "Impulsor: compra más", "Base: vende más", "Independiente"], t: "Horizontal: hacia atrás (BL). Vertical: hacia adelante (FL, Ghosh). " + LOG }, p => dom(p, "mip").slice(0, 2));
+  }
+  // ── Q2. Producción: ranking ────────────────────────────────────────────────────────────────────────
+  {
+    const s = slide(3, "La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el agro", { fuente: FQ, nota: "Sectores clave ordenados por su peso en el PIB de las actividades relevantes. Entre paréntesis, BL y FL. Las dos últimas columnas muestran la actividad con el mayor encadenamiento de cada tipo, sea o no clave. Comercio, inmobiliarias y administración pública pesan mucho en el PIB pero no son clave." });
+    const top = (p, k) => QD[p].mip.puntos.reduce((m, t) => t[k] > m[k] ? t : m);
+    const r = [[H("País y año"), HC("Clave"), H("Sectores clave de mayor peso (BL; FL)"), H("Mayor hacia atrás"), H("Mayor hacia adelante")],
+      ...PA.map(p => { const v = QD[p].mip, bl = top(p, "x"), fl = top(p, "y");
+        return fila([`${p} ${anio(p)}`, { text: `${v.resumen.Clave.n} · ${pc(v.resumen.Clave.peso)}`, options: { bold: true, color: OSC } }, dom(p, "mip").slice(0, 2).map(t => `${t.n} (${es(t.x, 2)}; ${es(t.y, 2)})`).join("\n"), `${bl.n} (${es(bl.x, 2)})`, `${fl.n} (${es(fl.y, 2)})`], ["left", "center", "left", "left", "left"]); })];
+    tabla(s, r, { x: 0.6, y: 1.75, w: 12.1, colW: [1.75, 1.3, 4.05, 2.5, 2.5], rowH: [0.45, 0.8, 0.8, 0.8, 0.8, 0.8], fontSize: 14 });
+    T(s, "Clave: número de sectores clave y su peso en el PIB de las actividades relevantes. Entre paréntesis, el índice correspondiente (promedio = 1).", { x: 0.6, y: 6.35, w: 12.1, h: 0.35, fontSize: 12, color: GRI });
+  }
+  // ── M3. Tipología: cuánto pesa cada grupo ──────────────────────────────────────────────────────────
+  {
+    const [a, b] = rgo(p => PF(p, "Independiente", "pib")), [c, e] = rgo(p => PF(p, "Clave", "pib"));
+    const s = slide(3, `Los independientes son entre ${pc(a)} y ${pc(b)} del PIB; los clave, entre ${pc(c)} y ${pc(e)}, pero son los que más arrastran`, { fuente: FQ, nota: `Participaciones sobre los sectores relevantes (al menos 0,2 % de la producción). Exportaciones: Colombia concentra ${pc(PF("Colombia", "Clave", "exp"))} de sus exportaciones en sectores clave (petróleo y refinación); Argentina y Uruguay, ${pc(PF("Argentina", "Impulsor", "exp"))} y ${pc(PF("Uruguay", "Impulsor", "exp"))} en impulsores (agroindustria); México, ${pc(PF("México", "Independiente", "exp"))} en independientes (autopartes, comercio, transporte de carga), cuyos insumos son importados.` });
+    GRN.forEach((q, k) => { const x = 0.75 + k * 2.6;
+      s.addShape(S.ellipse, { x, y: 1.83, w: 0.17, h: 0.17, fill: { color: QC[k] }, line: { type: "none" }, objectName: "Color " + q });
+      T(s, q, { x: x + 0.25, y: 1.74, w: 2.3, h: 0.34, fontSize: 13, bold: k === 0, valign: "middle", objectName: "Leyenda " + q }); });
+    [["PIB", "pib"], ["Exportaciones", "exp"], ["Empleo", "emp"]].forEach(([tt, k], i) => { const x = 0.5 + i * 4.1;
+      subt(s, `**${tt}**, %`, x + 0.1, 2.25, 3.8);
+      s.addChart(CH.bar, GR.map((q, j) => ({ name: GRN[j], labels: PA, values: PA.map(p => PF(p, q, k)) })), { x, y: 2.5, w: 4.0, h: 4.2, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 40, chartColors: QC, ...ej, catAxisLabelFontSize: 12, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1, showLegend: false, showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "[>=0.12]0\\ %;;", dataLabelColor: BL, dataLabelFontSize: 11, altText: `Peso de cada grupo en ${tt.toLowerCase()}`, objectName: "Gráfico " + tt }); });
+  }
+  // ── M4. Tipología: perfil ──────────────────────────────────────────────────────────────────────────
+  {
+    const [a, b] = rgo(p => PF(p, "Clave", "vax")), [c, e] = rgo(p => PF(p, "Independiente", "vax"));
+    const s = slide(3, "Cuanto más arrastra un grupo, menos valor agrega por cada peso producido y más insumos importa", { fuente: FQ, nota: `Multiplicador de producción: promedio de cada grupo ponderado por la producción. Valor agregado: entre ${pc(a)} y ${pc(b)} de la producción en los sectores clave, y entre ${pc(c)} y ${pc(e)} en los independientes. Contenido importado: directo e indirecto, por unidad de demanda final. México tiene los multiplicadores más bajos y el contenido importado más alto en los cuatro grupos.` });
+    const cel = (v, f, hi) => ({ text: f(v), options: { align: "center", ...(hi ? { bold: true, color: AZ } : {}) } });
+    const hdr = (t, k) => ({ text: t, options: { bold: true, color: k === 3 ? TXT : BL, fill: { color: [NAR, AZ, MAR, "C9D3DC"][k] }, align: "center", valign: "middle" } });
+    const r = [[H("País"), { text: "Multiplicador de producción", options: { bold: true, color: BL, fill: { color: MAR }, align: "center", colspan: 4 } }, { text: "Contenido importado", options: { bold: true, color: BL, fill: { color: MAR }, align: "center", colspan: 2 } }],
+      [H(""), ...GR.map(hdr), hdr("Clave", 0), hdr("Independiente", 3)],
+      ...PA.map(p => fila([p, ...GR.map((q, k) => cel(PF(p, q, "mult"), v => es(v, 2), k === 0)), cel(PF(p, "Clave", "imp"), pc, true), cel(PF(p, "Independiente", "imp"), pc)]))];
+    tabla(s, r, { x: 0.6, y: 1.8, w: 8.5, colW: [1.25, 1.1, 1.1, 1.0, 1.5, 0.95, 1.6], rowH: [0.42, 0.42, 0.66, 0.66, 0.66, 0.66, 0.66], fontSize: 14 });
+    T(s, "Promedios ponderados por la producción de cada sector. Contenido importado: directo e indirecto, por unidad de demanda final.", { x: 0.6, y: 6.2, w: 8.5, h: 0.45, fontSize: 12, color: GRI });
+    panel(s, 9.5, 2.05, 3.2, 4.4, [`**Los clave compran mucho:** su valor agregado es apenas ${pc(a)} a ${pc(b)} de lo que producen, y el resto se reparte por la cadena.`, `**Los independientes agregan valor:** ${pc(c)} a ${pc(e)}. Su efecto llega por los salarios que pagan.`], "red");
+  }
+  // ── M5. Tipología: quiénes son ─────────────────────────────────────────────────────────────────────
+  {
+    const s = slide(3, "La energía es clave casi en todas partes, la carne es impulsora en los cinco países y el comercio y el Estado son independientes", { fuente: FQ, nota: "Los dos sectores de mayor peso en el PIB de cada grupo. La refinación del petróleo es clave en Argentina, Brasil, Colombia y México; la electricidad, en Argentina, Brasil y Colombia. La industria de la carne es impulsora en los cinco países. Petróleo y gas son base en Argentina, Brasil y México. En Uruguay los sectores clave son agropecuarios y la generación eléctrica, casi toda renovable en 2017, es base." });
+    const hdr = (t, k) => ({ text: t, options: { bold: true, color: k === 3 ? TXT : BL, fill: { color: [NAR, AZ, MAR, "C9D3DC"][k] }, valign: "middle" } });
+    const r = [[H("País"), ...GRN.map(hdr)], ...PA.map(p => fila([p, ...GR.map(q => MR.top[p][q].slice(0, 2).map(t => t.n).join("\n"))]))];
+    tabla(s, r, { x: 0.6, y: 1.75, w: 12.1, colW: [1.5, 2.65, 2.65, 2.65, 2.65], rowH: [0.45, 0.82, 0.82, 0.82, 0.82, 0.82], fontSize: 14 });
+    T(s, "Los dos sectores de mayor peso en el PIB de cada grupo, entre las actividades con al menos 0,2 % de la producción.", { x: 0.6, y: 6.35, w: 12.1, h: 0.35, fontSize: 12, color: GRI });
+  }
+  divisor(4, "Emisiones", "Cada tonelada del inventario oficial, asignada a la actividad donde ocurre y seguida a lo largo de la cadena.");
   // ── 7. Panorama de emisiones ───────────────────────────────────────────────────────────────────────
   {
-    const s = slide(3, "Uruguay y Brasil tienen un perfil agropecuario; México, uno energético", { fuente: "inventarios nacionales de GEI (INGEI, MCTI, IDEAM, INECC), sin uso de la tierra. CO₂ equivalente con los potenciales del AR5.", nota: "Totales: Argentina 349,5; Brasil 1.159,6; Colombia 201,0; México 764,8; Uruguay 36,6 Mt CO₂e. Emisiones por habitante: tabla de panorama de la nota metodológica ambiental." });
+    const s = slide(4, "Uruguay y Brasil tienen un perfil agropecuario; México, uno energético", { fuente: "inventarios nacionales de GEI (INGEI, MCTI, IDEAM, INECC), sin uso de la tierra. CO₂ equivalente con los potenciales del AR5.", nota: "Totales: Argentina 349,5; Brasil 1.159,6; Colombia 201,0; México 764,8; Uruguay 36,6 Mt CO₂e. Emisiones por habitante: tabla de panorama de la nota metodológica ambiental." });
     subt(s, "**Composición del inventario**, % del total", 0.6, 1.5, 7);
     const B = [["Agropecuario", "Agropecuario", TEA], ["Energía", "Energía", AZ], ["IPPU", "Procesos industriales", NAR], ["Residuos", "Residuos", GRI]], o = ["Uruguay", "Brasil", "Argentina", "Colombia", "México"];
     const tot = p => B.reduce((a, [k]) => a + amb(p).bloques[k], 0);
@@ -401,7 +487,7 @@ async function tema(f) {
   }
   // ── 8. Asignación ──────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(3, "Cada emisión del inventario llega solo a las actividades donde ocurre el proceso que la genera", { osc: true, fuente: "Homologacion_fuentes_MIP.xlsx; prueba automática tests/test_correspondencia.py.", nota: "Ejemplo del criterio: las fugas de gas tras el medidor en Argentina van a quienes compran gas (entre 70 y 100 actividades según el año), no a la refinería. Se corrigió el 17 de diciembre y no cambia los totales." });
+    const s = slide(4, "Cada emisión del inventario llega solo a las actividades donde ocurre el proceso que la genera", { osc: true, fuente: "Homologacion_fuentes_MIP.xlsx; prueba automática tests/test_correspondencia.py.", nota: "Ejemplo del criterio: las fugas de gas tras el medidor en Argentina van a quienes compran gas (entre 70 y 100 actividades según el año), no a la refinería. Se corrigió el 17 de diciembre y no cambia los totales." });
     tarjeta(s, 0.6, 1.9, 7.75, 4.65, MAR, "Panel");
     [["Una lista cerrada por categoría.", "Define qué actividades pueden recibir cada emisión, según la definición del IPCC. Es la misma para los cinco países."], ["Un reparto con la mejor evidencia.", "Balance energético, compras de combustible, carga orgánica del agua residual. Cada pareja lleva un grado de confianza: A, B o C."], ["Los hogares, aparte.", "Cocina, calefacción y vehículos particulares no pertenecen a ninguna actividad productiva."]].forEach(([t, d], i) => {
       T(s, String(i + 1), { x: 0.95, y: 2.15 + i * 1.5, w: 0.6, h: 0.7, fontSize: 36, bold: true, color: CIE, valign: "middle" });
@@ -414,7 +500,7 @@ async function tema(f) {
   }
   // ── 9. Quién emite ─────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(3, "La ganadería es el mayor emisor en cuatro países y la electricidad en México", { fuente: "matrices ambientales del proyecto, último año de cada país. Emisiones directas de las actividades, sin hogares.", nota: "Participación de las cinco mayores: tabla de concentración de la nota ambiental (Argentina 65 %, Brasil 76 %, Colombia 62 %, México 59 %, Uruguay 85 %). En Uruguay, el multiplicador de emisiones de la carne es 21 veces la media, aunque su emisión directa es casi nula." });
+    const s = slide(4, "La ganadería es el mayor emisor en cuatro países y la electricidad en México", { fuente: "matrices ambientales del proyecto, último año de cada país. Emisiones directas de las actividades, sin hogares.", nota: "Participación de las cinco mayores: tabla de concentración de la nota ambiental (Argentina 65 %, Brasil 76 %, Colombia 62 %, México 59 %, Uruguay 85 %). En Uruguay, el multiplicador de emisiones de la carne es 21 veces la media, aunque su emisión directa es casi nula." });
     subt(s, "**Las tres actividades que más emiten**, % de las emisiones de las actividades", 0.6, 1.5, 8.3);
     const et = { Argentina: ["Cría de animales", "Electricidad", "Petróleo y gas"], Brasil: ["Ganadería", "Agricultura", "Transporte terrestre"], Colombia: ["Ganadería", "Electricidad", "Agua residual y residuos"], "México": ["Electricidad", "Bovinos", "Petróleo y gas"], Uruguay: ["Ganadería", "Agua residual y residuos", "Producción de leche"] };
     PA.forEach((p, i) => {
@@ -433,15 +519,15 @@ async function tema(f) {
   {
     const K3 = ["Consumo final", "Inversión (FBK)", "Exportaciones"], comp = p => { const c = amb(p).comp, t = K3.reduce((a, q) => a + c[q], 0); return K3.map(q => c[q] / t); };
     const o = [...PA].sort((a, b) => comp(b)[2] - comp(a)[2]);
-    const s = slide(3, `Más de la mitad de las emisiones productivas de Uruguay responde a exportaciones; en los demás, entre ${pc(comp(o[4])[2])} y ${pc(comp(o[1])[2])}`, { fuente: "matrices ambientales del proyecto. Emisiones generadas dentro del país; no incluye las que contienen las importaciones.", nota: "Huella por componente: multiplicador de emisiones por la demanda final de cada actividad. Se excluye un residuo de existencias menor que 0,2 %." });
+    const s = slide(4, `Más de la mitad de las emisiones productivas de Uruguay responde a exportaciones; en los demás, entre ${pc(comp(o[4])[2])} y ${pc(comp(o[1])[2])}`, { fuente: "matrices ambientales del proyecto. Emisiones generadas dentro del país; no incluye las que contienen las importaciones.", nota: "Huella por componente: multiplicador de emisiones por la demanda final de cada actividad. Se excluye un residuo de existencias menor que 0,2 %." });
     subt(s, "**Emisiones de las actividades según la demanda que las causa**, % del total", 0.6, 1.75, 8.2);
     s.addChart(CH.bar, ["Consumo final", "Inversión", "Exportaciones"].map((n, k) => ({ name: n, labels: o.map(p => `${p} ${amb(p).anio}`), values: o.map(p => comp(p)[k]) })), { x: 0.5, y: 2.05, w: 8.4, h: 4.65, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 45, chartColors: [AZ, GRI, NAR], ...ej, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1, showLegend: true, legendPos: "b", showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "[>=0.04]0\\ %;;", dataLabelColor: BL, altText: "Emisiones por componente de la demanda final", objectName: "Gráfico" });
     panel(s, 9.45, 2.05, 3.25, 4.4, ["**El consumo interno explica la mayor parte** en los otros cuatro países.", "**Para qué sirve:** separa las emisiones que dependen de los hogares y el gobierno de las que dependen de los mercados externos."]);
   }
-  divisor(4, "Empleo", "Quién trabaja en cada sector y cuánto empleo arrastra la demanda de cada uno.");
+  divisor(5, "Empleo", "Quién trabaja en cada sector y cuánto empleo arrastra la demanda de cada uno.");
   // ── 11. Método empleo ──────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "La encuesta de hogares dice quién trabaja en cada sector; cuentas nacionales, cuántos son", { osc: true, fuente: "Correspondencias_CIIU_sector_MIP.xlsx; GEIH 2023 y Matriz de Trabajo (DANE).", nota: "Uruguay es la excepción: no publica empleo por actividad y el nivel sale de la ECH de cada año, 2012, 2016 y 2017 (personas ocupadas). Ejemplo: sector I de Colombia 2023, 30.293 casos, 1.638.979 ocupados expandidos, 1.408.049 trabajos equivalentes a tiempo completo." });
+    const s = slide(5, "La encuesta de hogares dice quién trabaja en cada sector; cuentas nacionales, cuántos son", { osc: true, fuente: "Correspondencias_CIIU_sector_MIP.xlsx; GEIH 2023 y Matriz de Trabajo (DANE).", nota: "Uruguay es la excepción: no publica empleo por actividad y el nivel sale de la ECH de cada año, 2012, 2016 y 2017 (personas ocupadas). Ejemplo: sector I de Colombia 2023, 30.293 casos, 1.638.979 ocupados expandidos, 1.408.049 trabajos equivalentes a tiempo completo." });
     [["Cada persona", "La encuesta trae su rama de actividad, su ocupación y su factor de expansión."], ["Un solo código", "Se usa el más detallado. Nadie se cuenta dos veces, en la clase y en la división."], ["Su participación", "Qué parte del empleo del sector es cada ocupación, sexo o calificación."], ["Nivel oficial", "Ese porcentaje se aplica al empleo de cuentas nacionales."]].forEach(([t, d], i) => {
       const x = 0.6 + i * 3.08;
       tarjeta(s, x, 1.85, 2.88, 2.4, MAR, "Paso " + (i + 1));
@@ -457,7 +543,7 @@ async function tema(f) {
   }
   // ── 12. Panorama empleo ────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "Las mujeres son entre 38 % y 45 % del empleo; los asalariados, entre 57 % en Colombia y 75 % en México", { fuente: "libros MIP_empleo, año foco de cada país. Calificación: grupos de ocupación armonizados con la CIUO-08.", nota: "Unidades: puestos (Argentina, México), ocupaciones (Brasil), trabajo equivalente a tiempo completo (Colombia) y personas (Uruguay). Los niveles no se comparan entre países; las composiciones y los multiplicadores sí. Mujeres en sectores prioritarios frente al resto: México 34/44, Brasil 41/43, Argentina 37/51, Colombia 36/39, Uruguay 38/47 %." });
+    const s = slide(5, "Las mujeres son entre 38 % y 45 % del empleo; los asalariados, entre 57 % en Colombia y 75 % en México", { fuente: "libros MIP_empleo, año foco de cada país. Calificación: grupos de ocupación armonizados con la CIUO-08.", nota: "Unidades: puestos (Argentina, México), ocupaciones (Brasil), trabajo equivalente a tiempo completo (Colombia) y personas (Uruguay). Los niveles no se comparan entre países; las composiciones y los multiplicadores sí. Mujeres en sectores prioritarios frente al resto: México 34/44, Brasil 41/43, Argentina 37/51, Colombia 36/39, Uruguay 38/47 %." });
     const al = ["left", "right", "left", "center", "center", "center", "center", "center"];
     const r = [[H("País y año"), HR("Empleo"), H("Unidad"), HC("Mujeres"), HC("Asalariados"), HC("Calificación alta"), HC("Calificación baja"), HC("Ligado a exportaciones")],
       ...PA.map(p => { const e = emp(p); return fila([`${p} ${e.anio}`, es(e.empleo / 1e6) + " M", { Argentina: "puestos", Brasil: "ocupaciones", Colombia: "tiempo completo", "México": "puestos", Uruguay: "personas" }[p], pc(e.mujeres), pc(e.asalariados), pc(e.calif_alta), pc(e.calif_baja), pc(e.empleo_exportaciones)], al); })];
@@ -469,7 +555,7 @@ async function tema(f) {
   }
   // ── 13. Multiplicador en el tiempo ─────────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "Cada empleo directo sostiene en total entre 1,42 y 1,66 empleos, y el orden entre países casi no cambia", { fuente: "resumen_panel.csv, 35 país-año. Media ponderada por el empleo, multiplicador tipo I.", nota: "Rango de los 35 país-año. En el año foco de cada país va de 1,47 (México) a 1,66 (Colombia). Uruguay: 2012 (1,46), 2016 (1,49) y 2017 (1,48), con la ECH de cada año. México: 2008, 2012 (1,43; puestos solo remunerados), 2013 y 2018. La serie aparte con MIP estimadas por el INEGI (2003–2018) no se grafica. En ambos la línea une los años con MIP. El eje no empieza en cero: las diferencias se ven ampliadas." });
+    const s = slide(5, "Cada empleo directo sostiene en total entre 1,42 y 1,66 empleos, y el orden entre países casi no cambia", { fuente: "resumen_panel.csv, 35 país-año. Media ponderada por el empleo, multiplicador tipo I.", nota: "Rango de los 35 país-año. En el año foco de cada país va de 1,47 (México) a 1,66 (Colombia). Uruguay: 2012 (1,46), 2016 (1,49) y 2017 (1,48), con la ECH de cada año. México: 2008, 2012 (1,43; puestos solo remunerados), 2013 y 2018. La serie aparte con MIP estimadas por el INEGI (2003–2018) no se grafica. En ambos la línea une los años con MIP. El eje no empieza en cero: las diferencias se ven ampliadas." });
     subt(s, "**Empleos totales por cada empleo directo** (el eje empieza en 1,35)", 0.6, 1.75, 8.4);
     const ys = Array.from({ length: 17 }, (_, i) => 2008 + i), v = (p, a) => { const r = EMP.panel.find(q => q.pais === p && q.anio === a); return r ? Math.round(100 * r.mult_empleo) : null; }; // ×100 con coma fija en el formato: la coma decimal no depende de la configuración regional
     s.addChart(CH.line, PA.map(p => ({ name: p, labels: ys.map(String), values: ys.map(a => v(p, a)) })), { x: 0.5, y: 2.05, w: 8.5, h: 4.7, chartColors: PA.map(p => HEXP[p]), ...ej, valAxisHidden: false, valAxisMinVal: 135, valAxisMaxVal: 170, valAxisMajorUnit: 5, valAxisLabelFormatCode: "0\\,00", valGridLine: { color: "E3EAF0", size: 0.75 }, lineSize: 2.5, lineDataSymbolSize: 8, showLegend: true, legendPos: "b", displayBlanksAs: "span", altText: "Multiplicador de empleo por país y año", objectName: "Gráfico" });
@@ -477,7 +563,7 @@ async function tema(f) {
   }
   // ── 13b. El multiplicador, paso a paso ─────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "Cuando decimos 1,66 hablamos de un cociente: todo el empleo que mueve un sector sobre su empleo directo", { fuente: "Multiplicadores_empleo_cinco_paises.xlsx (empleo/); informe final, capítulo «El multiplicador de empleo, paso a paso».", nota: `Sector: l = E / x es el empleo directo por unidad producida (denominador) y λ = Σ l_i L_ij el empleo de toda la economía por unidad de demanda final (numerador); el multiplicador es λ / l. País: M = Σ E·(λ / l) / Σ E, el promedio de los sectores ponderado por su empleo directo. En el informe final y en el libro de Excel λ se escribe e_j y el multiplicador m_j; aquí se usa λ para no confundirlo con las emisiones. El numerador del país no es un conteo de personas: el empleo indirecto de un sector es directo en otro y se cuenta más de una vez. Ejemplo: ${MEJ.actividad.toLowerCase()} de ${MEJ.pais} ${MEJ.anio}, ${es(MEJ.E, 0)} trabajos equivalentes a tiempo completo y ${es(MEJ.x, 0)} millones de pesos de producción. El libro de Excel trae el numerador y el denominador de cada sector, con fórmulas.` });
+    const s = slide(5, "Cuando decimos 1,66 hablamos de un cociente: todo el empleo que mueve un sector sobre su empleo directo", { fuente: "Multiplicadores_empleo_cinco_paises.xlsx (empleo/); informe final, capítulo «El multiplicador de empleo, paso a paso».", nota: `Sector: l = E / x es el empleo directo por unidad producida (denominador) y λ = Σ l_i L_ij el empleo de toda la economía por unidad de demanda final (numerador); el multiplicador es λ / l. País: M = Σ E·(λ / l) / Σ E, el promedio de los sectores ponderado por su empleo directo. En el informe final y en el libro de Excel λ se escribe e_j y el multiplicador m_j; aquí se usa λ para no confundirlo con las emisiones. El numerador del país no es un conteo de personas: el empleo indirecto de un sector es directo en otro y se cuenta más de una vez. Ejemplo: ${MEJ.actividad.toLowerCase()} de ${MEJ.pais} ${MEJ.anio}, ${es(MEJ.E, 0)} trabajos equivalentes a tiempo completo y ${es(MEJ.x, 0)} millones de pesos de producción. El libro de Excel trae el numerador y el denominador de cada sector, con fórmulas.` });
     fcard(s, 0.6, 1.75, 5.95, 2.3, "Un sector", "λ_{j} ⁄ l_{j}", `Numerador: empleo de toda la economía por unidad de demanda final. Denominador: empleo directo por unidad producida.`, { fs: 26 });
     fcard(s, 0.6, 4.25, 5.95, 2.4, "El país", "M = Σ_{j} E_{j} (λ_{j} ⁄ l_{j}) ⁄ Σ_{j} E_{j}", "Promedio de los sectores ponderado por su empleo directo. Así, los sectores que casi no emplean no inflan el número.", { fs: 24 });
     tarjeta(s, 6.75, 1.75, 5.95, 1.95, MAR, "Ejemplo");
@@ -494,7 +580,7 @@ async function tema(f) {
   {
     const pa = emp("Colombia");
     if (Math.abs(pa.mult_empleo - MEJ.M) > 1e-9 || Math.abs(MEJ.aportes.reduce((a, q) => a + q.ap, 0) - MEJ.M) > 1e-6) throw new Error("multemp_ejemplo.json no cuadra con el panel");
-    const s = slide(4, `${es(MEJ.M, 2)} quiere decir: por cada empleo directo, ${es(MEJ.M - 1, 2)} más en la cadena de proveedores`, { fuente: "Multiplicadores_empleo_cinco_paises.xlsx, hoja Colombia 2023; informe final, sección «Del sector al país, con números».", nota: `Cada sector aporta al promedio del país su participación en el empleo por su multiplicador; los aportes de los ${MEJ.sectores} sectores suman ${es(MEJ.M, 3)}. Comercio: ${es(MEJ.aportes[0].sh, 3)} × ${es(MEJ.aportes[0].m, 2)} = ${es(MEJ.aportes[0].ap, 3)}. Es lo mismo que el numerador del país (${es(MEJ.numerador / 1e6, 2)} millones) sobre su empleo directo (${es(MEJ.empleo / 1e6, 2)} millones de trabajos equivalentes a tiempo completo). El tipo I no incluye el gasto de los salarios; con él (tipo II), Colombia ${EMP.tipo2.find(t => t.pais === "Colombia").anio} pasa de ${es(EMP.tipo2.find(t => t.pais === "Colombia").tipo1, 2)} a ${es(EMP.tipo2.find(t => t.pais === "Colombia").tipo2, 2)}.` });
+    const s = slide(5, `${es(MEJ.M, 2)} quiere decir: por cada empleo directo, ${es(MEJ.M - 1, 2)} más en la cadena de proveedores`, { fuente: "Multiplicadores_empleo_cinco_paises.xlsx, hoja Colombia 2023; informe final, sección «Del sector al país, con números».", nota: `Cada sector aporta al promedio del país su participación en el empleo por su multiplicador; los aportes de los ${MEJ.sectores} sectores suman ${es(MEJ.M, 3)}. Comercio: ${es(MEJ.aportes[0].sh, 3)} × ${es(MEJ.aportes[0].m, 2)} = ${es(MEJ.aportes[0].ap, 3)}. Es lo mismo que el numerador del país (${es(MEJ.numerador / 1e6, 2)} millones) sobre su empleo directo (${es(MEJ.empleo / 1e6, 2)} millones de trabajos equivalentes a tiempo completo). El tipo I no incluye el gasto de los salarios; con él (tipo II), Colombia ${EMP.tipo2.find(t => t.pais === "Colombia").anio} pasa de ${es(EMP.tipo2.find(t => t.pais === "Colombia").tipo1, 2)} a ${es(EMP.tipo2.find(t => t.pais === "Colombia").tipo2, 2)}.` });
     subt(s, `**Colombia ${MEJ.anio}: de dónde sale el ${es(MEJ.M, 2)}** (participación × multiplicador)`, 0.6, 1.75, 6.6);
     const ap = MEJ.aportes;
     s.addChart(CH.bar, [{ name: "Aporte", labels: ap.map(q => `${q.sector} · ${pc(q.sh, 1)} × ${es(q.m, 2)}`), values: ap.map(q => Math.round(1000 * q.ap)) }], { x: 0.5, y: 2.1, w: 6.7, h: 3.75, barDir: "bar", barGapWidthPct: 40, chartColors: [COL.accent1], ...ej, catAxisLabelFontSize: 12, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1100, showLegend: false, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\,000", dataLabelColor: TXT, altText: "Aporte de cada sector al multiplicador de empleo de Colombia 2023", objectName: "Gráfico" });
@@ -512,14 +598,14 @@ async function tema(f) {
   }
   // ── 14. Prioritarios ───────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "Los sectores prioritarios combinan industria muy encadenada y actividades intensivas en trabajo", { fuente: "libros MIP_empleo, hoja «Prioritarios y ocupaciones», año foco.", nota: "Criterio: entre las actividades con al menos 0,2 % de la producción, los sectores clave de Rasmussen (BL>1 y FL>1) más las diez de mayor requerimiento total de empleo. Se excluye el servicio doméstico." });
+    const s = slide(5, "Los sectores prioritarios combinan industria muy encadenada y actividades intensivas en trabajo", { fuente: "libros MIP_empleo, hoja «Prioritarios y ocupaciones», año foco.", nota: "Criterio: entre las actividades con al menos 0,2 % de la producción, los sectores clave de Rasmussen (BL>1 y FL>1) más las diez de mayor requerimiento total de empleo. Se excluye el servicio doméstico." });
     const pf = { Argentina: ["27", "46 %", "Enseñanza, confección, construcción, cultivos", "37 %", "51 %"], Brasil: ["21", "29 %", "Ganadería, confección, alimentación, transporte", "41 %", "43 %"], Colombia: ["18", "46 %", "Café, muebles, comercio, transporte", "36 %", "39 %"], "México": ["34", "28 %", "Cultivos, bovinos, servicios de empleo, lácteos", "34 %", "44 %"], Uruguay: ["20", "21 %", "Hortalizas, confección, ganado, carne", "38 %", "47 %"] };
     tabla(s, [[H("País y año"), HC("Sectores"), HC("% del empleo"), H("Ejemplos"), HC("Mujeres: prioritarios"), HC("Mujeres: resto")], ...PA.map(p => fila([`${p} ${foco[p]}`, ...pf[p]], ["left", "center", "center", "left", "center", "center"]))], { x: 0.6, y: 1.8, w: 8.4, colW: [1.6, 1.0, 1.05, 2.5, 1.2, 1.05], rowH: [0.65, 0.76, 0.76, 0.76, 0.76, 0.76], fontSize: 14 });
     panel(s, 9.45, 2.05, 3.25, 4.4, ["**Cómo se eligen:** los sectores clave por sus encadenamientos, más los diez que generan más empleo por unidad de demanda.", "**Qué trae cada libro:** sexo, asalariados, calificación y las tres ocupaciones principales de cada sector."]);
   }
   // ── 15. Empleo y emisiones ─────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(4, "Más de la mitad del empleo está en actividades que generan mucho trabajo y emiten poco", { fuente: "nota metodológica ambiental, capítulo de emisiones y empleo, tabla de «doble dividendo».", nota: "Actividades con multiplicador de empleo igual o mayor que el medio y multiplicador de emisiones igual o menor que el medio, entre las que pesan al menos 0,2 % de la producción. Incluye el servicio doméstico." });
+    const s = slide(5, "Más de la mitad del empleo está en actividades que generan mucho trabajo y emiten poco", { fuente: "nota metodológica ambiental, capítulo de emisiones y empleo, tabla de «doble dividendo».", nota: "Actividades con multiplicador de empleo igual o mayor que el medio y multiplicador de emisiones igual o menor que el medio, entre las que pesan al menos 0,2 % de la producción. Incluye el servicio doméstico." });
     subt(s, "**Empleo en esas actividades**, % del total (número de actividades)", 0.6, 1.75, 6.6);
     const dd = [["Uruguay 2017", .69, 26], ["Colombia 2024", .64, 17], ["Argentina 2022", .61, 19], ["Brasil 2020", .58, 18], ["México 2018", .54, 30]];
     s.addChart(CH.bar, [{ name: "% del empleo", labels: dd.map(d => `${d[0]} (${d[2]})`), values: dd.map(d => d[1]) }], { x: 0.5, y: 2.05, w: 6.7, h: 4.6, barDir: "bar", barGapWidthPct: 45, chartColors: [COL.accent1], ...ej, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 0.8, showLegend: false, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\ %", dataLabelColor: TXT, altText: "Empleo en actividades de alto empleo y bajas emisiones", objectName: "Gráfico" });
@@ -527,10 +613,10 @@ async function tema(f) {
     T(s, "Qué actividades son", { x: 7.9, y: 2.1, w: 4.5, h: 0.35, fontSize: 20, bold: true, color: MAR });
     T(s, rico(["**En varios países:** enseñanza, confección, muebles, comercio y reparación de vehículos.", "**Quedan fuera** la ganadería, que da empleo pero emite mucho, y la energía, que emite mucho y emplea poco.", "**Cómo leerlo:** es una foto de la estructura actual, no una recomendación de inversión. No dice nada sobre la calidad de esos empleos."], TXT), { x: 7.9, y: 2.65, w: 4.5, h: 3.8, fontSize: 17, paraSpaceAfter: 12 });
   }
-  divisor(5, "Estructura productiva y hogares", "Encadenamientos, contenido importado y el efecto del gasto de los salarios según quién los recibe.");
+  divisor(6, "Estructura productiva y hogares", "Encadenamientos, contenido importado y el efecto del gasto de los salarios según quién los recibe.");
   // ── 16. Multiplicadores de producción I y II ───────────────────────────────────────────────────────
   {
-    const s = slide(5, "Brasil tiene las cadenas internas más profundas, y el gasto de los salarios amplía su efecto casi a la mitad", { fuente: "libros de análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017). Actividades con al menos 0,2 % de la producción.", nota: "Producción: promedio simple de las actividades relevantes. Empleo: media ponderada por el empleo de todas las actividades. El tipo II endogeniza solo la remuneración de los asalariados y usa propensiones medias: es un techo. Uruguay usa un solo grupo de hogares con propensión 1 porque falta la ENGIH." });
+    const s = slide(6, "Brasil tiene las cadenas internas más profundas, y el gasto de los salarios amplía su efecto casi a la mitad", { fuente: "libros de análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017). Actividades con al menos 0,2 % de la producción.", nota: "Producción: promedio simple de las actividades relevantes. Empleo: media ponderada por el empleo de todas las actividades. El tipo II endogeniza solo la remuneración de los asalariados y usa propensiones medias: es un techo. Uruguay usa un solo grupo de hogares con propensión 1 porque falta la ENGIH." });
     const G = (tt, a, b, x) => { subt(s, tt, x, 1.75, 4.2);
       s.addChart(CH.bar, [{ name: "Tipo I: proveedores", labels: PA, values: a.map(v => Math.round(100 * v)) }, { name: "Tipo II: con gasto de hogares", labels: PA, values: b.map(v => Math.round(100 * v)) }], { x: x - 0.1, y: 2.05, w: 4.4, h: 4.65, barDir: "col", barGrouping: "clustered", barGapWidthPct: 40, chartColors: [CIE, AZ], ...ej, catAxisLabelFontSize: 11, valAxisMinVal: 0, showLegend: true, legendPos: "b", legendFontSize: 11, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\,00", dataLabelColor: TXT, altText: tt.replace(/\*/g, ""), objectName: "Gráfico" }); };
     const t2 = p => EMP.tipo2.find(t => t.pais === p);
@@ -538,19 +624,9 @@ async function tema(f) {
     G("**Empleo**, por empleo directo", PA.map(p => t2(p).tipo1), PA.map(p => t2(p).tipo2), 4.95);
     panel(s, 9.5, 2.05, 3.2, 4.4, ["**Por qué crece:** el salario pesa más en el valor agregado. En Brasil es el 51 %; en México, el 26 %.", "**El tipo II es un techo:** supone que el ingreso adicional se gasta como el promedio."]);
   }
-  // ── 17. Encadenamientos ────────────────────────────────────────────────────────────────────────────
-  {
-    const s = slide(5, "Los sectores clave pesan entre 7 % y 13 % del PIB, pero son los que más conectan a los demás", { fuente: "libros de análisis estructural. Encadenamientos de Rasmussen (hacia atrás) y de Ghosh (hacia adelante).", nota: "Clave: encadenamiento hacia atrás y hacia adelante mayor o igual que 1. Entre una cuarta y una tercera parte de las actividades cambia de cuadrante si el encadenamiento hacia adelante se mide con Leontief en vez de Ghosh; los libros traen los dos." });
-    subt(s, "**Peso en el PIB por tipo de sector**, %", 0.6, 1.75, 6);
-    const tp = ["Clave", "Impulsor (atrás)", "Base (adelante)", "Independiente"], nm = ["Clave", "Impulsor: compra más", "Base: vende a otros", "Independiente"];
-    s.addChart(CH.bar, tp.map((t, k) => ({ name: nm[k], labels: PA, values: PA.map(p => EST[KE[p]].tipos[t].pib) })), { x: 0.5, y: 2.05, w: 6.7, h: 4.7, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 45, chartColors: [NAR, AZ, MAR, GRI], ...ej, legendFontSize: 11, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1, showLegend: true, legendPos: "b", showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "0\\ %", dataLabelColor: BL, altText: "Peso en el PIB por tipología", objectName: "Gráfico" });
-    const kl = { Argentina: "Cultivos, electricidad, cría de animales", Brasil: "Transporte terrestre, energía, refinación", Colombia: "Petróleo y gas, electricidad, ganadería", "México": "Derivados del petróleo, corporativos, bovinos", Uruguay: "Ganado, leche, silvicultura" };
-    tabla(s, [[H("País"), HC("Clave"), H("Sectores clave de mayor peso")], ...PA.map(p => fila([p, `${EST[KE[p]].tipos.Clave.n} de ${EST[KE[p]].n}`, kl[p]], ["left", "center", "left"]))], { x: 7.6, y: 1.8, w: 5.1, colW: [1.1, 1.05, 2.95], rowH: [0.45, 0.62, 0.62, 0.62, 0.62, 0.62], fontSize: 14 });
-    T(s, rico(["Comercio, inmobiliarias y administración pública pesan mucho en el PIB, pero no son clave: están menos encadenados.", "**Aquí cuentan todas las actividades.** Los cuadrantes usan solo las que pesan al menos 0,2 % de la producción; por eso allí hay menos sectores clave."], TXT), { x: 7.6, y: 5.5, w: 5.1, h: 1.25, fontSize: 13, paraSpaceAfter: 4 });
-  }
   // ── 18. Importado ──────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(5, "Las exportaciones de México llevan 41 % de contenido importado, cerca del triple que las de los demás países", { fuente: "libros de análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017).", nota: "Contenido importado directo e indirecto. Los insumos importados son el 38 % del consumo intermedio de México, frente a 11 %–16 % en los demás." });
+    const s = slide(6, "Las exportaciones de México llevan 41 % de contenido importado, cerca del triple que las de los demás países", { fuente: "libros de análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017).", nota: "Contenido importado directo e indirecto. Los insumos importados son el 38 % del consumo intermedio de México, frente a 11 %–16 % en los demás." });
     subt(s, "**Contenido importado por unidad de demanda final**, directo e indirecto, %", 0.6, 1.75, 8.2);
     const ks = Object.keys(EST.mexico.comp);
     s.addChart(CH.bar, ["Consumo final", "Inversión", "Exportaciones"].map((n, k) => ({ name: n, labels: PA, values: PA.map(p => EST[KE[p]].comp[ks[k]].m) })), { x: 0.5, y: 2.05, w: 8.5, h: 4.65, barDir: "col", barGrouping: "clustered", barGapWidthPct: 55, chartColors: [AZ, CIE, NAR], ...ej, valAxisMinVal: 0, showLegend: true, legendPos: "b", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0\\ %", dataLabelColor: TXT, altText: "Contenido importado por componente", objectName: "Gráfico" });
@@ -558,7 +634,7 @@ async function tema(f) {
   }
   // ── 19. Salarios y deciles ─────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(5, "El ingreso laboral se concentra arriba, y el gasto de los hogares pobres mueve más producción interna", { fuente: "EPH y ENGHo (Argentina 2018), GEIH y ENPH (Colombia 2017), ENIGH (México 2018). Deciles de hogares por ingreso.", nota: "Brasil no se muestra porque la POF publica siete clases de ingreso, no deciles; Uruguay no tiene encuesta de gastos disponible. El 4,3 del primer decil de Colombia refleja que los hogares declaran gastar más de lo que ingresan: no conviene sobreinterpretarlo. Remuneración de mujeres: Argentina 37 %, Brasil 40 %, Colombia 45 %, México 37 %, Uruguay 41 %." });
+    const s = slide(6, "El ingreso laboral se concentra arriba, y el gasto de los hogares pobres mueve más producción interna", { fuente: "EPH y ENGHo (Argentina 2018), GEIH y ENPH (Colombia 2017), ENIGH (México 2018). Deciles de hogares por ingreso.", nota: "Brasil no se muestra porque la POF publica siete clases de ingreso, no deciles; Uruguay no tiene encuesta de gastos disponible. El 4,3 del primer decil de Colombia refleja que los hogares declaran gastar más de lo que ingresan: no conviene sobreinterpretarlo. Remuneración de mujeres: Argentina 37 %, Brasil 40 %, Colombia 45 %, México 37 %, Uruguay 41 %." });
     const D3 = ["Argentina", "Colombia", "México"], dl = Array.from({ length: 10 }, (_, i) => "D" + (i + 1)), g = (p, k) => EST[KE[p]].grupos.map(r => r[k]);
     subt(s, "**Producción interna por unidad de ingreso**, por decil", 0.6, 1.75, 6);
     s.addChart(CH.line, D3.map(p => ({ name: p, labels: dl, values: g(p, "mult") })), { x: 0.5, y: 2.05, w: 6.2, h: 3.95, chartColors: D3.map(p => HEXP[p]), ...ej, valAxisHidden: false, valAxisMinVal: 0, valAxisMaxVal: 5, valAxisMajorUnit: 1, valAxisLabelFormatCode: "0", valGridLine: { color: "E3EAF0", size: 0.75 }, lineSize: 2.5, lineDataSymbolSize: 7, showLegend: true, legendPos: "b", altText: "Producción por unidad de ingreso y decil", objectName: "Gráfico" });
@@ -568,36 +644,18 @@ async function tema(f) {
     T(s, rico(["**Por sexo:** las mujeres reciben entre 37 % (Argentina y México) y 45 % (Colombia) de la remuneración de los asalariados.", "**Cautela:** en el primer decil de Colombia los hogares declaran gastar más de lo que ingresan, y eso infla su valor."], TXT), { x: 0.6, y: 6.08, w: 12.1, h: 0.68, fontSize: 14, paraSpaceAfter: 3 });
   }
   // ══ SECTORES DOMINANTES ════════════════════════════════════════════════════════════════════════════
-  const FQ = "presentacion_cuadrantes.py sobre los libros de análisis estructural y ambientales. Argentina, Brasil y México 2018; Colombia y Uruguay 2017.";
-  const LOG = "Escala logarítmica en base 2; el cruce de las líneas es el promedio (= 1). Los valores extremos se dibujan en el borde.";
-  divisor(6, "Sectores dominantes", "Producción, emisiones y empleo en cuatro cuadrantes: qué sectores pesan más por sí mismos y a través de su cadena.",
+      divisor(7, "Sectores dominantes", "Emisiones y empleo en cuatro cuadrantes, cruzados con los sectores clave de la sección 03: qué sectores pesan más por sí mismos y a través de su cadena.",
     "Los tres análisis usan la misma MIP y el mismo año por país (el del análisis estructural), así que los cuadrantes se pueden cruzar. Método en la lámina «Los cuadrantes cruzan…» de la sección de fórmulas.");
-  // ── Q1. Producción: mapa ───────────────────────────────────────────────────────────────────────────
-  {
-    const [a, b] = rango(p => QD[p].mip.resumen.Clave.n);
-    const s = slide(6, `Entre ${a} y ${b} sectores por país son clave: compran y venden por encima del promedio`, { fuente: FQ, nota: "Cada punto es una actividad con al menos 0,2 % de la producción. Horizontal: encadenamiento hacia atrás de Rasmussen (BL). Vertical: hacia adelante con Ghosh (FL). Los dos están normalizados con el promedio de todas las actividades de la matriz, como en los libros. Las etiquetas marcan los dos sectores clave de mayor peso en el PIB. México tiene más actividades (100 relevantes) y por eso más sectores clave, pero pesan menos: 7 % del PIB de las relevantes." });
-    multiples(s, "mip", v => `${v.resumen.Clave.n} clave de ${v.n}`, { n: ["Clave", "Impulsor: compra más", "Base: vende más", "Independiente"], t: "Horizontal: hacia atrás (BL). Vertical: hacia adelante (FL, Ghosh). " + LOG }, p => dom(p, "mip").slice(0, 2));
-  }
-  // ── Q2. Producción: ranking ────────────────────────────────────────────────────────────────────────
-  {
-    const s = slide(6, "La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el agro", { fuente: FQ, nota: "Sectores clave ordenados por su peso en el PIB de las actividades relevantes. Entre paréntesis, BL y FL. Las dos últimas columnas muestran la actividad con el mayor encadenamiento de cada tipo, sea o no clave. Comercio, inmobiliarias y administración pública pesan mucho en el PIB pero no son clave." });
-    const top = (p, k) => QD[p].mip.puntos.reduce((m, t) => t[k] > m[k] ? t : m);
-    const r = [[H("País y año"), HC("Clave"), H("Sectores clave de mayor peso (BL; FL)"), H("Mayor hacia atrás"), H("Mayor hacia adelante")],
-      ...PA.map(p => { const v = QD[p].mip, bl = top(p, "x"), fl = top(p, "y");
-        return fila([`${p} ${anio(p)}`, { text: `${v.resumen.Clave.n} · ${pc(v.resumen.Clave.peso)}`, options: { bold: true, color: OSC } }, dom(p, "mip").slice(0, 2).map(t => `${t.n} (${es(t.x, 2)}; ${es(t.y, 2)})`).join("\n"), `${bl.n} (${es(bl.x, 2)})`, `${fl.n} (${es(fl.y, 2)})`], ["left", "center", "left", "left", "left"]); })];
-    tabla(s, r, { x: 0.6, y: 1.75, w: 12.1, colW: [1.75, 1.3, 4.05, 2.5, 2.5], rowH: [0.45, 0.8, 0.8, 0.8, 0.8, 0.8], fontSize: 14 });
-    T(s, "Clave: número de sectores clave y su peso en el PIB de las actividades relevantes. Entre paréntesis, el índice correspondiente (promedio = 1).", { x: 0.6, y: 6.35, w: 12.1, h: 0.35, fontSize: 12, color: GRI });
-  }
   // ── Q3. Emisiones: mapa ────────────────────────────────────────────────────────────────────────────
   {
     const arr = p => dom(p, "amb", 2).sort((a, b) => b.y - a.y)[0];
-    const s = slide(6, "La industria de la carne y los lácteos emite poco por sí misma, pero es la que más arrastra por la cadena en los cinco países", { fuente: FQ, nota: `Horizontal: intensidad directa (emisiones por unidad producida) sobre su promedio. Vertical: emisiones indirectas por unidad de demanda final (multiplicador menos intensidad directa) sobre su promedio. Las etiquetas marcan los dos dominantes de mayor emisión directa y el sector con mayor índice vertical. Mayor arrastre: ${PA.map(p => `${p}, ${arr(p).n} (${es(arr(p).y, 1)} veces el promedio)`).join("; ")}. Las actividades sin emisiones directas se dibujan en el borde izquierdo.` });
+    const s = slide(7, "La industria de la carne y los lácteos emite poco por sí misma, pero es la que más arrastra por la cadena en los cinco países", { fuente: FQ, nota: `Horizontal: intensidad directa (emisiones por unidad producida) sobre su promedio. Vertical: emisiones indirectas por unidad de demanda final (multiplicador menos intensidad directa) sobre su promedio. Las etiquetas marcan los dos dominantes de mayor emisión directa y el sector con mayor índice vertical. Mayor arrastre: ${PA.map(p => `${p}, ${arr(p).n} (${es(arr(p).y, 1)} veces el promedio)`).join("; ")}. Las actividades sin emisiones directas se dibujan en el borde izquierdo.` });
     multiples(s, "amb", v => `${pc(v.resumen.Dominante.peso)} en ${v.resumen.Dominante.n} sectores`, { n: ["Dominante", "Emisor directo", "Arrastre por la cadena", "Bajo impacto"], t: "Naranja: parte de la emisión directa en el cuadrante dominante. " + LOG }, p => [...dom(p, "amb").slice(0, 2), arr(p)]);
   }
   // ── Q4. Emisiones: directa frente a huella ─────────────────────────────────────────────────────────
   {
     const N = qn("amb"), d = p => QD[p].amb.resumen[N[0]].peso + QD[p].amb.resumen[N[1]].peso, [a, b] = rango(d), [c, e] = rango(p => QD[p].amb.peso_huella[N[2]]);
-    const s = slide(6, `Entre ${pc(a)} y ${pc(b)} de lo emitido sale de quienes emiten por sí mismos; la mayor porción de la huella, de quienes arrastran`, { fuente: FQ, nota: `Emisión directa: lo que cada sector emite según el inventario. Huella: emisiones de toda la cadena que causa la demanda final de cada sector (h = m · f). Las dos suman lo mismo. En los cinco países, «arrastre por la cadena» es el cuadrante con más huella: entre ${pc(c)} y ${pc(e)}. Es la carne, los lácteos, la comida y otros sectores que compran a la ganadería, la energía o la industria pesada.` });
+    const s = slide(7, `Entre ${pc(a)} y ${pc(b)} de lo emitido sale de quienes emiten por sí mismos; la mayor porción de la huella, de quienes arrastran`, { fuente: FQ, nota: `Emisión directa: lo que cada sector emite según el inventario. Huella: emisiones de toda la cadena que causa la demanda final de cada sector (h = m · f). Las dos suman lo mismo. En los cinco países, «arrastre por la cadena» es el cuadrante con más huella: entre ${pc(c)} y ${pc(e)}. Es la carne, los lácteos, la comida y otros sectores que compran a la ganadería, la energía o la industria pesada.` });
     const G = (tt, f, x) => { subt(s, tt, x, 1.75, 4.1);
       s.addChart(CH.bar, N.map((q, k) => ({ name: q, labels: PA, values: PA.map(p => f(p, q)) })), { x: x - 0.1, y: 2.05, w: 4.3, h: 4.65, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 45, chartColors: QC, ...ej, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1, showLegend: true, legendPos: "b", legendFontSize: 11, showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "[>=0.095]0\\ %;;", dataLabelColor: BL, altText: tt.replace(/\*/g, ""), objectName: "Gráfico" }); };
     G("**Emisión directa** por cuadrante, %", (p, q) => QD[p].amb.resumen[q].peso, 0.6);
@@ -607,7 +665,7 @@ async function tema(f) {
   // ── Q5. Emisiones: ranking ─────────────────────────────────────────────────────────────────────────
   {
     const arr = p => dom(p, "amb", 2).sort((a, b) => b.y - a.y)[0];
-    const s = slide(6, "La ganadería encabeza los sectores dominantes en emisiones de los cinco países, también en México", { fuente: FQ, nota: "En México la electricidad es el mayor emisor directo (lámina «Quién emite»), pero cae en «emisor directo»: sus emisiones indirectas por unidad de demanda están bajo el promedio. Los bovinos, en cambio, superan el promedio en las dos dimensiones. Porcentajes: participación en la emisión directa de las actividades del país." });
+    const s = slide(7, "La ganadería encabeza los sectores dominantes en emisiones de los cinco países, también en México", { fuente: FQ, nota: "En México la electricidad es el mayor emisor directo (lámina «Quién emite»), pero cae en «emisor directo»: sus emisiones indirectas por unidad de demanda están bajo el promedio. Los bovinos, en cambio, superan el promedio en las dos dimensiones. Porcentajes: participación en la emisión directa de las actividades del país." });
     const r = [[H("País y año"), HC("Dominante"), H("Dominantes de mayor emisión (% de la emisión directa)"), H("Mayor arrastre por la cadena")],
       ...PA.map(p => { const v = QD[p].amb, t = arr(p);
         return fila([`${p} ${anio(p)}`, { text: `${pc(v.resumen.Dominante.peso)} · ${v.resumen.Dominante.n}`, options: { bold: true, color: OSC } }, dom(p, "amb").slice(0, 3).map(t => `${t.n} ${pc(t.w)}`).join("   ·   "), `${t.n}: ${es(t.y, 1)} veces el promedio`], ["left", "center", "left", "left"]); })];
@@ -617,13 +675,13 @@ async function tema(f) {
   // ── Q6. Empleo: mapa ───────────────────────────────────────────────────────────────────────────────
   {
     const [a, b] = rango(p => QD[p].emp.resumen.Dominante.n);
-    const s = slide(6, `Entre ${a} y ${b} sectores por país son dominantes en empleo: emplean mucho y sus proveedores también`, { fuente: FQ, nota: "Horizontal: empleo directo por unidad producida sobre su promedio. Vertical: empleo indirecto por unidad de demanda final (requerimiento total menos directo) sobre su promedio. Se excluye el servicio doméstico. Las etiquetas marcan los dos dominantes de más empleo. Unidades: puestos (Argentina, México), ocupaciones (Brasil), tiempo completo (Colombia) y personas (Uruguay); los índices son relativos, así que se comparan entre países." });
+    const s = slide(7, `Entre ${a} y ${b} sectores por país son dominantes en empleo: emplean mucho y sus proveedores también`, { fuente: FQ, nota: "Horizontal: empleo directo por unidad producida sobre su promedio. Vertical: empleo indirecto por unidad de demanda final (requerimiento total menos directo) sobre su promedio. Se excluye el servicio doméstico. Las etiquetas marcan los dos dominantes de más empleo. Unidades: puestos (Argentina, México), ocupaciones (Brasil), tiempo completo (Colombia) y personas (Uruguay); los índices son relativos, así que se comparan entre países." });
     multiples(s, "emp", v => `${pc(v.resumen.Dominante.peso)} en ${v.resumen.Dominante.n} sectores`, { n: ["Dominante", "Empleo directo", "Empleo en la cadena", "Bajo empleo"], t: "Naranja: parte del empleo en el cuadrante dominante. " + LOG }, p => dom(p, "emp").slice(0, 2));
   }
   // ── Q7. Empleo: pesos ──────────────────────────────────────────────────────────────────────────────
   {
     const N = qn("emp"), [a, b] = rango(p => QD[p].emp.resumen[N[1]].peso), [c, e] = rango(p => QD[p].emp.resumen[N[0]].peso);
-    const s = slide(6, `El empleo directo reúne entre ${pc(a)} y ${pc(b)} del empleo; los sectores dominantes, entre ${pc(c)} y ${pc(e)}`, { fuente: FQ, nota: `«Empleo directo»: sectores que emplean mucho por unidad producida, pero cuyos proveedores emplean menos que el promedio. Los dos de más peso: ${PA.map(p => `${p}, ${dom(p, "emp", 1).slice(0, 2).map(t => t.n).join(" y ")}`).join("; ")}. «Dominante»: además de su empleo propio, sus proveedores emplean por encima del promedio. Peso: participación en el empleo de las actividades relevantes, sin el servicio doméstico.` });
+    const s = slide(7, `El empleo directo reúne entre ${pc(a)} y ${pc(b)} del empleo; los sectores dominantes, entre ${pc(c)} y ${pc(e)}`, { fuente: FQ, nota: `«Empleo directo»: sectores que emplean mucho por unidad producida, pero cuyos proveedores emplean menos que el promedio. Los dos de más peso: ${PA.map(p => `${p}, ${dom(p, "emp", 1).slice(0, 2).map(t => t.n).join(" y ")}`).join("; ")}. «Dominante»: además de su empleo propio, sus proveedores emplean por encima del promedio. Peso: participación en el empleo de las actividades relevantes, sin el servicio doméstico.` });
     subt(s, "**Empleo por cuadrante**, % del empleo de las actividades relevantes", 0.6, 1.75, 8.3);
     s.addChart(CH.bar, N.map(q => ({ name: q, labels: PA.map(p => `${p} ${anio(p)}`), values: PA.map(p => QD[p].emp.resumen[q].peso) })), { x: 0.5, y: 2.05, w: 8.5, h: 4.65, barDir: "bar", barGrouping: "stacked", barGapWidthPct: 45, chartColors: QC, ...ej, catAxisOrientation: "maxMin", valAxisMinVal: 0, valAxisMaxVal: 1, showLegend: true, legendPos: "b", showValue: true, dataLabelPosition: "ctr", dataLabelFormatCode: "[>=0.04]0\\ %;;", dataLabelColor: BL, altText: "Empleo por cuadrante", objectName: "Gráfico" });
     panel(s, 9.45, 2.05, 3.25, 4.4, ["**El empleo directo es el grupo más grande:** el comercio y los servicios emplean mucho, pero sus proveedores emplean poco.", "**Los dominantes multiplican:** una unidad de su demanda mueve empleo propio y en la cadena."], "gente");
@@ -631,7 +689,7 @@ async function tema(f) {
   // ── Q8. Empleo: ranking ────────────────────────────────────────────────────────────────────────────
   {
     const cad = p => dom(p, "emp", 2).sort((a, b) => b.y - a.y)[0];
-    const s = slide(6, "La comida fuera del hogar y el agro son dominantes en empleo en los cinco países", { fuente: FQ, nota: "Restaurantes o alimentación fuera del hogar y una actividad agropecuaria aparecen entre los dominantes de los cinco países. La construcción lo es en Brasil y Uruguay. La última columna es el sector con mayor empleo indirecto entre los que tienen poco empleo propio." });
+    const s = slide(7, "La comida fuera del hogar y el agro son dominantes en empleo en los cinco países", { fuente: FQ, nota: "Restaurantes o alimentación fuera del hogar y una actividad agropecuaria aparecen entre los dominantes de los cinco países. La construcción lo es en Brasil y Uruguay. La última columna es el sector con mayor empleo indirecto entre los que tienen poco empleo propio." });
     const r = [[H("País y año"), HC("Dominante"), H("Dominantes de más empleo (% del empleo)"), H("Mayor empleo en la cadena")],
       ...PA.map(p => { const v = QD[p].emp, t = cad(p);
         return fila([`${p} ${anio(p)}`, { text: `${pc(v.resumen.Dominante.peso)} · ${v.resumen.Dominante.n}`, options: { bold: true, color: OSC } }, dom(p, "emp").slice(0, 3).map(t => `${t.n} ${pc(t.w)}`).join("   ·   "), `${t.n}: ${es(t.y, 1)} veces el promedio`], ["left", "center", "left", "left"]); })];
@@ -643,16 +701,16 @@ async function tema(f) {
     const ds = (p, d) => new Set(dom(p, d).map(t => t.c));
     const pares = (p, a, b, sin) => dom(p, a).filter(t => ds(p, b).has(t.c) && !ds(p, sin).has(t.c)).slice(0, 3).map(t => t.n).join(", ") || "—";
     const tres = p => QD[p].sintesis.tres.map(t => t.n).join(", ") || "—";
-    const s = slide(6, "Solo la ganadería es dominante a la vez en producción, emisiones y empleo, y lo es en Colombia, México y Uruguay", { fuente: FQ, nota: "Dominante en producción = sector clave. Cada columna de pares excluye a los que son dominantes en los tres. Orden: por peso en el PIB (producción y emisiones, producción y empleo) o en la emisión directa (emisiones y empleo). En Argentina la cría de animales es clave y dominante en emisiones, pero no en empleo; en Brasil la ganadería es dominante en emisiones y empleo, pero no es clave." });
+    const s = slide(7, "Solo la ganadería es dominante a la vez en producción, emisiones y empleo, y lo es en Colombia, México y Uruguay", { fuente: FQ, nota: "Dominante en producción = sector clave. Cada columna de pares excluye a los que son dominantes en los tres. Orden: por peso en el PIB (producción y emisiones, producción y empleo) o en la emisión directa (emisiones y empleo). En Argentina la cría de animales es clave y dominante en emisiones, pero no en empleo; en Brasil la ganadería es dominante en emisiones y empleo, pero no es clave." });
     const r = [[H("País y año"), H("En los tres"), H("Producción y emisiones"), H("Producción y empleo"), H("Emisiones y empleo")],
       ...PA.map(p => fila([`${p} ${anio(p)}`, { text: tres(p), options: { bold: true, color: OSC } }, pares(p, "mip", "amb", "emp"), pares(p, "mip", "emp", "amb"), pares(p, "amb", "emp", "mip")]))];
     tabla(s, r, { x: 0.6, y: 1.75, w: 8.5, colW: [1.45, 1.6, 2.35, 1.55, 1.55], rowH: [0.6, 0.85, 0.85, 0.85, 0.85, 0.85], fontSize: 13 });
     panel(s, 9.5, 2.05, 3.2, 4.4, ["**Energía e industria pesada** son clave y dominantes en emisiones, pero no en empleo. En Uruguay ese lugar lo ocupan la soja y los cereales.", "**Ningún sector** combina los tres en Argentina ni en Brasil."], "red");
   }
-  divisor(7, "Validación y cierre", "Qué se puede afirmar con estas matrices, qué falta validar y qué se entrega.");
+  divisor(8, "Alcance y cierre", "Qué se puede afirmar con estas matrices, qué decisiones de método conviene conocer y qué se entrega.");
   // ── 20. Qué sí / cuidado ───────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(7, "Qué se puede afirmar con estas matrices y dónde hay que tener cuidado", { fuente: "notas metodológicas del proyecto, secciones de limitaciones.", nota: "Las limitaciones completas están en las cuatro notas metodológicas." });
+    const s = slide(8, "Qué se puede afirmar con estas matrices y dónde hay que tener cuidado", { fuente: "notas metodológicas del proyecto, secciones de limitaciones.", nota: "Las limitaciones completas están en las cuatro notas metodológicas." });
     const bloque = (y, h, fill, col, ic, icf, tt, its) => { tarjeta(s, 0.6, y, 12.1, h, fill, "Bloque " + tt);
       T(s, tt, { x: 0.9, y: y + 0.18, w: 11, h: 0.4, fontSize: 20, bold: true, color: col });
       its.forEach(([a, b], i) => { const x = 0.9 + i * 3.95;
@@ -665,7 +723,7 @@ async function tema(f) {
   }
   // ── 21. Validación ─────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(7, "Para cerrar, necesitamos que el equipo valide cinco criterios", { nota: "El libro de correspondencias tiene columnas «Validación» y «Comentario» para registrar la revisión. Detalle ambiental: México 5622 (rellenos) y 2A4 (caliza); Argentina 1A2gviii (industria no especificada) y diésel de hogares." });
+    const s = slide(8, "Cinco decisiones de método que conviene conocer al usar los resultados", { nota: "Cada una está documentada en el informe final, con su efecto sobre los resultados. Detalle ambiental: México 5622 (rellenos) y 2A4 (caliza); Argentina 1A2gviii (industria no especificada) y diésel de hogares." });
     const q = [["Correspondencias de empleo de Argentina y México", "Son propias: no hay una tabla oficial entre la encuesta y la matriz."], ["Reparto por insumo de trabajo", "Es el ponderador que usamos cuando un código de la encuesta abarca varios sectores."], ["Emisiones con evidencia indirecta", "Rellenos y caliza en México; «industria no especificada» y diésel de hogares en Argentina."], ["Gasto de los hogares en Colombia", "Se apartan las cotizaciones a seguridad social y los créditos, porque no son consumo."], ["Sectores prioritarios", "Los sectores clave más los diez que generan más empleo por unidad de demanda."]];
     s.addShape(S.roundRect, { x: 0.85, y: 1.6, w: 0.34, h: 5.0, rectRadius: 0.17, fill: { color: "C5E1F2" }, line: { type: "none" }, objectName: "Riel" });
     q.forEach(([a, b], i) => { const y = 1.55 + i * 1.03;
@@ -675,15 +733,15 @@ async function tema(f) {
   }
   // ── 22. Entregables ────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(7, "La entrega está ordenada por tema, con un índice de cada archivo", { fuente: "carpeta de entrega final del 28 de diciembre de 2026.", nota: "En la raíz, LEEME.txt dice por dónde empezar e INDICE_de_archivos.xlsx describe cada archivo con su país, año y contenido; cada carpeta trae su propio _LEEME.txt. Esta entrega reemplaza a las anteriores: ya no van 02_Matrices_ambientales (datos de la OCDE, que el equipo descartó) ni los informes HTML que quedaron desactualizados. El informe final reúne las cuatro notas metodológicas, con resultados, preguntas frecuentes y un anexo de notación." });
+    const s = slide(8, "La entrega está ordenada por tema, con un índice de cada archivo", { fuente: "carpeta de entrega final del 28 de diciembre de 2026.", nota: "En la raíz, LEEME.txt dice por dónde empezar e INDICE_de_archivos.xlsx describe cada archivo con su país, año y contenido; cada carpeta trae su propio _LEEME.txt. Esta entrega reemplaza a las anteriores: ya no van 02_Matrices_ambientales (datos de la OCDE, que el equipo descartó) ni los informes HTML que quedaron desactualizados. El informe final reúne las cuatro notas metodológicas, con resultados, preguntas frecuentes y un anexo de notación." });
     const r = [[H("Carpeta"), H("Qué contiene"), H("Para qué sirve")], ...[["01_Informe_final_y_presentacion", "Informe final y esta presentación, en Word, PowerPoint y PDF", "Empezar aquí"], ["02_Matrices_MIP", "39 libros por país, más la serie estimada de México", "Matriz, coeficientes, Leontief y auditoría contra la fuente"], ["03_Emisiones_GEI", "36 libros por país y la homologación", "Emisiones por actividad, huella y trazabilidad"], ["04_Empleo", "Multiplicadores, 35 MIP con empleo y correspondencias", "Empleo directo; numerador y denominador del multiplicador"], ["05_Analisis_estructural", "5 libros, uno por país", "Encadenamientos, tipo II, sexo, área y grupos de ingreso"], ["06_Notas_metodologicas", "Cuatro notas, en Word y PDF", "Detalle técnico de cada componente"], ["07_Informes_interactivos", "Informes HTML", "Explorar los resultados en el navegador"], ["08_Auditorias_y_contrastes", "Libros de control", "Revisar el balanceo y las comparaciones"]].map(f => fila([{ text: f[0], options: { color: AZ } }, f[1], f[2]]))];
     tabla(s, r, { x: 0.6, y: 1.5, w: 12.1, colW: [4.0, 4.3, 3.8], rowH: 0.56, fontSize: 15 });
   }
   // ── 23. Cierre ─────────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(7, "Reflexiones finales", { osc: true, motivo: false, nota: "Próximos pasos: (1) validación del equipo; (2) encuesta de gastos de Uruguay (ENGIH 2016-17), que exige registro en el INE; (3) encuestas de otros años para Colombia." });
+    const s = slide(8, "Reflexiones finales", { osc: true, motivo: false, nota: "Cuatro mensajes para cerrar. El informe final desarrolla cada uno con sus cifras: Parte I (estructuras), Partes II y III (cadena de emisiones y empleo) y Parte IV (hogares)." });
     s.addImage({ data: mAgenda, x: 0.6, y: 1.6, w: 3.1, h: 3.1, altText: "Motivo de matriz", objectName: "Matriz" });
-    T(s, rico(["**Siguiente paso:** la validación del equipo.", "La encuesta de gastos de Uruguay queda como mejora posterior."], BL), { x: 0.6, y: 5.0, w: 3.2, h: 1.6, fontSize: 16, paraSpaceAfter: 6 });
+    T(s, rico(["**39 matrices, 5 países.**", "Un mismo método para producción, emisiones, empleo e ingresos."], BL), { x: 0.6, y: 5.0, w: 3.2, h: 1.6, fontSize: 16, paraSpaceAfter: 6 });
     [["Una base común y auditable", "Las mismas reglas para cinco países, con cada cifra trazada hasta su fuente."], ["Las emisiones y el empleo se entienden mejor en cadena", "La demanda de un sector tiene efectos en otros: la carne y la ganadería son el ejemplo más claro."], ["Los países parten de estructuras distintas", "Brasil y Argentina, con cadenas internas largas; México, con cadenas importadas; Uruguay, con base agropecuaria."], ["Importa quién recibe el ingreso", "El reparto de los salarios entre grupos de hogares cambia el efecto de una misma demanda."]].forEach(([a, b], i) => {
       const y = 1.45 + i * 1.33;
       tarjeta(s, 4.2, y, 8.5, 1.17, MAR, "Mensaje " + (i + 1)); tarjeta(s, 4.2, y, 0.95, 1.17, BL, "Número");
@@ -692,7 +750,7 @@ async function tema(f) {
   }
   // ── Anexo. Notación ────────────────────────────────────────────────────────────────────────────────
   {
-    const s = slide(8, "Anexo: notación", { fuente: "Naciones Unidas (2018); Miller y Blair (2009); notas metodológicas del proyecto.", nota: "Vectores en minúscula negrita, matrices en mayúscula negrita; el acento circunflejo indica la matriz diagonal; ⊤ es la transpuesta; 1 es un vector de unos; n es el número de actividades. En el informe final y en el libro de Excel, λ_j se escribe e_j y el multiplicador de empleo, m_j; aquí se usa λ para no confundirlo con las emisiones. M es la media de λ_j ⁄ l_j ponderada por el empleo E_j. Las matrices que se publican son actividad × actividad, domésticas y a precios básicos." });
+    const s = slide(9, "Anexo: notación", { fuente: "Naciones Unidas (2018); Miller y Blair (2009); notas metodológicas del proyecto.", nota: "Vectores en minúscula negrita, matrices en mayúscula negrita; el acento circunflejo indica la matriz diagonal; ⊤ es la transpuesta; 1 es un vector de unos; n es el número de actividades. En el informe final y en el libro de Excel, λ_j se escribe e_j y el multiplicador de empleo, m_j; aquí se usa λ para no confundirlo con las emisiones. M es la media de λ_j ⁄ l_j ponderada por el empleo E_j. Las matrices que se publican son actividad × actividad, domésticas y a precios básicos." });
     const g = (rows, x, tt) => tabla(s, [[H(tt[0]), H(tt[1])], ...rows.map(([a, b]) => fila([{ text: fx(a), options: { color: MAR, bold: false } }, b]))], { x, y: 1.6, w: 5.95, colW: [1.35, 4.6], rowH: 0.33, fontSize: 13 });
     g([["**q**, **q**^{imp}", "Producción e importaciones por producto"], ["**x**", "Producción por actividad"], ["**U**, **V**", "Utilización y producción del cuadro de oferta y utilización"], ["**D**", "Cuotas de mercado: V q̂⁻¹"], ["**Z**", "Transacciones intermedias actividad × actividad"], ["**y**, **f**", "Demanda final por producto y por actividad"], ["**v**", "Valor agregado por actividad"], ["**A**", "Coeficientes técnicos"], ["**L**", "Inversa de Leontief"], ["**B**, **G**", "Coeficientes de distribución e inversa de Ghosh"], ["**T**, **Mg**", "Impuestos netos y márgenes (valoración)"], ["s_{p}", "Parte doméstica de la oferta del producto p"], ["**r̂**, **ĉ**", "Factores de fila y de columna del RAS"]], 0.6, ["Símbolo", "Matrices y cuentas"]);
     g([["μ_{j}", "Multiplicador de producción"], ["BL_{j}, FL_{j}", "Encadenamientos hacia atrás y hacia adelante"], ["**A**^{*}, **L**^{*}", "Matriz e inversa con los hogares endógenos"], ["**c**, **R**", "Coeficientes de consumo e ingreso laboral de los hogares"], ["μ^{*}_{j}", "Multiplicador tipo II"], ["e_{j}", "Emisiones directas de la actividad"], ["ε_{j}", "Intensidad directa de emisiones"], ["m_{j}", "Multiplicador de emisiones"], ["h_{j}", "Huella de la demanda final"], ["E_{j}", "Empleo de la actividad"], ["l_{j}", "Empleo directo por unidad producida"], ["λ_{j}", "Empleo total por unidad de demanda final"], ["λ_{j} ⁄ l_{j}", "Multiplicador de empleo tipo I"], ["M", "Multiplicador de empleo del país"]], 6.75, ["Símbolo", "Indicadores"]);

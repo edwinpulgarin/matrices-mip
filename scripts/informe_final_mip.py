@@ -442,8 +442,22 @@ def tabla_oficiales() -> str:
 
 # ═══════════════════════════════════════════ texto ═══════════════════════════════════════════
 
+def exportar_presentacion():
+    """Datos de la sección «Resultados de la MIP» de la presentación (scripts/presentacion_cepal.js)."""
+    import json
+    serie = {p: [{"anio": int(r.anio), "dom": float(r.dom_mult_medio), "tot": float(r.tot_mult_medio), "imp": float(r.importado_pct) / 100,
+                  "dif": float(r.dif_mult_medio_pct) / 100, "clave": int(r.dom_claves)}
+                 for _, r in SERIE[SERIE.pais == p].sort_values("anio").iterrows()] for p in PA}
+    perf = {p: {q: {k: float(v) for k, v in PERF[p].loc[q].items()} for q in GRUPOS} for p in PA}
+    top = {p: {q: [{"n": s.nombre, "pib": float(s.peso_pib), "ex": float(s.orient_export)}
+                   for _, s in TIP[p][TIP[p].grupo == q].sort_values("peso_pib", ascending=False).head(3).iterrows()] for q in GRUPOS} for p in PA}
+    out = ROOT / "output" / "presentacion" / "mip_resultados.json"
+    out.write_text(json.dumps({"serie": serie, "perfil": perf, "top": top}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def parte_mip() -> str:
     figuras()
+    exportar_presentacion()
     s = SERIE
     n_lib = len(D)
     medido = {"Argentina": [1997], "Brasil": [2010, 2015], "Colombia": list(range(2014, 2024)), "México": [2008, 2012, 2013, 2018],
