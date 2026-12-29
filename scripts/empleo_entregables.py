@@ -44,7 +44,16 @@ def main():
     f = ROOT / "output" / "informes_html" / "informe_empleo.html"
     if f.exists():
         hechos.append(copiar(f, "informe"))
-    for f in ("uruguay_bcu_ciiu4.csv", "cno2001_eph.csv"):
+    # Uruguay COU 2012 (107 actividades): el anexo del COU 2016 llevado a 2012 (empleo_puente.uruguay_2012)
+    import sys
+    import pandas as pd
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import empleo_puente as pu
+    u = pd.read_csv(ROOT / "data" / "empleo" / "uruguay_bcu_ciiu4.csv", dtype=str)
+    u.insert(1, "bcu_cou2012", [pu.uruguay_2012(b, c) for b, c in zip(u.bcu, u.ciiu5)])
+    u.rename(columns={"bcu": "bcu_cou2016"}).to_csv(ROOT / "data" / "empleo" / "uruguay_bcu_ciiu4_cou2012.csv", index=False,
+                                                    encoding="utf-8")
+    for f in ("uruguay_bcu_ciiu4.csv", "uruguay_bcu_ciiu4_cou2012.csv", "cno2001_eph.csv"):
         hechos.append(copiar(ROOT / "data" / "empleo" / f, "correspondencias"))
     libros = sorted((DEST / "MIP_con_empleo").glob("*/MIP_empleo_*.xlsx"))
     print(f"{len(libros)} libros MIP con empleo; {len(hechos)} archivos copiados a {DEST.relative_to(ROOT)}/")

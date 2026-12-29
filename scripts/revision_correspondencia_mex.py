@@ -1,5 +1,5 @@
 """
-México 2008, 2013 y 2018 — reglas oficiales de correspondencia inventario ↔ MIP. Las ejecuta scripts/ambiental_vectores.py.
+México 2008, 2012, 2013 y 2018 — reglas oficiales de correspondencia inventario ↔ MIP. Las ejecuta scripts/ambiental_vectores.py.
 
 Fuentes nuevas frente a `ambiental_mex.py`:
  · SENER, Balance Nacional de Energía 2018: Cuadro 16 (p. 36, transporte), Cuadro 18 (p. 38) y Figura 20 (p. 40), por rama.
@@ -110,6 +110,12 @@ def mip_clase(anio: int = ANIO) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
     """Uso total (doméstico + importado) a nivel clase; filas = clase, columnas = clase compradora.
     Devuelve (matriz, consumo privado por clase, producción doméstica por clase)."""
     raw = ZIP_MIP[1].parent
+    if anio == 2012:
+        # La actualización de la MIP 2012 (año base 2008) se publica solo hasta rama. Los pesos por clase (compras de
+        # combustibles, fertilizantes y lubricantes; consumo privado; producción por clase para la carga orgánica) se toman
+        # de la MIP 2008 por clase: mismo año base y misma clasificación (SCIAN 2007). Solo reparten dentro de cada
+        # categoría del inventario; los totales son los del INEGyCEI 2012.
+        return mip_clase(2008)
     if anio == 2008:
         z = zipfile.ZipFile(raw / "MEX_MIP_2008.zip")
 
@@ -389,16 +395,17 @@ def main() -> None:
         print((g.head(8).round(3)).to_string())
 
 
-def corrida(anios=(2008, 2013, 2018)):
+def corrida(anios=(2008, 2012, 2013, 2018)):
     import revision_comun as rc
     est, ctrl = [], []
     for y in anios:
         r = calcular(y)
         R = r["R"]
-        est.append(rc.estado("mexico", y, R))
         ctrl.append(rc.controles("mexico", y, R, float(R.puente().total_Mt.sum())))
         print(f"── {y}: hogares en 1A3b {r['aux']['s_hog']:.1%}")
-        print(rc.cambios("mexico", y, R, 10).to_string())
+        if (rc.TRAZAS / f"reparto_mexico_{y}.csv").exists():          # 2012 no estaba en la entrega anterior
+            est.append(rc.estado("mexico", y, R))
+            print(rc.cambios("mexico", y, R, 10).to_string())
         co2 = r["E"].set_index("code")["CO2"]
         b = bne(y)
         print({c: round(sum(b["B"][k] for k in l) / float(co2[c]), 3) for c, l in CONCILIA.items()}, "1A2m", round(float(co2["1A2m"]), 2),

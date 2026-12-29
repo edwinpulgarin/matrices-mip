@@ -10,9 +10,9 @@ Se reabre cada libro entregado, se lee la hoja «Z consumos intermedios» y se c
 
 | Qué contiene la hoja Z del libro | Libros |
 |:--|--:|
-| doméstica | 38 |
+| doméstica | 39 |
 
-**Los 38 libros publican la Z doméstica**, y con ella se calculan los coeficientes técnicos, la inversa de Leontief y los multiplicadores de cada libro.
+**Los 39 libros publican la Z doméstica**, y con ella se calculan los coeficientes técnicos, la inversa de Leontief y los multiplicadores de cada libro.
 
 ## 2. Por qué los indicadores tienen que bajar
 
@@ -28,12 +28,12 @@ Lo empírico —y lo que sí hay que leer— es la **magnitud** de la brecha, qu
 
 ### La salvedad del balanceo
 
-La desigualdad de arriba vale para el SUT tal como sale de la valoración. Pero el RAS se corre **por separado en cada versión**, así que en los libros donde interviene la monotonía puede romperse en celdas sueltas. Medido en los 38 casos:
+La desigualdad de arriba vale para el SUT tal como sale de la valoración. Pero el RAS se corre **por separado en cada versión**, así que en los libros donde interviene la monotonía puede romperse en celdas sueltas. Medido en los 39 casos:
 
 | Nivel | Qué es | Mínimo de la diferencia total − doméstica |
 |:--|:--|--:|
-| Celda de A | `aᵢⱼ` | -6.13e-05 |
-| Celda de L | `lᵢⱼ` | -5.97e-05 |
+| Celda de A | `aᵢⱼ` | -1.93e-03 |
+| Celda de L | `lᵢⱼ` | -4.35e-04 |
 | Columna de A | **coeficiente técnico `Σᵢaᵢⱼ`** | 0.00e+00 |
 | Columna de L | **multiplicador de producción** | 0.00e+00 |
 
@@ -41,15 +41,16 @@ La desigualdad de arriba vale para el SUT tal como sale de la valoración. Pero 
 
 El mínimo exacto de 0,00 corresponde a sectores sin consumo intermedio —servicio doméstico y actividades de hogares—, cuya columna de `A` es nula en las dos versiones y cuyo multiplicador es 1,0000 en ambas. No es un sector con producción cero: son actividades sin insumos.
 
-Ocurre en 1 de los 38 casos, y son exactamente los 1 donde el RAS actúa sobre la versión doméstica: sin balanceo la desigualdad no falla nunca.
+Ocurre en 2 de los 39 casos, y son exactamente los 2 donde el RAS actúa sobre la versión doméstica: sin balanceo la desigualdad no falla nunca.
 
 | País | Año | RAS doméstica | RAS total | Celdas de A que bajan | Mín. `Δaᵢⱼ` |
 |:--|--:|:-:|:-:|--:|--:|
 | Argentina | 1997 | sí | sí | 9.49 % | -6.1e-05 |
+| Colombia | 2023 | sí | sí | 7.93 % | -1.9e-03 |
 
 Y el RAS corre acá sobre **las dos versiones**, no sólo sobre la doméstica. Eso importa porque hubo una época en que no era así: cuando el desbalance lo creaba el corte por origen, el SUT total entraba cuadrado y el doméstico no, y el balanceo terminaba tapando el residuo del supuesto de proporcionalidad (§8.33). Hoy ese residuo ya no existe —el ajuste CIF/FOB se anota con nombre y el origen medido se escala contra la oferta— y lo que queda es un desbalance de la fuente, igual en las dos versiones.
 
-Cierre de Leontief en las dos versiones: `L·f = x` en la doméstica y `L·(f − m) = x` en la total, con residuo relativo máximo 6.8e-17.
+Cierre de Leontief en las dos versiones: `L·f = x` en la doméstica y `L·(f − m) = x` en la total, con residuo relativo máximo 2.4e-14.
 
 ## 3. Cuánto cambia, por país y por año
 
@@ -95,12 +96,12 @@ Cierre de Leontief en las dos versiones: `L·f = x` en la doméstica y `L·(f �
 | 2016 | MUPNI · medido | 61 | 14.2 % | 0.4206 | 0.5018 | 1.7079 | 2.0170 | **+18.10 %** | +19.31 % | +79.33 % |
 | 2017 | MUPNI · medido | 61 | 14.2 % | 0.4197 | 0.5011 | 1.7024 | 2.0065 | **+17.86 %** | +19.39 % | +78.75 % |
 | 2018 | MUPNI · medido | 61 | 14.5 % | 0.4185 | 0.5006 | 1.7019 | 2.0080 | **+17.99 %** | +19.64 % | +79.01 % |
-| 2019 | MUPNI · medido | 61 | 14.7 % | 0.4206 | 0.5033 | 1.7073 | 2.0174 | **+18.16 %** | +19.67 % | +79.29 % |
-| 2020 | COU · proporcionalidad | 61 | 14.0 % | 0.4271 | 0.5082 | 1.7272 | 2.0293 | **+17.49 %** | +18.99 % | +73.61 % |
-| 2021 | COU · proporcionalidad | 61 | 15.3 % | 0.4235 | 0.5126 | 1.7273 | 2.0726 | **+19.99 %** | +21.06 % | +84.26 % |
-| 2022 | COU · proporcionalidad | 61 | 16.7 % | 0.4205 | 0.5172 | 1.7227 | 2.1087 | **+22.41 %** | +23.00 % | +95.75 % |
-| 2023 | COU · proporcionalidad | 61 | 14.6 % | 0.4245 | 0.5099 | 1.7346 | 2.0618 | **+18.86 %** | +20.14 % | +77.93 % |
-| 2024 | COU · proporcionalidad | 61 | 13.6 % | 0.4254 | 0.5057 | 1.7357 | 2.0349 | **+17.24 %** | +18.87 % | +70.56 % |
+| 2019 | MUPNI · medido | 61 | 14.7 % | 0.4202 | 0.5033 | 1.7059 | 2.0175 | **+18.26 %** | +19.77 % | +79.99 % |
+| 2020 | MUPNI · medido | 61 | 14.6 % | 0.4265 | 0.5113 | 1.7218 | 2.0393 | **+18.44 %** | +19.86 % | +78.82 % |
+| 2021 | MUPNI · medido | 61 | 16.2 % | 0.4226 | 0.5133 | 1.7195 | 2.0740 | **+20.61 %** | +21.45 % | +88.85 % |
+| 2022 | MUPNI · medido | 61 | 18.7 % | 0.4137 | 0.5178 | 1.6942 | 2.1075 | **+24.39 %** | +25.15 % | +110.23 % |
+| 2023 | MUPNI · medido | 61 | 15.7 % | 0.4235 | 0.5106 | 1.7226 | 2.0654 | **+19.91 %** | +20.58 % | +85.50 % |
+| 2024 | COU · estructura medida de 2023 | 61 | 14.3 % | 0.4257 | 0.5057 | 1.7305 | 2.0349 | **+17.59 %** | +18.79 % | +73.62 % |
 
 ### México
 
@@ -108,6 +109,7 @@ Cierre de Leontief en las dos versiones: `L·f = x` en la doméstica y `L·(f �
 |----:|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 2013 | COU · medido | 262 | 32.5 % | 0.3581 | 0.4962 | 1.5174 | 2.0445 | **+34.74 %** | +38.58 % | +244.13 % |
 | 2008 | MIP oficial INEGI | 262 | 29.7 % | 0.3482 | 0.4783 | 1.5110 | 1.9783 | **+30.92 %** | +37.35 % | +207.10 % |
+| 2012 | MIP oficial INEGI | 259 | 33.1 % | 0.3311 | 0.4804 | 1.4751 | 2.0150 | **+36.60 %** | +45.08 % | +271.26 % |
 | 2013 | MIP oficial INEGI | 262 | 32.5 % | 0.3581 | 0.4962 | 1.5185 | 2.0485 | **+34.90 %** | +38.58 % | +244.25 % |
 | 2018 | MIP oficial INEGI | 263 | 38.2 % | 0.3130 | 0.4728 | 1.4338 | 2.0279 | **+41.44 %** | +51.06 % | +359.68 % |
 
@@ -125,15 +127,15 @@ Cierre de Leontief en las dos versiones: `L·f = x` en la doméstica y `L·(f �
 |:--|--:|--:|--:|--:|--:|--:|--:|
 | Argentina | 8 | 10.5 % | 1.7550 | 2.0109 | **+14.58 %** | +15.20 % | +58.85 % |
 | Brasil | 12 | 10.8 % | 1.8388 | 2.1452 | **+16.65 %** | +14.32 % | +62.82 % |
-| Colombia | 11 | 14.5 % | 1.7163 | 2.0352 | **+18.58 %** | +19.83 % | +79.88 % |
-| México | 4 | 33.2 % | 1.4952 | 2.0248 | **+35.50 %** | +41.39 % | +263.79 % |
+| Colombia | 11 | 15.0 % | 1.7108 | 2.0365 | **+19.04 %** | +20.19 % | +83.12 % |
+| México | 5 | 33.2 % | 1.4912 | 2.0228 | **+35.72 %** | +42.13 % | +265.28 % |
 | Uruguay | 3 | 15.8 % | 1.6422 | 1.9861 | **+20.97 %** | +24.61 % | +101.59 % |
 
 El orden de la brecha es el orden de la apertura importadora, no del tamaño de la economía: donde la producción usa más insumo importado, más se infla la matriz total.
 
 ### El efecto que más importa: la versión total borra las diferencias entre países
 
-En la matriz doméstica los cinco países se reparten entre **1,50 y 1,84**; en la total se amontonan entre **1,99 y 2,15**. La brecha entre el mayor y el menor multiplicador medio pasa de **23 %** a **8 %**.
+En la matriz doméstica los cinco países se reparten entre **1,49 y 1,84**; en la total se amontonan entre **1,99 y 2,15**. La brecha entre el mayor y el menor multiplicador medio pasa de **23 %** a **8 %**.
 
 No es casualidad: el multiplicador de la matriz total mide cuánta producción —de donde sea— hace falta por unidad de demanda, y eso es parecido en cualquier economía. El de la matriz doméstica mide cuánta producción **del propio país** se activa, que es la pregunta de política. México es el caso extremo: con la matriz doméstica queda último (1,49) porque su cadena local es corta, y con la total pasa a ser indistinguible del resto (2,02). **La lectura de «profundidad de la cadena doméstica» sólo existe en la versión que se publica.**
 
@@ -168,14 +170,15 @@ Que todos los multiplicadores suban no implica que suban parejo. Si el orden cam
 | Colombia | 2016 | 0.8449 | 0.9638 | 7/10 | 9 de 61 | Fabricación de aparatos y equipo eléctrico;  | +56.6 % |
 | Colombia | 2017 | 0.8327 | 0.9599 | 7/10 | 11 de 61 | Fabricación de vehículos automotores, remolq | +61.1 % |
 | Colombia | 2018 | 0.8039 | 0.9503 | 6/10 | 14 de 61 | Fabricación de vehículos automotores, remolq | +70.9 % |
-| Colombia | 2019 | 0.8440 | 0.9672 | 6/10 | 12 de 61 | Fabricación de aparatos y equipo eléctrico;  | +55.9 % |
-| Colombia | 2020 | 0.8441 | 0.9714 | 6/10 | 9 de 61 | Fabricación de vehículos automotores, remolq | +59.5 % |
-| Colombia | 2021 | 0.8430 | 0.9694 | 5/10 | 9 de 61 | Fabricación de aparatos y equipo eléctrico;  | +62.8 % |
-| Colombia | 2022 | 0.8264 | 0.9689 | 5/10 | 9 de 61 | Fabricación de aparatos y equipo eléctrico;  | +69.5 % |
-| Colombia | 2023 | 0.8710 | 0.9768 | 5/10 | 12 de 61 | Fabricación de aparatos y equipo eléctrico;  | +59.5 % |
-| Colombia | 2024 | 0.8799 | 0.9787 | 5/10 | 11 de 61 | Fabricación de aparatos y equipo eléctrico;  | +55.6 % |
+| Colombia | 2019 | 0.8449 | 0.9641 | 6/10 | 12 de 61 | Fabricación de vehículos automotores, remolq | +55.9 % |
+| Colombia | 2020 | 0.8503 | 0.9665 | 6/10 | 11 de 61 | Fabricación de vehículos automotores, remolq | +62.9 % |
+| Colombia | 2021 | 0.8453 | 0.9696 | 5/10 | 11 de 61 | Fabricación de aparatos y equipo eléctrico;  | +68.8 % |
+| Colombia | 2022 | 0.8257 | 0.9643 | 5/10 | 12 de 61 | Fabricación de aparatos y equipo eléctrico;  | +66.6 % |
+| Colombia | 2023 | 0.8869 | 0.9685 | 5/10 | 9 de 61 | Fabricación de aparatos y equipo eléctrico;  | +60.7 % |
+| Colombia | 2024 | 0.8834 | 0.9741 | 5/10 | 10 de 61 | Fabricación de aparatos y equipo eléctrico;  | +56.6 % |
 | México | 2013 | 0.6341 | 0.8957 | 0/10 | 75 de 262 | Fabricación de equipo de audio y de video | +243.7 % |
 | México | 2008 | 0.5859 | 0.8916 | 0/10 | 92 de 262 | Fabricación de equipo de audio y de video | +284.8 % |
+| México | 2012 | 0.5312 | 0.9009 | 0/10 | 97 de 259 | Fabricación de equipo de audio y de video | +331.4 % |
 | México | 2013 | 0.6334 | 0.8922 | 0/10 | 74 de 262 | Fabricación de equipo de audio y de video | +244.9 % |
 | México | 2018 | 0.4315 | 0.9197 | 0/10 | 102 de 263 | Fabricación de computadoras y equipo perifér | +210.1 % |
 | Uruguay | 2012 | 0.8878 | 0.9498 | 4/10 | 25 de 107 | Fabricación de gas, distribución de combusti | +93.0 % |

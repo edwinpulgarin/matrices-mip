@@ -272,6 +272,7 @@ Argentina,2023,SERVICIOS DE MANTENIMIENTO Y REPARACION ,SERVICIO DE TRANSPORTE A
 Argentina,2023,C SERVICIOS DE TRANSPORTE POR CARRETERA ,ELABORACION DE PRODUCTOS LACTE,47768.37255108295,48555.549714065,787.1771629820432,1.6479045044715412,643 C - Servicios de transporte por carretera - Carga,Elaboración de productos lácteos
 Argentina,2023,SEMILLAS Y FRUTOS OLEAGINOSOS,CULTIVOS AGRICOLAS SERVICIOS A,265588.4454043981,264805.56763807766,-782.8777663204237,-0.29477101879502904,Semillas y frutos oleaginosos,"Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, e"
 Argentina,2023,C SERVICIOS DE TRANSPORTE POR CARRETERA ,FABRICACION DE MAQUINARIA DE U,47310.18024239705,48081.16689023805,770.9866478409967,1.629642169805298,643 C - Servicios de transporte por carretera - Carga,Fabricación de maquinaria de uso especial
+Colombia,2023,34,045,5840.0,5069.476114516296,-770.5238854837044,-13.193902148693567,Químicos básicos,"Fabricación de sustancias químicas básicas, abonos y compues"
 Argentina,2023,C SERVICIOS DE TRANSPORTE POR CARRETERA ,SERVICIO DE TRANSPORTE AUTOMOT,52376.7114903268,53141.40224728694,764.690756960139,1.4599823761393762,643 C - Servicios de transporte por carretera - Carga,Servicio de transporte automotor
 Argentina,2023,ABONOS Y PLAGUICIDAS,CULTIVOS AGRICOLAS SERVICIOS A,1313982.1429643056,1313234.172552093,-747.9704122126568,-0.05692394042169076,Abonos y plaguicidas,"Cultivos agrícolas. 014 - Servicios agrícolas y pecuarios, e"
 Argentina,2023,SG SEGUROS GENERALES,COMERCIO MAYORISTA,31998.371379617423,32745.42259391393,747.0512142965053,2.3346538654538147,713 SG - Seguros Generales,Comercio mayorista
@@ -279,28 +280,67 @@ Argentina,2023,PRI SALUD PRIVADA,SERVICIOS SOCIALES Y DE SALUD ,1189718.84079386
 Argentina,2023,C SERVICIOS DE TRANSPORTE POR CARRETERA ,FABRICACION DE PAPEL Y DE PROD,43726.98493600059,44428.402803279474,701.4178672788839,1.604084682045855,643 C - Servicios de transporte por carretera - Carga,Fabricación de papel y de productos de papel
 Argentina,2023,C SERVICIOS DE TRANSPORTE POR CARRETERA ,ELABORACION DE PRODUCTOS DE PA,42087.865797477905,42779.051438913564,691.1856414356589,1.6422444529774134,643 C - Servicios de transporte por carretera - Carga,Elaboración de productos de panadería
 Argentina,2023,SERVICIOS COMERCIALES AL POR MENOR,FABRICACION DE OTROS PRODUCTOS,260841.14992164267,260154.77590019323,-686.3740214494464,-0.2631387040179952,Servicios comerciales al por menor,Fabricación de otros productos químicos (excl 24210 - Fabric
+Colombia,2023,34,048,3994.0,3529.395220934537,-464.60477906546294,-11.632568329130269,Químicos básicos,Fabricación de productos de caucho y de plástico
+Colombia,2023,23,A0102,12779.0,13144.815858675116,365.81585867511603,2.862632903005838,"Productos de molinería, almidones y productos derivados del ",Ganadería
+Colombia,2023,37,067,12100.0,12442.118343316522,342.11834331652244,2.8274243249299373,Vidrio y productos de vidrio y otros productos no metálicos ,Construcción de edificaciones residenciales y no residencial
+Colombia,2023,23,I,5073.0,5388.506922035356,315.5069220353562,6.219336133162945,"Productos de molinería, almidones y productos derivados del ",Alojamiento y servicios de comida
+Colombia,2023,34,A0101-01,1859.0,1576.2407970719812,-282.7592029280188,-15.210285257020914,Químicos básicos,Cultivos agrícolas transitorios; cultivos agrícolas permanen
 Uruguay,2017,49,D.1,903.8989168656117,1160.7067900896284,256.8078732240167,28.411127442715802,Combustibles para calderas (fuel oil y diesel oil),"Generación, transmisión y distribución de energía eléctrica"
 Uruguay,2017,79,G.5,5174.598327964474,5430.615861205283,256.0175332408089,4.9475827303781905,Servicio de transporte de carga,"Comercio al por mayor y al por menor, excepto comercio de ve"
+Colombia,2023,23,028,4628.0,4882.609004965909,254.60900496590875,5.501491032106931,"Productos de molinería, almidones y productos derivados del ","Elaboración de productos de molinería, almidones y productos"
 Uruguay,2017,49,H.1,811.8664377988306,1059.751118057185,247.88468025835448,30.53269216675969,Combustibles para calderas (fuel oil y diesel oil),Transporte de carga por vía terrestre
+Colombia,2023,39,050,1234.0,1479.368619013365,245.3686190133651,19.88400478228242,Desperdicios; desechos y residuos,Fabricación de productos metalúrgicos básicos; fabricación d
+Colombia,2023,61 + 62,045,7234.0,7470.32458842566,236.3245884256603,3.2668591156436313,Servicios de comercio (venta al por mayor y venta al por men,"Fabricación de sustancias químicas básicas, abonos y compues"
+Colombia,2023,34,043,1438.0,1210.9130474951103,-227.08695250488972,-15.791860396723902,Químicos básicos,"Coquización, fabricación de productos de la refinación del p"
 Uruguay,2017,96,A.11,10243.85,10466.59387805676,222.74387805675906,2.1744156548246902,"Servicios relacionados con la actividad agropecuaria, la caz","Silvicultura, extracción de madera y actividades de servicio"
 Uruguay,2017,49,C.20,681.8429918320716,886.8595777092025,205.01658587713098,30.068005146795393,Combustibles para calderas (fuel oil y diesel oil),Fabricación de papel y de los productos de papel
+Colombia,2023,35,043,4827.0,5025.908625771075,198.9086257710751,4.120750482102239,Otros productos químicos; fibras artificiales ( o fibras ind,"Coquización, fabricación de productos de la refinación del p"
+Colombia,2023,41,050,5463.0,5269.273114256375,-193.72688574362473,-3.5461630192865594,Metales básicos,Fabricación de productos metalúrgicos básicos; fabricación d
+Colombia,2023,37,069,6053.0,6244.424687864964,191.42468786496374,3.162476257475033,Vidrio y productos de vidrio y otros productos no metálicos ,Actividades especializadas para la construcción de edificaci
+Colombia,2023,37,068,5687.0,5867.351512931555,180.35151293155468,3.1712944070960907,Vidrio y productos de vidrio y otros productos no metálicos ,"Construcción de carreteras y vías de ferrocarril, de proyect"
 Uruguay,2012,93,G.4,3163.7550178395445,3343.4293341741777,179.6743163346332,5.679147573737509,Servicios de transporte de carga por vía terrestre,"Comercio al por mayor y al por menor, excepto comercio de ve"
+Colombia,2023,61 + 62,067,9355.0,9188.861886157203,-166.13811384279688,-1.7759285285173372,Servicios de comercio (venta al por mayor y venta al por men,Construcción de edificaciones residenciales y no residencial
+Colombia,2023,61 + 62,048,3153.0,3314.5680328185895,161.56803281858947,5.1242636479095935,Servicios de comercio (venta al por mayor y venta al por men,Fabricación de productos de caucho y de plástico
+Colombia,2023,87,072,6823.0,6980.310516393443,157.31051639344332,2.3055916223573694,"Servicios de mantenimiento, reparación e instalación (except",Transporte terrestre y transporte por tuberías
+Colombia,2023,37,049,5038.0,5193.580507423455,155.58050742345495,3.0881402823234407,Vidrio y productos de vidrio y otros productos no metálicos ,Fabricación de otros productos minerales no metálicos
 Uruguay,2017,11,A.9,5862.921797363545,6017.756441335364,154.83464397181888,2.6409126596477095,"Productos de forraje, fibras, plantas vivas, flores y capull","Cría de ganado vacuno, ovino, caprino, caballar, excepto pro"
+Colombia,2023,54,067,14375.0,14228.278580080847,-146.72141991915305,-1.0206707472636734,Servicios de construcción,Construcción de edificaciones residenciales y no residencial
 Uruguay,2017,22,F.1,2450.4899505094986,2588.496475091854,138.00652458235527,5.631793125846583,"Piedra, arena y arcilla; otros minerales",Construcción de edificios y otras actividades especializadas
+Colombia,2023,35,045,1874.0,2011.4212671491414,137.42126714914139,7.333045205397085,Otros productos químicos; fibras artificiales ( o fibras ind,"Fabricación de sustancias químicas básicas, abonos y compues"
+Colombia,2023,39,041,648.0,784.423280751783,136.42328075178295,21.052975424657863,Desperdicios; desechos y residuos,"Fabricación de papel, cartón y productos de papel y de cartó"
+Colombia,2023,33,072,11560.0,11430.744346183132,-129.2556538168683,-1.1181284932255042,Productos de hornos de coque; productos de refinación de pet,Transporte terrestre y transporte por tuberías
+Colombia,2023,36,070,3017.0,2888.839780064208,-128.16021993579216,-4.247935695584758,Productos de caucho y plástico,Comercio al por mayor y en comisión o por contrata; comercio
 Uruguay,2017,89,G.5,13515.49,13393.014111459866,-122.47588854013338,-0.9061890359885834,Servicios inmobiliarios relativos a bienes raíces propios o ,"Comercio al por mayor y al por menor, excepto comercio de ve"
+Colombia,2023,88,023,2023.0,1900.6065908015648,-122.39340919843517,-6.050094374613701,Servicios de fabricación de insumos físicos que son propieda,Procesamiento y conservación de carne y productos cárnicos d
+Colombia,2023,02,A0102,3221.0,3106.783513178371,-114.21648682162913,-3.5459946234594577,Animales vivos y productos animales (excepto la carne),Ganadería
 Uruguay,2017,74,C.20,5540.088992029141,5426.321436914725,-113.7675551144157,-2.0535329897786827,"Servicios de comercio, excepto por comisión o por contrato",Fabricación de papel y de los productos de papel
+Colombia,2023,64 + 65 + 66,070,17374.0,17487.635427304565,113.63542730456538,0.6540544912200149,Servicios de transporte de pasajeros; servicios de transport,Comercio al por mayor y en comisión o por contrata; comercio
 Uruguay,2017,49,H.2,374.854439719484,487.5044777083535,112.65003798886949,30.05167501101741,Combustibles para calderas (fuel oil y diesel oil),Transporte de pasajeros por vía terrestre
 Uruguay,2017,49,C.22,366.2113861323532,477.47078649185886,111.25940035950566,30.381196372549482,Combustibles para calderas (fuel oil y diesel oil),Fabricación de coque y de productos de la refinación de petr
+Colombia,2023,33,043,27483.0,27371.787396848616,-111.21260315138352,-0.40465961922418775,Productos de hornos de coque; productos de refinación de pet,"Coquización, fabricación de productos de la refinación del p"
 Uruguay,2017,80,H.1,10744.83318275646,10638.41098438752,-106.42219836894037,-0.9904499824132125,Servicios auxiliares de transporte,Transporte de carga por vía terrestre
+Colombia,2023,26,037,1854.0,1753.2006829674433,-100.7993170325567,-5.436856366373069,Hilados e hilos; tejidos de fibras textiles incluso afelpado,"Preparación, hilatura, tejeduría y acabado de productos text"
 Uruguay,2017,79,A.3,3219.559350267728,3318.2659629703057,98.70661270257779,3.0658423083385515,Servicio de transporte de carga,Cultivo de soja; servicios agrícolas aplicados al cultivo de
 Uruguay,2017,96,A.3,6800.21,6704.155392020865,-96.05460797913474,-1.412524142329939,"Servicios relacionados con la actividad agropecuaria, la caz",Cultivo de soja; servicios agrícolas aplicados al cultivo de
+Colombia,2023,61 + 62,A0102,2585.0,2489.526132467275,-95.47386753272485,-3.6933797884999944,Servicios de comercio (venta al por mayor y venta al por men,Ganadería
 Uruguay,2017,59,F.1,6851.9131351376145,6947.060291527719,95.1471563901041,1.3886217544436683,"Yeso, cal y cemento; artículos de hormigón, cemento y yeso; ",Construcción de edificios y otras actividades especializadas
 Uruguay,2017,79,F.2,2215.4093915756616,2310.0789774851214,94.66958590945978,4.2732321289894015,Servicio de transporte de carga,Otras construcciones
+Colombia,2023,28,037,1707.0,1801.6676510910713,94.66765109107132,5.545849507385548,Tejido de punto o ganchillo; prendas de vestir,"Preparación, hilatura, tejeduría y acabado de productos text"
+Colombia,2023,61 + 62,069,6502.0,6407.3389347738,-94.66106522619975,-1.4558761185204514,Servicios de comercio (venta al por mayor y venta al por men,Actividades especializadas para la construcción de edificaci
+Colombia,2023,02,023,31220.0,31311.249867602673,91.24986760267348,0.2922801652872309,Animales vivos y productos animales (excepto la carne),Procesamiento y conservación de carne y productos cárnicos d
 Uruguay,2017,18,C.20,10414.522170192042,10323.454356940201,-91.06781325184056,-0.8744310277862829,Productos de la silvicultura y la extracción de madera,Fabricación de papel y de los productos de papel
 Uruguay,2017,11,A.8,3750.5927205699345,3841.008029614024,90.41530904408955,2.4106938764161567,"Productos de forraje, fibras, plantas vivas, flores y capull",Producción de leche y productos lácteos elaborados en predio
+Colombia,2023,86,048,1702.0,1792.1434981148911,90.14349811489114,5.296327738830268,"Servicios de apoyo a la agricultura, la caza, la silvicultur",Fabricación de productos de caucho y de plástico
+Colombia,2023,35,Q,2609.0,2698.446593020394,89.44659302039418,3.428386087404913,Otros productos químicos; fibras artificiales ( o fibras ind,Actividades de atención de la salud humana y de servicios so
 Uruguay,2012,93,A.3,2032.5724562220094,2121.080460095187,88.50800387317759,4.354482104794902,Servicios de transporte de carga por vía terrestre,Cultivo de soja; servicios agrícolas aplicados al cultivo de
 Uruguay,2017,93,F.1,9074.449928850958,8986.137965381487,-88.31196346947036,-0.9731935727442244,Servicios de investigación y desarrollo; servicios jurídicos,Construcción de edificios y otras actividades especializadas
+Colombia,2023,34,041,543.0,456.1392659406896,-86.8607340593104,-15.996451944624383,Químicos básicos,"Fabricación de papel, cartón y productos de papel y de cartó"
+Colombia,2023,42,067,576.0,661.9619275970738,85.96192759707378,14.923945763380864,Productos metálicos elaborados ( excepto maquinaria y equipo,Construcción de edificaciones residenciales y no residencial
+Colombia,2023,23,036,1701.0,1784.1887028552185,83.18870285521848,4.890576299542532,"Productos de molinería, almidones y productos derivados del ",Elaboración de bebidas (incluido el hielo) y elaboración de 
+Colombia,2023,22,I,1433.0,1351.1566079671122,-81.84339203288778,-5.711332312134528,Productos lácteos y ovoproductos,Alojamiento y servicios de comida
+Colombia,2023,61 + 62,068,5650.0,5568.218920322554,-81.78107967744563,-1.447452737653905,Servicios de comercio (venta al por mayor y venta al por men,"Construcción de carreteras y vías de ferrocarril, de proyect"
 Uruguay,2017,52,A.3,1397.4779344179428,1478.290567218503,80.8126328005601,5.782748393391914,Abonos y plaguicidas,Cultivo de soja; servicios agrícolas aplicados al cultivo de
+Colombia,2023,42,036,537.0,617.0237192550927,80.02371925509271,14.901996136888773,Productos metálicos elaborados ( excepto maquinaria y equipo,Elaboración de bebidas (incluido el hielo) y elaboración de 
 Uruguay,2017,96,A.6,4610.15,4533.0798645027535,-77.07013549724616,-1.6717489777392527,"Servicios relacionados con la actividad agropecuaria, la caz",Otros cultivos de cereales y otros cultivos n.c.p.; servicio
 Uruguay,2017,74,F.1,6974.149782809797,6898.739502755319,-75.41028005447788,-1.081282771418999,"Servicios de comercio, excepto por comisión o por contrato",Construcción de edificios y otras actividades especializadas
 Uruguay,2017,79,C.20,2238.698367044884,2313.3304615947445,74.63209454986054,3.3337271178866335,Servicio de transporte de carga,Fabricación de papel y de los productos de papel

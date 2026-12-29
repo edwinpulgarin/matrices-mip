@@ -17,11 +17,11 @@ Cinco indicadores, y dentro de cada uno los países con todos sus años:
   1. Multiplicador de producción   Σᵢ lᵢⱼ
   2. Coeficiente técnico           Σᵢ aᵢⱼ  (y su apertura directo / indirecto)
   -. Qué es el RAS y por qué       el explicativo, y la respuesta a por qué el
-                                   ajuste pasó de 9 matrices a 1
+                                   ajuste pasó de 10 matrices a 2
   3. Efecto del balanceo RAS       cuánto movió el único paso no reproducible
                                    con aritmética directa entre hojas
   4. El RAS celda a celda          qué celdas movió y cuánto le hace eso al
-                                   multiplicador, sobre las 9 donde corría
+                                   multiplicador, sobre las 10 donde corría
   5. Contra el multiplicador       nuestro Σᵢ lᵢⱼ contra el del instituto,
      oficial                       sector por sector, donde hay MIP publicada
 
@@ -110,7 +110,7 @@ def cargar_celdas():
     """El RAS antes y ahora, y su detalle: `scripts/ras_celdas.py`.
 
     `ras_celdas.csv` trae los dos barridos con una columna `estado`. El de
-    «antes» es el que tiene sustancia —las 9 matrices donde el ajuste corría— y
+    «antes» es el que tiene sustancia —las 10 matrices donde el ajuste corría— y
     es el que el equipo quiere mirar; el de «ahora» dice cuáles quedan.
     """
     rep = ROOT / "reports"
@@ -785,7 +785,7 @@ def main():
         cadena=_pasos("Del cuadro de oferta y utilización a la matriz Z",
                       CADENA,
                       "Los pasos 3 y 4 son los que cambian de fuente a fuente, y por eso "
-                      "cada año declara cuál le tocó. Todo lo demás es idéntico en las 38."),
+                      "cada año declara cuál le tocó. Todo lo demás es idéntico en las 39."),
         p_mult=_pasos("Cómo se calcula el multiplicador", PASOS_MULT),
         p_coef=_pasos("Cómo se calcula el coeficiente técnico", PASOS_COEF),
         p_ras=_pasos("Cómo se mide el efecto del balanceo", PASOS_RAS),
@@ -856,7 +856,7 @@ def main():
     print(f"[OK] {SALIDA.relative_to(ROOT)}  ({len(html):,} bytes, {len(d)} matrices)")
 
 
-PLANTILLA = """<title>Indicadores de las 38 matrices</title>
+PLANTILLA = """<title>Indicadores de las 39 matrices</title>
 <style>
   :root {{
     --ground:#F4F6F5; --surface:#FFFFFF; --sunk:#EDF1F0; --raise:#FBFCFC;
@@ -1298,7 +1298,7 @@ PLANTILLA = """<title>Indicadores de las 38 matrices</title>
     cifras salen de esos archivos.</p>
     <p>Industria × industria, Modelo D (estructura fija de ventas de producto), precios
     básicos, matriz doméstica. Argentina 1997 y 2004–2023 · Brasil 2010–2021 ·
-    Colombia 2014–2024 · México 2008, 2013 y 2018 · Uruguay 2012, 2016 y 2017.</p>
+    Colombia 2014–2024 · México 2008, 2012, 2013 y 2018 · Uruguay 2012, 2016 y 2017.</p>
   </footer>
 </div>
 """

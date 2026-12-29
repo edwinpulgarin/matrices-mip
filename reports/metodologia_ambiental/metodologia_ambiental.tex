@@ -71,7 +71,7 @@
 {\large Fuentes, correspondencia inventario $\leftrightarrow$ MIP, fórmulas y verificación;\\ intensidades, multiplicadores y huellas de los cinco países}
 \vfill
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.5cm}@{}}
-\textbf{Cobertura} & 35 matrices ambientales · 5 países · 1997--2024 \\
+\textbf{Cobertura} & 36 matrices ambientales · 5 países · 1997--2024 \\
 \textbf{Fuente de las emisiones} & Inventarios nacionales oficiales de GEI (IPCC 2006, PCG del AR5) \\
 \textbf{Archivos} & \texttt{matrices\_ambientales/}\\ & \texttt{AMB\_<País>\_<Año>\_GEI\_COMPLETO.xlsx} \\
 \textbf{Versión} & Correspondencia revisada categoría por categoría; sin emisiones no asignadas \\
@@ -123,13 +123,13 @@ País & MIP de origen & Actividades & Años & Inventario oficial de GEI \\
 Argentina & INDEC: MIP simétrica 1997; COU 2004 y 2018--2022 & 124 (1997), 162 (2004), 107 & 1997, 2004, 2018--2022 & INGEI, serie 1990--2022 (Ministerio de Ambiente, Dirección Nacional de Cambio Climático) \\
 Brasil & IBGE: COU & 67 (2010, 2015), 68 & 2010--2020 & \emph{Estimativas Anuais de Emissões de GEE}, 6.ª ed. (MCTI/SIRENE, 2022) \\
 Colombia & DANE: COU & 61 & 2014--2024 & SINGEI, series históricas 1990--2024 (IDEAM) \\
-México & INEGI: MIP simétrica oficial & 262 (2008, 2013), 263 (2018) & 2008, 2013, 2018 & INEGyCEI 1990--2019 (INECC) \\
+México & INEGI: MIP simétrica oficial (2012: actualización con año base 2008) & 262 (2008, 2013), 259 (2012), 263 (2018) & 2008, 2012, 2013, 2018 & INEGyCEI 1990--2019 (INECC) \\
 Uruguay & BCU: COU & 107 (2012), 95 & 2012, 2016, 2017 & INGEI, serie 1990--2022 (Ministerio de Ambiente) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-En total son 35 libros. No se genera libro para un año sin dato oficial por subcategoría: Brasil 2021 (la
+En total son 36 libros. No se genera libro para un año sin dato oficial por subcategoría: Brasil 2021 (la
 6.ª edición del MCTI llega a 2020) y Argentina 2023 (el INGEI llega a 2022).
 
 \subsection{Qué miden y qué no}
@@ -497,7 +497,7 @@ servicios, sin rentas inmobiliarias, que no operan vehículos. Las emisiones se 
   \item \textbf{Brasil}: gasolina más gas natural y diésel del BEN; las familias también tienen algo de diésel.
   \item \textbf{Argentina}: la fila del COU junta los líquidos, y se abre con la mezcla de motonafta y gasoil del balance.
         \texttt{1A3biii} es en realidad gas natural comprimido y va a vehículos livianos.
-  \item \textbf{México}: el BNE (Cuadro~41) cierra con el inventario con razón 1,000 en los tres años. Se usan las compras de
+  \item \textbf{México}: el BNE (Cuadro~41) cierra con el inventario con razón 1,000 en los cuatro años. Se usan las compras de
         la clase 324110; la parte de diésel de las flotas es la del autotransporte en el BNE.
   \item \textbf{Uruguay}: gasolina más gas natural y diésel del MIEM, con el consumo de las familias en cada uno.
 \end{itemize}
@@ -597,20 +597,26 @@ Uruguay & INGEI serie 1990--2022, datos abiertos, hoja «Datos» & «Gg CO2-eq (
   \item \textbf{Excluido}: sector 4 (uso de la tierra).
 \end{itemize}
 
-\subsection{México (262--263 ramas SCIAN; 2008, 2013, 2018)}
+\subsection{México (259--263 ramas SCIAN; 2008, 2012, 2013, 2018)}
 \begin{itemize}
   \item \textbf{Inventario}: INEGyCEI del INECC: \texttt{1A2} por rama, fugitivas, procesos 2A--2H, ganado por
         especie, suelos, residuos y aguas residuales.
   \item \textbf{Combustión}: clave (W4). En 2018, el BNE concilia con el inventario en \texttt{1A2c}, \texttt{1A2d},
-        \texttt{1A2e}, \texttt{1A2g} y \texttt{1A2k} (razón 1,00), \texttt{1A2i} (1,03) y \texttt{1A2a} (1,08). \texttt{1A2a} no
-        concilia en 2008 y 2013 (2,8--3,0), pero su rama es una sola y el destino no cambia; \texttt{1A2m} conserva confianza~C.
+        \texttt{1A2e}, \texttt{1A2g} y \texttt{1A2k} (razón 1,00), \texttt{1A2i} (1,03) y \texttt{1A2a} (1,08). En 2012 concilia en \texttt{1A2c},
+        \texttt{1A2d}, \texttt{1A2e} y \texttt{1A2g} (0,99--1,00), \texttt{1A2k} (0,97) y \texttt{1A2i} (1,08). \texttt{1A2a} no
+        concilia en 2008, 2012 y 2013 (2,7--3,0), pero su rama es una sola y el destino no cambia; \texttt{1A2m} conserva confianza~C.
   \item \textbf{Cemento}: está en \texttt{1A2i}, junto con la minería; lo confirma esa conciliación. \texttt{1A2f} es cero.
   \item \textbf{Química}: el BNE incluye los plásticos (3261) en «Industria química» (BNE 2011, p.~149).
   \item \textbf{Carretero}: dos fondos (sección~\ref{sec:carretero}), con 4841--4859, 4871, taxis (4853) y flotas.
-  \item \textbf{Residuos}: rellenos e incineración a 5622 (5621 en 2008 y 2013, cuando es la única rama de manejo de residuos); la quema en traspatio
+  \item \textbf{Residuos}: rellenos e incineración a 5622 (5621 en 2008, 2012 y 2013, cuando es la única rama de manejo de residuos); la quema en traspatio
         (\texttt{4C2}) a hogares; aguas industriales por clave (W6).
   \item \textbf{Suelos}: fuentes de nitrógeno leídas de la Figura~38 del informe 1990--2022 (fertilizante, residuos, pastoreo).
   \item \textbf{Excluido}: 3B, 3D y quema de biomasa en tierras forestales, praderas y otras (3C1a/c/d).
+  \item \textbf{2012}: la actualización de la MIP 2012 del INEGI se publica sólo por rama. Las claves por clase (compras de
+        combustibles, fertilizantes y lubricantes; consumo privado de gasolina y lubricantes; producción por clase para la carga
+        orgánica de \texttt{4D2}) se toman de la MIP 2008 por clase, que tiene el mismo año base y la misma clasificación (SCIAN 2007).
+        Sólo reparten dentro de cada categoría: el total de cada una es el del INEGyCEI 2012, y las reglas son las de 2008. Entre
+        ramas, el vector de 2012 se parece al de 2013 (correlación 0,998).
 \end{itemize}
 
 \subsection{Uruguay (107 y 95 actividades; 2012, 2016, 2017)}
@@ -666,7 +672,7 @@ $\vect{x} = \mat{L}\vect{f}$ y, por lo tanto,
 \end{equation}
 
 Toda la emisión de las industrias queda explicada por la demanda final, sin residuo. Es el principal control de
-la hoja «4. Huella demanda final» y se cumple en los 35 libros con un error menor a $10^{-4}$\,Gg. Sumando los
+la hoja «4. Huella demanda final» y se cumple en los 36 libros con un error menor a $10^{-4}$\,Gg. Sumando los
 hogares (y lo no asignado, que desde el cierre de la sección~\ref{sec:cierre} es cero) se recupera el inventario completo sin LULUCF:
 
 \begin{equation}
@@ -740,7 +746,7 @@ para responder de dónde viene la emisión de una actividad concreta.
 
 \begin{table}[h]
 \centering\small
-\caption{Controles de la hoja «0. Verificación». Todos dan «OK» en los 35 libros.}
+\caption{Controles de la hoja «0. Verificación». Todos dan «OK» en los 36 libros.}
 \label{tab:controles}
 \begin{tabularx}{\linewidth}{@{}L>{\raggedright\arraybackslash}p{2.6cm}@{}}
 \toprule
@@ -806,7 +812,7 @@ categorías no energéticas que la MIP abre en varias actividades.
 \label{sec:cambios}
 % ═════════════════════════════════════════════════════════════════════════════════════════════
 
-El equipo revisor pidió revisar la correspondencia línea por línea. Se revisaron todas las categorías en los 35 libros: 407
+El equipo revisor pidió revisar la correspondencia línea por línea. Se revisaron todas las categorías en los 35 libros de la entrega anterior (México 2012 se agregó después, con las reglas de 2008): 407
 fichas confirmadas, 93 corregidas, 37 no asignadas y 62 fuera del alcance, en el año de referencia. El total de cada categoría
 no cambió; cambió a qué actividad llega. Los libros anteriores se conservan en
 \texttt{matrices\_ambientales/\_anteriores/entrega\_2026-10-23/}, y el detalle de cada cambio, en el libro
@@ -1085,7 +1091,7 @@ recursos e usos 2010--2020.}
 oferta y utilización 2014--2024.}
 
 \refitem{México — Instituto Nacional de Estadística y Geografía (INEGI). Matriz de Insumo-Producto 2008, 2013 y
-2018 (rama y clase SCIAN).}
+2018 (rama y clase SCIAN) y Actualización de la Matriz de Insumo-Producto 2012, año base 2008 (rama SCIAN).}
 
 \refitem{Uruguay — Banco Central del Uruguay (BCU). Cuadros de oferta y utilización 2012, 2016 y 2017.}
 
@@ -1113,7 +1119,7 @@ Atmospheric Research: GHG emissions of all world countries}, informe 2025.
 \toprule
 Archivo & Función \\
 \midrule
-\texttt{scripts/ambiental\_vectores.py} & Genera vector, trazas y fichas de los 35 país-año, y se detiene si algo no cierra o falta una justificación \\
+\texttt{scripts/ambiental\_vectores.py} & Genera vector, trazas y fichas de los 36 país-año, y se detiene si algo no cierra o falta una justificación \\
 \texttt{scripts/revision\_\allowbreak correspondencia\_\allowbreak\{col,bra,arg,mex,ury\}.py} & Reglas de correspondencia de cada país \\
 \texttt{scripts/revision\_fichas.py}, \texttt{revision\_\allowbreak correspondencia\_\allowbreak libro.py} & Confianza y justificación de cada categoría \\
 \texttt{scripts/ambiental\_col.py}, \texttt{\_bra\_mcti}, \texttt{\_arg}, \texttt{\_arg97}, \texttt{\_mex}, \texttt{\_ury} & Lectura de inventarios, grupos de actividades y triangulación \\
@@ -1121,7 +1127,7 @@ Archivo & Función \\
 \texttt{src/ambiental\_reparto.py} & Motor común de la correspondencia: registra cada categoría y sus destinos, verifica~\eqref{eq:conservacion} y escribe vector, puente y reparto \\
 \texttt{src/ambiental.py} & Extensión: \eqref{eq:eps}--\eqref{eq:directo} y el cierre~\eqref{eq:cierre} \\
 \texttt{src/export\_ambiental.py}, \texttt{src/export\_trazas.py} & Libro Excel con fórmulas vivas, hojas de trazabilidad y de correspondencia \\
-\texttt{scripts/ambiental\_libros.py} & Genera y recalcula los 35 libros y verifica la hoja «0. Verificación» \\
+\texttt{scripts/ambiental\_libros.py} & Genera y recalcula los 36 libros y verifica la hoja «0. Verificación» \\
 \texttt{data/ambiental/inventarios/} & Inventarios oficiales tal como se descargaron \\
 \texttt{data/ambiental/trazas/} & Puente, reparto, fuente y ficha de cada país y año (CSV) \\
 \texttt{tests/test\_correspondencia.py} & Controles de cierre, filas en cero, justificación y errores ya corregidos \\

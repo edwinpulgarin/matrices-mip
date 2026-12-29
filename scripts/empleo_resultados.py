@@ -126,16 +126,16 @@ def main():
         "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n", encoding="utf-8")
 
     # 1. cobertura
-    cob = P.groupby("pais").agg(desde=("anio", "min"), hasta=("anio", "max"), n=("anio", "size"),
-                                act=("actividades", "max"), unidad=("unidad", "first"), enc=("encuesta", lambda s: sorted(set(s))))
+    cob = P.groupby("pais").agg(desde=("anio", "min"), hasta=("anio", "max"), n=("anio", "size"), lista=("anio", lambda s: ", ".join(str(v) for v in sorted(s))),
+                                act=("actividades", lambda s: "/".join(str(v) for v in sorted(set(s)))), unidad=("unidad", "first"), enc=("encuesta", lambda s: sorted(set(s))))
     enc_txt = {"México": "ENIGH 2018", "Brasil": "PNAD Contínua 2015", "Argentina": "EPH del mismo año",
-               "Colombia": "GEIH 2023 + Matriz de Trabajo (sexo $\\times$ categoría)", "Uruguay": "ECH 2017"}
+               "Colombia": "GEIH 2023 + Matriz de Trabajo (sexo $\\times$ categoría)", "Uruguay": "ECH del mismo año"}
     fil = []
     for p in ORDEN:
         if p not in cob.index:
             continue
         r = cob.loc[p]
-        fil.append(f"{p} & {r.desde if r.desde == r.hasta else f"{r.desde}--{r.hasta}"} ({r.n}) & {int(r.act)} & {tex_esc(r.unidad)} & {enc_txt[p]} \\\\")
+        fil.append(f"{p} & {f"{r.desde}--{r.hasta}" if r.n == r.hasta - r.desde + 1 > 1 else r.lista} ({r.n}) & {r.act} & {tex_esc(r.unidad)} & {enc_txt[p]} \\\\")
     (RES / "tab_cobertura.tex").write_text(
         "\\begin{table}[H]\\centering\\small\n\\caption{Libros generados: años, actividades, unidad del empleo y encuesta de "
         "las aperturas}\\label{tab:cobertura}\n\\begin{tabularx}{\\linewidth}{@{}l l r L L@{}}\n\\toprule\n"
@@ -276,8 +276,38 @@ def main():
         r"\input{resultados/tab_perfil}",
     ] + [rf"\input{{resultados/tab_prio_{CARPETA[p].lower()}}}" for p in FOCO]
     (RES / "resultados_texto.tex").write_text("\n\n".join(txt) + "\n", encoding="utf-8")
+    datos["mexico_estimada"] = tabla_mexico_estimada(P)
     (DOC / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     print("tablas y figuras en", DOC.relative_to(ROOT))
+
+
+def tabla_mexico_estimada(P: pd.DataFrame) -> list[dict]:
+    """Serie aparte (MIP estimadas por el INEGI) junto a los años oficiales de México, que prevalecen."""
+    f = BASE / "resumen_panel_mexico_estimada_INEGI.csv"
+    if not f.exists():
+        (RES / "tab_mexico_estimada.tex").write_text("% sin serie estimada\n", encoding="utf-8")
+        return []
+    E = pd.read_csv(f).sort_values("anio")
+    O = P[P.pais == "México"].set_index("anio")
+    fil = []
+    for _, r in E.iterrows():
+        o = O.loc[r.anio] if r.anio in O.index else None
+        fil.append(f"{r.anio} & {num(r.empleo / 1e6, 2)} & {pct(r.mujeres)} & {pct(r.asalariados)} & "
+                   f"{num(r.mult_empleo, 2)} & {int(r.prioritarios)} & "
+                   + (f"{num(o.mult_empleo, 2)} & {num(o.empleo / 1e6, 2)}" if o is not None else "& ") + " \\\\")
+    (RES / "tab_mexico_estimada.tex").write_text(
+        "{\\small\\setlength{\\tabcolsep}{4pt}\n\\begin{longtable}{@{}r r r r r r r r@{}}\n"
+        "\\caption{México, serie con MIP estimadas por el INEGI (258 ramas) y, en los años de referencia, la MIP oficial}"
+        "\\label{tab:mxest}\\\\\n\\toprule\n"
+        "& \\multicolumn{5}{c}{MIP estimada por el INEGI} & \\multicolumn{2}{c}{MIP oficial} \\\\\n"
+        "\\cmidrule(lr){2-6}\\cmidrule(l){7-8}\n"
+        "Año & Puestos (mill.) & Mujeres & Asalar. & Mult. & Priorit. & Mult. & Puestos (mill.) \\\\\n\\midrule\n\\endfirsthead\n"
+        + "\n".join(fil) +
+        "\n\\bottomrule\n\\end{longtable}}\n\n\\noindent Nota. Mult.: multiplicador de empleo tipo I, media ponderada por el "
+        "empleo. Serie estimada: puestos remunerados y no dependientes (Cuenta de Bienes y Servicios, base 2013). MIP oficial: "
+        "puestos de la propia MIP (2008 y 2012 en año base 2008; 2013 y 2018 incluyen trabajo no remunerado), por lo que los "
+        "niveles no se comparan entre columnas.\n\n", encoding="utf-8")
+    return E.to_dict(orient="records")
 
 
 if __name__ == "__main__":

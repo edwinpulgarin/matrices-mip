@@ -119,7 +119,7 @@ select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--rul
 
 <section id="tiempo">
 <h2>Multiplicador de empleo en el tiempo</h2>
-<p>Media del multiplicador tipo I ponderada por el empleo: por cada empleo directo, cuántos hay en toda la economía. Un libro por año con empleo oficial: Brasil 2010–2021, Colombia 2015–2024, Argentina 2018–2023, México 2008, 2013 y 2018, y Uruguay 2017.</p>
+<p>Media del multiplicador tipo I ponderada por el empleo: por cada empleo directo, cuántos hay en toda la economía. Un libro por año con empleo oficial: Brasil 2010–2021, Colombia 2015–2024, Argentina 2018–2023, México 2008, 2012, 2013 y 2018, y Uruguay 2012, 2016 y 2017 (los años con MIP). Aparte, y sin mezclarse con este panel, hay una serie de México 2003–2018 con las MIP que estima el INEGI (estadística experimental); está en la carpeta <code>MIP_con_empleo/Mexico_estimada_INEGI</code>.</p>
 <figure><div class="legend" id="leg-t"></div><svg id="g-t" viewBox="0 0 760 300" role="img" aria-label="Multiplicador de empleo por año y país"></svg>
 <figcaption>Pase el cursor sobre los puntos para ver el valor. Fuente: hoja «Empleo por actividad» de cada libro.</figcaption></figure>
 </section>
@@ -172,13 +172,13 @@ select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--rul
 <h2>Método y fuentes</h2>
 <div class="note">Los totales oficiales son los de cuentas nacionales, salvo en Uruguay, que no los publica. La encuesta solo reparte: cada apertura suma exactamente el empleo de la actividad. El empleo contenido en la demanda final suma el empleo total en los {{N}} libros (error menor que 10⁻¹¹). La MIP cierra por filas a 10⁻¹⁰; algunos años de Brasil y Colombia y el de Uruguay heredan del libro de origen un residuo de columna de hasta 0,2 %.</div>
 <h3>Empleo por actividad</h3>
-<p>México: fila de puestos de trabajo de la MIP del INEGI. Brasil: «Fator trabalho (ocupações)» de las TRU del IBGE. Argentina: puestos de la Cuenta de generación del ingreso del INDEC por sección, repartidos con la EPH. Colombia: Matriz de Trabajo del DANE (trabajo equivalente a tiempo completo, 25 agrupaciones), repartida con la GEIH. Uruguay: ocupados de la ECH 2017 (personas), porque el BCU no publica empleo por actividad.</p>
+<p>México: fila de puestos de trabajo de la MIP del INEGI (en 2012 solo remunerados y no dependientes; en 2013 y 2018 también el trabajo no remunerado). Brasil: «Fator trabalho (ocupações)» de las TRU del IBGE. Argentina: puestos de la Cuenta de generación del ingreso del INDEC por sección, repartidos con la EPH. Colombia: Matriz de Trabajo del DANE (trabajo equivalente a tiempo completo, 25 agrupaciones), repartida con la GEIH. Uruguay: ocupados de la ECH del mismo año (personas), porque el BCU no publica empleo por actividad.</p>
 <h3>De la rama de la encuesta al sector de la MIP</h3>
 <p>Cada persona se asigna con el código más detallado que trae la encuesta. Si el código va a un solo sector, la asignación es directa. Si la MIP separa el productor público del privado (educación, salud, I+D), decide la pregunta sobre el empleador. Si el código abarca varios sectores, la persona se reparte por insumo de trabajo: empleo de cuentas nacionales en México y Brasil, puestos por sección y VAB dentro de ella en Argentina, y VAB en Uruguay; en Colombia no hay repartos. La tabla completa está en <code>empleo/Correspondencias_CIIU_sector_MIP.xlsx</code>.</p>
 <h3>Aperturas</h3>
-<p>ENIGH 2018 (México), PNAD Contínua 2015 (Brasil), EPH del mismo año (Argentina), GEIH 2023 con RAS a la Matriz de Trabajo (Colombia) y ECH 2017 (Uruguay). Si una actividad tiene menos de 30 casos se usa la estructura de su grupo. Calificación: alta = directivos, profesionales y técnicos; baja = ocupaciones elementales.</p>
+<p>ENIGH 2018 (México), PNAD Contínua 2015 (Brasil), EPH del mismo año (Argentina), GEIH 2023 con RAS a la Matriz de Trabajo (Colombia) y ECH del mismo año (Uruguay). Si una actividad tiene menos de 30 casos se usa la estructura de su grupo. Calificación: alta = directivos, profesionales y técnicos; baja = ocupaciones elementales.</p>
 <h3>Uruguay</h3>
-<p>El vector es de personas ocupadas, no de puestos, y sale entero de la ECH 2017. La correspondencia CIIU → actividades del BCU se leyó de un anexo escaneado y se cotejó completa (738 renglones) contra el original.</p>
+<p>El vector es de personas ocupadas, no de puestos, y sale entero de la ECH de cada año (2012, 2016 y 2017). La correspondencia CIIU → actividades del BCU se leyó de un anexo escaneado del COU 2016 y se cotejó completa (738 renglones) contra el original. El COU 2012 tiene 107 actividades: once de las de 2016 se dividen según la clase CIIU y el resto solo cambia de número.</p>
 <p class="muted small">Documento completo: <code>empleo/metodologia/metodologia_empleo.pdf</code> (y .docx). Scripts: <code>scripts/empleo_mip.py</code>, <code>empleo_resultados.py</code>, <code>empleo_informe.py</code>.</p>
 </section>
 </main>

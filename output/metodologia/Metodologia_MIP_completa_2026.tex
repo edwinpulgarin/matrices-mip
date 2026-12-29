@@ -11,6 +11,7 @@
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.5cm,headheight=15pt]{geometry}
 \usepackage[table]{xcolor}
 \usepackage{graphicx}
+\graphicspath{{./}{../informes_html/}}  % el panel se movio a output/informes_html/ el 2026-10-05
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -139,7 +140,7 @@
 \renewcommand{\arraystretch}{1.4}
 \begin{tabular}{rl}
 \textbf{\color{azulmetodo}Alcance temporal:} & Argentina, Brasil, Colombia, Mexico y Uruguay\\
-\textbf{\color{azulmetodo}Producto asociado:} & 38 libros de matrices finales\\
+\textbf{\color{azulmetodo}Producto asociado:} & 39 libros de matrices finales\\
 \textbf{\color{azulmetodo}Fecha de version:} & Septiembre de 2026
 \end{tabular}
 \renewcommand{\arraystretch}{1.22}
@@ -153,14 +154,14 @@
 
 La construccion de una matriz insumo producto no consiste en trasladar una tabla de datos a una hoja de calculo. Es una secuencia de decisiones contables y algebraicas en la que una misma economia se observa desde varios angulos: la oferta de productos, el uso intermedio, la demanda final, la remuneracion de los factores y la distribucion sectorial del valor generado. La calidad de la matriz final depende de que estas representaciones sean compatibles entre si y de que cada transformacion preserve los totales que se pretende conservar.
 
-Esta version establece una metodologia comun para los 38 libros que conforman el producto del proyecto. La estructura parte de los cuadros de oferta y utilizacion (COU), identifica el vector de produccion \(q\), normaliza la oferta para obtener \(D\), organiza la utilizacion intermedia mediante \(U\), construye \(Z=D U\), integra la demanda final y genera la matriz completa. A partir de la matriz de transacciones se calculan la matriz de coeficientes directos \(A\), la inversa de Leontief \(L\), la matriz de distribucion \(B\) y la inversa de Ghosh \(G\). Cada libro conserva las hojas fuente y las hojas transformadas, de modo que el lector puede seguir la trazabilidad desde el dato de origen hasta el resultado analitico.
+Esta version establece una metodologia comun para los 39 libros que conforman el producto del proyecto. La estructura parte de los cuadros de oferta y utilizacion (COU), identifica el vector de produccion \(q\), normaliza la oferta para obtener \(D\), organiza la utilizacion intermedia mediante \(U\), construye \(Z=D U\), integra la demanda final y genera la matriz completa. A partir de la matriz de transacciones se calculan la matriz de coeficientes directos \(A\), la inversa de Leontief \(L\), la matriz de distribucion \(B\) y la inversa de Ghosh \(G\). Cada libro conserva las hojas fuente y las hojas transformadas, de modo que el lector puede seguir la trazabilidad desde el dato de origen hasta el resultado analitico.
 
-El proyecto consolida anos heterogeneos: Argentina 1997, 2004 y 2018--2023; Brasil 2010--2021; Colombia 2014--2024; Mexico 2008, 2013 y 2018; y Uruguay 2012, 2016 y 2017. La heterogeneidad es metodologicamente relevante. No todos los anos tienen el mismo nivel de desagregacion, no todas las fuentes ofrecen COU completos y en algunos casos la utilizacion importada se conserva como insumo primario. Por ello, la metodologia distingue entre identidades que deben cumplirse en todos los libros, decisiones de implementacion comunes y excepciones que deben quedar documentadas.
+El proyecto consolida anos heterogeneos: Argentina 1997, 2004 y 2018--2023; Brasil 2010--2021; Colombia 2014--2024; Mexico 2008, 2012, 2013 y 2018; y Uruguay 2012, 2016 y 2017. La heterogeneidad es metodologicamente relevante. No todos los anos tienen el mismo nivel de desagregacion, no todas las fuentes ofrecen COU completos y en algunos casos la utilizacion importada se conserva como insumo primario. Por ello, la metodologia distingue entre identidades que deben cumplirse en todos los libros, decisiones de implementacion comunes y excepciones que deben quedar documentadas.
 
 La version final incluye un indice actualizado, las hojas de COU y SUT, la MIP completa, los vectores y diagonales, los coeficientes \(A\), Leontief, distribucion \(B\) y Ghosh. La ultima se incorpora con una auditoria propia: se verifica que la distribucion del producto bruto sea compatible con la suma de consumos intermedios y valor agregado y que la identidad de Ghosh reproduzca el vector de produccion dentro de la tolerancia numerica definida. Sobre esa base se construye, ademas, un panel interactivo de encadenamientos productivos que compara los cinco paises mediante multiplicadores, indices de Rasmussen y participacion del insumo importado (capitulo \ref{chap:resultados-encadenamientos}).
 
 \begin{advertenciabox}[Hallazgo --- Validacion de los 38 libros]
-La validacion ejecutada sobre los 38 libros no encontro errores de formulas del tipo \texttt{\#REF!}, \texttt{\#DIV/0!} o \texttt{\#VALUE!}; los residuos reportados para Ghosh permanecen por debajo de \(1.5\times 10^{-8}\) en las unidades mostradas.
+La validacion ejecutada sobre los 38 libros no encontro errores de formulas del tipo \texttt{\#REF!}, \texttt{\#DIV/0!} o \texttt{\#VALUE!}; los residuos reportados para Ghosh permanecen por debajo de \(1.5\times 10^{-8}\) en las unidades mostradas. Mexico 2012 (actualizacion de la MIP del INEGI, ano base 2008) se agrego en diciembre de 2026 y pasa las siete verificaciones de \texttt{scripts/validar\_consistencia.py}.
 \end{advertenciabox}
 
 \begin{advertenciabox}[Advertencia --- Frontera de la extension ambiental]
@@ -311,7 +312,7 @@ Los valores cero pueden tener tres significados: ausencia economica, redondeo o 
 
 \section{Cobertura de paises y anos}
 
-El producto contiene 38 libros finales. La cobertura que se utiliza para organizar el indice general es la siguiente.
+El producto contiene 39 libros finales. La cobertura que se utiliza para organizar el indice general es la siguiente.
 
 \begin{table}[H]
 \centering
@@ -325,10 +326,10 @@ Argentina & 1997; 2004; 2018--2023 & 8 & Series con diferentes niveles de desagr
 Brasil & 2010--2021 & 12 & Secuencia anual para analisis de cambios en la estructura productiva.\\
 Colombia & 2014--2024 & 11 & Secuencia anual con hojas de COU y auditoria.\\
 \rowcolor{grisclaro}
-Mexico & 2008; 2013 oficial; 2013 reconstruido; 2018 oficial & 4 & Se conservan por separado los escenarios oficial y reconstruido.\\
+Mexico & 2008; 2012 oficial; 2013 oficial; 2013 reconstruido; 2018 oficial & 5 & Se conservan por separado los escenarios oficial y reconstruido. 2012: actualizacion del INEGI sobre el ano base 2008.\\
 Uruguay & 2012; 2016; 2017 & 3 & Anos de referencia con distinta disponibilidad de cuadros.\\
 \midrule
-\textbf{Total} & & \textbf{38} & Cada libro es una unidad reproducible.\\
+\textbf{Total} & & \textbf{39} & Cada libro es una unidad reproducible.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -743,7 +744,7 @@ con \(\varepsilon_G\) declarado en las unidades internas y en las unidades mostr
 
 \section{El panel estructural de encadenamientos}
 
-Ademas de los 38 libros de matrices, el proyecto genera un panel interactivo que resume, para cada pais y cada ano disponible, la estructura productiva derivada de \(A\), \(L\), \(B\) y \(G\). El panel se distribuye como un archivo HTML autocontenido en \texttt{output/panel\_estructural/\allowbreak Encadenamientos\_MIP.html} y no depende de una conexion externa: los datos de las matrices se incorporan en el propio archivo en el momento de generarlo.
+Ademas de los 39 libros de matrices, el proyecto genera un panel interactivo que resume, para cada pais y cada ano disponible, la estructura productiva derivada de \(A\), \(L\), \(B\) y \(G\). El panel se distribuye como un archivo HTML autocontenido en \texttt{output/panel\_estructural/\allowbreak Encadenamientos\_MIP.html} y no depende de una conexion externa: los datos de las matrices se incorporan en el propio archivo en el momento de generarlo.
 
 El panel organiza la lectura en dos vistas. La primera muestra, para el pais y el ano seleccionados, el mapa de encadenamientos de Rasmussen, el ranking de sectores mas encadenados, el aporte al valor agregado, a las exportaciones y al insumo importado, y una tabla completa y ordenable con todos los sectores relevantes. La segunda vista compara los cinco paises entre si usando unicamente coeficientes adimensionales: multiplicador medio, su descomposicion en efecto directo e indirecto, la participacion del valor agregado en el valor bruto de produccion y la participacion del insumo importado en el consumo intermedio. Este capitulo documenta la metodologia de ese panel, transcribe sus resultados agregados y desarrolla, pais por pais, el detalle completo de sectores estrategicos, aportes estructurales y evolucion temporal; el archivo interactivo sigue siendo la referencia para explorar cualquier sector de forma individual.
 
@@ -1827,7 +1828,7 @@ La cobertura 2014--2024 facilita una lectura anual. Los libros se estructuran co
 
 \section{Mexico}
 
-Mexico requiere separar el 2013 oficial del 2013 reconstruido. El archivo reconstruido se identifica como una variante y su auditoria numerica se ejecuta de manera independiente. El 2008 y el 2018 oficial se tratan como fuentes con cobertura propia; no se mezclan sus hojas para completar un ano.
+Mexico requiere separar el 2013 oficial del 2013 reconstruido. El archivo reconstruido se identifica como una variante y su auditoria numerica se ejecuta de manera independiente. El 2008, el 2012 y el 2018 oficiales se tratan como fuentes con cobertura propia; no se mezclan sus hojas para completar un ano.
 
 \section{Uruguay}
 
@@ -1938,7 +1939,7 @@ Antes de utilizar un multiplicador, el usuario debe verificar el ano, pais, vari
 
 La metodologia final convierte una coleccion heterogenea de hojas en un sistema de libros trazable. Su fortaleza no esta en una sola formula, sino en la continuidad entre fuente, transformacion y auditoria. El cuadro de oferta establece quienes producen; el cuadro de utilizacion muestra quienes usan; la valoracion explica a que precio se registra; \(D\) asigna la oferta; \(U\) conserva la demanda intermedia; \(Z\) crea la red interindustrial; \(A\) y \(L\) describen la propagacion desde la demanda; \(B\) y \(G\) describen la distribucion desde el valor agregado.
 
-Los 38 libros finales incorporan una estructura comun y conservan las excepciones como metadatos, no como errores ocultos. La copia de salida protege los originales y permite futuras revisiones. Las pruebas de formulas, dimensiones y residuos proporcionan una primera garantia de coherencia; la interpretacion economica sigue requiriendo conocimiento de cada fuente nacional.
+Los 39 libros finales incorporan una estructura comun y conservan las excepciones como metadatos, no como errores ocultos. La copia de salida protege los originales y permite futuras revisiones. Las pruebas de formulas, dimensiones y residuos proporcionan una primera garantia de coherencia; la interpretacion economica sigue requiriendo conocimiento de cada fuente nacional.
 
 La extension ambiental queda preparada para ser integrada de forma transparente. El siguiente paso analitico no es llenar una hoja con numeros genericos, sino vincular una base de emisiones debidamente documentada con los codigos de industria y ano de cada libro. Cuando ese insumo este disponible, las ecuaciones y hojas previstas permitiran calcular emisiones directas, incorporadas y huella de carbono con la misma disciplina de trazabilidad aplicada a la MIP monetaria.
 
@@ -2075,7 +2076,7 @@ Metodologia LaTeX & Fuente completa, ecuaciones, tablas y bibliografia. & Editar
 Metodologia PDF & Version maquetada para lectura y archivo. & Revisar, imprimir y citar.\\
 Metodologia Word & Documento editable con encabezados, tablas y ecuaciones. & Editar en Word o LibreOffice.\\
 \rowcolor{grisclaro}
-Matrices finales & 38 libros con indice, COU, MIP, Leontief, B y Ghosh. & Analisis por pais y ano.\\
+Matrices finales & 39 libros con indice, COU, MIP, Leontief, B y Ghosh. & Analisis por pais y ano.\\
 Reportes & Validacion de consistencia y diagnósticos. & Auditar el proceso.\\
 \rowcolor{grisclaro}
 Panel de encadenamientos & Comparacion interactiva de BL, FL, multiplicadores y participacion importada de los cinco paises (\texttt{output/panel\_estructural/\allowbreak Encadenamientos\_MIP.html}). & Explorar el detalle sector por sector; capitulo \ref{chap:resultados-encadenamientos} resume los resultados.\\

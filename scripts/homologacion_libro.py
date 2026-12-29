@@ -56,7 +56,7 @@ CRITERIO = [
                               "fila en la MIP), la categoría queda como no asignada: fuera del vector, con su valor visible."),
     ("Valores", "Ninguna regla cambia el valor de una categoría: sólo a qué actividades llega. Lo que sale de una actividad "
                 "fuera de la lista se reparte entre las que quedan, dentro de la misma regla."),
-    ("Verificación", "tests/test_correspondencia.py comprueba en los 35 país-año que toda pareja está dentro de su lista; "
+    ("Verificación", "tests/test_correspondencia.py comprueba en los 36 país-año que toda pareja está dentro de su lista; "
                      "scripts/auditoria_correspondencia.py repite la revisión completa (fuente, cierres, sector esperado, "
                      "estabilidad, intensidades, coherencia entre países)."),
     ("Confianza", "A dato o definición directa · B fuente oficial con un supuesto menor · C grupo conocido, reparto por clave "
@@ -154,7 +154,7 @@ def main() -> None:
     ws.title = "Criterio"
     ws["A1"] = "Homologación de las fuentes ambientales oficiales con las actividades de la MIP"
     ws["A1"].font = Font(bold=True, size=14)
-    ws["A2"] = "Revisión de relevancia de todas las asociaciones, cinco países, 35 país-año (16 de noviembre de 2026)"
+    ws["A2"] = "Revisión de relevancia de todas las asociaciones, cinco países, 36 país-año (16 de noviembre de 2026; México 2012 agregado el 21 de diciembre de 2026)"
     for i, (k, v) in enumerate(CRITERIO, 4):
         ws.cell(i, 1, k).font = Font(bold=True)
         ws.cell(i, 2, v).alignment = Alignment(wrap_text=True, vertical="top")

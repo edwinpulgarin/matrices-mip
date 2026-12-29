@@ -111,6 +111,8 @@ def ambiental() -> dict:
 def empleo() -> dict:
     out = {}
     for pais, F in em.FUENTES.items():
+        if F.get("estimada"):                     # serie de MIP estimadas por el INEGI: no entra en el informe conjunto
+            continue
         filas, tablas = [], {}
         for anio in ANIOS[pais]:                                  # los mismos años de los libros MIP con empleo
             try:

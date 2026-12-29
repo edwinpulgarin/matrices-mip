@@ -61,7 +61,7 @@ SIN_MIP = {
     "Argentina": "la única MIP publicada es la de 1997",
     "Brasil": "el IBGE publica MIP sólo para 2010 y 2015",
     "Colombia": "el DANE publica MIP para 2015, 2017, 2019 y 2021",
-    "Mexico": "INEGI publica MIP para 2008, 2013 y 2018",
+    "Mexico": "INEGI publica MIP para 2008, 2012 (actualización), 2013 y 2018",
     "Uruguay": "el BCU publica MIP sólo para 2016",
 }
 

@@ -35,11 +35,17 @@ from src.analisis import calcular
 from src.export_libro import build_libro, avisar_libros_abiertos
 from src.valoracion import NOTA_OFICIAL
 
-ANIOS = [2008, 2013, 2018]
+# 2012 = «Actualización de la MIP 2012» (año base 2008, SCIAN 2007), publicada
+# por el INEGI con el mismo layout que la de 2008.
+ANIOS = [2008, 2012, 2013, 2018]
 NIVEL = "RAMA"          # máximo detalle publicado de la MIP industria × industria
 
 
 def main():
+    global ANIOS
+    pedidos = [int(a) for a in sys.argv[1:] if a.isdigit()]
+    if pedidos:
+        ANIOS = [a for a in ANIOS if a in pedidos]
     avisar_libros_abiertos(ROOT / "matrices")
     filas = ["# México — MIP simétrica OFICIAL de INEGI\n",
              "Industria × industria, precios básicos, **matriz doméstica** (el insumo "
@@ -53,7 +59,8 @@ def main():
              "| Año | Dim | VBP | VAB | Importaciones | fila=columna | L·f=x | mult. medio |",
              "|----:|----:|----:|----:|----:|:---:|:---:|:---:|"]
     nota_scian = [
-        "\n**Cuidado al comparar 2008 contra los otros dos.** La MIP 2008 está en "
+        "\n**Cuidado al comparar 2008 y 2012 contra 2013 y 2018.** La MIP 2008 y su "
+        "actualización 2012 (año base 2008, 259 ramas) están en "
         "SCIAN 2007 y las de 2013 y 2018 en SCIAN 2013, así que la clasificación no "
         "es la misma: a nivel sector 2007 trae el comercio junto (`43-46`) donde 2013 "
         "lo parte en `43` y `46`, y a nivel rama hay seis códigos que entran o salen "
@@ -111,6 +118,9 @@ def main():
     filas += _seccion_extra(resultados)
 
     rep = ROOT / "reports" / "mexico_mip_oficial.md"
+    if len(ANIOS) < 4:
+        print("[--] Corrida parcial: no se reescribe el reporte")
+        return
     rep.write_text("\n".join(filas) + "\n", encoding="utf-8")
     print(f"[OK] Reporte en {rep.relative_to(ROOT)}")
 

@@ -100,7 +100,7 @@ def corrida():
 
 def _corrida():
     salida = {}
-    for pais, f in (("colombia", rco.corrida), ("brasil", rb.corrida), ("argentina", ra.corrida), ("uruguay", ru.corrida), ("mexico", rm.corrida)):
+    for pais, f in (("colombia", rco.corrida), ("brasil", rb.corrida), ("argentina", ra.corrida), ("uruguay", ru.corrida), ("mexico", lambda: rm.corrida((2008, 2013, 2018)))):
         with contextlib.redirect_stdout(io.StringIO()):
             e, c = f()
         salida[pais] = (e, c)
@@ -246,7 +246,7 @@ def main():
     ws.title = "Léeme"
     t = ["Revisión de la correspondencia inventario ↔ MIP: cinco países, todos los años",
          "",
-         "QUÉ ES. Revisión categoría por categoría de a qué rama de cada MIP se asocia cada emisión, con su justificación. Ya está aplicada: los 35 libros de matrices_ambientales/ usan estas reglas. «Antes» es la entrega del 23 de octubre de 2026, guardada en matrices_ambientales/_anteriores/entrega_2026-10-23/.",
+         "QUÉ ES. Revisión categoría por categoría de a qué rama de cada MIP se asocia cada emisión, con su justificación. Ya está aplicada: los 36 libros de matrices_ambientales/ usan estas reglas. México 2012 se agregó el 21 de diciembre de 2026 con las mismas reglas que 2008; como no estaba en la entrega anterior, no tiene «antes» y solo aparece en la hoja «México conciliación». «Antes» es la entrega del 23 de octubre de 2026, guardada en matrices_ambientales/_anteriores/entrega_2026-10-23/.",
          "QUÉ NO CAMBIA. El total de cada categoría sigue siendo el valor oficial del inventario. Lo que cambia es a qué rama llega. La hoja Resumen muestra el cierre exacto.",
          "",
          "REGLAS. Sin evidencia de quién emite → «No asignada». Grupo conocido pero reparto incierto → clave y confianza C. Balances y MIP sólo reparten dentro de una categoría. Ninguna fila en cero. Claves podadas al 98 %.",
@@ -294,7 +294,7 @@ def main():
          nota="Parte de los hogares en el autotransporte. La columna «sin flotas» manda el combustible de comercio y servicios fuera de la clave: es la cota superior del supuesto más importante.")
 
     filas_m = []
-    for y in (2008, 2013, 2018):
+    for y in (2008, 2012, 2013, 2018):
         b = rm.bne(y)
         co2 = rm.inegycei(y).set_index("code")["CO2"]
         for c_, l in rm.CONCILIA.items():
@@ -307,7 +307,7 @@ def main():
         s += rm.em.co2_rama(otras)
         filas_m.append((y, "1A2m", "Vidrio + hule + otras ramas", float(co2["1A2m"]), s, s / float(co2["1A2m"])))
     hoja(wb, "México conciliación", ["Año", "Categoría", "Ramas del BNE", "Inventario (Mt CO2)", "BNE × factores (Mt CO2)", "Razón"], filas_m, [7, 9, 70, 12, 12, 8], fmt={4: "0.00", 5: "0.00", 6: "0.000"},
-         nota="Prueba de que cada categoría de 1A2 corresponde a esas ramas. 1A2a en 2008 y 2013 no concilia (2,8-3,0): el inventario registra menos que el coque del balance, pero la rama es una sola y no afecta el destino. 2018 y 2013: BNE 2018, Cuadro 42. 2008: BNE 2011, Cuadro 49.")
+         nota="Prueba de que cada categoría de 1A2 corresponde a esas ramas. 1A2a en 2008, 2012 y 2013 no concilia (2,7-3,0): el inventario registra menos que el coque del balance, pero la rama es una sola y no afecta el destino. 2012, 2013 y 2018: BNE 2018, Cuadro 42. 2008: BNE 2011, Cuadro 49.")
 
     filas_a = []
     for p, y in REF.items():

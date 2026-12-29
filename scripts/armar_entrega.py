@@ -23,9 +23,13 @@ def arbol(raiz, carpeta, fuera=()):
             plan.append((f, Path(carpeta) / rel))
 
 for f in sorted((R / "matrices").glob("*/MIP_*.xlsx")): pon(f, f"01_Matrices_MIP/{f.parent.name}")
-for n in ["Metodologia_MIP_completa_2026.docx", "Metodologia_MIP_completa_2026.pdf", "Metodología_MIP_actualizada.pdf", "diagrama_flujo_mip.png"]:
+# serie aparte: MIP estimadas por el INEGI (estadística experimental), nunca junto a las oficiales
+for f in sorted((R / "matrices/Mexico/Estimadas_INEGI").glob("MIP_*.xlsx")): pon(f, "01_Matrices_MIP/Mexico_estimadas_INEGI")
+for n in ["Metodologia_MIP_completa_2026.docx", "Metodologia_MIP_completa_2026.pdf", "diagrama_flujo_mip.png"]:
     pon(met / n, "03_Metodologia")
-pon(R / "Validación_Colombia/Metodología_actualizada.docx", "03_Metodologia")
+# informe final: las cuatro metodologías y los resultados en un solo documento (scripts/informe_final_armar.py)
+for e in ["docx", "pdf"]:
+    plan.append((R / f"reports/informe_final/informe_final.{e}", Path("03_Metodologia") / f"Informe_final_MIP_cinco_paises.{e}"))
 for t in ["ambiental", "empleo", "estructural"]:
     for e in ["docx", "pdf"]: pon(R / f"reports/metodologia_{t}/metodologia_{t}.{e}", "03_Metodologia")
 for f in sorted(inf.glob("*.html")):
@@ -36,11 +40,15 @@ for f in sorted((R / "matrices_ambientales").glob("AMB_*_GEI_COMPLETO.xlsx")): p
 pon(R / "reports/revision_correspondencia/Homologacion_fuentes_MIP.xlsx", "06_Matrices_Ambientales")
 for f in sorted((R / "reports/estructural").glob("MIP_analisis_*.xlsx")): pon(f, "07_Analisis_estructural")
 pon(R / "output/presentacion/Presentacion_MIP_CEPAL.pptx", "08_Presentacion")
+pon(R / "output/presentacion/Presentacion_MIP_CEPAL.pdf", "08_Presentacion")
 arbol(R / "empleo", "empleo", fuera={"Uruguay_Fuentes"})
 
 cuenta = lambda c, patron: sum(d.parts[0] == c and d.match(patron) for _, d in plan)
-assert cuenta("01_Matrices_MIP", "MIP_*.xlsx") == 38 and cuenta("06_Matrices_Ambientales", "AMB_*.xlsx") == 35
-assert cuenta("07_Analisis_estructural", "*.xlsx") == 5 and sum("MIP_con_empleo" in d.parts and d.suffix == ".xlsx" for _, d in plan) == 32
+est = lambda d: any("estimada" in p.lower() for p in d.parts)
+assert sum(d.parts[0] == "01_Matrices_MIP" and not est(d) for _, d in plan) == 39 and sum(d.parts[0] == "01_Matrices_MIP" and est(d) for _, d in plan) == 16
+assert cuenta("06_Matrices_Ambientales", "AMB_*.xlsx") == 36
+assert cuenta("07_Analisis_estructural", "*.xlsx") == 5 and sum("MIP_con_empleo" in d.parts and d.suffix == ".xlsx" and not est(d) for _, d in plan) == 35
+assert sum("MIP_con_empleo" in d.parts and d.suffix == ".xlsx" and est(d) for _, d in plan) == 16
 faltan = [o for o, _ in plan if not o.exists()]
 assert not faltan, faltan
 
@@ -52,16 +60,19 @@ for o, d in plan:
 (DEST / "LEEME.txt").write_text(f"""MATRICES INSUMO-PRODUCTO DE CINCO PAÍSES · Entrega del {date.today():%d/%m/%Y}
 Argentina, Brasil, Colombia, México y Uruguay
 
-01_Matrices_MIP           38 libros, por país y año
-03_Metodologia            Notas en Word y PDF: matrices, emisiones, empleo y análisis estructural
+01_Matrices_MIP           39 libros oficiales, por país y año; aparte, Mexico_estimadas_INEGI: 16 libros
+                          (2003-2018) con las MIP que estima el INEGI (estadística experimental, SUT-RAS)
+03_Metodologia            Informe final (Word y PDF): las cuatro metodologías y los resultados en un solo documento;
+                          además, cada nota por separado: matrices, emisiones, empleo y análisis estructural
 04_Informes_HTML          Informes interactivos; se abren en el navegador
 05_Libros_auxiliares      Auditorías y contrastes de las matrices
-06_Matrices_Ambientales   35 libros de emisiones (GEI) y la homologación de fuentes a actividades
+06_Matrices_Ambientales   36 libros de emisiones (GEI) y la homologación de fuentes a actividades
 07_Analisis_estructural   5 libros: encadenamientos, tipo II, sexo, área y grupos de ingreso
-08_Presentacion           Presentación del proyecto (PowerPoint editable)
-empleo                    32 libros, correspondencias, ocupaciones por sector, metodología e informe
+08_Presentacion           Presentación del proyecto (PowerPoint editable y PDF)
+empleo                    35 libros (más la serie aparte de México 2003-2018 con MIP estimadas por el INEGI), correspondencias, ocupaciones por sector, metodología e informe;
+                          Multiplicadores_empleo_cinco_paises.xlsx: numerador, denominador y empleo directo de cada sector
 
-Por dónde empezar: 08_Presentacion y luego 04_Informes_HTML.
+Por dónde empezar: 08_Presentacion y el informe final de 03_Metodologia; luego 04_Informes_HTML.
 
 No hay carpeta 02. La anterior (02_Matrices_ambientales) usaba datos de la OCDE; la reemplaza 06_Matrices_Ambientales.
 Por el mismo motivo ya no se incluye el informe analisis_ambiental.html; lo reemplaza resultados_ambientales.html.

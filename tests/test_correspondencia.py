@@ -19,7 +19,7 @@ import pandas as pd
 
 D = Path(__file__).resolve().parents[1] / "data" / "ambiental"
 PARTES = ["comb_CO2_Mt", "comb_CH4N2O_Mt", "no_comb_Mt"]
-ESPERADOS = 35
+ESPERADOS = 36
 
 
 def leer(pais: str, anio: int) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:

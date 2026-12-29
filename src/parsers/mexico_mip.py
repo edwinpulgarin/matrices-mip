@@ -52,7 +52,10 @@ from .. import crudo as _crudo
 RAW = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw/mexico")
 STG = Path(r"c:/Users/edwin/Documents/MIP V2/data/raw/_cepal_staging")
 
-ZIPS = {2008: "MEX_MIP_2008.zip", 2013: "mip_2013_csv.zip", 2018: "mip_2018_csv.zip"}
+ZIPS = {2008: "MEX_MIP_2008.zip", 2012: "inegi_mip2012/Tabulados_amip2012_2008.zip",
+        2013: "mip_2013_csv.zip", 2018: "mip_2018_csv.zip"}
+# Años en el layout de Excel (2008 y la actualización 2012, base 2008); el resto, CSV.
+XLSX = {2008, 2012}
 
 # Etiquetas del bloque primario. INEGI cambió algunos códigos entre ediciones
 # (2013 numera la producción como `P.1_ET` y reserva `P.1` para otra fila), así
@@ -251,6 +254,13 @@ def _archivos(carpeta: Path, anio: int, nivel: str):
         dom = next(carpeta.glob(f"*IxI_DOMESTICA_{pat}.XLSX"))
         imp = next(carpeta.glob(f"*IxI_IMPORTACIONES_{pat}.XLSX"))
         return dom, imp
+    if anio == 2012:
+        # Actualización de la MIP 2012 (base 2008): amip_{d,m}_pb_{1,2,3}.XLSX,
+        # mismo layout que 2008. El sufijo es el nivel (1 sector … 3 rama).
+        suf = {"SECTOR": "1", "SUBSECTOR": "2", "RAMA": "3"}[nivel]
+        dom = next(carpeta.rglob(f"amip_d_pb_{suf}.XLSX"))
+        imp = next(carpeta.rglob(f"amip_m_pb_{suf}.XLSX"))
+        return dom, imp
     # CSV: el sufijo numérico es el nivel de agregación (1 sector, 2 subsector,
     # 3 rama, 4 clase). Sólo la MIP producto×producto llega a clase.
     suf = {"SECTOR": "1", "SUBSECTOR": "2", "RAMA": "3"}[nivel]
@@ -291,7 +301,7 @@ def parse(anio: int, nivel: str = "RAMA") -> dict:
                          f"(disponibles: {sorted(ZIPS)})")
     carpeta = _descomprimir(anio)
     f_dom, f_imp = _archivos(carpeta, anio, nivel.upper())
-    leer = _leer_xlsx if anio == 2008 else _leer_csv
+    leer = _leer_xlsx if anio in XLSX else _leer_csv
 
     Z, Y, bloque, extra, nombres = leer(f_dom)
     faltan = [k for k, v in bloque.items() if v is None]

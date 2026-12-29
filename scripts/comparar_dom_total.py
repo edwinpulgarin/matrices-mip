@@ -125,7 +125,7 @@ def _br(anio, limpio):
 
 
 def _co(anio, medido):
-    """Colombia: MUPNI hasta 2019 (origen medido), COU de 2020 en adelante.
+    """Colombia: MUPNI hasta 2023 (origen medido, vintage 2022-2023p), COU en 2024.
 
     Es el mismo corte que publica el libro. Con la MUPNI el origen viene medido
     celda a celda, así que la versión doméstica no depende del §8.33 y la total
@@ -181,14 +181,14 @@ CASOS = (
     + [("Brasil", a, "MIP n67 · medido" if a in (2010, 2015) else "COU n68 · proporcionalidad",
         MAT / "Brasil" / f"MIP_Brasil_{a}_LIBRO.xlsx", _br(a, a in (2010, 2015)))
        for a in range(2010, 2022)]
-    + [("Colombia", a, "MUPNI · medido" if a <= 2019 else "COU · proporcionalidad",
-        MAT / "Colombia" / f"MIP_Colombia_{a}_LIBRO.xlsx", _co(a, a <= 2019))
+    + [("Colombia", a, "MUPNI · medido" if a <= 2023 else "COU · estructura medida de 2023",
+        MAT / "Colombia" / f"MIP_Colombia_{a}_LIBRO.xlsx", _co(a, a <= 2023))
        for a in range(2014, 2025)]
     + [("México", 2013, "COU · medido",
         MAT / "Mexico" / "MIP_Mexico_2013_LIBRO.xlsx", _mx_cou())]
     + [("México", a, "MIP oficial INEGI",
         MAT / "Mexico" / f"MIP_Mexico_{a}_LIBRO_OFICIAL.xlsx", _mx_oficial(a))
-       for a in (2008, 2013, 2018)]
+       for a in (2008, 2012, 2013, 2018)]
     + [("Uruguay", 2012, "COU · proporcionalidad",
         MAT / "Uruguay" / "MIP_Uruguay_2012_LIBRO.xlsx",
         _uy(2012, NI_UY / "Uruguay_2012_Detallada_COU_C.xlsx", "COU_C", None)),

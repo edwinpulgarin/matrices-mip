@@ -104,7 +104,7 @@ def generar(paises=PAISES, anios=None) -> pd.DataFrame:
         for y in pide(ru.ANIOS):
             filas.append(_escribir("uruguay", y, _calla(ru.calcular, y)["R"], au.ingei_filas(y), au.META))
     if "mexico" in paises:
-        for y in pide((2008, 2013, 2018)):
+        for y in pide((2008, 2012, 2013, 2018)):
             filas.append(_escribir("mexico", y, _calla(rm.calcular, y)["R"], ax.hoja_fuente(y), ax.META))
     return pd.DataFrame(filas)
 

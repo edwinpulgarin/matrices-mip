@@ -36,6 +36,7 @@ Auditoría independiente: se re-abre cada Excel y se re-verifican las identidade
 | Colombia_2023 | 61 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Colombia_2024 | 61 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Mexico_2008_OFICIAL | 262 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Mexico_2012_OFICIAL | 259 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Mexico_2013 | 262 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Mexico_2013_OFICIAL | 262 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Mexico_2018_OFICIAL | 263 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -43,6 +44,6 @@ Auditoría independiente: se re-abre cada Excel y se re-verifican las identidade
 | Uruguay_2016 | 95 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Uruguay_2017 | 95 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-**Resumen:** 38 libros consistentes, 0 a revisar, de 38 auditados.
+**Resumen:** 39 libros consistentes, 0 a revisar, de 39 auditados.
 
 Todos los libros pasan las seis verificaciones. ✅

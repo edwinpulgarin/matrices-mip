@@ -87,7 +87,7 @@ def probar(anio: int, nivel: str = "SECTOR"):
 def main():
     print("Tests — MIP simétrica oficial de INEGI")
     lecturas = {}
-    for anio in (2008, 2013, 2018):
+    for anio in (2008, 2012, 2013, 2018):
         try:
             lecturas[anio] = probar(anio)
         except Exception as e:

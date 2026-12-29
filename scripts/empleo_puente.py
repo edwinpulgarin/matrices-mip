@@ -283,8 +283,43 @@ def tabla_brasil() -> pd.DataFrame:
     return pd.DataFrame(filas, columns=COLS)
 
 
-def tabla_uruguay() -> pd.DataFrame:
+# Uruguay, COU 2012 (107 actividades). El anexo CIIU del BCU es el del COU 2016 (95 actividades); las actividades de 2012
+# son las mismas o más finas, así que cada clase del anexo pasa a 2012 renumerando o, si la actividad de 2016 junta
+# varias de 2012, según la clase CIIU (denominaciones de ambos COU). Ninguna actividad de 2012 junta varias de 2016,
+# salvo comercio: G.4 2012 = G.4 (compraventa y reexportaciones) + G.5 de 2016.
+_UY12_RENUM = {"C.12": "C.13", "C.13": "C.14", "C.14": "C.15", "C.15": "C.16", "C.17": "C.19", "C.20": "C.24",
+               "C.21": "C.25", "C.22": "C.26", "C.23": "C.27", "C.24": "C.28", "C.25": "C.29", "C.26": "C.30",
+               "C.27": "C.31", "C.28": "C.32", "C.31": "C.37", "C.32": "C.38", "C.33": "C.39", "C.34": "C.40",
+               "C.36": "C.42", "C.37": "C.43", "C.38": "C.44", "G.5": "G.4", "H.1": "H.2", "H.2": "H.1", "N.2": "N.3"}
+_UY12_DIVIDE = {  # actividad 2016 → [(prefijo de la clase CIIU, actividad 2012)], el primer prefijo que coincide
+    "C.10": [("1074", "C.12"), ("", "C.10")],                      # fideería aparte
+    "C.16": [("131", "C.17"), ("139", "C.18")],                    # hilandería, tejeduría y acabado / otros textiles
+    "C.18": [("151", "C.20"), ("152", "C.21")],                    # cueros y marroquinería / calzado
+    "C.19": [("1610", "C.22"), ("162", "C.23")],                   # aserrado / productos de madera
+    "C.29": [("2394", "C.34"), ("", "C.36")],                      # cemento, cal y yeso / hormigón y otros n.c.p.
+    "C.30": [("2310", "C.33"), ("239", "C.35")],                   # vidrio / refractarios, arcilla y cerámica
+    "C.35": [("30", "C.41"), ("33", "C.45")],                      # otro equipo de transporte / reparación e instalación
+    "M.1": [("69", "M.2"), ("70", "M.2"), ("", "M.1")],            # jurídicas, contabilidad, oficinas principales
+    "N.3": [("78", "N.2"), ("80", "N.4"), ("81", "N.5"), ("82", "N.6")],
+    "O.1": [("8430", "O.2"), ("", "O.1")],                         # seguridad social obligatoria
+    "R.1": [("9200", "R.1"), ("", "R.2")],                         # juegos de azar / arte y recreación
+}
+
+
+def uruguay_2012(bcu16: str, ciiu: str) -> str:
+    """Actividad del COU 2012 de una clase CIIU que el anexo del BCU (COU 2016) asigna a la actividad bcu16."""
+    for pref, dest in _UY12_DIVIDE.get(bcu16, []):
+        if ciiu.startswith(pref):
+            return dest
+    if bcu16 in _UY12_DIVIDE:
+        raise ValueError(f"Uruguay 2012: la clase {ciiu} de {bcu16} no tiene regla")
+    return _UY12_RENUM.get(bcu16, bcu16)
+
+
+def tabla_uruguay(base: int = 2016) -> pd.DataFrame:
     u = pd.read_csv(ROOT / "data" / "empleo" / "uruguay_bcu_ciiu4.csv", dtype=str)
+    if base == 2012:
+        u["bcu"] = [uruguay_2012(b, c) for b, c in zip(u.bcu, u.ciiu5)]
     u["c4"] = u.ciiu5.str[:4]
     filas = []
     for c4, g in u.groupby("c4"):
@@ -297,12 +332,19 @@ def tabla_uruguay() -> pd.DataFrame:
 
 
 TABLAS = {"colombia": tabla_colombia, "argentina": tabla_argentina, "mexico": tabla_mexico, "brasil": tabla_brasil,
-          "uruguay": tabla_uruguay}
+          "uruguay": tabla_uruguay, "uruguay_2012": lambda: tabla_uruguay(2012)}
 
 
 @lru_cache(maxsize=None)
 def tabla(pais: str) -> pd.DataFrame:
     return TABLAS[pais]()
+
+
+def variante(pais: str, codes: list[str]) -> str:
+    """Tabla que corresponde a la clasificación del libro: Uruguay 2012 tiene 107 actividades (C.45 = reparación)."""
+    if pais == "mexico_estimada":                            # MIP estimadas del INEGI: mismo catálogo ENIGH
+        return "mexico"
+    return "uruguay_2012" if pais == "uruguay" and "C.45" in codes else pais
 
 
 # ═══════════════════════════════════ ponderador de cuentas nacionales ═══════════════════════════════════
@@ -312,9 +354,12 @@ def peso(pais: str, anio: int, codes: list[str]) -> tuple[pd.Series, str]:
     import empleo_multiplicadores as em
     from estructural import _vectores
     F = em.FUENTES[pais]
-    ruta = ROOT / "matrices" / F["pais"] / F["libro"].format(anio=anio)
+    ruta = ROOT / "matrices" / F.get("carpeta", F["pais"]) / F["libro"].format(anio=anio)
     if pais == "mexico":
         return em.empleo_mexico(anio, codes)[0].reindex(codes).fillna(0.0), "puestos de trabajo por rama (INEGI)"
+    if pais == "mexico_estimada":
+        return (em.empleo_mexico_estimada(anio, codes)[0].reindex(codes).fillna(0.0),
+                "puestos remunerados y no dependientes por rama (INEGI, Cuenta de Bienes y Servicios)")
     if pais == "brasil":
         return em.empleo_brasil(anio, codes)[0].reindex(codes).fillna(0.0), "ocupações por atividade (IBGE, TRU)"
     va = _vectores(ruta, codes).va.clip(lower=0.0)
@@ -353,7 +398,7 @@ def _en_libro(dest: list[str], codes: list[str], pais: str) -> list[str]:
 def asignar(df: pd.DataFrame, pais: str, codes: list[str], p: pd.Series) -> tuple[pd.DataFrame, dict]:
     """df: una fila por persona con «codigo» (normalizado), «publico» (bool) y «w». Devuelve una fila por persona y
     sector («codigo_mip», w ya repartido) y un resumen del peso de cada tipo de correspondencia."""
-    T = tabla(pais).set_index("codigo")
+    T = tabla(variante(pais, codes)).set_index("codigo")
     p = p.reindex(codes).fillna(0.0)
     df = df.copy()
     df["codigo"] = df.codigo.astype(str)

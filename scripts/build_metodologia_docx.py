@@ -638,6 +638,8 @@ def add_highlight_box(document: Document, kind: str, title: str, body: str):
 
 def add_figure_image(document: Document, image_name: str, caption: str):
     image_path = IMAGE_DIR / image_name
+    if not image_path.exists():  # el panel se movio a output/informes_html/ el 2026-10-05
+        image_path = ROOT / "output" / "informes_html" / image_name
     p = document.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     if image_path.exists():
@@ -837,7 +839,7 @@ def add_cover(document: Document):
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
     metadata = [
         ("Alcance temporal:", "Argentina, Brasil, Colombia, Mexico y Uruguay"),
-        ("Producto asociado:", "38 libros de matrices finales"),
+        ("Producto asociado:", "39 libros de matrices finales"),
         ("Fecha de version:", "Septiembre de 2026"),
     ]
     for row, (label, value) in zip(meta.rows, metadata):

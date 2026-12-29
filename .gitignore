@@ -46,3 +46,20 @@ empleo/Uruguay_Fuentes/*.rar
 
 # Plantilla de diseño de un tercero (datos de otro cliente): nunca se versiona
 Plantilla_Dise*.pptx
+empleo/Uruguay_Fuentes/*.sav
+empleo/Uruguay_Fuentes/*.zip
+
+# Cuadros del BCU base 2005 que encontró el usuario (no sirven para MIP: sólo totales por producto)
+Nueva_Info/
+
+# Fuentes ambientales en bruto (descargas de inventarios, balances, EDGAR, Climate TRACE, WRI): no se versionan
+data/ambiental/inventarios/
+data/ambiental/energia/
+data/ambiental/edgar/
+data/ambiental/ctrace/
+data/ambiental/_descartados/
+data/ambiental/climatetrace_pais_subsector.csv
+data/ambiental/wri_climatewatch.csv
+# Archivos de trabajo sueltos en la raíz
+/AMB_Mexico_2018_GEI_COMPLETO_mk.xlsx
+/INEGyCEI_1990-2019_IPCC_2006_IIN.xlsx*.lof

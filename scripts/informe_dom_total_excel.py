@@ -176,7 +176,7 @@ def nota(ws, fila, texto):
 
 
 def grafico(ws, fila_hdr, ultima, col_dom, col_tot, titulo_g, ancla):
-    """Doméstica vs. total sobre las 38 matrices, en el orden de la tabla.
+    """Doméstica vs. total sobre las 39 matrices, en el orden de la tabla.
 
     Es el equivalente del pequeño múltiplo de la página: no es un eje temporal
     —Argentina salta de 1997 a 2004— sino la serie de matrices, rotulada.
@@ -315,7 +315,7 @@ def hoja_leeme(wb, d):
         "archivos, los mismos que alimentan la página HTML.",
         "Industria × industria, Modelo D (estructura fija de ventas de producto), precios "
         "básicos, matriz doméstica. Argentina 1997 y 2004–2023 · Brasil 2010–2021 · "
-        "Colombia 2014–2024 · México 2008, 2013 y 2018 · Uruguay 2012, 2016 y 2017.",
+        "Colombia 2014–2024 · México 2008, 2012, 2013 y 2018 · Uruguay 2012, 2016 y 2017.",
     ]:
         c = ws.cell(f, 1, txt)
         c.font = Font(name=SANS, size=9, color=MUTED)

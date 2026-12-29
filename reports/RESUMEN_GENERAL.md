@@ -26,7 +26,7 @@ balanceo cierra igual una fila a la que le falta uso. Ese riesgo lo cubre un
 control aparte, `cobertura.py`, que contrasta la utilización leída contra la
 oferta que declara cada fuente. Ver `cobertura_fuentes.md`.
 
-## Cobertura (38 libros)
+## Cobertura (39 libros)
 
 | País | Años | Dim | Origen de los insumos | Estado |
 |---|---|---|---|---|
@@ -35,8 +35,8 @@ oferta que declara cada fuente. Ver `cobertura_fuentes.md`.
 | **Brasil** (IBGE) | 2010–2021 (12) | 67–68 | **medido en 2010 y 2015**, proporcionalidad el resto | ✅ cuadran, sin negativos (incl. 2011–2014 que el repo viejo excluía) |
 | **Uruguay** (BCU) | 2012, 2016, 2017 (3) | 95–107 | **origen medido en 2017**, proporcionalidad el resto | ✅ cuadran + **validado contra MIP oficial** |
 | **México** (INEGI) | 2013 (1) | 262×262 | **medido** | ✅ cuadran |
-| **México** (INEGI) | 2008, 2013, 2018 **oficiales** (3) | 262–263 | **medido** | ✅ es la MIP publicada por el instituto |
-| **Colombia** (DANE) | **2014–2024p (11)** | 61×61 | **MUPNI, origen medido 2014–2019**; COU con proporcionalidad 2020–2024p | ✅ cuadran; 2019 reproduce el Cuadro 5 del DANE al peso |
+| **México** (INEGI) | 2008, 2012, 2013, 2018 **oficiales** (4) | 259–263 | **medido** | ✅ es la MIP publicada por el instituto |
+| **Colombia** (DANE) | **2014–2024p (11)** | 61×61 | **MUPNI, origen medido 2014–2023p**; 2024p desde el COU con la estructura de origen de 2023 | ✅ cuadran; 2019 reproduce el Cuadro 5 del DANE al peso |
 
 **Como la matriz publicada es doméstica, los dos supuestos intervienen**: el del
 Cap. 7 (impuestos y márgenes dentro de la fila) y el del §8.33 (corte por origen),
@@ -77,12 +77,12 @@ Detalle en `uruguay_validacion.md`.
 - `output/presentacion.html` — presentación de resultados (todas las cifras salen
   de `output/datos/resultados.json`, que genera `scripts/resultados_presentacion.py`).
 - `output/presentacion/presentacion_mip.pdf` — presentación metodológica (Beamer).
-- `reports/validacion_consistencia.md` — **auditoría final** de los 38 libros
+- `reports/validacion_consistencia.md` — **auditoría final** de los 39 libros
   entregados: re-abre cada Excel y re-verifica dimensiones, balances de fila y
   columna, `A = Z·diag(g)⁻¹`, Leontief `L·f = g` y presencia de nombres.
-  Estado: **38/38 libros consistentes**.
+  Estado: **39/39 libros consistentes**.
 - `reports/comparacion_dom_total.md` — **Z doméstica vs. Z total**: confirma que los
-  38 libros publican la matriz doméstica y que de ella salen `A`, `L` y los
+  39 libros publican la matriz doméstica y que de ella salen `A`, `L` y los
   multiplicadores, y mide cuánto cambiaría cada indicador con la versión total,
   por país y por año. Datos en `reports/comparacion_dom_total.csv`.
 - `reports/sesgo_proporcionalidad.md` — las mediciones del sesgo de la proporcionalidad.

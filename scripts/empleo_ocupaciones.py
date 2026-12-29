@@ -256,7 +256,7 @@ def procesar(clave: str) -> dict:
 
 def main(claves=None):
     C = pickle.loads(CACHE.read_bytes()) if CACHE.exists() else {}
-    for c in claves or list(PAISES):
+    for c in claves or [k for k in PAISES if k != "mexico_estimada"]:   # la serie estimada no tiene año foco
         C[c] = procesar(c)
     OUT.mkdir(parents=True, exist_ok=True)
     CACHE.write_bytes(pickle.dumps(C))
@@ -269,18 +269,19 @@ if __name__ == "__main__":
 
 # ─────────────────────────────── Uruguay (ECH) ───────────────────────────────
 
-def uruguay(codes):
-    d = em.ech_uruguay(2017)
+def uruguay(codes, anio=2017):
+    d = em.ech_uruguay(anio)
     ciuo = pd.to_numeric(d.f71_2, errors="coerce").astype("Int64").astype(str).str.zfill(4)
     ocup = np.where(ciuo.str[:1] == "0", "0", ciuo.str[:2])
     return pd.DataFrame({"codigo": d.ciiu4, "publico": False, "w": d.w, "mujer": pd.to_numeric(d.e26, errors="coerce") == 2,
                          "asal": pd.to_numeric(d.f73, errors="coerce").isin([1, 2]), "ocup": ocup,
                          "nivel": pd.Series(ocup).map(nivel_ciuo).values}), CIUO08, \
-        (f"ECH 2017 (INE), ocupados en su ocupación principal, pesoano; f72_2 CIIU Rev. 4 → BCU; ocupación f71_2 (CIUO-08), "
+        (f"ECH {anio} (INE), ocupados en su ocupación principal, pesoano; f72_2 CIIU Rev. 4 → BCU; ocupación f71_2 (CIUO-08), "
          "2 dígitos = subgrupo principal.")
 
 
 PAISES["uruguay"] = uruguay
+PAISES["mexico_estimada"] = mexico   # serie de MIP estimadas por el INEGI: misma ENIGH, mismo puente
 
 
 # ─────────────────────────────── hojas del libro de empleo ───────────────────────────────

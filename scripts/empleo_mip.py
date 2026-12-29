@@ -11,12 +11,14 @@ Salida: empleo/MIP_con_empleo/<País>/MIP_empleo_<País>_<año>.xlsx  y  empleo/
 Totales por actividad: los del vector de empleo de cuentas nacionales (scripts/empleo_multiplicadores.py). Las aperturas
 (sexo, asalariados, calificación, ocupación) salen de la encuesta de hogares: participaciones dentro de cada actividad
 aplicadas al total oficial, de modo que cada apertura suma exactamente el empleo de la actividad.
-    México     ENIGH 2018 (para 2008 y 2013 también: no hay otra encuesta descargada)
+    México     ENIGH 2018 (para 2008, 2012 y 2013 también: no hay otra encuesta descargada)
+    México, MIP estimadas por el INEGI (clave mexico_estimada, 2003-2018): serie aparte, ENIGH 2018; total por rama =
+               puestos remunerados + no dependientes de la Cuenta de Bienes y Servicios (base 2013)
     Brasil     PNAD Contínua 2015 (todos los años)
     Argentina  EPH del mismo año (2018-2023)
     Colombia   GEIH 2023; sexo × categoría (asalariado / independiente) ajustados con RAS a la Matriz de Trabajo del DANE
                del año, que trae esa apertura oficial por agrupación
-    Uruguay    ECH 2017, que da también el total por actividad (el BCU no publica empleo)
+    Uruguay    ECH del mismo año (2012, 2016, 2017), que da también el total por actividad (el BCU no publica empleo)
 Actividad con menos de 30 casos en la encuesta: participaciones de las actividades con el mismo prefijo de código
 (3 y luego 2 caracteres; en Colombia, la agrupación del DANE) o, si tampoco alcanza, del total de ocupados.
 Rama de la encuesta → sector de la MIP: scripts/empleo_puente.py.
@@ -51,18 +53,20 @@ OUT = ROOT / "empleo" / "MIP_con_empleo"
 MIN_CASOS = 30
 
 ANIOS = {
-    "mexico": [2008, 2013, 2018],
+    "mexico": [2008, 2012, 2013, 2018],
+    "mexico_estimada": list(range(2003, 2019)),
     "brasil": list(range(2010, 2022)),
     "argentina": list(range(2018, 2024)),
     "colombia": list(range(2015, 2025)),
-    "uruguay": [2017],
+    "uruguay": [2012, 2016, 2017],
 }
 ENCUESTA = {  # año de la encuesta usada para las aperturas
     "mexico": lambda a: 2018, "brasil": lambda a: 2015, "argentina": lambda a: a, "colombia": lambda a: 2023,
-    "uruguay": lambda a: 2017,
+    "uruguay": lambda a: a, "mexico_estimada": lambda a: 2018,
 }
 UNIDAD_EMPLEO = {"mexico": "puestos de trabajo", "brasil": "ocupaciones (puestos)", "argentina": "puestos de trabajo",
-                 "colombia": "trabajo equivalente a tiempo completo", "uruguay": "personas ocupadas"}
+                 "colombia": "trabajo equivalente a tiempo completo", "uruguay": "personas ocupadas",
+                 "mexico_estimada": "puestos de trabajo remunerados y no dependientes"}
 
 
 # ─────────────────────────────── encuestas ───────────────────────────────
@@ -105,7 +109,7 @@ def encuesta(clave: str, anio_enc: int, codes: list[str], anio_mip: int):
         if clave == "argentina":
             df, nombres, fuente = _argentina(codes, anio_enc)
         else:
-            df, nombres, fuente = eo.PAISES[clave](codes)
+            df, nombres, fuente = eo.PAISES[clave](codes, anio_enc) if clave == "uruguay" else eo.PAISES[clave](codes)
         df = df[df.w > 0]
         _CACHE[k] = (df, nombres, fuente)
         disco.write_bytes(pickle.dumps(_CACHE[k]))
@@ -167,7 +171,7 @@ def calcular(clave: str, anio: int) -> dict:
     R = em.calcular(clave, anio)
     F, T = R["F"], R["T"].copy()
     codes = list(T.codigo)
-    ruta = ROOT / "matrices" / F["pais"] / F["libro"]
+    ruta = ROOT / "matrices" / F.get("carpeta", F["pais"]) / F["libro"]
     m = leer_libro(ruta)
     k = m["x_en_millones"]
     Z = m["Z"].loc[codes, codes] * k
@@ -620,8 +624,11 @@ def main():
     for a in sys.argv[1:] or list(ANIOS):
         p, _, y = a.lower().partition(":")
         pedidos += [(p, int(y))] if y else [(p, yy) for yy in ANIOS[p]]
-    panel_f = OUT / "resumen_panel.csv"
-    panel = pd.read_csv(panel_f) if panel_f.exists() else pd.DataFrame()
+    # La serie de MIP estimadas por el INEGI va en su propio panel: los informes leen resumen_panel.csv y no deben
+    # mezclarla con las MIP oficiales.
+    archivo = {False: OUT / "resumen_panel.csv", True: OUT / "resumen_panel_mexico_estimada_INEGI.csv"}
+    paneles = {k: (pd.read_csv(f) if f.exists() else pd.DataFrame()) for k, f in archivo.items()}
+    usados = set()
     for p, y in pedidos:
         try:
             R = calcular(p, y)
@@ -630,17 +637,21 @@ def main():
             continue
         ruta = escribir(R)
         fila = fila_panel(R, ruta)
+        est = bool(R["F"].get("estimada"))
+        usados.add(est)
+        panel = paneles[est]
         if len(panel):
             panel = panel[~((panel.pais == fila["pais"]) & (panel.anio == y))]
-        panel = pd.concat([panel, pd.DataFrame([fila])], ignore_index=True)
+        paneles[est] = pd.concat([panel, pd.DataFrame([fila])], ignore_index=True)
         c = R["ctrl"]
         print(f"{R['F']['nombre']} {y}: {fila['empleo']:,.0f} · mujeres {fila['mujeres']:.1%} · asal. {fila['asalariados']:.1%}"
               f" · mult {fila['mult_empleo']:.2f} · ctrl MIP {c['columnas']:.0e}/{c['filas']:.0e} · empleo {c['empleo_demanda']:.0e}"
               f" · aperturas {c['aperturas']:.0e}", flush=True)
     orden = {k: i for i, k in enumerate(["México", "Brasil", "Argentina", "Colombia", "Uruguay"])}
-    panel = panel.sort_values(["pais", "anio"], key=lambda s: s.map(orden) if s.name == "pais" else s)
     OUT.mkdir(parents=True, exist_ok=True)
-    panel.to_csv(panel_f, index=False, encoding="utf-8-sig")
+    for est in usados:
+        panel = paneles[est].sort_values(["pais", "anio"], key=lambda s: s.map(orden) if s.name == "pais" else s)
+        panel.to_csv(archivo[est], index=False, encoding="utf-8-sig")
 
 
 if __name__ == "__main__":

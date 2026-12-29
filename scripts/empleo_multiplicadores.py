@@ -54,8 +54,22 @@ def empleo_mexico(anio: int, codes: list[str]) -> tuple[pd.Series, str]:
     from src.parsers import mexico_mip
     pt = mexico_mip.parse(anio, nivel="RAMA")["extra"]["puestos_trabajo"]
     pt.index = pt.index.map(str)
-    return pt.reindex(codes), ("INEGI, Matriz de insumo-producto 2018 (simétrica, rama SCIAN): fila «PT — total de puestos "
-                               "de trabajo» por rama. Misma tabla que la MIP, misma clasificación.")
+    nombre = ("Actualización de la Matriz de insumo-producto 2012 (año base 2008)" if anio == 2012
+              else f"Matriz de insumo-producto {anio}")
+    nota = (" En 2012 el INEGI publica sólo puestos remunerados y no dependientes (propietarios y familiares no "
+            "remunerados = 0), un concepto más estrecho que el de 2013 y 2018." if anio == 2012 else "")
+    return pt.reindex(codes), (f"INEGI, {nombre} (simétrica, rama SCIAN): fila «total de puestos de trabajo» por rama. "
+                               f"Misma tabla que la MIP, misma clasificación.{nota}")
+
+
+def empleo_mexico_estimada(anio: int, codes: list[str]) -> tuple[pd.Series, str]:
+    from src.parsers import mexico_mcsm
+    pt = mexico_mcsm.puestos(anio, codes)["total"]
+    return pt, ("INEGI, Cuenta de Bienes y Servicios, año base 2013 (tabulados CBS_243 «Puestos de trabajo ocupados "
+                "remunerados, dependientes de la razón social» y CBS_249 «Puestos de trabajo no dependientes de la razón "
+                f"social»), {anio}, por rama SCIAN. Concepto: puestos remunerados + no dependientes, sin propietarios ni "
+                "familiares no remunerados (el mismo que la MIP 2012, más estrecho que el de las MIP 2013 y 2018). "
+                "Los «ND» del INEGI cuentan como 0: en cada grupo, las ramas con dato ya suman el total publicado.")
 
 
 RAW = Path(r"C:\Users\edwin\Documents\MIP V2\data\raw")
@@ -381,7 +395,8 @@ def empleo_uruguay(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Series
     sin = res.get(pu.SIN, 0.0) * d.w.sum()
     fuente = (f"INE, Encuesta Continua de Hogares {anio} ({d.attrs['archivo']}): ocupados (pobpcoac = 2) en su ocupación "
               f"principal, ponderador anual pesoano; rama f72_2 (CIIU Rev. 4) → actividad del BCU con la correspondencia del "
-              f"anexo del COU (BCU_COU_2016_CIIU4.pdf, leída por OCR: data/empleo/uruguay_bcu_ciiu4.csv); clase sin "
+              f"anexo del COU (BCU_COU_2016_CIIU4.pdf, leída por OCR: data/empleo/uruguay_bcu_ciiu4.csv"
+              f"{' y llevada a las 107 actividades del COU 2012 por clase CIIU (empleo_puente.uruguay_2012)' if 'C.45' in codes else ''}); clase sin "
               f"correspondencia: como las clases de su grupo; varias actividades por clase: reparto por el VAB. Ocupados "
               f"sin rama mapeable: {sin:,.0f} ({sin / d.w.sum():.1%}). OJO: Uruguay no publica empleo por actividad en "
               f"cuentas nacionales; el vector es de PERSONAS ocupadas (no puestos) y sale sólo de la encuesta.")
@@ -390,9 +405,14 @@ def empleo_uruguay(anio: int, codes: list[str], x: pd.Series) -> tuple[pd.Series
 
 FUENTES = {
     "uruguay": dict(pais="Uruguay", nombre="Uruguay", anio=2017, libro="MIP_Uruguay_{anio}_LIBRO.xlsx",
-                    empleo=empleo_uruguay, usa_x=True, anios=[2017]),
+                    empleo=empleo_uruguay, usa_x=True, anios=[2012, 2016, 2017]),
     "mexico": dict(pais="Mexico", nombre="México", anio=2018, libro="MIP_Mexico_{anio}_LIBRO_OFICIAL.xlsx", empleo=empleo_mexico,
-                   anios=[2008, 2013, 2018]),
+                   anios=[2008, 2012, 2013, 2018]),
+    # Serie aparte: MIP estimadas por el INEGI (SUT-RAS, estadística experimental). No se mezcla con las oficiales.
+    "mexico_estimada": dict(pais="Mexico_estimada_INEGI", carpeta="Mexico/Estimadas_INEGI",
+                            nombre="México (MIP estimada por el INEGI)", anio=2018,
+                            libro="MIP_Mexico_{anio}_LIBRO_ESTIMADA_INEGI.xlsx", empleo=empleo_mexico_estimada,
+                            anios=list(range(2003, 2019)), estimada=True),
     "brasil": dict(pais="Brasil", nombre="Brasil", anio=2015, libro="MIP_Brasil_{anio}_LIBRO.xlsx", empleo=empleo_brasil,
                    anios=list(range(2010, 2021))),
     "argentina": dict(pais="Argentina", nombre="Argentina", anio=2023, libro="MIP_Argentina_{anio}_LIBRO.xlsx",
@@ -408,6 +428,7 @@ AVISOS = {
     ("mexico", "5613"): "Subcontratación de personal (outsourcing) antes de la reforma de 2021: el empleo de otras ramas "
                         "figura aquí, lo que infla su empleo directo y su encadenamiento hacia adelante.",
 }
+AVISOS[("mexico_estimada", "5613")] = AVISOS[("mexico", "5613")]
 
 
 # ───────────────────────────── cálculo ─────────────────────────────
@@ -416,7 +437,7 @@ def calcular(pais: str, anio: int | None = None) -> dict:
     F = dict(FUENTES[pais])
     F["anio"] = anio or F["anio"]
     F["libro"] = F["libro"].format(anio=F["anio"])
-    m = leer_libro(ROOT / "matrices" / F["pais"] / F["libro"])
+    m = leer_libro(ROOT / "matrices" / F.get("carpeta", F["pais"]) / F["libro"])
     codes = m["codes"]
     x = m["x"].reindex(codes).astype(float) * m["x_en_millones"]           # millones de moneda corriente
     f = m["f"].reindex(codes).astype(float) * m["x_en_millones"]
@@ -532,7 +553,8 @@ def escribir(R: dict) -> Path:
 
 
 def main() -> None:
-    pedidos = [a.lower() for a in sys.argv[1:]] or list(FUENTES)
+    # el año foco es siempre una MIP oficial: la serie estimada (mexico_estimada) se pide aparte, si se quiere
+    pedidos = [a.lower() for a in sys.argv[1:]] or [k for k in FUENTES if not FUENTES[k].get("estimada")]
     res = []
     for p in pedidos:
         try:

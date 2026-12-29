@@ -110,7 +110,7 @@ comparaciones válidas y las tres trampas frecuentes.
 
 Los números son fijos por concepto: si una fuente no publica una pieza, esa hoja
 no existe y el número se saltea. Así «16. A coeficientes técnicos» es la misma
-pestaña en los 38 libros.
+pestaña en los 39 libros.
 La hoja **8. U importada** avisa en rojo cuando sus celdas salen de la proporcionalidad en
 vez de estar medidas.
 
@@ -142,18 +142,22 @@ logos que copiar: va la grilla de valores tal como viene.
 - **Brasil** (IBGE): 2010–2021
 - **Uruguay** (BCU): 2012, 2016, 2017 — validado contra la MIP oficial
 - **México** (INEGI): 2013 reconstruida desde el COU, rama SCIAN 262×262 —
-  **medido** (`reports/mexico_validacion.md`); y 2008, 2013 y 2018 desde la
-  **MIP simétrica oficial** (`reports/mexico_mip_oficial.md`)
-- **Colombia** (DANE): **2014–2024p** (11 años), 61×61 — **todo desde el COU**, un solo archivo
+  **medido** (`reports/mexico_validacion.md`); y 2008, 2012, 2013 y 2018 desde la
+  **MIP simétrica oficial** (`reports/mexico_mip_oficial.md`; 2012 es la actualización
+  del INEGI sobre el año base 2008, 259 ramas). Aparte, 16 libros 2003–2018 con las MIP
+  que estima el INEGI (estadística experimental, SUT-RAS) en `matrices/Mexico/Estimadas_INEGI/`
+- **Colombia** (DANE): **2014–2024p** (11 años), 61×61 — 2014–2023p desde la **MUPNI**
+  (origen medido celda a celda, vintage 2022-2023p); 2024p desde el COU con la estructura
+  de origen que la MUPNI midió en 2023
 
-Los **38 libros publicados** viven en `matrices/<País>/MIP_<País>_<Año>_LIBRO.xlsx`,
-con sufijo `_OFICIAL` los tres que salen de la MIP publicada por INEGI en vez de
+Los **39 libros publicados** viven en `matrices/<País>/MIP_<País>_<Año>_LIBRO.xlsx`,
+con sufijo `_OFICIAL` los cuatro que salen de la MIP publicada por INEGI en vez de
 reconstruirse desde el COU. México 2013 tiene los dos a propósito: comparados
 miden cuánto se aparta el Modelo D del método propio del instituto sobre los
 mismos datos (multiplicador medio 1,5174 vs. 1,5185; correlación de Z 0,9998).
 Ver `reports/RESUMEN_GENERAL.md` para el detalle metodológico,
 `manifest_publicables.csv` para el inventario y `reports/validacion_consistencia.md`
-para la auditoría final (los 38 pasan las 7 verificaciones de consistencia).
+para la auditoría final (los 39 pasan las 7 verificaciones de consistencia).
 
 ### Origen de los insumos: dato medido vs. proporcionalidad
 
@@ -178,9 +182,10 @@ vigente es el del **Cap. 7**, impuestos y márgenes dentro de la fila.
 
 | País | Impuestos y márgenes (§7.76, **vigente**) | Origen (§8.33, sólo versión doméstica) |
 |:---|:---|:---|
-| **Colombia 2014–2024** | proporcionalidad | no interviene |
+| **Colombia 2014–2023p** | medido (MUPNI, ya a precios básicos) | medido (MUPNI) |
+| Colombia 2024p | proporcionalidad | estructura de origen medida en 2023 |
 | México 2013 | medido (INEGI PBASICOS) | medido |
-| México 2008/2013/2018 oficial | no aplica — la MIP viene ya construida | medido |
+| México 2008/2012/2013/2018 oficial | no aplica — la MIP viene ya construida | medido |
 | Argentina 1997 | medido (cuadros 5-11, celda a celda) | medido (cuadro 4) |
 | Brasil 2010 y 2015 | medido (Tabelas 05-10) | medido (Tabelas 03/04) |
 | Uruguay 2017 | proporcionalidad | medido (BCU, nacional/importada) |
@@ -260,7 +265,7 @@ Método, fuentes y límites en `reports/metodologia_ambiental/metodologia_ambien
 | Argentina | INGEI, serie 1990-2022 | Balance Energético Nacional, COU del INDEC | 1997, 2004, 2018-2022 |
 | Brasil | MCTI, Estimativas Anuais 6ª ed. | Balanço Energético Nacional (EPE), TRU del IBGE | 2010-2020 |
 | Colombia | IDEAM, SINGEI 1990-2024 | Balance Energético Colombiano (UPME), COU del DANE | 2014-2024 |
-| México | INECC, INEGyCEI 1990-2019 | Balance Nacional de Energía (SENER), MIP de INEGI por clase | 2008, 2013, 2018 |
+| México | INECC, INEGyCEI 1990-2019 | Balance Nacional de Energía (SENER), MIP de INEGI por clase | 2008, 2012, 2013, 2018 |
 | Uruguay | INGEI, serie 1990-2022 | Balance y Encuesta Industrial (MIEM), COU del BCU | 2012, 2016, 2017 |
 
 Cada categoría del inventario conserva su valor oficial. Los balances y la MIP sólo reparten dentro de una categoría, y cada
@@ -269,7 +274,7 @@ categoría lleva grado de confianza y justificación con su fuente (hoja «Corre
 ```
 py -3 scripts/ambiental_vectores.py [pais ...]        # vectores, trazas y fichas → data/ambiental/
 py -3 tests/test_correspondencia.py                   # cierre, filas en cero, justificación, errores ya corregidos
-py -3 scripts/ambiental_libros.py [pais ...]          # 35 libros → matrices_ambientales/ (fórmulas vivas, requiere LibreOffice)
+py -3 scripts/ambiental_libros.py [pais ...]          # 36 libros → matrices_ambientales/ (fórmulas vivas, requiere LibreOffice)
 py -3 scripts/ambiental_resultados.py                 # → output/informes_html/resultados_ambientales.html
 py -3 scripts/revision_correspondencia_todas.py       # libro de la revisión, con el antes y el después
 ```
@@ -282,8 +287,8 @@ correspondencia (23 de octubre de 2026) está en `matrices_ambientales/_anterior
 ## Estructura del repositorio
 
 ```
-matrices/                 38 libros MIP por país (Argentina, Brasil, Colombia, Mexico, Uruguay)
-matrices_ambientales/     35 libros de extensión ambiental (GEI) y entregas anteriores en _anteriores/
+matrices/                 39 libros MIP por país (más 16 estimados por el INEGI en Mexico/Estimadas_INEGI) (Argentina, Brasil, Colombia, Mexico, Uruguay)
+matrices_ambientales/     36 libros de extensión ambiental (GEI) y entregas anteriores en _anteriores/
 src/                      motor: parsers, valoración, balanceo, transformación, análisis, exportadores
 scripts/                  generadores de libros, auditorías, informes y validación (R en validacion_R/)
 tests/                    pruebas del motor (se ejecutan como scripts)

@@ -35,7 +35,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 
-ANIOS = [2008, 2013, 2018]
+ANIOS = [2008, 2012, 2013, 2018]          # 2012: MIP actualizada del INEGI (año base 2008)
 INEGYCEI = ROOT / "data" / "ambiental" / "inventarios" / "mex" / "INEGyCEI_1990-2019_IPCC_2006_IIN.xlsx"
 AR5 = ROOT / "data" / "ambiental" / "edgar" / "ar5" / "x" / "EDGAR_AR5_GHG_1970_2024.xlsx"
 CO2F = ROOT / "data" / "ambiental" / "edgar" / "co2" / "x" / "IEA_EDGAR_CO2_1970_2024.xlsx"

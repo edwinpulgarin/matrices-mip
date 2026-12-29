@@ -150,7 +150,7 @@ se vuelven a sumar.)
 |:---|:---|:---|
 | **Colombia 2014–2024** | proporcionalidad · error medido **+0,09 %** en `Z` | proporcionalidad · error medido **+3,84 %** en `Z` doméstica (2019) |
 | México 2013 | medido (tabulados PBASICOS) | medido (tabulados DOMESTICO) |
-| México 2008/2013/2018 oficiales | medido (los publica INEGI) | medido |
+| México 2008/2012/2013/2018 oficiales | medido (los publica INEGI) | medido |
 | Argentina 1997 | medido (cuadros 5-11, celda a celda) | medido (cuadro 4) |
 | Brasil 2010, 2015 | medido (Tabelas 05-10) | medido (Tabelas 03/04) |
 | Brasil otros 10 años | proporcionalidad | proporcionalidad |

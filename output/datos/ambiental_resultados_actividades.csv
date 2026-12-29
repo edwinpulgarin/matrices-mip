@@ -2499,6 +2499,265 @@ Mexico,2008,9316,Actividades administrativas de instituciones de bienestar socia
 Mexico,2008,9317,Relaciones exteriores,Comercio y servicios,0.001,4841.278,0.0001,9.343,0.0,45.232,45.232,0.0,0.0,0.0,0.0,0.0,0.001
 Mexico,2008,9318,Actividades de seguridad nacional,Comercio y servicios,906.987,40342.407,22.4822,37.0006,0.6076,1492.693,1492.693,0.0,0.0,0.0,884.305,14.898,7.784
 Mexico,2008,9321,Organismos internacionales y extraterritoriales,Comercio y servicios,0.0,533.306,0.0,59.0148,0.0,31.473,31.473,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,1111,"Cultivo de semillas oleaginosas, leguminosas y cereales",Agropecuario,10629.446,178015.205,59.7109,72.4011,0.8247,4624.074,1662.023,1729.072,597.928,635.051,2749.483,16.122,7863.842
+Mexico,2012,1112,Cultivo de hortalizas,Agropecuario,3448.367,61028.219,56.5045,72.1186,0.7835,3974.419,1870.513,4.168,3514.288,-1414.549,260.572,1.528,3186.267
+Mexico,2012,1113,Cultivo de frutales y nueces,Agropecuario,4898.745,94674.526,51.743,68.2947,0.7576,5450.851,3292.9,-778.502,2883.911,52.542,177.544,1.041,4720.16
+Mexico,2012,1114,"Cultivo en invernaderos y viveros, y floricultura",Agropecuario,435.389,11653.174,37.3623,56.4294,0.6621,598.298,502.518,0.0,80.256,15.523,127.976,0.75,306.662
+Mexico,2012,1119,Otros cultivos,Agropecuario,5461.965,90384.19,60.4305,78.7475,0.7674,1567.271,218.325,966.854,205.907,176.185,2047.026,12.003,3402.936
+Mexico,2012,1121,Explotación de bovinos,Agropecuario,94331.539,120728.834,781.3505,813.4428,0.9605,6571.453,20.043,2590.953,6166.132,-2205.675,662.11,3.882,93665.547
+Mexico,2012,1122,Explotación de porcinos,Agropecuario,6509.323,32512.736,200.2084,219.855,0.9106,460.907,0.0,357.242,0.0,103.665,37.19,0.218,6471.915
+Mexico,2012,1123,Explotación avícola,Agropecuario,2300.59,117261.827,19.6193,38.4995,0.5096,1666.628,1369.456,412.466,3.404,-118.698,25.127,0.147,2275.316
+Mexico,2012,1124,Explotación de ovinos y caprinos,Agropecuario,2933.42,5651.447,519.0564,531.0136,0.9775,142.058,44.711,77.61,6.214,13.522,9.233,0.054,2924.133
+Mexico,2012,1125,Acuicultura,Agropecuario,189.047,5413.201,34.9233,56.0152,0.6235,294.278,292.173,0.0,5.123,-3.017,187.945,1.102,0.0
+Mexico,2012,1129,Explotación de otros animales,Agropecuario,763.086,2702.466,282.3664,308.8921,0.9141,488.786,235.347,31.029,363.463,-141.053,159.416,0.935,602.735
+Mexico,2012,1131,Silvicultura,Agropecuario,0.0,152.447,0.0,12.0308,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,1132,Viveros forestales y recolección de productos forestales,Agropecuario,4.009,8401.029,0.4772,1.2786,0.3732,3.975,3.376,0.245,0.706,-0.351,3.986,0.023,0.0
+Mexico,2012,1133,Tala de árboles,Agropecuario,7.378,10156.135,0.7265,13.1418,0.0553,5.045,0.0,4.114,1.549,-0.618,7.335,0.043,0.0
+Mexico,2012,1141,Pesca,Agropecuario,2101.048,13343.176,157.4624,178.6537,0.8814,1985.005,1797.95,0.0,251.378,-64.322,2088.8,12.248,0.0
+Mexico,2012,1142,Caza y captura,Agropecuario,0.09,385.371,0.2323,10.1501,0.0229,3.912,3.91,0.0,0.0,0.001,0.0,0.0,0.09
+Mexico,2012,1151,Servicios relacionados con la agricultura,Agropecuario,42.976,9157.827,4.6928,20.3123,0.231,28.764,8.136,35.261,19.517,-34.149,42.725,0.251,0.0
+Mexico,2012,1152,Servicios relacionados con la cría y explotación de animales,Agropecuario,0.502,149.661,3.3513,7.5637,0.4431,0.0,0.0,0.0,0.0,0.0,0.499,0.003,0.0
+Mexico,2012,1153,Servicios relacionados con el aprovechamiento forestal,Agropecuario,84.489,1116.651,75.6633,82.411,0.9181,0.0,0.0,0.0,0.0,0.0,83.787,0.491,0.211
+Mexico,2012,2111,Extracción de petróleo y gas,Minería e hidrocarburos,57757.669,1099119.104,52.5491,57.6944,0.9108,28836.303,0.0,132.403,33707.704,-5003.803,29038.665,37.079,28681.926
+Mexico,2012,2121,Minería de carbón mineral,Minería e hidrocarburos,4580.597,17076.754,268.2358,324.0297,0.8278,330.931,0.0,-137.314,120.915,347.331,0.0,0.0,4580.597
+Mexico,2012,2122,Minería de minerales metálicos,Minería e hidrocarburos,862.413,223013.56,3.8671,14.8095,0.2611,1326.351,0.0,-0.555,1336.882,-9.976,858.589,2.437,1.387
+Mexico,2012,2123,Minería de minerales no metálicos,Minería e hidrocarburos,990.757,57038.534,17.37,31.9043,0.5444,190.917,0.0,54.903,193.361,-57.347,987.504,2.803,0.45
+Mexico,2012,2131,Servicios relacionados con la minería,Minería e hidrocarburos,0.422,186180.002,0.0023,21.2997,0.0001,3965.571,0.0,3965.571,0.0,0.0,0.0,0.0,0.422
+Mexico,2012,2211,"Generación, transmisión y distribución de energía eléctrica",Electricidad y gas,154030.378,386396.26,398.6332,428.5481,0.9302,60471.359,53865.73,0.0,1911.89,4693.739,153415.319,451.335,163.725
+Mexico,2012,2221,"Captación, tratamiento y suministro de agua",Agua y residuos,7348.003,71318.558,103.0307,116.5255,0.8842,1824.616,1792.644,0.0,0.0,31.972,0.0,0.0,7348.003
+Mexico,2012,2222,Suministro de gas por ductos al consumidor final,Electricidad y gas,16.04,4515.632,3.5522,18.3108,0.194,82.685,82.685,0.0,0.0,0.0,0.0,0.0,16.04
+Mexico,2012,2361,Edificación residencial,Manufactura y construcción,5.053,946013.48,0.0053,22.9545,0.0002,21585.622,0.0,21676.178,0.0,-90.556,3.01,0.01,2.033
+Mexico,2012,2362,Edificación no residencial,Manufactura y construcción,5.314,511496.8,0.0104,26.4827,0.0004,13384.571,0.933,13437.202,0.0,-53.563,3.643,0.012,1.659
+Mexico,2012,2371,"Construcción de obras para el suministro de agua, petróleo, gas, energía eléctrica y telecomunicaciones",Manufactura y construcción,3.205,240662.275,0.0133,20.2208,0.0007,4542.87,0.0,4542.87,0.0,0.0,2.348,0.008,0.849
+Mexico,2012,2372,División de terrenos y construcción de obras de urbanización,Manufactura y construcción,1.61,150361.882,0.0107,29.9289,0.0004,4444.813,0.0,4444.813,0.0,0.0,0.5,0.002,1.108
+Mexico,2012,2373,Construcción de vías de comunicación,Manufactura y construcción,1.879,195859.413,0.0096,21.9793,0.0004,4207.691,0.0,4207.691,0.0,0.0,0.72,0.002,1.156
+Mexico,2012,2379,Otras construcciones de ingeniería civil,Manufactura y construcción,0.995,46162.483,0.0215,28.9841,0.0007,1321.187,0.0,1321.187,0.0,0.0,0.734,0.002,0.259
+Mexico,2012,2389,Trabajos especializados para la construcción,Manufactura y construcción,0.53,194608.212,0.0027,11.5836,0.0002,255.322,0.0,255.322,0.0,0.0,0.316,0.001,0.213
+Mexico,2012,3111,Elaboración de alimentos para animales,Manufactura y construcción,502.036,97184.689,5.1658,35.7898,0.1443,1151.781,572.425,-114.132,84.7,608.786,230.066,0.928,271.043
+Mexico,2012,3112,Molienda de granos y de semillas y obtención de aceites y grasas,Manufactura y construcción,1207.448,169361.861,7.1294,28.131,0.2534,3039.32,2484.552,-128.429,218.772,464.425,638.644,2.575,566.23
+Mexico,2012,3113,"Elaboración de azúcares, chocolates, dulces y similares",Manufactura y construcción,597.411,128086.75,4.6641,40.0387,0.1165,3809.474,2984.001,122.233,881.978,-178.738,270.939,7.528,318.943
+Mexico,2012,3114,"Conservación de frutas, verduras y alimentos preparados",Manufactura y construcción,1196.222,79627.243,15.0228,37.0185,0.4058,2509.47,2002.372,-16.902,656.804,-132.804,355.143,1.432,839.648
+Mexico,2012,3115,Elaboración de productos lácteos,Manufactura y construcción,1829.432,171115.577,10.6912,258.8639,0.0413,39279.814,39531.355,-32.698,1160.518,-1379.361,1381.094,5.569,442.769
+Mexico,2012,3116,"Matanza, empacado y procesamiento de carne de ganado, aves y otros animales comestibles",Manufactura y construcción,4879.892,407186.436,11.9844,192.0596,0.0624,67076.237,64950.46,299.588,2700.721,-874.532,2147.432,8.659,2723.801
+Mexico,2012,3117,Preparación y envasado de pescados y mariscos,Manufactura y construcción,238.361,13908.854,17.1374,61.9354,0.2767,696.313,203.553,-54.606,544.775,2.591,200.572,0.809,36.98
+Mexico,2012,3118,Elaboración de productos de panadería y tortillas,Manufactura y construcción,3756.398,454671.688,8.2618,27.7887,0.2973,11794.731,11674.152,2.915,267.187,-149.522,2610.667,10.526,1135.205
+Mexico,2012,3119,Otras industrias alimentarias,Manufactura y construcción,1187.189,151903.119,7.8154,26.5562,0.2943,3102.921,2743.143,11.633,313.666,34.479,750.527,3.026,433.636
+Mexico,2012,3121,Industria de las bebidas,Manufactura y construcción,5445.945,271476.73,20.0604,44.2604,0.4532,11592.223,10008.8,38.853,1737.659,-193.09,2160.457,60.032,3225.456
+Mexico,2012,3122,Industria del tabaco,Manufactura y construcción,19.31,14440.818,1.3372,2.9382,0.4551,41.291,43.109,0.281,9.468,-11.567,18.788,0.522,0.0
+Mexico,2012,3131,"Preparación e hilado de fibras textiles, y fabricación de hilos",Manufactura y construcción,82.751,18925.656,4.3724,56.0723,0.078,542.798,187.341,-7.86,305.393,57.924,82.419,0.332,0.0
+Mexico,2012,3132,Fabricación de telas,Manufactura y construcción,360.313,41237.193,8.7376,39.4643,0.2214,630.256,419.218,-57.491,230.483,38.046,358.707,1.446,0.16
+Mexico,2012,3133,Acabado de productos textiles y fabricación de telas recubiertas,Manufactura y construcción,0.0,6047.791,0.0,16.5903,0.0,40.276,8.918,3.897,46.14,-18.679,0.0,0.0,0.0
+Mexico,2012,3141,"Confección de alfombras, blancos y similares",Manufactura y construcción,91.105,15982.624,5.7002,17.4153,0.3273,199.624,136.949,4.741,91.24,-33.305,90.739,0.366,0.0
+Mexico,2012,3149,"Fabricación de otros productos textiles, excepto prendas de vestir",Manufactura y construcción,63.833,22666.994,2.8161,14.2337,0.1978,238.828,97.072,4.66,124.261,12.835,63.5,0.256,0.078
+Mexico,2012,3151,Fabricación de prendas de vestir de punto,Manufactura y construcción,87.296,36483.292,2.3928,17.3869,0.1376,529.388,204.35,39.117,133.892,152.028,86.946,0.351,0.0
+Mexico,2012,3152,Confección de prendas de vestir,Manufactura y construcción,253.886,113459.395,2.2377,11.1943,0.1999,1140.878,772.882,0.073,502.768,-134.845,252.866,1.02,0.0
+Mexico,2012,3159,Confección de accesorios de vestir y otras prendas de vestir no clasificados en otra parte,Manufactura y construcción,0.0,5675.805,0.0,10.9959,0.0,53.446,24.845,6.259,24.877,-2.535,0.0,0.0,0.0
+Mexico,2012,3161,Curtido y acabado de cuero y piel,Manufactura y construcción,44.206,13611.205,3.2477,77.4987,0.0419,293.984,33.688,5.136,344.679,-89.519,44.028,0.178,0.0
+Mexico,2012,3162,Fabricación de calzado,Manufactura y construcción,127.821,40577.307,3.1501,19.4895,0.1616,718.107,813.721,41.238,121.21,-258.062,127.198,0.513,0.11
+Mexico,2012,3169,"Fabricación de otros productos de cuero, piel y materiales sucedáneos",Manufactura y construcción,0.0,8620.98,0.0,25.445,0.0,178.228,80.413,-1.893,103.327,-3.619,0.0,0.0,0.0
+Mexico,2012,3211,Aserrado y conservación de la madera,Manufactura y construcción,482.625,38450.659,12.5518,34.8704,0.36,47.393,0.0,-10.546,9.266,48.674,480.288,1.937,0.4
+Mexico,2012,3212,Fabricación de laminados y aglutinados de madera,Manufactura y construcción,52.157,4490.469,11.6151,36.1969,0.3209,20.706,0.0,-3.87,8.679,15.897,51.948,0.209,0.0
+Mexico,2012,3219,Fabricación de otros productos de madera,Manufactura y construcción,295.197,22271.631,13.2544,27.1401,0.4884,245.138,152.423,17.487,91.867,-16.639,294.011,1.185,0.0
+Mexico,2012,3221,"Fabricación de pulpa, papel y cartón",Manufactura y construcción,2978.512,54481.841,54.6698,101.4871,0.5387,602.053,22.657,200.293,281.147,97.955,2122.295,2.912,853.306
+Mexico,2012,3222,Fabricación de productos de cartón y papel,Manufactura y construcción,508.895,109236.555,4.6587,34.0113,0.137,1820.444,1094.624,-27.37,536.554,216.637,506.852,2.044,0.0
+Mexico,2012,3231,Impresión e industrias conexas,Manufactura y construcción,306.639,51617.612,5.9406,29.5738,0.2009,429.08,224.912,1.539,164.128,38.5,305.319,1.231,0.088
+Mexico,2012,3241,Fabricación de productos derivados del petróleo y del carbón,Refinación,12950.112,1052997.885,12.2983,42.3919,0.2901,16132.768,8784.966,351.926,2630.632,4365.244,12835.099,21.771,93.241
+Mexico,2012,3251,Fabricación de productos químicos básicos,Manufactura y construcción,24233.988,313412.411,77.323,105.7218,0.7314,12758.09,7529.551,-21.067,4416.594,833.012,10229.463,11.776,13992.749
+Mexico,2012,3252,"Fabricación de resinas y hules sintéticos, y fibras químicas",Manufactura y construcción,258.346,91584.647,2.8208,30.6334,0.0921,1143.26,0.0,4.427,1007.876,130.957,22.571,0.026,235.749
+Mexico,2012,3253,"Fabricación de fertilizantes, pesticidas y otros agroquímicos",Manufactura y construcción,1940.123,35686.025,54.3665,79.7318,0.6819,885.862,60.196,94.921,706.07,24.676,149.51,0.172,1790.441
+Mexico,2012,3254,Fabricación de productos farmacéuticos,Manufactura y construcción,104.059,156991.624,0.6628,9.1489,0.0724,1345.157,998.726,38.312,215.91,92.209,18.078,0.021,85.96
+Mexico,2012,3255,"Fabricación de pinturas, recubrimientos y adhesivos",Manufactura y construcción,129.146,44761.17,2.8852,16.9258,0.1705,185.333,129.639,3.278,57.022,-4.607,11.412,0.013,117.721
+Mexico,2012,3256,"Fabricación de jabones, limpiadores y preparaciones de tocador",Manufactura y construcción,565.18,120693.986,4.6828,23.4781,0.1995,2000.481,1304.266,7.545,734.55,-45.881,17.248,0.02,547.912
+Mexico,2012,3259,Fabricación de otros productos químicos,Manufactura y construcción,106.631,33829.64,3.152,19.9033,0.1584,381.489,93.064,-8.581,265.96,31.047,29.723,0.034,76.873
+Mexico,2012,3261,Fabricación de productos de plástico,Manufactura y construcción,273.458,221399.06,1.2351,17.7661,0.0695,1617.979,1032.975,68.013,953.463,-436.473,28.714,0.033,244.711
+Mexico,2012,3262,Fabricación de productos de hule,Manufactura y construcción,481.805,46705.095,10.3159,30.2345,0.3412,934.627,546.653,14.901,559.415,-186.341,427.765,1.725,52.315
+Mexico,2012,3271,Fabricación de productos a base de arcillas y minerales refractarios,Manufactura y construcción,1915.087,75040.442,25.5207,43.7142,0.5838,2419.101,1825.607,29.445,543.382,20.666,1907.037,7.689,0.361
+Mexico,2012,3272,Fabricación de vidrio y productos de vidrio,Manufactura y construcción,3776.112,58410.561,64.6478,95.5876,0.6763,2252.208,711.59,35.294,1672.944,-167.619,3095.817,12.483,667.813
+Mexico,2012,3273,Fabricación de cemento y productos de concreto,Manufactura y construcción,27519.095,101936.829,269.9622,326.1284,0.8278,2031.83,1006.555,169.762,933.723,-78.21,9161.333,26.005,18331.756
+Mexico,2012,3274,"Fabricación de cal, yeso y productos de yeso",Manufactura y construcción,3658.126,9152.937,399.6669,458.2381,0.8722,831.379,566.947,0.243,485.589,-221.401,274.777,1.108,3382.242
+Mexico,2012,3279,Fabricación de otros productos a base de minerales no metálicos,Manufactura y construcción,622.762,13290.052,46.8592,77.5015,0.6046,517.406,156.868,3.764,340.394,16.38,163.456,0.659,458.647
+Mexico,2012,3311,Industria básica del hierro y del acero,Manufactura y construcción,21953.575,156087.394,140.6493,187.5909,0.7498,8560.952,0.0,320.335,7373.151,867.465,2892.104,3.641,19057.831
+Mexico,2012,3312,Fabricación de productos de hierro y acero,Manufactura y construcción,1135.461,175515.662,6.4693,67.0905,0.0964,1167.592,0.0,431.716,631.312,104.564,947.605,3.821,184.035
+Mexico,2012,3313,Industria básica del aluminio,Manufactura y construcción,308.04,18698.951,16.4736,23.9334,0.6883,298.755,23.513,0.511,204.898,69.833,307.074,0.665,0.301
+Mexico,2012,3314,"Industrias de metales no ferrosos, excepto aluminio",Manufactura y construcción,2046.045,153711.578,13.3109,25.1997,0.5282,2309.337,0.0,34.985,3415.878,-1141.525,1916.234,4.555,125.256
+Mexico,2012,3315,Moldeo por fundición de piezas metálicas,Manufactura y construcción,186.371,21749.446,8.569,38.6629,0.2216,125.42,3.472,3.719,116.242,1.987,185.501,0.748,0.122
+Mexico,2012,3321,Fabricación de productos metálicos forjados y troquelados,Manufactura y construcción,46.127,23176.786,1.9902,22.0304,0.0903,207.547,25.7,55.659,165.346,-39.158,45.471,0.183,0.473
+Mexico,2012,3322,Fabricación de herramientas de mano sin motor y utensilios de cocina metálicos,Manufactura y construcción,0.103,18303.663,0.0056,19.251,0.0003,212.281,117.772,7.772,212.737,-126.0,0.0,0.0,0.103
+Mexico,2012,3323,Fabricación de estructuras metálicas y productos de herrería,Manufactura y construcción,495.277,37937.581,13.0551,29.1065,0.4485,499.448,264.799,59.117,342.134,-166.601,492.714,1.987,0.577
+Mexico,2012,3324,"Fabricación de calderas, tanques y envases metálicos",Manufactura y construcción,100.209,39058.85,2.5656,26.6671,0.0962,544.271,151.149,164.632,155.754,72.737,99.588,0.402,0.22
+Mexico,2012,3325,Fabricación de herrajes y cerraduras,Manufactura y construcción,0.156,14137.409,0.0111,0.6959,0.0159,9.474,0.132,0.0,12.23,-2.888,0.0,0.0,0.156
+Mexico,2012,3326,"Fabricación de alambre, productos de alambre y resortes",Manufactura y construcción,0.117,20732.882,0.0056,25.1438,0.0002,391.084,146.878,6.542,218.044,19.62,0.0,0.0,0.117
+Mexico,2012,3327,Maquinado de piezas metálicas y fabricación de tornillos,Manufactura y construcción,193.132,18151.409,10.6401,37.3068,0.2852,79.532,4.126,2.404,82.88,-9.878,192.163,0.775,0.194
+Mexico,2012,3328,Recubrimientos y terminados metálicos,Manufactura y construcción,376.548,42727.147,8.8129,47.0613,0.1873,1017.423,666.026,11.853,205.78,133.764,374.797,1.511,0.24
+Mexico,2012,3329,Fabricación de otros productos metálicos,Manufactura y construcción,139.538,68553.393,2.0355,23.2444,0.0876,1272.87,196.145,88.359,1007.102,-18.736,138.231,0.557,0.749
+Mexico,2012,3331,"Fabricación de maquinaria y equipo agropecuario, para la construcción y para la industria extractiva",Manufactura y construcción,81.849,50284.928,1.6277,26.1206,0.0623,1205.809,0.0,336.356,760.321,109.131,81.081,0.327,0.441
+Mexico,2012,3332,"Fabricación de maquinaria y equipo para las industrias manufactureras, excepto la metalmecánica",Manufactura y construcción,0.114,20292.331,0.0056,11.8948,0.0005,178.28,0.014,76.226,231.86,-129.82,0.0,0.0,0.114
+Mexico,2012,3333,Fabricación de maquinaria y equipo para el comercio y los servicios,Manufactura y construcción,0.0,10237.749,0.0,8.6675,0.0,59.485,1.28,12.107,93.159,-47.061,0.0,0.0,0.0
+Mexico,2012,3334,"Fabricación de equipo de aire acondicionado, calefacción, y de refrigeración industrial y comercial",Manufactura y construcción,42.585,81534.962,0.5223,14.213,0.0367,1032.14,29.575,157.61,1076.036,-231.081,41.675,0.168,0.742
+Mexico,2012,3335,Fabricación de maquinaria y equipo para la industria metalmecánica,Manufactura y construcción,0.0,3764.73,0.0,15.2416,0.0,45.997,0.0,0.455,99.449,-53.907,0.0,0.0,0.0
+Mexico,2012,3336,"Fabricación de motores de combustión interna, turbinas y transmisiones",Manufactura y construcción,121.269,141196.854,0.8589,16.1884,0.0531,2081.368,0.0,27.029,1362.175,692.165,119.745,0.483,1.041
+Mexico,2012,3339,Fabricación de otra maquinaria y equipo para la industria en general,Manufactura y construcción,248.078,75711.661,3.2766,14.9697,0.2189,1038.883,1.442,139.969,894.863,2.609,245.292,0.989,1.798
+Mexico,2012,3341,Fabricación de computadoras y equipo periférico,Manufactura y construcción,63.499,84272.61,0.7535,1.3024,0.5785,107.458,0.212,2.489,310.848,-206.091,62.287,0.251,0.961
+Mexico,2012,3342,Fabricación de equipo de comunicación,Manufactura y construcción,333.605,181314.62,1.8399,5.1752,0.3555,900.794,1.742,25.786,1145.253,-271.988,329.151,1.327,3.127
+Mexico,2012,3343,Fabricación de equipo de audio y de video,Manufactura y construcción,169.223,307889.713,0.5496,0.5879,0.9348,180.508,0.488,0.564,151.777,27.679,166.467,0.671,2.084
+Mexico,2012,3344,Fabricación de componentes electrónicos,Manufactura y construcción,109.485,73021.901,1.4993,5.6554,0.2651,389.266,0.0,0.0,496.806,-107.54,86.826,0.35,22.31
+Mexico,2012,3345,"Fabricación de instrumentos de medición, control, navegación, y equipo médico electrónico",Manufactura y construcción,43.439,141924.541,0.3061,5.155,0.0594,653.185,6.869,7.747,522.646,115.923,41.946,0.169,1.324
+Mexico,2012,3346,Fabricación y reproducción de medios magnéticos y ópticos,Manufactura y construcción,0.0,9844.67,0.0,9.0996,0.0,77.061,17.587,9.161,66.527,-16.214,0.0,0.0,0.0
+Mexico,2012,3351,Fabricación de accesorios de iluminación,Manufactura y construcción,0.097,17196.726,0.0056,10.8556,0.0005,154.81,11.401,0.0,196.184,-52.774,0.0,0.0,0.097
+Mexico,2012,3352,Fabricación de aparatos eléctricos de uso doméstico,Manufactura y construcción,43.433,65061.827,0.6676,15.5665,0.0429,978.851,449.349,22.165,580.189,-72.852,42.585,0.172,0.676
+Mexico,2012,3353,Fabricación de equipo de generación y distribución de energía eléctrica,Manufactura y construcción,97.807,134929.883,0.7249,8.8165,0.0822,1162.895,0.0,99.472,1205.28,-141.857,94.419,0.381,3.008
+Mexico,2012,3359,Fabricación de otros equipos y accesorios eléctricos,Manufactura y construcción,383.164,136626.421,2.8045,11.2389,0.2495,1185.943,127.403,2.033,1184.153,-127.646,379.705,1.531,1.927
+Mexico,2012,3361,Fabricación de automóviles y camiones,Manufactura y construcción,330.446,727430.316,0.4543,6.6531,0.0683,4822.882,1024.909,725.597,3402.119,-329.743,329.121,0.443,0.882
+Mexico,2012,3362,Fabricación de carrocerías y remolques,Manufactura y construcción,0.084,21247.09,0.004,16.1103,0.0002,324.649,0.0,124.484,263.105,-62.941,0.0,0.0,0.084
+Mexico,2012,3363,Fabricación de partes para vehículos automotores,Manufactura y construcción,373.617,656397.035,0.5692,15.8023,0.036,8372.996,2896.822,177.132,6324.917,-1025.874,369.118,1.488,3.011
+Mexico,2012,3364,Fabricación de equipo aeroespacial,Manufactura y construcción,0.0,30593.615,0.0,5.456,0.0,160.256,0.0,2.706,200.057,-42.508,0.0,0.0,0.0
+Mexico,2012,3365,Fabricación de equipo ferroviario,Manufactura y construcción,54.915,30662.178,1.791,21.6573,0.0827,650.392,0.0,204.149,458.58,-12.337,54.694,0.221,0.0
+Mexico,2012,3366,Fabricación de embarcaciones,Manufactura y construcción,0.0,2706.523,0.0,7.3781,0.0,11.005,0.208,9.325,6.287,-4.814,0.0,0.0,0.0
+Mexico,2012,3369,Fabricación de otro equipo de transporte,Manufactura y construcción,0.0,7119.472,0.0,7.1527,0.0,50.739,18.707,2.443,104.804,-75.215,0.0,0.0,0.0
+Mexico,2012,3371,"Fabricación de muebles, excepto de oficina y estantería",Manufactura y construcción,522.44,53022.367,9.8532,25.1361,0.392,1206.198,607.798,225.797,386.212,-13.61,520.342,2.098,0.0
+Mexico,2012,3372,Fabricación de muebles de oficina y estantería,Manufactura y construcción,67.369,10013.761,6.7276,28.999,0.232,279.623,0.0,249.816,58.62,-28.813,67.098,0.271,0.0
+Mexico,2012,3379,"Fabricación de colchones, persianas y cortineros",Manufactura y construcción,52.27,11133.496,4.6949,18.1374,0.2589,176.959,88.381,0.3,43.738,44.54,52.06,0.21,0.0
+Mexico,2012,3391,"Fabricación de equipo no electrónico y material desechable de uso médico, dental y para laboratorio, y artículos oftálmicos",Manufactura y construcción,63.834,74928.172,0.8519,16.8226,0.0506,1163.441,51.447,7.999,972.415,131.579,63.451,0.256,0.127
+Mexico,2012,3399,Otras industrias manufactureras,Manufactura y construcción,479.309,117631.431,4.0747,17.4726,0.2332,1600.739,654.926,13.467,841.256,91.089,477.29,1.924,0.095
+Mexico,2012,4311,Comercio al por mayor de abarrotes y alimentos,Comercio y servicios,6993.732,3103124.661,2.2538,12.1184,0.186,26982.585,18544.121,3314.088,5124.376,0.0,4039.219,56.167,2898.347
+Mexico,2012,4811,Transporte aéreo regular,Transporte,4904.724,74689.842,65.6679,88.5455,0.7416,3738.839,2409.27,74.251,771.18,484.138,4867.166,36.464,1.095
+Mexico,2012,4812,Transporte aéreo no regular,Transporte,180.494,9351.329,19.3014,33.7342,0.5722,282.693,265.146,5.735,7.132,4.679,179.152,1.342,0.0
+Mexico,2012,4821,Transporte por ferrocarril,Transporte,2112.036,47036.844,44.9017,56.8243,0.7902,2222.917,959.569,258.564,321.549,683.235,1910.078,201.761,0.197
+Mexico,2012,4831,Transporte marítimo,Transporte,1391.81,16452.761,84.5943,90.8285,0.9314,1154.261,715.72,195.464,243.077,0.0,1378.091,13.72,0.0
+Mexico,2012,4832,Transporte por aguas interiores,Transporte,189.646,175.594,1080.0266,1088.1607,0.9925,182.381,178.84,1.9,2.362,-0.721,187.777,1.869,0.0
+Mexico,2012,4841,Autotransporte de carga general,Transporte,18581.393,687315.966,27.0347,36.8199,0.7342,19547.063,12120.502,3310.117,4116.444,0.0,18115.031,313.56,152.803
+Mexico,2012,4851,Transporte colectivo urbano y suburbano de pasajeros de ruta fija,Transporte,4907.91,110246.841,44.5175,65.9073,0.6755,6837.502,6837.502,0.0,0.0,0.0,4787.134,82.862,37.914
+Mexico,2012,4852,Transporte colectivo foráneo de pasajeros de ruta fija,Transporte,14256.061,282609.356,50.4444,65.9312,0.7651,18226.9,18226.403,0.234,0.291,-0.027,13912.774,240.821,102.466
+Mexico,2012,4853,Servicio de taxis y limusinas,Transporte,10770.67,139895.659,76.9907,90.0099,0.8554,12288.009,12288.012,0.0,0.0,-0.003,10514.567,182.001,74.103
+Mexico,2012,4854,Transporte escolar y de personal,Transporte,266.613,3451.803,77.2388,96.5846,0.7997,170.516,171.454,0.0,0.0,-0.939,260.552,4.51,1.551
+Mexico,2012,4855,Alquiler de autobuses con chofer,Transporte,11.086,468.444,23.666,31.2843,0.7565,2.743,2.686,0.026,0.032,-0.001,10.898,0.189,0.0
+Mexico,2012,4859,Otro transporte terrestre de pasajeros,Transporte,112.797,1247.336,90.4306,113.285,0.7983,140.948,140.571,0.205,0.255,-0.083,110.095,1.906,0.797
+Mexico,2012,4862,Transporte de gas natural por ductos,Transporte,36.582,10298.403,3.5522,59.3525,0.0598,472.12,292.746,79.949,99.424,0.0,0.0,0.0,36.582
+Mexico,2012,4869,Transporte por ductos de otros productos,Transporte,0.0,4186.566,0.0,0.9872,0.0,3.192,1.98,0.541,0.672,0.0,0.0,0.0,0.0
+Mexico,2012,4871,Transporte turístico por tierra,Transporte,94.732,4133.999,22.9153,35.938,0.6376,148.425,148.226,0.082,0.102,0.014,92.578,1.602,0.551
+Mexico,2012,4872,Transporte turístico por agua,Transporte,824.52,1163.707,708.529,721.7184,0.9817,839.258,838.537,0.353,0.44,-0.071,816.393,8.128,0.0
+Mexico,2012,4879,Otro transporte turístico,Transporte,0.0,14.847,0.0,8.1897,0.0,0.122,0.122,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,4881,Servicios relacionados con el transporte aéreo,Transporte,47.429,21868.075,2.1689,12.253,0.177,92.406,61.634,0.0,30.162,0.61,42.364,0.733,4.332
+Mexico,2012,4882,Servicios relacionados con el transporte por ferrocarril,Transporte,0.0,5035.524,0.0,6.1396,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,4883,Servicios relacionados con el transporte por agua,Transporte,119.76,15585.457,7.6841,13.2345,0.5806,151.346,130.631,9.22,11.466,0.029,117.038,2.026,0.697
+Mexico,2012,4884,Servicios relacionados con el transporte por carretera,Transporte,59.416,29336.986,2.0253,5.5369,0.3658,116.837,117.077,0.081,0.101,-0.422,58.405,1.011,0.0
+Mexico,2012,4885,Servicios de intermediación para el transporte de carga,Transporte,53.42,34198.971,1.562,5.8452,0.2672,154.404,95.741,26.147,32.516,0.0,52.511,0.909,0.0
+Mexico,2012,4889,Otros servicios relacionados con el transporte,Transporte,0.0,2113.814,0.0,5.3484,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,4911,Servicios postales,Transporte,0.0,4479.063,0.0,8.9184,0.0,3.469,3.537,0.0,0.0,-0.068,0.0,0.0,0.0
+Mexico,2012,4921,Servicios de mensajería y paquetería foránea,Transporte,785.553,32014.869,24.5371,42.9916,0.5707,478.022,475.76,0.0,0.0,2.263,759.915,13.154,12.484
+Mexico,2012,4931,Servicios de almacenamiento,Transporte,112.008,24898.876,4.4985,29.2287,0.1539,0.0,0.0,0.0,0.0,0.0,99.912,1.729,10.366
+Mexico,2012,5111,"Edición de periódicos, revistas, libros y similares, y edición de estas publicaciones integrada con la impresión",Comercio y servicios,102.926,23501.378,4.3796,13.8044,0.3173,104.932,104.977,0.0,0.0,-0.045,100.07,1.392,1.465
+Mexico,2012,5112,Edición de software y edición de software integrada con la reproducción,Comercio y servicios,0.0,4926.917,0.0,1.7167,0.0,8.458,0.0,8.458,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5121,Industria fílmica y del video,Comercio y servicios,4.405,15964.675,0.276,15.7252,0.0175,157.999,152.638,5.357,0.0,0.004,0.0,0.0,4.405
+Mexico,2012,5122,Industria del sonido,Comercio y servicios,0.0,673.984,0.0,15.9353,0.0,6.837,6.489,0.365,0.0,-0.016,0.0,0.0,0.0
+Mexico,2012,5151,Transmisión de programas de radio y televisión,Comercio y servicios,49.084,44764.807,1.0965,12.3488,0.0888,524.136,511.404,0.0,10.056,2.676,42.147,0.586,6.35
+Mexico,2012,5152,Producción de programación de canales para sistemas de televisión por cable o satelitales,Comercio y servicios,0.0,869.883,0.0,12.2456,0.0,2.865,2.863,0.0,0.0,0.003,0.0,0.0,0.0
+Mexico,2012,5171,Operadores de telecomunicaciones alámbricas,Comercio y servicios,1285.898,222024.001,5.7917,11.81,0.4904,1687.999,1656.715,0.0,35.683,-4.399,1246.301,17.33,22.267
+Mexico,2012,5172,"Operadores de telecomunicaciones inalámbricas, excepto servicios de satélite",Comercio y servicios,42.747,219963.931,0.1943,5.4098,0.0359,840.166,851.64,0.0,0.0,-11.474,26.589,0.46,15.698
+Mexico,2012,5174,Servicios de telecomunicaciones por satélite,Comercio y servicios,0.0,1251.733,0.0,1.7708,0.0,0.659,0.0,0.0,0.592,0.066,0.0,0.0,0.0
+Mexico,2012,5179,Otros servicios de telecomunicaciones,Comercio y servicios,0.0,13201.159,0.0,3.76,0.0,15.824,16.142,0.0,0.0,-0.317,0.0,0.0,0.0
+Mexico,2012,5182,"Procesamiento electrónico de información, hospedaje y otros servicios relacionados",Comercio y servicios,0.0,5528.397,0.0,10.8916,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5191,Otros servicios de información,Comercio y servicios,0.0,902.047,0.0,8.4546,0.0,3.413,3.429,0.0,0.0,-0.016,0.0,0.0,0.0
+Mexico,2012,5211,Banca central,Comercio y servicios,0.0,25010.305,0.0,3.2739,0.0,7.575,12.764,0.0,0.0,-5.19,0.0,0.0,0.0
+Mexico,2012,5221,Banca múltiple,Comercio y servicios,20.777,349547.792,0.0594,6.8358,0.0087,1536.188,1549.037,0.0,6.579,-19.428,0.0,0.0,20.777
+Mexico,2012,5222,Instituciones financieras de fomento económico,Comercio y servicios,1.53,59391.512,0.0258,3.8308,0.0067,136.538,136.54,0.0,0.0,-0.002,0.0,0.0,1.53
+Mexico,2012,5223,Uniones de crédito e instituciones de ahorro,Comercio y servicios,39.558,22820.837,1.7334,15.0206,0.1154,333.324,333.319,0.0,0.0,0.005,36.231,0.504,2.823
+Mexico,2012,5224,Otras instituciones de intermediación crediticia y financiera no bursátil,Comercio y servicios,17.606,95094.988,0.1851,13.4442,0.0138,1022.76,1016.468,0.0,0.0,6.292,0.0,0.0,17.606
+Mexico,2012,5225,Servicios relacionados con la intermediación crediticia no bursátil,Comercio y servicios,0.0,807.346,0.0,13.9873,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5231,"Casas de bolsa, casas de cambio y centros cambiarios",Comercio y servicios,0.0,19915.251,0.0,7.3935,0.0,64.03,64.25,0.0,0.0,-0.22,0.0,0.0,0.0
+Mexico,2012,5232,Bolsa de valores,Comercio y servicios,0.0,1258.894,0.0,9.3278,0.0,9.36,9.33,0.0,0.0,0.03,0.0,0.0,0.0
+Mexico,2012,5239,Asesoría en inversiones y otros servicios relacionados con la intermediación bursátil,Comercio y servicios,0.0,5557.512,0.0,10.1971,0.0,19.787,19.766,0.0,0.0,0.021,0.0,0.0,0.0
+Mexico,2012,5241,Instituciones de seguros y fianzas,Comercio y servicios,0.0,152379.516,0.0,5.4369,0.0,716.029,509.41,0.0,144.483,62.135,0.0,0.0,0.0
+Mexico,2012,5242,Servicios relacionados con los seguros y las fianzas,Comercio y servicios,25.786,50613.512,0.5095,3.3844,0.1505,80.115,80.115,0.0,0.0,0.0,25.347,0.439,0.0
+Mexico,2012,5311,Alquiler sin intermediación de bienes raíces,Comercio y servicios,0.0,1780968.48,0.0,4.7104,0.0,7315.082,7366.57,0.0,0.0,-51.488,0.0,0.0,0.0
+Mexico,2012,5312,Inmobiliarias y corredores de bienes raíces,Comercio y servicios,0.0,50023.142,0.0,12.8466,0.0,642.442,642.444,0.0,0.0,-0.002,0.0,0.0,0.0
+Mexico,2012,5313,Servicios relacionados con los servicios inmobiliarios,Comercio y servicios,0.0,13051.611,0.0,22.5784,0.0,55.668,54.419,0.0,0.0,1.248,0.0,0.0,0.0
+Mexico,2012,5321,"Alquiler de automóviles, camiones y otros transportes terrestres",Comercio y servicios,286.925,9738.936,29.4617,42.8869,0.687,40.031,40.114,0.0,0.0,-0.083,281.724,3.917,1.284
+Mexico,2012,5322,Alquiler de artículos para el hogar y personales,Comercio y servicios,46.544,5434.646,8.5643,22.2332,0.3852,107.723,106.878,0.0,0.103,0.742,45.906,0.638,0.0
+Mexico,2012,5323,Centros generales de alquiler,Comercio y servicios,0.0,1222.512,0.0,9.3169,0.0,9.743,9.76,0.0,0.0,-0.017,0.0,0.0,0.0
+Mexico,2012,5324,"Alquiler de maquinaria y equipo agropecuario, pesquero, industrial, comercial y de servicios",Comercio y servicios,676.477,39497.898,17.1269,26.2719,0.6519,0.0,0.0,0.0,0.0,0.0,662.935,9.218,4.323
+Mexico,2012,5331,"Servicios de alquiler de marcas registradas, patentes y franquicias",Comercio y servicios,78.231,54587.328,1.4331,4.4988,0.3186,199.196,0.0,199.196,0.0,0.0,77.158,1.073,0.0
+Mexico,2012,5411,Servicios legales,Comercio y servicios,352.801,72489.539,4.8669,13.6821,0.3557,391.79,394.267,0.0,0.0,-2.477,338.661,4.709,9.431
+Mexico,2012,5412,"Servicios de contabilidad, auditoría y servicios relacionados",Comercio y servicios,630.973,189209.093,3.3348,9.6697,0.3449,138.95,141.116,0.0,0.0,-2.166,605.821,8.424,16.728
+Mexico,2012,5413,"Servicios de arquitectura, ingeniería y actividades relacionadas",Comercio y servicios,64.705,38717.197,1.6712,6.24,0.2678,34.052,34.207,0.0,0.0,-0.155,62.563,0.87,1.272
+Mexico,2012,5414,Diseño especializado,Comercio y servicios,0.0,5668.628,0.0,7.8668,0.0,5.613,5.648,0.0,0.0,-0.035,0.0,0.0,0.0
+Mexico,2012,5415,Servicios de diseño de sistemas de cómputo y servicios relacionados,Comercio y servicios,0.0,21835.005,0.0,4.4845,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5416,"Servicios de consultoría administrativa, científica y técnica",Comercio y servicios,61.227,39001.41,1.5699,6.0578,0.2591,-0.0,0.0,0.0,0.0,-0.0,58.651,0.816,1.761
+Mexico,2012,5417,Servicios de investigación científica y desarrollo,Comercio y servicios,93.249,22291.265,4.1832,14.3051,0.2924,300.266,289.884,7.314,0.0,3.067,89.894,1.25,2.106
+Mexico,2012,5418,Servicios de publicidad y actividades relacionadas,Comercio y servicios,98.56,34425.578,2.863,11.7748,0.2431,2.753,0.0,0.0,2.755,-0.002,95.09,1.322,2.148
+Mexico,2012,5419,"Otros servicios profesionales, científicos y técnicos",Comercio y servicios,82.402,34663.663,2.3772,9.624,0.247,103.274,48.883,0.0,97.12,-42.729,77.208,1.074,4.121
+Mexico,2012,5511,Corporativos,Comercio y servicios,395.696,100463.259,3.9387,6.8979,0.571,0.0,0.0,0.0,0.0,0.0,386.796,5.379,3.521
+Mexico,2012,5611,Servicios de administración de negocios,Comercio y servicios,18.834,96975.968,0.1942,12.9988,0.0149,0.0,0.0,0.0,0.0,0.0,0.0,0.0,18.834
+Mexico,2012,5612,Servicios combinados de apoyo en instalaciones,Comercio y servicios,0.0,5960.393,0.0,7.8177,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5613,Servicios de empleo,Comercio y servicios,113.229,376211.985,0.301,2.112,0.1425,0.203,0.201,0.0,0.0,0.002,101.728,1.415,10.086
+Mexico,2012,5614,"Servicio de apoyo secretarial, fotocopiado, cobranza, investigación crediticia y similares",Comercio y servicios,70.814,19216.614,3.685,29.2873,0.1258,251.722,251.905,0.0,0.0,-0.183,63.657,0.885,6.272
+Mexico,2012,5615,Agencias de viajes y servicios de reservaciones,Comercio y servicios,60.293,22751.764,2.65,13.3999,0.1978,248.62,249.231,0.0,0.0,-0.611,57.933,0.806,1.554
+Mexico,2012,5616,"Servicios de investigación, protección y seguridad",Comercio y servicios,224.089,31548.233,7.103,12.4121,0.5723,24.04,24.186,0.0,0.0,-0.146,218.686,3.041,2.362
+Mexico,2012,5617,Servicios de limpieza,Comercio y servicios,41.684,10445.929,3.9904,11.2307,0.3553,17.485,17.657,0.0,0.0,-0.172,41.112,0.572,0.0
+Mexico,2012,5619,Otros servicios de apoyo a los negocios,Comercio y servicios,0.0,10538.098,0.0,11.6003,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,5621,Manejo de desechos y servicios de remediación,Agua y residuos,20950.267,6872.261,3048.5261,3149.4124,0.968,17009.684,17009.684,0.0,0.0,0.0,104.327,1.451,20844.489
+Mexico,2012,6111,"Escuelas de educación básica, media y para necesidades especiales",Comercio y servicios,291.546,483327.527,0.6032,7.1019,0.0849,3432.554,3433.092,0.0,0.0,-0.539,223.048,3.102,65.397
+Mexico,2012,6112,Escuelas de educación postbachillerato,Comercio y servicios,0.0,500.036,0.0,13.0831,0.0,6.542,6.542,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6113,Escuelas de educación superior,Comercio y servicios,236.241,210867.906,1.1203,13.9454,0.0803,2940.638,2938.278,0.0,0.0,2.36,176.497,2.454,57.29
+Mexico,2012,6114,"Escuelas comerciales, de computación y de capacitación para ejecutivos",Comercio y servicios,0.0,3972.861,0.0,15.2579,0.0,36.589,36.589,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6115,Escuelas de oficios,Comercio y servicios,0.0,1892.852,0.0,12.9572,0.0,6.817,6.817,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6116,Otros servicios educativos,Comercio y servicios,39.632,7883.817,5.027,16.936,0.2968,133.521,133.521,0.0,0.0,0.0,39.088,0.544,0.0
+Mexico,2012,6117,Servicios de apoyo a la educación,Comercio y servicios,0.0,274.787,0.0,14.3088,0.0,0.44,0.44,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6211,Consultorios médicos,Comercio y servicios,460.533,150869.669,3.0525,13.0351,0.2342,1966.594,1966.306,0.0,0.0,0.288,430.617,5.988,23.928
+Mexico,2012,6212,Consultorios dentales,Comercio y servicios,50.755,32085.849,1.5819,6.611,0.2393,212.119,212.125,0.0,0.0,-0.005,47.468,0.66,2.628
+Mexico,2012,6213,Otros consultorios para el cuidado de la salud,Comercio y servicios,0.0,3238.678,0.0,11.6283,0.0,37.66,37.66,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6214,Centros para la atención de pacientes que no requieren hospitalización,Comercio y servicios,0.0,1236.413,0.0,9.9687,0.0,12.325,12.325,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6215,Laboratorios médicos y de diagnóstico,Comercio y servicios,5.306,14802.448,0.3584,19.6264,0.0183,290.518,290.518,0.0,0.0,0.0,0.0,0.0,5.306
+Mexico,2012,6216,Servicios de enfermería a domicilio,Comercio y servicios,0.0,326.134,0.0,3.388,0.0,1.105,1.105,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6219,"Servicios de ambulancias, de bancos de órganos y otros servicios auxiliares al tratamiento médico",Comercio y servicios,0.0,878.361,0.0,14.3044,0.0,12.564,12.564,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6221,Hospitales generales,Comercio y servicios,644.831,190626.61,3.3827,23.7482,0.1424,4527.039,4598.057,0.0,0.0,-71.018,582.378,8.098,54.355
+Mexico,2012,6222,Hospitales psiquiátricos y para el tratamiento por adicción,Comercio y servicios,0.0,169.985,0.0,13.231,0.0,2.249,2.249,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6223,Hospitales de otras especialidades médicas,Comercio y servicios,203.232,71091.6,2.8587,25.6128,0.1116,1820.856,1819.03,0.0,0.0,1.826,185.115,2.574,15.543
+Mexico,2012,6231,"Residencias con cuidados de enfermeras para enfermos convalecientes, en rehabilitación, incurables y terminales",Comercio y servicios,0.0,74.799,0.0,17.9832,0.0,1.345,1.345,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6232,"Residencias para el cuidado de personas con problemas de retardo mental, trastorno mental y adicciones",Comercio y servicios,0.0,814.531,0.0,6.6911,0.0,5.45,5.449,0.0,0.0,0.001,0.0,0.0,0.0
+Mexico,2012,6233,Asilos y otras residencias para el cuidado de ancianos,Comercio y servicios,0.0,564.639,0.0,21.6784,0.0,12.24,12.24,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6239,Orfanatos y otras residencias de asistencia social,Comercio y servicios,0.0,1099.155,0.0,22.9786,0.0,25.257,25.257,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6241,Servicios de orientación y trabajo social,Comercio y servicios,70.455,3537.978,19.9138,37.1364,0.5362,131.388,131.099,0.0,0.0,0.288,69.488,0.966,0.0
+Mexico,2012,6242,"Servicios comunitarios de alimentación, refugio y emergencia",Comercio y servicios,0.0,369.972,0.0,17.1315,0.0,6.338,6.338,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6243,"Servicios de capacitación para el trabajo para personas desempleadas, subempleadas o discapacitadas",Comercio y servicios,0.0,65.597,0.0,10.5939,0.0,0.695,0.695,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,6244,Guarderías,Comercio y servicios,38.208,14275.132,2.6765,42.6136,0.0628,608.315,608.255,0.0,0.0,0.06,26.28,0.455,11.473
+Mexico,2012,7111,Compañías y grupos de espectáculos artísticos y culturales,Comercio y servicios,0.0,1002.567,0.0,5.026,0.0,4.623,4.625,0.0,0.0,-0.001,0.0,0.0,0.0
+Mexico,2012,7112,Deportistas y equipos deportivos profesionales,Comercio y servicios,58.032,2962.055,19.5919,27.6784,0.7078,81.985,81.985,0.0,0.0,0.0,57.236,0.796,0.0
+Mexico,2012,7113,"Promotores de espectáculos artísticos, culturales, deportivos y similares",Comercio y servicios,0.0,4387.85,0.0,10.7776,0.0,37.109,37.058,0.0,0.0,0.051,0.0,0.0,0.0
+Mexico,2012,7114,"Agentes y representantes de artistas, deportistas y similares",Comercio y servicios,0.0,384.025,0.0,11.9599,0.0,4.593,4.593,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,7115,"Artistas, escritores y técnicos independientes",Comercio y servicios,0.0,21388.71,0.0,0.271,0.0,5.601,5.602,0.0,0.0,-0.001,0.0,0.0,0.0
+Mexico,2012,7121,"Museos, sitios históricos, zoológicos y similares",Comercio y servicios,1.774,7711.398,0.23,17.2126,0.0134,132.218,132.195,0.0,0.0,0.024,0.0,0.0,1.774
+Mexico,2012,7131,Parques con instalaciones recreativas y casas de juegos electrónicos,Comercio y servicios,0.0,7090.612,0.0,12.5197,0.0,88.772,88.772,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,7132,"Casinos, loterías y otros juegos de azar",Comercio y servicios,62.767,27750.718,2.2618,22.1478,0.1021,614.616,614.616,0.0,0.0,0.0,51.1,0.711,10.956
+Mexico,2012,7139,Otros servicios recreativos,Comercio y servicios,127.354,17034.201,7.4764,33.738,0.2216,574.699,574.324,0.0,0.0,0.375,117.263,1.631,8.46
+Mexico,2012,7211,"Hoteles, moteles y similares",Comercio y servicios,1471.62,210124.71,7.0036,31.0506,0.2256,5040.084,5045.22,0.0,0.0,-5.136,880.943,12.25,578.427
+Mexico,2012,7212,Campamentos y albergues recreativos,Comercio y servicios,0.0,205.468,0.0,32.7503,0.0,6.729,6.729,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,7213,"Pensiones y casas de huéspedes, y departamentos y casas amueblados con servicios de hotelería",Comercio y servicios,0.0,814.563,0.0,29.3119,0.0,23.876,23.876,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,7221,Restaurantes con servicio completo,Comercio y servicios,352.267,64641.587,5.4495,32.5294,0.1675,1575.768,1579.438,0.0,0.0,-3.67,187.488,2.607,162.172
+Mexico,2012,7222,"Restaurantes de autoservicio, comida para llevar y otros restaurantes con servicio limitado",Comercio y servicios,1085.968,128848.558,8.4283,44.5547,0.1892,5590.282,5593.131,0.0,0.0,-2.849,826.016,11.486,248.466
+Mexico,2012,7223,Servicios de preparación de alimentos por encargo,Comercio y servicios,57.938,43641.907,1.3276,9.0403,0.1469,302.874,302.876,0.0,0.0,-0.002,52.675,0.732,4.531
+Mexico,2012,7224,"Centros nocturnos, bares, cantinas y similares",Comercio y servicios,5.174,16146.393,0.3204,21.716,0.0148,350.635,350.635,0.0,0.0,0.0,0.0,0.0,5.174
+Mexico,2012,8111,Reparación y mantenimiento de automóviles y camiones,Comercio y servicios,1091.651,90071.492,12.1198,22.561,0.5372,1150.205,1154.612,0.0,0.0,-4.407,1008.899,14.029,68.723
+Mexico,2012,8112,Reparación y mantenimiento de equipo electrónico y de equipo de precisión,Comercio y servicios,36.769,8057.281,4.5634,15.5989,0.2925,28.448,28.84,0.0,0.0,-0.393,36.265,0.504,0.0
+Mexico,2012,8113,"Reparación y mantenimiento de maquinaria y equipo agropecuario, industrial, comercial y de servicios",Comercio y servicios,190.384,19439.626,9.7936,21.2385,0.4611,0.0,0.0,0.0,0.0,0.0,186.933,2.599,0.852
+Mexico,2012,8114,Reparación y mantenimiento de artículos para el hogar y personales,Comercio y servicios,151.083,14764.796,10.2326,22.6343,0.4521,244.793,245.487,0.0,0.0,-0.694,145.748,2.027,3.308
+Mexico,2012,8121,"Salones y clínicas de belleza, baños públicos y bolerías",Comercio y servicios,47.802,17161.766,2.7854,16.92,0.1646,290.378,290.378,0.0,0.0,0.0,43.594,0.606,3.602
+Mexico,2012,8122,Lavanderías y tintorerías,Comercio y servicios,162.047,12551.295,12.9108,38.618,0.3343,296.629,295.832,0.0,0.0,0.798,154.293,2.145,5.609
+Mexico,2012,8123,Servicios funerarios y administración de cementerios,Comercio y servicios,0.0,8410.118,0.0,11.5861,0.0,97.44,97.44,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,8124,Estacionamientos y pensiones para vehículos automotores,Comercio y servicios,37.654,56036.884,0.672,31.0586,0.0216,1565.601,1564.691,0.0,0.0,0.909,0.0,0.0,37.654
+Mexico,2012,8129,Servicios de revelado e impresión de fotografías y otros servicios personales,Comercio y servicios,0.0,72203.526,0.0,0.7975,0.0,57.576,57.576,0.0,0.0,-0.0,0.0,0.0,0.0
+Mexico,2012,8131,"Asociaciones y organizaciones comerciales, laborales, profesionales y recreativas",Comercio y servicios,573.351,14138.248,40.5532,58.4567,0.6937,271.625,272.077,0.0,0.0,-0.452,561.079,7.802,4.47
+Mexico,2012,8132,"Asociaciones y organizaciones religiosas, políticas y civiles",Comercio y servicios,68.587,44336.905,1.547,13.7449,0.1125,609.405,609.405,0.0,0.0,0.0,60.485,0.841,7.261
+Mexico,2012,8141,Hogares con empleados domésticos,Comercio y servicios,0.0,71147.874,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Mexico,2012,9311,Órganos legislativos,Comercio y servicios,237.068,67728.24,3.5003,12.6373,0.277,855.902,855.902,0.0,0.0,0.0,225.782,3.14,8.147
+Mexico,2012,9312,Administración pública en general,Comercio y servicios,1770.498,190722.449,9.2831,35.4008,0.2622,6751.721,6751.721,0.0,0.0,0.0,1662.761,23.121,84.616
+Mexico,2012,9313,Regulación y fomento del desarrollo económico,Comercio y servicios,592.107,82257.615,7.1982,22.217,0.324,1820.058,1821.022,0.0,0.0,-0.965,570.672,7.935,13.5
+Mexico,2012,9314,Impartición de justicia y mantenimiento de la seguridad y el orden público,Comercio y servicios,3231.936,220085.101,14.6849,26.9683,0.5445,5935.325,5935.325,0.0,0.0,0.0,3148.097,43.775,40.064
+Mexico,2012,9315,Regulación y fomento de actividades para mejorar y preservar el medio ambiente,Comercio y servicios,29.136,8839.301,3.2962,14.6196,0.2255,129.227,129.227,0.0,0.0,0.0,27.265,0.472,1.399
+Mexico,2012,9316,Actividades administrativas de instituciones de bienestar social,Comercio y servicios,487.828,280256.95,1.7406,12.2122,0.1425,3422.558,3362.762,0.0,0.0,59.795,434.458,6.041,47.329
+Mexico,2012,9317,Relaciones exteriores,Comercio y servicios,0.057,7315.547,0.0078,10.1861,0.0008,74.517,58.921,0.0,0.0,15.596,0.0,0.0,0.057
+Mexico,2012,9318,Actividades de seguridad nacional,Comercio y servicios,933.455,61444.329,15.1919,26.5493,0.5722,1631.307,1631.307,0.0,0.0,0.0,907.906,12.625,12.925
+Mexico,2012,9321,Organismos internacionales y extraterritoriales,Comercio y servicios,0.0,598.99,0.0,56.1622,0.0,33.641,33.639,0.0,0.0,0.002,0.0,0.0,0.0
 Mexico,2013,1111,"Cultivo de semillas oleaginosas, leguminosas y cereales",Agropecuario,10593.438,145351.902,72.8813,88.5234,0.8233,3106.887,1270.838,1148.393,687.656,0.0,2039.817,11.977,8541.645
 Mexico,2013,1112,Cultivo de hortalizas,Agropecuario,5411.501,67956.519,79.6318,94.4883,0.8428,5068.032,1950.162,64.558,3053.312,0.0,668.08,3.923,4739.499
 Mexico,2013,1113,Cultivo de frutales y nueces,Agropecuario,6964.369,91034.523,76.5025,88.2564,0.8668,6525.695,2671.774,320.533,3533.388,0.0,607.507,3.567,6353.294
