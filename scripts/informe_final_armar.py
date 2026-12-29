@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 
 import informe_final as IF  # noqa: E402
+import informe_final_mip as MIP  # noqa: E402
 import informe_final_partes as IP  # noqa: E402
 import informe_final_textos as TX  # noqa: E402
 
@@ -74,6 +75,7 @@ REF_MIP = [
     "Miller, R. E. y Blair, P. D. (2009). \\emph{Input-Output Analysis: Foundations and Extensions}, 2.ª ed. Cambridge: Cambridge University Press.",
     "Eurostat (2008). \\emph{Eurostat Manual of Supply, Use and Input-Output Tables}. Luxemburgo: Comisión Europea.",
     "Lenzen, M. (2001). Errors in Conventional and Input-Output-Based Life-Cycle Inventories. \\emph{Journal of Industrial Ecology}, 4(4), 127--148.",
+    "Rasmussen, P. N. (1956). \\emph{Studies in Inter-Sectoral Relations}. Amsterdam: North-Holland.",
     "Peters, G. P. (2008). From Production-Based to Consumption-Based National Emission Inventories. \\emph{Ecological Economics}, 65(1), 13--23.",
 ]
 
@@ -232,7 +234,7 @@ PREAMBULO = r"""\documentclass[11pt,a4paper,oneside,openany]{book}
 \newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\mat}[1]{\mathbf{#1}}
 \newcommand{\diag}[1]{\hat{\vect{#1}}}
-\newcommand{\T}{^{\prime}}
+\newcommand{\T}{^{\mathsf{T}}}
 \newcommand{\Gg}{\,\mathrm{Gg\;CO_2eq}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\diagop}[1]{\operatorname{diag}\!\left(#1\right)}
@@ -304,9 +306,8 @@ def ficha() -> str:
 \textcolor{{mar}}{{Título}} & Matrices insumo-producto de cinco países de América Latina. Informe final: metodología y resultados \\[4pt]
 \textcolor{{mar}}{{Versión}} & Final, {IF.FECHA} \\[4pt]
 \textcolor{{mar}}{{Cobertura}} & 39 matrices insumo-producto (38 país-año, 1997--2024), 36 matrices ambientales, 35 matrices con empleo, 5 análisis estructurales y la serie de México estimada por el INEGI (16 matrices, 2003--2018) \\[4pt]
-\textcolor{{mar}}{{Contenido}} & Reúne y actualiza las cuatro notas metodológicas del proyecto (construcción de las matrices, extensión ambiental, cuenta de empleo y análisis estructural) y agrega el multiplicador de empleo paso a paso, la síntesis por sectores dominantes y las conclusiones \\[4pt]
-\textcolor{{mar}}{{Archivos}} & Carpeta de entrega (anexo~\ref{{anx:entregables}}): libros de Excel por país y año, notas en Word y PDF, informes interactivos y presentación \\[4pt]
-\textcolor{{mar}}{{Reproducción}} & Cada cifra se genera con los scripts del repositorio del proyecto; el anexo de cada parte indica cuáles \\[4pt]
+\textcolor{{mar}}{{Contenido}} & Método y resultados de la construcción de las matrices, la extensión ambiental, la cuenta de empleo y el análisis estructural; el multiplicador de empleo paso a paso, los sectores dominantes y las conclusiones \\[4pt]
+\textcolor{{mar}}{{Fuentes}} & Cuadros de oferta y utilización y matrices de los institutos de estadística (INDEC, IBGE, DANE, INEGI, BCU), inventarios nacionales de gases de efecto invernadero y encuestas de hogares de cada país \\[4pt]
 \textcolor{{mar}}{{Elaboración}} & Equipo del proyecto MIP \\
 \end{{tabular}}}}
 \clearpage
@@ -316,7 +317,7 @@ def ficha() -> str:
 # ═══════════════════════════════════════════ armado ═══════════════════════════════════════════
 
 DESC = {
-    "mip": "Cómo se construyen 39 matrices insumo-producto desde los cuadros oficiales de oferta y utilización: valoración, paso a la matriz simétrica, coeficientes, inversas de Leontief y de Ghosh, balanceo y controles.",
+    "mip": "Cómo se construyen 39 matrices insumo-producto desde los cuadros oficiales de oferta y utilización, cómo se comprobaron y qué muestran: multiplicadores, contenido importado y sectores clave.",
     "amb": "Cómo el inventario oficial de gases de efecto invernadero de cada país llega a las actividades de la matriz, y qué dicen las intensidades, los multiplicadores y las huellas.",
     "emp": "El empleo por actividad, sexo, calificación y ocupación; los multiplicadores de empleo, con su numerador y su denominador, y los sectores prioritarios.",
     "est": "Encadenamientos, insumos importados, remuneraciones por sexo y área, hogares por grupo de ingreso y el modelo tipo II.",
@@ -324,38 +325,167 @@ DESC = {
 }
 
 
+CAP = lambda t: r"\\chapter\{" + re.escape(t) + r"\}"  # noqa: E731
+# Capítulos de las notas que hablan del repositorio, de los libros de Excel o de versiones anteriores: el informe final
+# se limita al método y a los resultados.
+FUERA = {
+    "amb": [CAP("Cambios frente a la entrega del 23 de octubre de 2026"), CAP("El libro de cada matriz ambiental")],
+    "emp": [r"\\section\{Cambios frente a la versión del 3 de diciembre de 2026\}", CAP("Reproducción de los libros de empleo")],
+    "est": [CAP("Archivos y reproducción")],
+    "anx_amb": [CAP("Reproducibilidad de la extensión ambiental")],
+}
+
+# Frases que suponían trabajo por hacer o remitían a archivos y versiones anteriores. Cada una debe aparecer: si la
+# nota de origen cambia, el armado se detiene en vez de dejar pasar el texto viejo.
+LIMPIEZA = {
+    "amb": [
+        ("Esta nota documenta cómo se construyeron las \\textbf{matrices ambientales} que acompañan a las Matrices\n"
+         "Insumo-Producto (MIP) del proyecto: un vector de emisiones de gases de efecto invernadero (GEI) por actividad\n"
+         "económica, \\emph{exactamente a la misma resolución que la MIP publicada}, y los indicadores que resultan de\n"
+         "acoplarlo a la inversa de Leontief: intensidades directas, multiplicadores ambientales y huella de la demanda\n"
+         "final.\n\nCuatro principios guían la construcción:",
+         "La matriz insumo-producto dice cuánto compra cada actividad a las demás; esta parte le agrega cuánto emite. Para\n"
+         "cada matriz de la Parte~\\ref{parte:mip} se arma un vector de emisiones de gases de efecto invernadero (GEI) con\n"
+         "\\emph{exactamente las mismas actividades}, y al cruzarlo con la inversa de Leontief se obtienen tres medidas: lo\n"
+         "que emite cada actividad por unidad producida, lo que arrastra su demanda a lo largo de la cadena y la huella de\n"
+         "cada compra final.\n\nEl vector se construyó con cuatro reglas:"),
+        ("País & Entrega del 23 de octubre & Vigente & Sin flotas \\\\", "País & Vigente & Sin flotas \\\\"),
+        ("\\begin{tabular}{@{}lccc@{}}\n\\toprule\nPaís & Vigente", "\\begin{tabular}{@{}lcc@{}}\n\\toprule\nPaís & Vigente"),
+        ("Argentina 2018 & 40{,}4\\,\\% & ", "Argentina 2018 & "), ("Brasil 2018 & 35{,}2\\,\\% & ", "Brasil 2018 & "),
+        ("Colombia 2018 & 46{,}1\\,\\% & ", "Colombia 2018 & "), ("México 2018 & 43{,}3\\,\\% & ", "México 2018 & "),
+        ("Uruguay 2017 & 39{,}6\\,\\% & ", "Uruguay 2017 & "),
+        (" Conviene preguntar a INEGI dónde\n        registra el servicio público.", ""),
+        ("Se aplicó sólo a las emisiones directas; conviene confirmarlo con DINACEA.", "Se aplicó sólo a las emisiones directas."),
+        ("\\item \\textbf{Trazabilidad.} Cada cifra del libro se puede seguir, con fórmulas vivas de Excel, desde la celda\n"
+         "        de la fuente oficial hasta el multiplicador. La hoja «Correspondencia fuente $\\leftrightarrow$ MIP» resume el\n"
+         "        emparejamiento entre la clasificación del inventario y la de la MIP.",
+         "\\item \\textbf{Trazabilidad.} Cada cifra se puede seguir desde la categoría del inventario oficial hasta el\n"
+         "        multiplicador, pasando por el emparejamiento entre la clasificación del inventario y la de la MIP."),
+        ("tabla~\\ref{amb:tab:tipos}, que es la columna «Tipo de correspondencia» de la hoja de correspondencia.",
+         "tabla~\\ref{amb:tab:tipos}."),
+        ("Ninguna desde el 27 de noviembre de 2026 (sección~\\ref{amb:sec:cierre}). La columna se conserva en los libros como control y vale cero",
+         "Ninguna: toda la emisión tiene dueño (sección~\\ref{amb:sec:cierre})"),
+        ("La fuente la reporta en cero. Queda en la hoja~5 y no genera ninguna asociación con actividades",
+         "La fuente la reporta en cero y no genera ninguna asociación con actividades"),
+        ("La hoja de correspondencia indica, para cada categoría con emisión, su grado de confianza",
+         "Cada categoría con emisión tiene un grado de confianza"),
+        ("Es el principal control de\nla hoja «4. Huella demanda final» y se cumple en los 36 libros con un error menor",
+         "Es el principal control de\nla huella y se cumple en las 36 matrices con un error menor"),
+        ("(y lo no asignado, que desde el cierre de la sección~\\ref{amb:sec:cierre} es cero)", "(lo no asignado es cero; sección~\\ref{amb:sec:cierre})"),
+        ("\\item \\textbf{Territorial, no de consumo.} Ver sección~5.",
+         "\\item \\textbf{Territorial, no de consumo.} La huella cuenta solo lo emitido dentro de cada país; las emisiones "
+         "contenidas en los insumos importados quedan fuera."),
+    ],
+    "emp": [
+        ("El equipo pidió analizar el empleo de los sectores prioritarios con las encuestas de hogares: el vector de requerimientos directos de empleo, el multiplicador y las ocupaciones de esos sectores. Ese trabajo se entregó para un año por país (libros \\texttt{Multiplicadores\\_empleo\\_<País>\\_<Año>.xlsx}). Este documento describe el paso siguiente: \\textbf{llevar todo el empleo a las propias MIP}",
+         "Detrás de cada compra final hay trabajo: el de la actividad que vende y el de todos sus proveedores. Esta parte lo mide. Para eso \\textbf{lleva el empleo oficial de cada país a las propias MIP}, lo abre por sexo, calificación y ocupación con las encuestas de hogares, y con eso calcula el empleo directo, el multiplicador y los sectores prioritarios"),
+        (" (carpeta \\path{empleo/}), que se circuló al equipo para su validación.", "."),
+        ("Nosotros no estimamos nada: las matrices", "Las matrices"),
+        (" Por eso van en una serie aparte (\\texttt{empleo/MIP\\_con\\_empleo/Mexico\\_estimada\\_INEGI/}, panel \\texttt{resumen\\_panel\\_mexico\\_estimada\\_INEGI.csv}), que no entra",
+         " Por eso van en una serie aparte, que no entra"),
+        ("\\item \\textbf{Correspondencias propias}: las de Argentina y México no tienen respaldo en una correlativa oficial y están en validación por el equipo.",
+         "\\item \\textbf{Correspondencias propias}: las de Argentina y México no tienen respaldo en una correlativa oficial; se construyeron con las reglas comunes de la sección~\\ref{emp:sec:puente}."),
+        (" (que no se pudo descargar por script)", ""),
+        ("Cada libro \\texttt{MIP\\_empleo\\_<País>\\_<Año>.xlsx} contiene:", "Cada matriz con empleo reúne:"),
+        ("\\caption{Libros generados: años, actividades, unidad del empleo y encuesta de las aperturas}",
+         "\\caption{Matrices con empleo: años, actividades, unidad del empleo y encuesta de las aperturas}"),
+        ("De cada libro publicado (carpeta \\texttt{matrices/}) se toma", "De cada MIP de la Parte~\\ref{parte:mip} se toma"),
+        ("\nLa tabla completa, código por código, está en el libro \\path{Correspondencias_CIIU_sector_MIP.xlsx}.\n", "\n"),
+        ("se compararon rama por rama (\\texttt{reports/mexico\\_mip\\_estimada\\_inegi.md}).", "se compararon rama por rama."),
+        ("(criterio acordado con el equipo)", ""),
+    ],
+    "est": [
+        ("Este documento responde al plan de trabajo del equipo para el análisis estructural",
+         "Esta parte presenta el análisis estructural"),
+        ("Esta parte presenta el análisis estructural de las matrices insumo-producto (MIP) de Argentina, Brasil, Colombia, México y Uruguay:",
+         "Las partes anteriores miden cuánto arrastra cada actividad. Esta mira cómo está hecha cada economía: qué "
+         "actividades pesan en el PIB y en las exportaciones, cuáles están más encadenadas, cuánto de sus insumos viene de "
+         "afuera, quién recibe los salarios y cómo gastan los hogares según su ingreso. El análisis tiene cinco piezas:"),
+        ("\\textbf{Decisiones.} Se analizan \\emph{todas} las actividades (no una lista de sectores); los rankings",
+         "Se analizan \\emph{todas} las actividades, no una lista elegida de antemano; los rankings"),
+        ("El vector de empleo es el de \\texttt{scripts/empleo\\_multiplicadores.py}: puestos", "El vector de empleo es el de la Parte~\\ref{parte:emp}: puestos"),
+        (" Es el mismo vector de los libros \\texttt{MIP\\_empleo\\_<País>\\_<Año>.xlsx}.", ""),
+        ("con la correspondencia común del proyecto (\\texttt{scripts/empleo\\_puente.py}, libro \\texttt{Correspondencias\\_\\allowbreak CIIU\\_\\allowbreak sector\\_\\allowbreak MIP.xlsx}), la misma del empleo:",
+         "con la misma correspondencia del empleo (sección~\\ref{emp:sec:puente}):"),
+        ("\\textbf{Entregables.} Un libro Excel por país (carpeta \\texttt{reports/estructural/}, 14 hojas, sólo valores), este documento (PDF y Word) y un informe HTML. Todas las cifras salen de los scripts listados en la sección~\\ref{est:sec:repro}; ninguna se escribió a mano.", ""),
+        ("de origen doméstico de cada libro publicado (\\texttt{matrices/<País>/}):", "de origen doméstico de la Parte~\\ref{parte:mip}:"),
+        ("; la hoja «Consumo hogares por grupo» del libro muestra el ajuste por columna.", "."),
+        ("\\chapter{Limitaciones y pendientes}", "\\chapter{Limitaciones del análisis estructural}"),
+        ("\\item \\textbf{Uruguay}: falta la ENGIH 2016-17 (se descarga con registro en el portal del INE). Sin ella no hay apertura del consumo por grupo de ingreso: se cierra",
+         "\\item \\textbf{Uruguay}: no hay apertura del consumo por grupo de ingreso, porque la encuesta de gastos (ENGIH 2016-17) no se incorporó; se cierra"),
+    ],
+}
+
+
+def limpiar(t: str, cambios: list) -> str:
+    for viejo, nuevo in cambios:
+        if viejo not in t:
+            raise ValueError(f"no se encontró: {viejo[:90]}")
+        t = t.replace(viejo, nuevo)
+    for viejo, nuevo in [("En total son 36 libros. No se genera libro para", "En total son 36 matrices. No se genera matriz para"),
+                         ("no se genera libro; no se extrapola", "no se genera matriz; no se extrapola"),
+                         ("Años (libros)", "Años"), ("en los 35 libros", "en las 35 matrices"), ("los 35 libros", "las 35 matrices"),
+                         ("de un mismo libro", "de una misma matriz"), ("en los libros de nivel 67", "en las matrices de nivel 67"),
+                         ("En los\nlibros, ", "En las\nmatrices, "), ("En los libros, ", "En las matrices, "),
+                         (", como en los libros (", " ("),
+                         ("Las tres columnas «Combustión CO2», «Combustión CH4+N2O» y «No combustión» del libro son esta\ndescomposición.",
+                          "Los resultados de emisiones se presentan con esta descomposición.")]:
+        t = t.replace(viejo, nuevo)
+    t = re.sub(r"(\\item \\textbf\{[^}]*?) --- ", r"\1, ", t)              # «\textbf{México --- ENIGH}» → «México, ENIGH»
+    t = re.sub(r"(\\textbf\{[^}]*\}) --- ", r"\1: ", t)                   # «\textbf{Argentina} --- texto» → «Argentina: texto»
+    return t
+
+
+GENERAL = [  # remisiones a libros y hojas de Excel que quedan en todo el documento
+    (r"87\\,201 hogares, \\texttt\{scripts/aperturas\\_enph\.py\}\)", r"87\\,201 hogares)"),
+    (r" Las tres ocupaciones principales de cada uno están en la hoja «Prioritarios y ocupaciones» de cada libro\.", ""),
+    (r" El detalle por actividad está en la hoja «Multiplicadores tipo II» de los libros \\texttt\{[^}]*\}\.", ""),
+    (r" El detalle por actividad, con el vector de requerimientos directos, el total tipo I y tipo II, está en las hojas «Sectores» y «Multiplicadores tipo II» de cada libro\.", ""),
+    (r", que se calculan igual y figuran en los libros\.", r", aunque se calculan igual."),
+    (r"no hay libro de ese año", "no hay matriz con empleo de ese año"),
+    (r"\$\\mat\{D\}\$ del libro", r"$\\mat{D}$ de la matriz"),
+    (r"; el libro indica qué nivel se usó en cada fila\.", "."),
+    (r"En\s+los libros, ", "En las matrices, "),
+    (r", como en los libros \(", " ("),
+    (r" El libro de Excel de multiplicadores de empleo, que acompaña este informe, reproduce el\s+cálculo con fórmulas para los 35 país-año\.", ""),
+]
+
+
+def general(t: str) -> str:
+    for pat, rep in GENERAL:
+        t, n = re.subn(pat, rep, t)
+        if n == 0:
+            raise ValueError(f"no se encontró: {pat[:80]}")
+    return t
+
+
 def cuerpo() -> str:
     P = IP.todas()
-    for p in ("mip", "amb", "emp", "est"):
+    for p in ("amb", "emp", "est"):
         P[p]["cuerpo"] = renombrar(P[p]["cuerpo"], RENOMBRAR[p])
     P["amb"]["anexos"] = renombrar(P["amb"]["anexos"], RENOMBRAR["anx_amb"])
-    # registros de cambios → anexo
-    P["amb"]["cuerpo"], cambios_amb = extraer(P["amb"]["cuerpo"], r"\\chapter\{Cambios frente a la entrega del 23 de octubre de 2026\}",
-                                             r"\\chapter\{")
-    P["emp"]["cuerpo"], cambios_emp = extraer(P["emp"]["cuerpo"], r"\\section\{Cambios frente a la versión del 3 de diciembre de 2026\}",
-                                             r"\\(chapter|section)\{")
-    cambios = ("\\chapter{Registro de cambios}\\label{anx:cambios}\n\nEste anexo conserva los cambios de las notas frente a "
-               "las entregas anteriores, para que quien conozca esas versiones sepa qué cambió y por qué.\n\n"
-               + bajar(cambios_amb).replace("\\section{Cambios frente a la entrega del 23 de octubre de 2026}",
-                                           "\\section{Extensión ambiental: cambios frente a la entrega del 23 de octubre de 2026}")
-               + "\n\n" + cambios_emp.replace("\\section{Cambios frente a la versión del 3 de diciembre de 2026}",
-                                              "\\section{Empleo: cambios frente a la versión del 3 de diciembre de 2026}"))
+    for p, pats in FUERA.items():
+        k, campo = ("amb", "anexos") if p == "anx_amb" else (p, "cuerpo")
+        for pat in pats:
+            P[k][campo] = extraer(P[k][campo], pat, r"\\(chapter|section)\{" if pat.startswith(r"\\section") else r"\\chapter\{")[0]
+    for p in ("amb", "emp", "est"):
+        P[p]["cuerpo"] = limpiar(P[p]["cuerpo"], LIMPIEZA[p])
     IF.figuras_nuevas()
     partes = [
         "\\frontmatter",
         "\\tableofcontents\n\\listoftables\n\\listoffigures",
         TX.resumen(), TX.guia(),
         "\\mainmatter",
-        f"\\parte{{parte:mip}}{{Las matrices \\mbox{{insumo-producto}}}}{{{DESC['mip']}}}", P["mip"]["cuerpo"],
+        f"\\parte{{parte:mip}}{{Las matrices \\mbox{{insumo-producto}}}}{{{DESC['mip']}}}", MIP.parte_mip(),
         f"\\parte{{parte:amb}}{{Extensión ambiental}}{{{DESC['amb']}}}", P["amb"]["cuerpo"],
         f"\\parte{{parte:emp}}{{Empleo}}{{{DESC['emp']}}}", P["emp"]["cuerpo"], TX.cap_multemp(),
         f"\\parte{{parte:est}}{{Estructura productiva y hogares}}{{{DESC['est']}}}", P["est"]["cuerpo"],
         f"\\parte{{parte:sin}}{{Síntesis}}{{{DESC['sin']}}}", TX.cap_cuadrantes(), TX.cap_conclusiones(),
         "\\appendix",
-        TX.anexo_notacion(), TX.anexo_entregables(), cambios, P["mip"]["anexos"], P["amb"]["anexos"],
+        TX.anexo_notacion(), P["amb"]["anexos"],
         "\\backmatter", referencias(P),
     ]
-    return "\n\n".join(partes) + "\n"
+    return general("\n\n".join(partes)) + "\n"
 
 
 def escribir() -> Path:

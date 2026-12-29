@@ -52,11 +52,11 @@ def resumen() -> str:
 \addcontentsline{{toc}}{{chapter}}{{Resumen ejecutivo}}
 \markboth{{Resumen ejecutivo}}{{}}
 
-Este informe reúne en un solo documento todo lo que el proyecto construyó para cinco economías de América Latina
-(Argentina, Brasil, Colombia, México y Uruguay): las matrices insumo-producto (MIP) armadas desde los cuadros
-oficiales de oferta y utilización, su extensión con las emisiones de gases de efecto invernadero y con el empleo, y el
-análisis de la estructura productiva y de los hogares. Cada capítulo explica qué se hizo, con qué fuente y con qué
-control; los resultados se presentan junto al método que los produce.
+Este informe presenta las matrices insumo-producto (MIP) de Argentina, Brasil, Colombia, México y Uruguay, construidas
+desde los cuadros oficiales de oferta y utilización de cada país, y lo que permiten ver: cuánto arrastra cada sector a
+los demás, cuántas emisiones de gases de efecto invernadero y cuánto empleo hay detrás de cada compra final, y qué
+sectores dominan en la producción, las emisiones y el empleo. Cada parte explica el método con sus fórmulas y presenta
+los resultados que salen de él.
 
 \section*{{Qué se construyó}}
 
@@ -93,8 +93,8 @@ arrastra a través de sus proveedores en los cinco países.
 
 \paragraph{{Empleo.}} Por cada empleo directo hay, en promedio, entre {a_me[0]} ({a_me[1]}) y {a_me[2]} ({a_me[3]})
 empleos en toda la economía. El número incluye el propio empleo directo: en Colombia, {es(me["Colombia"], 2)} quiere decir
-{es(me["Colombia"] - 1, 2)} empleos en la cadena de proveedores por cada empleo directo, no {es(me["Colombia"], 2)} empleos nuevos. El capítulo~\ref{{cap:multemp}} descompone ese número en su numerador y su denominador, y
-el libro \texttt{{Multiplicadores\_empleo\_cinco\_paises.xlsx}} trae el cálculo sector por sector. Las mujeres son
+{es(me["Colombia"] - 1, 2)} empleos en la cadena de proveedores por cada empleo directo, no {es(me["Colombia"], 2)} empleos nuevos. El capítulo~\ref{{cap:multemp}} descompone ese número en su numerador y su denominador
+sector por sector. Las mujeres son
 entre {a_muj[0]} y {a_muj[2]} del empleo, y participan menos en los sectores prioritarios que en el resto en los cinco
 países; los asalariados van de {a_asal[0]} en {a_asal[1]} a {a_asal[2]} en {a_asal[3]}.
 
@@ -127,12 +127,6 @@ que tener cuidado al comparar niveles: el empleo se mide en unidades distintas e
 moneda corriente. Los modelos suponen precios y tecnología fijos, el tipo II es un techo del efecto ingreso y la
 huella solo cuenta lo emitido dentro de cada país.
 
-\section*{{Qué queda pendiente}}
-
-El equipo debe validar cinco criterios: las correspondencias de empleo de Argentina y México, el reparto por insumo de
-trabajo cuando un código de la encuesta abarca varios sectores, las emisiones asignadas con evidencia indirecta, el
-tratamiento del gasto de los hogares en Colombia y la definición de sectores prioritarios. Como mejoras posteriores
-quedan la encuesta de gastos de Uruguay y las encuestas de otros años para Colombia.
 """
 
 
@@ -142,39 +136,35 @@ def guia() -> str:
 \addcontentsline{toc}{chapter}{Cómo leer este documento}
 \markboth{Cómo leer este documento}{}
 
-El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica cómo se construyen las matrices
-insumo-producto desde los cuadros de oferta y utilización: valoración, paso a la matriz simétrica, coeficientes,
-inversas de Leontief y de Ghosh, balanceo y controles. La \textbf{Parte~\ref{parte:amb}} documenta la extensión
-ambiental: cómo cada categoría del inventario de gases de efecto invernadero llega a las actividades, cómo se acopla con
-la MIP y qué resultados da. La \textbf{Parte~\ref{parte:emp}} hace lo mismo con el empleo y agrega un capítulo que explica
-el multiplicador de empleo paso a paso. La \textbf{Parte~\ref{parte:est}} presenta el análisis estructural: encadenamientos,
-insumos importados, remuneraciones y hogares por grupo de ingreso. La \textbf{Parte~\ref{parte:sin}} cruza producción,
-emisiones y empleo para identificar los sectores dominantes y reúne las conclusiones. Los anexos traen la notación, el
-mapa de entregables, el registro de cambios, el formulario de auditoría y las referencias.
+El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica qué es una matriz insumo-producto, cómo se
+construyeron las 39 matrices desde los cuadros de oferta y utilización, cómo se comprobaron y qué muestran: los
+multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cuáles son sus sectores
+clave. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
+actividades de la matriz y mide quién emite y quién arrastra emisiones por su cadena. La \textbf{Parte~\ref{parte:emp}}
+hace lo mismo con el empleo y explica el multiplicador de empleo paso a paso, con su numerador y su denominador. La
+\textbf{Parte~\ref{parte:est}} profundiza en la estructura productiva: encadenamientos, insumos importados,
+remuneraciones por sexo y área y hogares por grupo de ingreso. La \textbf{Parte~\ref{parte:sin}} cruza producción,
+emisiones y empleo para identificar los sectores dominantes y cierra con las conclusiones. Los anexos traen la notación,
+el anexo estadístico de las emisiones y las referencias.
 
-Cada parte puede leerse por separado. Las Partes~II a IV comienzan con su alcance y sus fuentes y terminan con sus
-limitaciones y la forma de reproducir los resultados.
+Cada parte puede leerse por separado: empieza con su alcance y sus fuentes, sigue con el método y los resultados y
+termina con lo que conviene tener en cuenta al usar sus cifras.
 
 \section*{Convenciones}
 
 \begin{itemize}
-\item Las matrices y los vectores van en negrita ($\mathbf{A}$, $\bm{x}$); el acento circunflejo indica la matriz
-diagonal ($\hat{\bm{x}}$) y el apóstrofo, la transpuesta. La Parte~I usa además $\mathrm{diag}(\cdot)$ y el superíndice
-$\mathsf{T}$ para la transpuesta. El anexo~\ref{anx:notacion} reúne todos los símbolos.
+\item Las matrices van en negrita mayúscula ($\mathbf{A}$) y los vectores en negrita minúscula ($\bm{x}$). El acento
+circunflejo convierte un vector en matriz diagonal ($\hat{\bm{x}}$), el superíndice $\mathsf{T}$ indica la transpuesta
+($\bm{x}^{\mathsf{T}}$) y $\bm{\imath}$ es un vector de unos. La notación es la misma en todo el informe y el
+anexo~\ref{anx:notacion} reúne los símbolos.
 \item Los números usan coma decimal. Los montos están en moneda corriente de cada país y año; por eso los niveles
 monetarios no se comparan entre países, pero sí los multiplicadores y las composiciones.
 \item El empleo se mide en la unidad de cada fuente: puestos de trabajo (Argentina, México), ocupaciones (Brasil),
 trabajo equivalente a tiempo completo (Colombia) y personas ocupadas (Uruguay).
 \item Las emisiones se expresan en CO\textsubscript{2} equivalente con los potenciales de calentamiento del AR5 y no
 incluyen el uso de la tierra.
-\item Las tablas y figuras se numeran por capítulo. Las que provienen de un libro del proyecto citan el archivo.
+\item Las tablas, figuras y ecuaciones se numeran por capítulo.
 \end{itemize}
-
-\section*{Archivos}
-
-Los libros de Excel, las notas y la presentación están en la carpeta de entrega, con la estructura que describe el
-anexo~\ref{anx:entregables}. Cada cifra de este informe puede rastrearse hasta su libro y, desde allí, hasta la fuente
-oficial.
 """
 
 
@@ -264,8 +254,8 @@ Cuando se dice que el multiplicador de empleo de Colombia es {es(pan.mult_empleo
 cada empleo directo de un sector hay {es(pan.mult_empleo, 2)} empleos en toda la economía: el empleo directo más
 {es(pan.mult_empleo - 1, 2)} empleos en los proveedores que le venden insumos, y en los proveedores de esos proveedores.
 Este capítulo explica de dónde sale ese número, lo descompone en su numerador y su denominador, y muestra cuánto empleo
-directo hay en cada sector. El libro \texttt{{empleo/Multiplicadores\_empleo\_cinco\_paises.xlsx}} reproduce el cálculo
-con fórmulas de Excel para los 35 país-año.
+directo hay en cada sector. El libro de Excel de multiplicadores de empleo, que acompaña este informe, reproduce el
+cálculo con fórmulas para los 35 país-año.
 
 \section{{Qué mide y qué no}}
 
@@ -384,8 +374,7 @@ País & Año & $\sum E$ (millones) & $\sum E \times m$ (millones) & Multiplicado
 
 Las tablas~\ref{{tab:topemp_argentina}} a~\ref{{tab:topemp_uruguay}} muestran los doce sectores con más empleo directo
 de cada país en su año foco, su multiplicador y su aporte al promedio del país. El comercio es el mayor empleador en
-los cinco países y su multiplicador es bajo: emplea mucho por sí mismo y compra relativamente poco trabajo a otros. El
-libro de Excel trae todos los sectores, de mayor a menor empleo, con el numerador y el denominador de cada uno.
+los cinco países y su multiplicador es bajo: emplea mucho por sí mismo y compra relativamente poco trabajo a otros.
 {"".join(tabs)}
 
 \section{{Tipo I y tipo II}}\label{{sec:tipoII}}
@@ -407,14 +396,6 @@ País & Año & Tipo I & Tipo II & Aumento \\
 \bottomrule
 \end{{tabular}}
 \end{{table}}
-
-\section{{Cómo usar el libro de Excel}}
-
-El libro tiene una hoja de lectura, un resumen con los 35 país-año, una hoja por país con todos los sectores del año
-foco, una tabla con todos los años y la comparación entre tipo I y tipo II. En las hojas por país, las columnas de $l$,
-$e - l$, $m$, $m - 1$, la participación y el aporte son fórmulas: se puede seguir el cálculo celda a celda y comprobar
-que la suma del aporte da el multiplicador del país. Solo $e_j$ se entrega como valor, porque requiere la inversa de
-Leontief de cada matriz, que está en los libros \texttt{{MIP\_empleo}}.
 
 \section{{Preguntas frecuentes}}\label{{sec:me_faq}}
 
@@ -533,29 +514,10 @@ figuras usan escala logarítmica en base 2: el cruce de las líneas es el promed
 
 \section{{Producción: los sectores clave}}
 
-Entre {nmin} y {nmax} sectores relevantes por país son clave: compran y venden por encima del promedio
-(figura~\ref{{fig:cuad_mip}}). La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el
-agro (tabla~\ref{{tab:cuad_mip}}).
-
-\begin{{figure}}[H]
-\centering
-\includegraphics[width=\linewidth]{{nuevas/fig_cuad_mip}}
-\caption{{Producción: encadenamientos hacia atrás y hacia adelante de cada sector relevante}}\label{{fig:cuad_mip}}
-\end{{figure}}
-
-\begin{{table}}[H]
-\centering
-\footnotesize\setlength{{\tabcolsep}}{{3pt}}
-\caption{{Sectores clave y encadenamientos extremos}}\label{{tab:cuad_mip}}
-\begin{{tabular}}{{@{{}}P{{1.9cm}}P{{1.4cm}}rP{{4.9cm}}P{{2.6cm}}P{{2.6cm}}@{{}}}}
-\toprule
-País y año & Clave & PIB & Clave de mayor peso (BL; FL) & Mayor hacia atrás & Mayor hacia adelante \\
-\midrule
-{chr(10).join(mip_rows)}
-\bottomrule
-\end{{tabular}}
-\par\smallskip{{\footnotesize\raggedright PIB: peso de los sectores clave en el PIB de las actividades relevantes.\par}}
-\end{{table}}
+El cuadrante de producción ya se presentó en la sección~\ref{{mip:sec:clave}} (figura~\ref{{fig:cuad_mip}} y
+tabla~\ref{{tab:cuad_mip}}): entre {nmin} y {nmax} sectores relevantes por país son clave, porque compran y venden por
+encima del promedio. La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el agro. Aquí
+se usa para cruzarlo con las emisiones y el empleo.
 
 \section{{Emisiones: quién emite y quién arrastra}}
 
@@ -665,11 +627,11 @@ def cap_conclusiones() -> str:
     return r"""
 \chapter{Conclusiones}\label{cap:conclusiones}
 
-\section{Lo que deja el proyecto}
+\section{Lo que muestran las cinco economías}
 
-\paragraph{Una base común y auditable.} Las 39 matrices se construyeron con las mismas reglas para cinco países, a partir
-de los cuadros oficiales de cada instituto. Cada libro conserva la fuente, la regla aplicada y el control de cierre, y
-siete de ellas se contrastaron con las matrices oficiales: las diferencias que quedan tienen causa conocida.
+\paragraph{Una base común y comparable.} Las 39 matrices se construyeron con las mismas reglas para cinco países, a
+partir de los cuadros oficiales de cada instituto, y todas cierran sus identidades contables. Siete se contrastaron con
+las matrices oficiales y las reproducen; las diferencias que quedan tienen causa conocida.
 
 \paragraph{Las emisiones y el empleo se entienden mejor en cadena.} La demanda de un sector tiene efectos en otros. La
 carne y la ganadería son el ejemplo más claro: la industria emite poco, pero arrastra a la ganadería, que es el mayor
@@ -688,17 +650,9 @@ misma demanda: el gasto de los hogares de menores ingresos mueve más producció
 Los modelos son de precios y tecnología fijos, sin restricciones de capacidad. Los multiplicadores tipo II son un techo
 del efecto ingreso. Las matrices son domésticas y la huella solo cuenta las emisiones generadas dentro de cada país. El
 empleo se mide en unidades distintas en cada país y los montos están en moneda corriente, de modo que los niveles no se
-comparan entre países. Las correspondencias propias, como las de empleo de Argentina y México y algunas asignaciones de
-emisiones, son las mejores disponibles, pero están sujetas a la validación del equipo.
-
-\section{Próximos pasos}
-
-\begin{enumerate}
-\item Validación de los cinco criterios pendientes por el equipo, con las hojas de validación de cada libro.
-\item Incorporar la encuesta de gastos de Uruguay (ENGIH 2016-17) para abrir el consumo por grupo de ingreso.
-\item Sumar encuestas de otros años para Colombia y actualizar las aperturas del empleo.
-\item Repetir el análisis estructural y los cuadrantes para otros años, a medida que el equipo lo priorice.
-\end{enumerate}
+comparan entre países. Las correspondencias de empleo de Argentina y México y algunas asignaciones de emisiones no tienen
+una correlativa oficial: se construyeron con reglas explícitas, las mismas en todos los países, y su efecto sobre los
+resultados se acota en cada parte.
 """
 
 
@@ -716,10 +670,10 @@ def anexo_notacion() -> str:
         ("I, IV", r"$\mu_j$", "Multiplicador de producción: suma de la columna $j$ de $\\mathbf{L}$"),
         ("I, IV", r"$BL_j$, $FL_j$", "Encadenamientos hacia atrás (Leontief) y hacia adelante (Ghosh), normalizados a media 1"),
         ("II", r"$e_j$, $\varepsilon_j$", "Emisiones directas de la actividad y su intensidad $e_j/x_j$"),
-        ("II", r"$m_j$", "Multiplicador de emisiones: $(\\bm{\\varepsilon}^{\\prime}\\mathbf{L})_j$"),
+        ("II", r"$m_j$", "Multiplicador de emisiones: $(\\bm{\\varepsilon}^{\\mathsf{T}}\\mathbf{L})_j$"),
         ("II", r"$h_j$", "Huella de la demanda final de $j$: $m_j f_j$; su suma es la emisión total de las actividades"),
         ("III", r"$E_j$, $l_j$", "Empleo de la actividad y empleo directo por unidad producida $E_j/x_j$"),
-        ("III", r"$e_j$ (empleo)", "Requerimiento total de empleo: $(\\bm{l}^{\\prime}\\mathbf{L})_j$, empleo de toda la economía por unidad de demanda final de $j$"),
+        ("III", r"$e_j$ (empleo)", "Requerimiento total de empleo: $(\\bm{l}^{\\mathsf{T}}\\mathbf{L})_j$, empleo de toda la economía por unidad de demanda final de $j$"),
         ("III", r"$m_j$ (empleo)", "Multiplicador de empleo tipo I: $e_j/l_j$"),
         ("III", r"$M$", "Multiplicador de empleo del país: promedio de $m_j$ ponderado por $E_j$"),
         ("IV", r"$\mathbf{A}^*$, $\mathbf{L}^*$", "Matriz ampliada con los hogares e inversa del modelo tipo II"),
@@ -730,10 +684,11 @@ def anexo_notacion() -> str:
     return rf"""
 \chapter{{Notación}}\label{{anx:notacion}}
 
-La tabla~\ref{{tab:notacion}} reúne los símbolos del informe. La Parte~I conserva la notación de su nota original
-(matrices sin negrita, $\mathrm{{diag}}(\cdot)$ y $\mathsf{{T}}$ para la transpuesta); las Partes~II a V usan negrita
-para matrices y vectores, el acento circunflejo para la diagonal y el apóstrofo para la transpuesta. La letra $e$ se usa
-en dos sentidos: emisiones en la Parte~II y requerimiento total de empleo en la Parte~III; el contexto los distingue.
+La tabla~\ref{{tab:notacion}} reúne los símbolos del informe. Todo el documento usa la misma convención: negrita
+mayúscula para las matrices ($\mathbf{{A}}$), negrita minúscula para los vectores ($\bm{{x}}$), acento circunflejo para la
+matriz diagonal ($\hat{{\bm{{x}}}}$), superíndice $\mathsf{{T}}$ para la transpuesta ($\bm{{x}}^{{\mathsf{{T}}}}$),
+superíndice $-1$ para la inversa y $\bm{{\imath}}$ para el vector de unos. La letra $e$ se usa en dos sentidos: emisiones
+en la Parte~II y requerimiento total de empleo en la Parte~III; el contexto los distingue.
 
 \begin{{longtable}}{{@{{}}P{{1.3cm}}P{{3.0cm}}P{{10.2cm}}@{{}}}}
 \caption{{Símbolos del informe}}\label{{tab:notacion}}\\

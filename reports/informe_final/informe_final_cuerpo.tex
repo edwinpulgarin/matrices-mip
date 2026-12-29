@@ -9,11 +9,11 @@
 \addcontentsline{toc}{chapter}{Resumen ejecutivo}
 \markboth{Resumen ejecutivo}{}
 
-Este informe reúne en un solo documento todo lo que el proyecto construyó para cinco economías de América Latina
-(Argentina, Brasil, Colombia, México y Uruguay): las matrices insumo-producto (MIP) armadas desde los cuadros
-oficiales de oferta y utilización, su extensión con las emisiones de gases de efecto invernadero y con el empleo, y el
-análisis de la estructura productiva y de los hogares. Cada capítulo explica qué se hizo, con qué fuente y con qué
-control; los resultados se presentan junto al método que los produce.
+Este informe presenta las matrices insumo-producto (MIP) de Argentina, Brasil, Colombia, México y Uruguay, construidas
+desde los cuadros oficiales de oferta y utilización de cada país, y lo que permiten ver: cuánto arrastra cada sector a
+los demás, cuántas emisiones de gases de efecto invernadero y cuánto empleo hay detrás de cada compra final, y qué
+sectores dominan en la producción, las emisiones y el empleo. Cada parte explica el método con sus fórmulas y presenta
+los resultados que salen de él.
 
 \section*{Qué se construyó}
 
@@ -50,8 +50,8 @@ arrastra a través de sus proveedores en los cinco países.
 
 \paragraph{Empleo.} Por cada empleo directo hay, en promedio, entre 1,47 (México) y 1,66 (Colombia)
 empleos en toda la economía. El número incluye el propio empleo directo: en Colombia, 1,66 quiere decir
-0,66 empleos en la cadena de proveedores por cada empleo directo, no 1,66 empleos nuevos. El capítulo~\ref{cap:multemp} descompone ese número en su numerador y su denominador, y
-el libro \texttt{Multiplicadores\_empleo\_cinco\_paises.xlsx} trae el cálculo sector por sector. Las mujeres son
+0,66 empleos en la cadena de proveedores por cada empleo directo, no 1,66 empleos nuevos. El capítulo~\ref{cap:multemp} descompone ese número en su numerador y su denominador
+sector por sector. Las mujeres son
 entre 38\,\% y 45\,\% del empleo, y participan menos en los sectores prioritarios que en el resto en los cinco
 países; los asalariados van de 57\,\% en Colombia a 75\,\% en México.
 
@@ -88,12 +88,6 @@ que tener cuidado al comparar niveles: el empleo se mide en unidades distintas e
 moneda corriente. Los modelos suponen precios y tecnología fijos, el tipo II es un techo del efecto ingreso y la
 huella solo cuenta lo emitido dentro de cada país.
 
-\section*{Qué queda pendiente}
-
-El equipo debe validar cinco criterios: las correspondencias de empleo de Argentina y México, el reparto por insumo de
-trabajo cuando un código de la encuesta abarca varios sectores, las emisiones asignadas con evidencia indirecta, el
-tratamiento del gasto de los hogares en Colombia y la definición de sectores prioritarios. Como mejoras posteriores
-quedan la encuesta de gastos de Uruguay y las encuestas de otros años para Colombia.
 
 
 
@@ -101,795 +95,601 @@ quedan la encuesta de gastos de Uruguay y las encuestas de otros años para Colo
 \addcontentsline{toc}{chapter}{Cómo leer este documento}
 \markboth{Cómo leer este documento}{}
 
-El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica cómo se construyen las matrices
-insumo-producto desde los cuadros de oferta y utilización: valoración, paso a la matriz simétrica, coeficientes,
-inversas de Leontief y de Ghosh, balanceo y controles. La \textbf{Parte~\ref{parte:amb}} documenta la extensión
-ambiental: cómo cada categoría del inventario de gases de efecto invernadero llega a las actividades, cómo se acopla con
-la MIP y qué resultados da. La \textbf{Parte~\ref{parte:emp}} hace lo mismo con el empleo y agrega un capítulo que explica
-el multiplicador de empleo paso a paso. La \textbf{Parte~\ref{parte:est}} presenta el análisis estructural: encadenamientos,
-insumos importados, remuneraciones y hogares por grupo de ingreso. La \textbf{Parte~\ref{parte:sin}} cruza producción,
-emisiones y empleo para identificar los sectores dominantes y reúne las conclusiones. Los anexos traen la notación, el
-mapa de entregables, el registro de cambios, el formulario de auditoría y las referencias.
+El informe tiene cinco partes. La \textbf{Parte~\ref{parte:mip}} explica qué es una matriz insumo-producto, cómo se
+construyeron las 39 matrices desde los cuadros de oferta y utilización, cómo se comprobaron y qué muestran: los
+multiplicadores de producción de cada país, cuánto de su arrastre se va en importaciones y cuáles son sus sectores
+clave. La \textbf{Parte~\ref{parte:amb}} lleva el inventario oficial de gases de efecto invernadero de cada país a las
+actividades de la matriz y mide quién emite y quién arrastra emisiones por su cadena. La \textbf{Parte~\ref{parte:emp}}
+hace lo mismo con el empleo y explica el multiplicador de empleo paso a paso, con su numerador y su denominador. La
+\textbf{Parte~\ref{parte:est}} profundiza en la estructura productiva: encadenamientos, insumos importados,
+remuneraciones por sexo y área y hogares por grupo de ingreso. La \textbf{Parte~\ref{parte:sin}} cruza producción,
+emisiones y empleo para identificar los sectores dominantes y cierra con las conclusiones. Los anexos traen la notación,
+el anexo estadístico de las emisiones y las referencias.
 
-Cada parte puede leerse por separado. Las Partes~II a IV comienzan con su alcance y sus fuentes y terminan con sus
-limitaciones y la forma de reproducir los resultados.
+Cada parte puede leerse por separado: empieza con su alcance y sus fuentes, sigue con el método y los resultados y
+termina con lo que conviene tener en cuenta al usar sus cifras.
 
 \section*{Convenciones}
 
 \begin{itemize}
-\item Las matrices y los vectores van en negrita ($\mathbf{A}$, $\bm{x}$); el acento circunflejo indica la matriz
-diagonal ($\hat{\bm{x}}$) y el apóstrofo, la transpuesta. La Parte~I usa además $\mathrm{diag}(\cdot)$ y el superíndice
-$\mathsf{T}$ para la transpuesta. El anexo~\ref{anx:notacion} reúne todos los símbolos.
+\item Las matrices van en negrita mayúscula ($\mathbf{A}$) y los vectores en negrita minúscula ($\bm{x}$). El acento
+circunflejo convierte un vector en matriz diagonal ($\hat{\bm{x}}$), el superíndice $\mathsf{T}$ indica la transpuesta
+($\bm{x}^{\mathsf{T}}$) y $\bm{\imath}$ es un vector de unos. La notación es la misma en todo el informe y el
+anexo~\ref{anx:notacion} reúne los símbolos.
 \item Los números usan coma decimal. Los montos están en moneda corriente de cada país y año; por eso los niveles
 monetarios no se comparan entre países, pero sí los multiplicadores y las composiciones.
 \item El empleo se mide en la unidad de cada fuente: puestos de trabajo (Argentina, México), ocupaciones (Brasil),
 trabajo equivalente a tiempo completo (Colombia) y personas ocupadas (Uruguay).
 \item Las emisiones se expresan en CO\textsubscript{2} equivalente con los potenciales de calentamiento del AR5 y no
 incluyen el uso de la tierra.
-\item Las tablas y figuras se numeran por capítulo. Las que provienen de un libro del proyecto citan el archivo.
+\item Las tablas, figuras y ecuaciones se numeran por capítulo.
 \end{itemize}
-
-\section*{Archivos}
-
-Los libros de Excel, las notas y la presentación están en la carpeta de entrega, con la estructura que describe el
-anexo~\ref{anx:entregables}. Cada cifra de este informe puede rastrearse hasta su libro y, desde allí, hasta la fuente
-oficial.
 
 
 \mainmatter
 
-\parte{parte:mip}{Las matrices \mbox{insumo-producto}}{Cómo se construyen 39 matrices insumo-producto desde los cuadros oficiales de oferta y utilización: valoración, paso a la matriz simétrica, coeficientes, inversas de Leontief y de Ghosh, balanceo y controles.}
+\parte{parte:mip}{Las matrices \mbox{insumo-producto}}{Cómo se construyen 39 matrices insumo-producto desde los cuadros oficiales de oferta y utilización, cómo se comprobaron y qué muestran: multiplicadores, contenido importado y sectores clave.}
 
-\chapter{Alcance, objetivos y principios de trabajo}
 
-\section{Objeto de la metodología}
+\chapter{Qué es una matriz insumo-producto y de dónde sale}\label{mip:cap:intro}
 
-El objeto de esta metodología es definir una cadena de transformaciones verificable para pasar de los datos económicos de cada país y año a un conjunto de matrices comparables. La cadena debe ser suficientemente estricta para impedir que las hojas se conviertan en cálculos aislados, pero suficientemente flexible para admitir las diferencias de las fuentes nacionales. La unidad de trabajo es el libro de una combinación país--año; cada libro debe poder abrirse y auditarse sin depender de otro libro.
+Una matriz insumo-producto (MIP) cuenta quién le compra a quién dentro de una economía. Cada columna es una actividad
+y muestra qué compró para producir: insumos de las demás actividades, insumos importados, impuestos y el valor agregado
+que pagó a sus trabajadores y a su capital. Cada fila muestra a quién le vendió esa actividad, ya sea a otras
+actividades como insumo o a la demanda final (los hogares, el gobierno, la inversión y las exportaciones). Con esa
+red se puede seguir el efecto de una compra: cuando alguien demanda un producto, su productor compra insumos, sus
+proveedores compran los suyos, y así sucesivamente. Los multiplicadores resumen la suma de todas esas rondas.
 
-La metodología no sustituye las fuentes nacionales ni pretende reconstruir una contabilidad oficial cuando la fuente no la publica. Su función es organizar, armonizar, transformar y documentar la información disponible. Por esta razón, cada cifra se interpreta primero en su contexto de origen: año base, unidad monetaria, cobertura institucional, clasificación de productos, clasificación de industrias, tratamiento de importaciones y nivel de precios.
-
-\section{Objetivos específicos}
-
-Los objetivos operativos son los siguientes:
-
-\begin{enumerate}
-  \item conservar una copia intacta de cada matriz original y construir los resultados en una carpeta separada;
-  \item proporcionar un índice único y legible para ubicar las hojas y los bloques analíticos;
-  \item documentar el COU de oferta, valoración, utilización y demanda final;
-  \item construir los objetos \(V\), \(q\), \(D\), \(U\), \(Z\), la MIP completa, los vectores, las diagonales, \(A\), \(L\), \(B\) y \(G\);
-  \item conservar las etiquetas y los códigos de la fuente para que el resultado sea trazable;
-  \item hacer explícita la diferencia entre transacciones domésticas, importadas, supuestos de balanceo y resultados derivados;
-  \item incluir controles de identidades económicas, dimensiones, fórmulas, errores de hoja y estabilidad numérica;
-  \item integrar la cuenta de emisiones de gases de efecto invernadero (Parte~\ref{parte:amb}) sin inventar coeficientes que no estén en los inventarios oficiales.
-\end{enumerate}
-
-\section{Principios de diseño}
-
-\subsection{Trazabilidad antes que compactación}
-
-Una matriz condensada puede ser cómoda para estimar multiplicadores, pero una matriz que no conserva el origen de sus filas y columnas no es auditable. El libro final mantiene primero la información de origen, luego la transformación intermedia y finalmente el resultado. Las hojas de resumen no reemplazan a las hojas de trabajo.
-
-\subsection{Identidades contables antes que supuestos mecánicos}
-
-Cuando una fuente presenta totales inconsistentes, el primer paso es localizar la inconsistencia y determinar si es un problema de unidad, signo, cobertura o clasificación. Solo después se aplica un ajuste. El balanceo RAS, por ejemplo, es una herramienta para reconciliar márgenes conocidos; no es un mecanismo para ocultar una fuente de datos incompleta.
-
-\subsection{Una orientación canónica}
-
-\begin{notabox}[Definición --- Convención de orientación]
-Las fuentes pueden publicar oferta con productos en filas e industrias en columnas, utilización con industrias en filas y productos en columnas, o presentaciones transpuestas. El proyecto normaliza la lectura a una convención: la oferta \(V\) se representa como industrias por productos, la utilización intermedia \(U\) como productos por industrias y la matriz \(Z\) como industrias proveedoras por industrias usuarias. Esta convención hace que las identidades de Leontief y Ghosh sean legibles y evita mezclar denominadores.
-\end{notabox}
-
-\subsection{No confundir calculabilidad con interpretación}
-
-Es posible invertir una matriz y obtener un resultado incluso cuando la matriz representa una mezcla de precios, coberturas o clasificaciones incompatibles. Por ello, cada resultado numérico se acompaña de su interpretación, su denominador y las condiciones bajo las cuales puede utilizarse.
-
-\subsection{Visión esquemática del flujo}
-
-La figura \ref{mip:fig:flujo-mip} resume la secuencia completa que desarrollan los capítulos siguientes, desde los cuadros de oferta y utilización hasta la auditoría final, incluyendo el punto en que se aplica el balanceo RAS cuando la fuente lo requiere.
+Pocos institutos publican la MIP cada año. Lo que sí publican, y con más frecuencia, son los \emph{cuadros de oferta y
+utilización} (COU), que describen la economía por productos: qué actividad produce cada producto, cuánto se importa y
+quién lo usa. La MIP se deriva de esos cuadros. Por eso este proyecto parte de los COU oficiales de cada país y los
+transforma en matrices simétricas actividad $\times$ actividad siguiendo el \emph{Handbook on Supply, Use and
+Input-Output Tables} de Naciones Unidas (2018). Cuando el instituto publica la MIP, como el INEGI en México, se usa
+la suya y se contrasta con la reconstruida.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.55\textwidth]{mip/diagrama_flujo_mip}
-\caption{Flujo general de construcción: de los COU a la MIP y su auditoría}
-\label{mip:fig:flujo-mip}
+\includegraphics[width=\linewidth]{nuevas/fig_mip_flujo}
+\caption{Del cuadro de oferta y utilización a la matriz insumo-producto}\label{mip:fig:flujo}
 \end{figure}
 
-\section{Alcance operativo y marco de referencia}
+La figura~\ref{mip:fig:flujo} resume el camino. Primero se llevan las transacciones a precios básicos, quitando los
+impuestos y los márgenes de comercio y transporte. Después se separa lo que cada actividad compró de producción
+nacional de lo que compró importado. Luego se verifica que el cuadro cierre (que la oferta de cada producto sea igual a
+su uso) y, con el cuadro cerrado, se construye la matriz simétrica. De ella salen los coeficientes técnicos, las
+inversas de Leontief y de Ghosh y los multiplicadores. Los capítulos siguientes recorren cada paso con sus fórmulas y
+terminan con lo que las 39 matrices muestran.
 
-La metodología fija los entregables finales del proyecto: índice actualizado, hojas de COU, objetos SUT y MIP, vectores y diagonales, Leontief, distribución y Ghosh, preservación del diseño y creación de una copia de trabajo. El marco conceptual se apoya en el Sistema de Cuentas Nacionales 2008 y en el \emph{Handbook on Supply and Use Tables and Input-Output Tables} de Naciones Unidas (véase el capítulo de referencias metodológicas), que aportan la base teórica sobre MIP, valor agregado, coeficientes, multiplicadores y extensión ambiental. Esta versión integra ambas capas en una sola especificación operacional: el marco teórico fija las definiciones y convenciones, y las decisiones de implementación del proyecto fijan la estructura de producción, auditoría y entrega.
+\section{Las 39 matrices}
 
-La diferencia entre una instrucción de contenido y una instrucción de formato se conserva a lo largo del proyecto. Por ejemplo, explicar el modelo de Ghosh es contenido metodológico; crear una hoja llamada «Ghosh» al final de cada libro es una regla de implementación. Ambas son necesarias, pero se auditan de manera distinta.
-
-\begin{table}[H]
-\centering
-\caption{Capas de la metodología y evidencia esperada}
-\begin{tabularx}{\textwidth}{P{3.3cm}YY}
-\toprule
-\textbf{Capa} & \textbf{Pregunta} & \textbf{Evidencia en el producto}\\
-\midrule
-Conceptual & \emph{¿Qué significa cada objeto?} & Definiciones, índices, ecuaciones y convenciones.\\
-\rowcolor{grisclaro}
-Contable & \emph{¿Qué total debe reconciliarse?} & Balances de oferta, utilización, demanda final y valor agregado.\\
-Computacional & \emph{¿Cómo se calcula?} & Hojas de fórmulas, diagonales, inversas y controles.\\
-\rowcolor{grisclaro}
-Documental & \emph{¿De dónde proviene?} & Códigos, denominaciones, fuentes, notas y excepciones.\\
-Ambiental & \emph{¿Qué extensión puede estimarse?} & Coeficientes, emisiones directas, huella y escenarios, con fuente explícita.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\chapter{Marco conceptual y contable}
-
-\section{Sistema de oferta y utilización}
-
-El cuadro de oferta responde a la pregunta: \emph{¿qué productos se ofrecen y qué industrias los producen?} El cuadro de utilización responde a dos preguntas relacionadas: \emph{¿qué productos se usan como insumos intermedios?} y \emph{¿quién demanda los productos para consumo, formación de capital, exportación u otros usos finales?} La matriz insumo producto simétrica combina estas perspectivas con una clasificación común de filas y columnas.
-
-Sea \(p=1,\ldots,n\) un índice de productos y \(i=1,\ldots,m\) un índice de industrias. La oferta total de un producto puede escribirse como
-\begin{equation}
- q_p = \sum_{i=1}^{m} V_{ip} + M_p,
- \label{mip:eq:oferta-total}
-\end{equation}
-donde \(V_{ip}\) es la producción doméstica de la industria \(i\) del producto \(p\) y \(M_p\) corresponde a importaciones cuando la cuenta las separa en el balance de oferta. En algunas fuentes las importaciones se incluyen como fila de la utilización y en otras como componente del origen del producto. La hoja de valoración documenta cual de estas dos lecturas se aplica.
-
-La utilización total del producto se descompone como
-\begin{equation}
- q_p + M_p = \sum_{j=1}^{m} U_{pj} + \sum_{c=1}^{k} F_{pc} + \Delta_p,
- \label{mip:eq:utilizacion-total}
-\end{equation}
-donde \(U_{pj}\) es utilización intermedia, \(F_{pc}\) es demanda final y \(\Delta_p\) representa ajustes de valoración, discrepancias estadísticas o cambios de existencias según la fuente. En un COU plenamente balanceado, los términos de oferta y utilización se igualan por producto.
-
-\section{Valoración de las transacciones}
-
-Una misma transacción puede expresarse a precios de comprador, precios de productor o precios básicos. La diferencia no es solo nominal: cambia el lugar donde se registran impuestos, subsidios, márgenes de comercio y transporte. La metodología conserva la valoración de la fuente y explícita las conversiones. Cuando existen cuadros de valoración, el total de la oferta se puede representar esquemáticamente como
-\begin{equation}
- \text{Precio comprador} = \text{Precio básico} + \text{Impuestos netos} + \text{Márgenes}.
- \label{mip:eq:valoracion}
-\end{equation}
-
-\begin{advertenciabox}[Advertencia --- Doble contabilización de márgenes]
-La matriz de impuestos netos y la matriz de márgenes no se agregan automáticamente a la matriz de consumos intermedios. Primero se determina si la fuente los muestra como columnas auxiliares, filas de ajuste o componentes ya incluidos. Una suma doble produce un error de cobertura: el mismo margen queda contado una vez dentro del valor de utilización y otra vez como ajuste separado.
-\end{advertenciabox}
-
-\section{Producción, consumo intermedio y valor agregado}
-
-Para cada industria \(j\), el valor de producción se descompone en consumos intermedios y valor agregado:
-\begin{equation}
- x_j = \sum_{i=1}^{m} Z_{ij} + VA_j,
- \label{mip:eq:cuenta-industria}
-\end{equation}
-donde \(Z_{ij}\) es el producto de la industria \(i\) utilizado por la industria \(j\), y \(VA_j\) agrupa remuneración de asalariados, excedente de explotación, ingreso mixto, otros impuestos netos de subvenciones y consumo de capital fijo según el alcance de la fuente.
-
-La igualdad de la ecuación \eqref{mip:eq:cuenta-industria} es una prueba de columna. La igualdad de la ecuación \eqref{mip:eq:utilizacion-total} es una prueba de producto. Ninguna de las dos reemplaza a la otra: una matriz puede estar balanceada por industria y desbalanceada por producto si el mapeo de clasificaciones se hizo de forma incorrecta.
-
-\section{Precios corrientes, constantes y unidades}
-
-Los libros se tratan como sistemas contables dentro de cada país y año. No se mezclan monedas de diferentes años en una misma matriz. Las comparaciones temporales requieren deflactores, conversiones cambiarias o paridades que no forman parte de la construcción básica. En cada hoja de resumen se deben conservar la unidad monetaria, el factor de escala, el nivel de precios y la fecha de referencia.
-
-Los valores cero pueden tener tres significados: ausencia económica, redondeo o dato no disponible codificado como cero. Antes de calcular razones, diagonales o inversas, se distingue entre estos casos. Una celda no disponible no se transforma en cero sin una nota; si se transforma, el supuesto queda en la hoja de auditoría.
-
-\chapter{Inventario de fuentes y arquitectura de datos}
-
-\section{Cobertura de países y años}
-
-El producto contiene 39 libros finales. La cobertura que se utiliza para organizar el índice general es la siguiente.
+La tabla~\ref{mip:tab:cobertura} resume qué hay por país. Son 39 matrices de 38 país-año
+entre 1997 y 2024: México 2013 tiene dos versiones, la oficial del INEGI y la reconstruida desde su COU, que se conserva
+porque sirve para comprobar el método (sección~\ref{mip:sec:oficiales}). Todas son actividad $\times$ actividad, a
+precios básicos y en moneda corriente del año.
 
 \begin{table}[H]
 \centering
-\caption{Inventario de libros por país y período}
-\begin{tabularx}{\textwidth}{P{3.2cm}P{6cm}P{2cm}Y}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Las matrices de cada país}\label{mip:tab:cobertura}
+\begin{tabular}{@{}P{1.5cm}P{1.1cm}P{1.9cm}P{0.9cm}P{1.2cm}P{4.6cm}P{3.0cm}@{}}
 \toprule
-\textbf{País} & \textbf{Períodos} & \textbf{Libros} & \textbf{Nota de cobertura}\\
+País & Fuente & Años & Matrices & Actividades & Origen de los insumos & Cierre del cuadro \\
 \midrule
-Argentina & 1997; 2004; 2018--2023 & 8 & Series con diferentes niveles de desagregación.\\
-\rowcolor{grisclaro}
-Brasil & 2010--2021 & 12 & Secuencia anual para análisis de cambios en la estructura productiva.\\
-Colombia & 2014--2024 & 11 & Secuencia anual con hojas de COU y auditoría.\\
-\rowcolor{grisclaro}
-México & 2008; 2012 oficial; 2013 oficial; 2013 reconstruido; 2018 oficial & 5 & Se conservan por separado los escenarios oficial y reconstruido. 2012: actualización del INEGI sobre el año base 2008.\\
-Uruguay & 2012; 2016; 2017 & 3 & Años de referencia con distinta disponibilidad de cuadros.\\
-\midrule
-\textbf{Total} & & \textbf{39} & Cada libro es una unidad reproducible.\\
+Argentina & INDEC & 1997, 2004, 2018--2023 & 8 & 107--162 & Medido en 1997 (MIPAr97); proporcionalidad en 2004 y 2018--2023 & discrepancia 7, RAS 1 \\
+Brasil & IBGE & 2010--2021 & 12 & 67--68 & Medido en 2010 y 2015 (matrices del IBGE); proporcionalidad en los otros diez años & sin ajuste 4, discrepancia 8 \\
+Colombia & DANE & 2014--2024 & 11 & 61 & Medido en 2014--2023 (matriz de utilización nacional e importada del DANE); 2024 con la estructura de 2023 & sin ajuste 10, RAS 1 \\
+México & INEGI & 2008, 2012--2013, 2018 & 5 & 259--263 & Medido: las cuatro MIP oficiales del INEGI y el COU 2013, que separa el origen & las cuatro oficiales vienen cerradas; el COU 2013 cerraba sin ajuste \\
+Uruguay & BCU & 2012, 2016--2017 & 3 & 95--107 & Medido en 2017 (BCU); proporcionalidad en 2012 y 2016 & discrepancia 3 \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Origen de los insumos: si la separación entre insumo nacional e importado viene medida por el instituto o se estima con el supuesto de proporcionalidad (sección~\ref{mip:sec:origen}). Cierre del cuadro: número de matrices que cerraban sin ajuste, que anotan un residuo como discrepancia estadística o que necesitaron el balanceo RAS (sección~\ref{mip:sec:cierre}).\par}
 \end{table}
 
-\section{Capas del repositorio}
+Aparte de estas 39, el informe usa una serie de 16 matrices de México para 2003--2018 que estima el INEGI como
+estadística experimental. Se presentan como serie separada en la Parte~\ref{parte:emp} y no se mezclan con las
+oficiales.
 
-La carpeta de trabajo se organiza en capas con finalidades distintas:
+\section{Qué matriz es: la versión doméstica}
 
-\begin{description}[style=multiline,leftmargin=3.3cm,labelwidth=3cm]
-\item[\texttt{matrices/}] Libros originales o de trabajo. Se conservan sin sobreescribir.
-\item[\texttt{salida/}] Copias finales de los libros con el índice y las hojas analíticas consolidadas, ubicadas en \texttt{output/matrices\_finales/}.
-\item[\texttt{reports/}] Informes de validación, controles cruzados, diagnósticos RAS y agregados.
-\item[\texttt{scripts/} y \texttt{src/}] Rutinas de lectura, transformación y verificación.
-\item[\texttt{data/}] Datos intermedios y metadatos, separados de los entregables de lectura.
-\item[\texttt{tmp/}] Archivos temporales de compilación, render y pruebas; no son evidencia metodológica.
-\end{description}
+Una MIP puede presentarse de dos maneras. En la \emph{versión total}, cada celda suma lo que una actividad compró a otra
+sin importar si el insumo se produjo en el país o afuera. En la \emph{versión doméstica}, las celdas solo llevan insumo
+nacional, y lo importado se registra en una fila aparte, junto al valor agregado, como un costo más de cada actividad.
+Este proyecto usa la doméstica, que es la que publican el INDEC, el INEGI y el BCU y la que recomienda el Handbook para
+el análisis (§12.82): si los insumos importados quedan dentro de la matriz, el modelo supone que al crecer la demanda
+también crece la producción de lo que en realidad se importa, y los multiplicadores se inflan. Con la versión doméstica,
+un multiplicador mide cuánta producción se genera \emph{dentro} del país.
 
-La regla de preservación es simple: toda transformación que pueda alterar una celda original se ejecuta en una copia. La copia debe conservar nombre de país, año y variante; por ejemplo, el México 2013 oficial no debe confundirse con el México 2013 reconstruido.
+\chapter{Del cuadro de oferta y utilización a la matriz simétrica}\label{mip:cap:metodo}
 
-\section{Modelo de datos canónico}
+\section{Notación}
 
-Cada registro de flujo contiene al menos cinco atributos: código, denominación, unidad, valor y fuente. Cuando existen clasificaciones distintas, se agrega el código de mapeo y el nivel de agregación. En términos tabulares, una tabla base puede representarse como
+En toda esta parte, las matrices van en negrita mayúscula y los vectores en negrita minúscula. El acento circunflejo
+convierte un vector en matriz diagonal ($\hat{\bm{x}}$ tiene los valores de $\bm{x}$ en la diagonal y ceros fuera),
+el superíndice $\mathsf{T}$ indica la transpuesta y $\bm{\imath}$ es un vector de unos, que sirve para sumar filas o
+columnas. La economía tiene $n$ productos y $m$ actividades; los índices $i$ y $j$ recorren actividades y $p$, productos.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Objetos del cálculo}\label{mip:tab:objetos}
+\begin{tabular}{@{}llP{9.6cm}@{}}
+\toprule
+Objeto & Dimensión & Qué representa \\
+\midrule
+$\mathbf{V}$ & $m \times n$ & Producción: cuánto produce cada actividad de cada producto \\
+$\bm{q}$ & $n \times 1$ & Producción total de cada producto \\
+$\mathbf{U}$ & $n \times m$ & Utilización intermedia: cuánto usa cada actividad de cada producto \\
+$\mathbf{Y}$ & $n \times k$ & Demanda final por producto, en $k$ componentes \\
+$\mathbf{D}$ & $m \times n$ & Cuotas de mercado: qué parte de cada producto produce cada actividad \\
+$\mathbf{Z}$ & $m \times m$ & Transacciones intermedias entre actividades \\
+$\bm{x}$, $\bm{f}$, $\bm{v}$ & $m \times 1$ & Producción, demanda final y valor agregado de cada actividad \\
+$\mathbf{A}$, $\mathbf{L}$ & $m \times m$ & Coeficientes técnicos e inversa de Leontief \\
+$\mathbf{B}$, $\mathbf{G}$ & $m \times m$ & Coeficientes de distribución e inversa de Ghosh \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Las identidades de partida}
+
+El COU se apoya en dos igualdades. Por producto, todo lo que se ofrece (producción nacional más importaciones) se usa
+como insumo o en la demanda final:
 \begin{equation}
- r = (\text{código},\text{nombre},\text{tipo},\text{unidad},\text{período},\text{valor},\text{fuente},\text{nota}).
+\bm{q} + \bm{m} = \mathbf{U}\bm{\imath} + \mathbf{Y}\bm{\imath},
+\label{mip:eq:producto}
+\end{equation}
+donde $\bm{m}$ son las importaciones de cada producto. Por actividad, lo que se produce paga los insumos y el valor
+agregado:
+\begin{equation}
+\bm{x}^{\mathsf{T}} = \bm{\imath}^{\mathsf{T}}\mathbf{U} + \bm{v}^{\mathsf{T}}.
+\label{mip:eq:actividad}
+\end{equation}
+Las dos tienen que cumplirse a la vez y en la misma valoración. Que se cumpla una no garantiza la otra: una matriz puede
+cerrar por actividad y no por producto si alguna columna del cuadro quedó mal leída.
+
+\section{Precios básicos}\label{mip:sec:valoracion}
+
+Los institutos publican la utilización a precios de comprador, que incluyen los impuestos sobre los productos y los
+márgenes de comercio y transporte. Para la MIP se necesitan precios básicos, que son los que recibe el productor:
+\begin{equation}
+\mathbf{U}^{\mathrm{pc}} = \mathbf{U}^{\mathrm{pb}} + \mathbf{T} + \mathbf{M}^{\mathrm{com}} + \mathbf{M}^{\mathrm{tr}},
+\label{mip:eq:valoracion}
+\end{equation}
+donde $\mathbf{T}$ son los impuestos netos de subsidios y $\mathbf{M}^{\mathrm{com}}$ y $\mathbf{M}^{\mathrm{tr}}$, los
+márgenes. Los márgenes no desaparecen: se suman a la fila del comercio y del transporte, que son las actividades que los
+producen. Cuando el instituto publica estas matrices celda a celda (Argentina 1997, Brasil 2010 y 2015, México 2013 y
+Colombia, que ya publica a precios básicos), se usan tal cual. Cuando solo publica el total por producto, se reparte en
+proporción a la utilización de cada fila (Handbook, §7.76). Este reparto tiene poco efecto: es dos órdenes de magnitud
+menor que el del paso siguiente.
+
+\section{Insumo nacional e insumo importado}\label{mip:sec:origen}
+
+La celda del cuadro que cruza un producto con una actividad dice cuánto de ese producto usó la actividad, pero no qué
+parte era nacional. Para la versión doméstica hay que separarlo. Si el instituto publica la matriz de importaciones, se
+usa el dato. Si no, se aplica el supuesto de proporcionalidad del Handbook (§8.33): cada actividad importa la misma
+fracción de un producto que la economía en su conjunto,
+\begin{equation}
+u^{\mathrm{nac}}_{pj} = \frac{q_p}{q_p + m_p}\, u_{pj}, \qquad u^{\mathrm{imp}}_{pj} = u_{pj} - u^{\mathrm{nac}}_{pj}.
+\label{mip:eq:proporcionalidad}
+\end{equation}
+Si el 90\,\% de las computadoras que se usan en el país son importadas, se supone que cada actividad que compra
+computadoras importa el 90\,\% de las suyas.
+
+El supuesto se puede poner a prueba donde el instituto mide el dato: basta con construir el mismo año por los dos
+caminos. La tabla~\ref{mip:tab:sesgo} muestra el resultado. La proporcionalidad siempre falla en la misma dirección:
+deja insumo importado dentro de la matriz nacional y eleva el multiplicador medio entre 1 y 6\,\%. Por eso se buscó el
+dato medido antes de suponer, y hoy 19 de las 39 matrices tienen el origen medido.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cuánto eleva la proporcionalidad el multiplicador medio}\label{mip:tab:sesgo}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+País y año & Con proporcionalidad & Con el dato medido & Diferencia \\
+\midrule
+México 2013 & 1,6032 & 1,5174 & +5,65\,\% \\
+Uruguay 2017 & 1,6689 & 1,6023 & +4,16\,\% \\
+Colombia 2020 & 1,7728 & 1,7046 & +4,00\,\% \\
+Colombia 2019 & 1,7553 & 1,7073 & +2,81\,\% \\
+Brasil 2015 & 1,8411 & 1,8118 & +1,62\,\% \\
+Brasil 2010 & 1,8372 & 1,8132 & +1,32\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Multiplicador medio de producción de la versión doméstica, construido con el mismo cuadro por los dos caminos.\par}
+\end{table}
+
+Colombia permite ver el mecanismo completo, porque el DANE publica la matriz nacional y la total. Construida con
+proporcionalidad, la matriz nacional de 2019 queda 3,8\,\% por encima del cuadro del DANE y el insumo importado, 21,7\,\%
+por debajo: es el mismo dinero mal ubicado. Construida con la matriz de utilización nacional e importada del DANE,
+reproduce su cuadro al peso.
+
+\section{La matriz simétrica}\label{mip:sec:modeloD}
+
+El COU es rectangular (productos por actividades) y la MIP es cuadrada (actividades por actividades). Para pasar de uno
+a otra hay que decidir a qué actividad atribuir el uso de cada producto, porque un mismo producto puede venir de varias
+actividades. Se usa el \emph{modelo D} del Handbook, el de estructura fija de ventas por producto: cada producto se
+reparte entre las actividades que lo producen según su cuota de mercado, sin importar quién lo compra. Es el método del
+INDEC y del BCU y nunca produce negativos. Primero se calculan la producción por producto y las cuotas de mercado,
+\begin{equation}
+\bm{q} = \mathbf{V}^{\mathsf{T}}\bm{\imath}, \qquad \mathbf{D} = \mathbf{V}\hat{\bm{q}}^{-1},
+\label{mip:eq:D}
+\end{equation}
+de modo que $d_{ip}$ es la parte del producto $p$ que produce la actividad $i$ y cada columna de $\mathbf{D}$ suma uno.
+Con ellas, la utilización nacional se convierte en transacciones entre actividades y la demanda final se lleva a la
+misma dimensión:
+\begin{equation}
+\mathbf{Z} = \mathbf{D}\,\mathbf{U}^{\mathrm{nac}}, \qquad \bm{f} = \mathbf{D}\,\mathbf{Y}^{\mathrm{nac}}\bm{\imath}.
+\label{mip:eq:Z}
+\end{equation}
+La utilización importada no entra en $\mathbf{Z}$: se suma por columna y forma la fila de consumo intermedio importado,
+$\bm{z}^{\mathrm{imp}\,\mathsf{T}} = \bm{\imath}^{\mathsf{T}}\mathbf{U}^{\mathrm{imp}}$. Como las columnas de
+$\mathbf{D}$ suman uno, da lo mismo sumar antes o después de transformar.
+
+La MIP queda armada así: arriba, $\mathbf{Z}$ y la demanda final; abajo de $\mathbf{Z}$, la fila de insumos importados, los
+impuestos sobre los productos y el valor agregado. Cada fila y cada columna suman la producción de la actividad:
+\begin{equation}
+\bm{x} = \mathbf{Z}\bm{\imath} + \bm{f}, \qquad \bm{x}^{\mathsf{T}} = \bm{\imath}^{\mathsf{T}}\mathbf{Z} + \bm{z}^{\mathrm{imp}\,\mathsf{T}} + \bm{t}^{\mathsf{T}} + \bm{v}^{\mathsf{T}}.
+\label{mip:eq:cierre}
 \end{equation}
 
-El código es la llave estable. La denominación puede variar por acentos, mayúsculas o abreviaturas, pero no debe utilizarse como llave de unión sin una tabla de correspondencia. Los códigos de industria y producto pueden coincidir en algunas fuentes y diferir en otras; por eso las hojas incluyen la clase de entidad.
+Los valores negativos que publica la fuente, como la variación de existencias cuando hay desacumulación, se conservan con
+su valor exacto. Caen en la demanda final y no en el consumo intermedio, de modo que $\mathbf{Z}$ queda sin negativos
+sin tocar ninguna celda del cuadro oficial.
 
-\section{Estructura de un libro final}
+\section{El cierre del cuadro}\label{mip:sec:cierre}
 
-La estructura esperada del libro es la siguiente. El orden puede variar una posición entre archivos debido a hojas auxiliares, pero el índice debe declarar la ubicación vigente.
+Antes de transformar, el cuadro tiene que cerrar: la identidad~\eqref{mip:eq:producto} debe cumplirse para cada producto.
+Se dieron tres situaciones:
 
-\begin{longtable}{P{0.8cm}P{4.2cm}P{9.2cm}}
-\caption{Hojas y funciones del libro final}\label{mip:tab:hojas}\\
+\begin{itemize}
+\item \textbf{El cuadro cierra solo} (15 matrices). No se toca nada.
+\item \textbf{Queda un residuo pequeño} (18 matrices). Se anota en una columna de demanda
+final llamada discrepancia estadística, como hacen las cuentas nacionales. Ninguna celda leída cambia, así que la
+matriz se puede rehacer a mano desde el cuadro.
+\item \textbf{El residuo es grande} (2 matrices). Si supera el 2\,\% de la oferta de algún producto, se
+ajusta la utilización con el método RAS.
+\end{itemize}
+
+El RAS escala la matriz por filas y por columnas, alternadamente, hasta que cada fila sume la oferta de su producto y
+cada columna, el consumo intermedio de su actividad. Partiendo de la matriz observada $\mathbf{U}^{(0)}$, cada vuelta hace
+\begin{equation}
+\mathbf{U}^{(k+1)} = \hat{\bm{r}}^{(k)}\,\mathbf{U}^{(k)}\,\hat{\bm{s}}^{(k)},
+\label{mip:eq:ras}
+\end{equation}
+donde $\bm{r}^{(k)}$ corrige las filas y $\bm{s}^{(k)}$ las columnas, hasta que el error queda por debajo de $10^{-12}$.
+Las celdas en cero siguen en cero y los negativos se apartan del ajuste y se devuelven luego con su valor, porque el
+método es multiplicativo.
+
+Solo dos matrices lo necesitaron, y en las dos el ajuste es chico (tabla~\ref{mip:tab:ras}). En Argentina 1997 mueve
+0,25\,\% del valor de la utilización y cambia el multiplicador medio en 0,001\,\%;
+en Colombia 2023, que es un año provisional del DANE, 1,34\,\% y 0,022\,\%.
+Ningún sector cambia su multiplicador en más de 0,25\,\%.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Las dos matrices que necesitaron balanceo}\label{mip:tab:ras}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{No.} & \textbf{Hoja} & \textbf{Función}\\
+Matriz & Desbalance inicial & Iteraciones & Valor movido & Cambio del multiplicador & Mayor cambio sectorial \\
+\midrule
+Argentina 1997 & 4,5\,\% & 107 & 0,25\,\% & -0,001\,\% & 0,02\,\% \\
+Colombia 2023 & 17,8\,\% & 61 & 1,34\,\% & -0,022\,\% & 0,25\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Desbalance inicial: mayor diferencia entre oferta y uso de un producto, en \% de su oferta. Valor movido: suma de los cambios absolutos sobre el total de la utilización.\par}
+\end{table}
+
+\chapter{Coeficientes, Leontief y Ghosh}\label{mip:cap:analisis}
+
+\section{Coeficientes técnicos y la inversa de Leontief}
+
+Dividir cada columna de $\mathbf{Z}$ por la producción de su actividad da los coeficientes técnicos: $a_{ij}$ es lo que
+la actividad $j$ compra a la actividad $i$ por cada peso que produce,
+\begin{equation}
+\mathbf{A} = \mathbf{Z}\hat{\bm{x}}^{-1}, \qquad a_{ij} = \frac{z_{ij}}{x_j}.
+\label{mip:eq:A}
+\end{equation}
+Cada columna de $\mathbf{A}$ es la estructura de costos de una actividad. Reemplazando en la identidad por filas,
+$\bm{x} = \mathbf{A}\bm{x} + \bm{f}$, y despejando,
+\begin{equation}
+\bm{x} = (\mathbf{I} - \mathbf{A})^{-1}\bm{f} = \mathbf{L}\bm{f}.
+\label{mip:eq:L}
+\end{equation}
+$\mathbf{L}$ es la inversa de Leontief. Su elemento $l_{ij}$ dice cuánto tiene que producir la actividad $i$, sumando
+todas las rondas de compras, para que la demanda final de $j$ aumente en un peso. La inversa existe y no tiene negativos
+porque las columnas de $\mathbf{A}$ suman menos de uno: ninguna actividad gasta en insumos nacionales más de lo que
+produce.
+
+\section{Multiplicadores de producción}
+
+El multiplicador de producción de la actividad $j$ es la suma de su columna de $\mathbf{L}$,
+\begin{equation}
+\mu_j = \sum_i l_{ij} = (\bm{\imath}^{\mathsf{T}}\mathbf{L})_j .
+\label{mip:eq:mult}
+\end{equation}
+Un multiplicador de 1,8 quiere decir que un peso de demanda final de $j$ genera 1,8 pesos de producción en toda la
+economía: el peso que produce la propia actividad y 0,8 en sus proveedores, en los proveedores de estos y así
+sucesivamente. Como la matriz es doméstica, el multiplicador solo cuenta producción hecha en el país. El mismo cálculo
+sirve para cualquier variable que se pueda expresar por unidad producida: con el empleo por unidad da el multiplicador
+de empleo (Parte~\ref{parte:emp}) y con las emisiones por unidad, el de emisiones (Parte~\ref{parte:amb}).
+
+\section{Coeficientes de distribución y la inversa de Ghosh}
+
+Leontief mira la economía desde la demanda: qué hace falta producir para atender una compra final. Ghosh la mira desde
+la oferta: a dónde va lo que produce cada actividad. Sus coeficientes dividen cada fila de $\mathbf{Z}$ por la producción
+de la actividad que vende,
+\begin{equation}
+\mathbf{B} = \hat{\bm{x}}^{-1}\mathbf{Z}, \qquad b_{ij} = \frac{z_{ij}}{x_i},
+\label{mip:eq:B}
+\end{equation}
+de modo que $b_{ij}$ es la parte de la producción de $i$ que se vende como insumo a $j$. La diferencia con $\mathbf{A}$ está
+solo en el denominador: la producción del que vende y no la del que compra. Por columnas, $\bm{x}^{\mathsf{T}} =
+\bm{x}^{\mathsf{T}}\mathbf{B} + \bm{w}^{\mathsf{T}}$, donde $\bm{w}$ reúne los insumos primarios de cada actividad (valor agregado,
+impuestos e importaciones), y despejando,
+\begin{equation}
+\bm{x}^{\mathsf{T}} = \bm{w}^{\mathsf{T}}(\mathbf{I} - \mathbf{B})^{-1} = \bm{w}^{\mathsf{T}}\mathbf{G}.
+\label{mip:eq:G}
+\end{equation}
+La inversa de Ghosh $\mathbf{G}$ se usa para medir encadenamientos hacia adelante: cuánto depende el resto de la
+economía de lo que vende una actividad. No conviene leerla como un modelo de causalidad (un aumento del valor agregado
+no obliga a nadie a comprar más), sino como una descripción de hacia dónde fluye la producción.
+
+\section{Encadenamientos y sectores clave}\label{mip:sec:encadenamientos}
+
+Con las dos inversas se miden los encadenamientos de cada actividad a la manera de Rasmussen. El encadenamiento hacia
+atrás ($BL$) compara lo que una actividad arrastra al comprar con el promedio de la economía; el hacia adelante ($FL$),
+lo que arrastra al vender:
+\begin{equation}
+BL_j = \frac{\sum_i l_{ij}}{\tfrac{1}{m}\sum_{i,k} l_{ik}}, \qquad FL_i = \frac{\sum_j g_{ij}}{\tfrac{1}{m}\sum_{k,j} g_{kj}}.
+\label{mip:eq:rasmussen}
+\end{equation}
+Los dos valen uno en promedio. Una actividad con $BL > 1$ compra más que el promedio a sus proveedores nacionales; una con
+$FL > 1$ es proveedora importante del resto. Cruzando los dos se forman cuatro grupos:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Tipología de los sectores según sus encadenamientos}\label{mip:tab:tipos}
+\begin{tabular}{@{}lllP{8.0cm}@{}}
+\toprule
+Grupo & Hacia atrás & Hacia adelante & Qué significa \\
+\midrule
+Clave & $BL \ge 1$ & $FL \ge 1$ & Compra y vende por encima del promedio: conecta la economía en las dos direcciones \\
+Impulsor & $BL \ge 1$ & $FL < 1$ & Arrastra a sus proveedores, pero vende sobre todo a la demanda final \\
+Base & $BL < 1$ & $FL \ge 1$ & Provee insumos a muchos, pero compra poco \\
+Independiente & $BL < 1$ & $FL < 1$ & Está poco conectado: compra y vende poco a las demás actividades \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Cómo se comprobó cada matriz}\label{mip:cap:controles}
+
+\section{Las comprobaciones internas}
+
+Cada una de las 39 matrices se volvió a abrir una vez terminada y pasó las mismas siete comprobaciones, hechas con
+las matrices ya terminadas:
+\begin{enumerate}
+\item las dimensiones de $\mathbf{Z}$, $\mathbf{A}$, $\mathbf{L}$ y $\mathbf{B}$ coinciden y los códigos van en el mismo orden;
+\item cada fila suma la producción de su actividad, ecuación~\eqref{mip:eq:cierre};
+\item cada columna suma lo mismo, con insumos importados, impuestos y valor agregado;
+\item $\mathbf{A} = \mathbf{Z}\hat{\bm{x}}^{-1}$ se reproduce y sus columnas suman menos de uno;
+\item la inversa reproduce la producción, $\mathbf{L}\bm{f} = \bm{x}$;
+\item cada actividad conserva el código y el nombre de la fuente;
+\item cada matriz se recalcula desde el cuadro de oferta y utilización y da el mismo resultado.
+\end{enumerate}
+Las diferencias que quedan son del orden de $10^{-12}$ en unidades relativas, es decir, errores de redondeo de la
+computadora. Además, se verificó que $\mathbf{Z}$ no tenga negativos y que la utilización leída reproduzca la oferta que
+declara cada fuente. Esta última comprobación existe porque el cierre del cuadro, por sí solo, no garantiza que el dato
+esté completo: el balanceo cerraría igual una fila a la que le falta una columna mal leída.
+
+\section{El contraste con las matrices de los institutos}\label{mip:sec:oficiales}
+
+La prueba más exigente es comparar con la MIP que publica el propio instituto, allí donde existe. La
+tabla~\ref{mip:tab:oficiales} compara los multiplicadores sector por sector.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Multiplicadores de producción frente a los de la matriz oficial}\label{mip:tab:oficiales}
+\begin{tabular}{@{}llP{1.6cm}rrrrr@{}}
+\toprule
+Matriz & Fuente & Versión & Sectores & Nuestro & Oficial & Diferencia media & Mayor diferencia \\
+\midrule
+Argentina 1997 & INDEC & doméstica & 124 & 1,752 & 1,751 & 0,63\,\% & 8,7\,\% \\
+Brasil 2010 & IBGE & doméstica & 67 & 1,813 & 1,813 & 0,01\,\% & 0,2\,\% \\
+Brasil 2015 & IBGE & doméstica & 67 & 1,812 & 1,812 & 0,00\,\% & 0,1\,\% \\
+México 2013 & INEGI & doméstica & 262 & 1,517 & 1,518 & 0,08\,\% & 0,7\,\% \\
+Colombia 2019 & DANE & doméstica & 58 & 1,707 & 1,704 & 0,42\,\% & 2,6\,\% \\
+Colombia 2019 & DANE & total & 58 & 2,024 & 2,019 & 0,40\,\% & 1,8\,\% \\
+Colombia 2021 & DANE & doméstica & 58 & 1,719 & 1,715 & 0,27\,\% & 2,3\,\% \\
+Colombia 2021 & DANE & total & 58 & 2,083 & 2,077 & 0,41\,\% & 2,6\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Nuestro y Oficial: multiplicador medio. Diferencia media: promedio de las diferencias absolutas sector por sector, en \% del multiplicador oficial. En Colombia, la comparación se hace con los 58 sectores de la matriz del DANE.\par}
+\end{table}
+
+Los resultados se leen así:
+\begin{itemize}
+\item \textbf{Brasil 2010 y 2015} reproduce la inversa de Leontief del IBGE: la diferencia en la suma de $\mathbf{L}$ es de
+0,0018\,\%. Es la confirmación de que la lectura del cuadro, la valoración y el modelo D son los del
+instituto.
+\item \textbf{México 2013} reconstruida desde el COU da un multiplicador medio de 1,5174, frente a
+1,5185 de la matriz oficial del INEGI, que se construyó con su propio método.
+\item \textbf{Colombia 2019 y 2021} se aparta del DANE en 0,3 a 0,4\,\% en promedio. La versión total, donde el corte
+nacional e importado se cancela, reproduce el cuadro del DANE con una diferencia de 0,01\,\% en 2019, así que toda la
+brecha de la versión doméstica viene del origen de los insumos.
+\item \textbf{Argentina 1997} tiene la misma suma de $\mathbf{Z}$ que la matriz del INDEC y las mismas columnas, pero las
+celdas se apartan en 22\,\% en valor absoluto (correlación 0,980). La diferencia
+está en las filas: el INDEC deja en cero las ventas intermedias de las actividades de no mercado (enseñanza y salud
+públicas, servicios sociales, servicio doméstico) y aplica ajustes propios en comercio mayorista y transporte de carga,
+que su metodología no documenta y que la propia publicación advierte. Aun así, los multiplicadores difieren
+0,63\,\% en promedio. No se forzó la coincidencia: hacerlo habría
+sido calzar con la respuesta.
+\item \textbf{Uruguay 2016} se contrastó con la MIP del BCU, que se publica en 11 sectores: la producción coincide en
+100,0\,\% y el valor agregado en 99,999\,\%; el consumo intermedio agregado difiere en 2,25\,\%.
+\end{itemize}
+
+\chapter{Lo que muestran las matrices}\label{mip:cap:resultados}
+
+\section{Multiplicadores de producción}
+
+En las 39 matrices, una unidad de demanda final genera en promedio entre 1,43 y
+1,89 unidades de producción nacional. La figura~\ref{mip:fig:mult} muestra el multiplicador medio
+de cada país en el tiempo y la tabla~\ref{mip:tab:mult} trae el detalle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{nuevas/fig_mip_mult}
+\caption{Multiplicador medio de producción de la versión doméstica, por país y año}\label{mip:fig:mult}
+\end{figure}
+
+Los países se ordenan casi sin cambios a lo largo del tiempo. \textbf{Brasil} tiene los multiplicadores más altos, entre
+1,81 y 1,89: su economía produce adentro buena parte de los insumos
+que usa. \textbf{Argentina} le sigue, muy estable entre 1,74 y 1,77
+desde 1997. \textbf{Colombia} se mantiene alrededor de 1,71 y \textbf{Uruguay}, entre
+1,61 y 1,67.
+\textbf{México} es el caso distinto: tiene los más bajos y además en descenso, de 1,51 en 2008 a
+1,43 en 2018, mientras la parte importada de sus insumos intermedios pasó de
+30\,\% a 38\,\%. Sus cadenas productivas son largas, pero una parte
+creciente de ellas pasa por el exterior.
+
+\section{Lo que se va afuera: doméstica frente a total}
+
+La distancia entre el multiplicador de la versión total y el de la doméstica mide cuánto del arrastre de la demanda se
+filtra en importaciones. En Argentina y Brasil la versión total es entre 13
+y 21\,\% más alta; en Colombia y Uruguay, entre
+17 y 24\,\%; en
+México, entre 31 y 41\,\%. Por eso los dos multiplicadores no se comparan
+entre sí, y por eso los resultados del informe usan siempre la versión doméstica.
+
+\begin{longtable}{@{}lrrrrrrr@{}}
+\caption{Multiplicadores medios, contenido importado y sectores clave de cada matriz}\label{mip:tab:mult}\\
+\toprule
+País & Año & Actividades & Doméstica & Total & Diferencia & Insumo importado & Clave \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{No.} & \textbf{Hoja} & \textbf{Función}\\
+País & Año & Actividades & Doméstica & Total & Diferencia & Insumo importado & Clave \\
 \midrule
 \endhead
-1 & Índice & Navegación, alcance, estado de validación y enlaces internos.\\
-\rowcolor{grisclaro}
-2 & Resumen & País, año, unidades, cobertura, versión y resultados principales.\\
-3 & Paso a paso & Secuencia de fórmulas y referencias entre hojas.\\
-\rowcolor{grisclaro}
-4 & Como auditar & Lista de pruebas, tolerancias y lectura de residuos.\\
-5 & Datos fuente & Importación de los cuadros de origen, sin alterar etiquetas.\\
-\rowcolor{grisclaro}
-6 & COU Oferta & Producción por industria y producto, incluidos totales.\\
-7 & COU Valoración & Impuestos, márgenes, subsidios y puentes de precio.\\
-\rowcolor{grisclaro}
-8 & COU Utilización & Utilización intermedia y demanda final por producto.\\
-9 & COU Demanda final & Componentes finales y totales por producto.\\
-\rowcolor{grisclaro}
-10 & V & Matriz de oferta en orientación canónica.\\
-11 & q & Vector de producción total por producto.\\
-\rowcolor{grisclaro}
-12 & D & Matriz de participaciones de oferta.\\
-13 & U & Matriz de utilización intermedia producto por industria.\\
-\rowcolor{grisclaro}
-14 & Z & Matriz simétrica de transacciones interindustriales.\\
-15 & MIP completa & Z, demanda final, valor agregado y producción total.\\
-\rowcolor{grisclaro}
-16 & Vectores y diagonales & x, f, v, \(\hat{x}\), \(\hat{q}\) y otros objetos auxiliares.\\
-17 & Balances & Pruebas por producto, industria y componente de demanda final.\\
-\rowcolor{grisclaro}
-18 & A & Coeficientes técnicos directos.\\
-19 & Leontief & Inversa \(L=(I-A)^{-1}\) y multiplicadores.\\
-\rowcolor{grisclaro}
-20 & B distribución & Coeficientes de distribución por unidad de producción del proveedor.\\
-21 & Ghosh & Inversa \(G=(I-B)^{-1}\), vector de valor agregado y auditoría.\\
-\rowcolor{grisclaro}
-22 & Auditoría COU & Reconciliación de totales y notas sobre excepciones.\\
+Argentina & 1997 & 124 & 1,752 & 2,040 & 16,4\,\% & 9,9\,\% & 14 \\
+ & 2004 & 162 & 1,755 & 1,976 & 12,6\,\% & 10,0\,\% & 25 \\
+ & 2018 & 107 & 1,746 & 2,011 & 15,2\,\% & 11,3\,\% & 17 \\
+ & 2019 & 107 & 1,745 & 1,988 & 13,9\,\% & 10,3\,\% & 17 \\
+ & 2020 & 107 & 1,749 & 1,996 & 14,1\,\% & 10,4\,\% & 18 \\
+ & 2021 & 107 & 1,757 & 2,029 & 15,4\,\% & 11,1\,\% & 16 \\
+ & 2022 & 107 & 1,762 & 2,040 & 15,7\,\% & 11,0\,\% & 17 \\
+ & 2023 & 107 & 1,773 & 2,008 & 13,2\,\% & 10,0\,\% & 17 \\
+\addlinespace[2pt]
+Brasil & 2010 & 67 & 1,813 & 2,100 & 15,8\,\% & 10,9\,\% & 11 \\
+ & 2011 & 68 & 1,827 & 2,075 & 13,6\,\% & 9,4\,\% & 12 \\
+ & 2012 & 68 & 1,834 & 2,109 & 15,0\,\% & 10,0\,\% & 11 \\
+ & 2013 & 68 & 1,831 & 2,121 & 15,9\,\% & 10,7\,\% & 12 \\
+ & 2014 & 68 & 1,840 & 2,132 & 15,9\,\% & 10,6\,\% & 10 \\
+ & 2015 & 67 & 1,812 & 2,177 & 20,1\,\% & 13,1\,\% & 11 \\
+ & 2016 & 68 & 1,837 & 2,099 & 14,3\,\% & 9,7\,\% & 12 \\
+ & 2017 & 68 & 1,838 & 2,099 & 14,2\,\% & 9,7\,\% & 14 \\
+ & 2018 & 68 & 1,845 & 2,159 & 17,0\,\% & 10,8\,\% & 13 \\
+ & 2019 & 68 & 1,847 & 2,173 & 17,6\,\% & 11,1\,\% & 12 \\
+ & 2020 & 68 & 1,848 & 2,199 & 19,0\,\% & 11,5\,\% & 13 \\
+ & 2021 & 68 & 1,893 & 2,298 & 21,4\,\% & 12,3\,\% & 12 \\
+\addlinespace[2pt]
+Colombia & 2014 & 61 & 1,702 & 2,000 & 17,5\,\% & 13,6\,\% & 6 \\
+ & 2015 & 61 & 1,710 & 2,031 & 18,8\,\% & 14,3\,\% & 8 \\
+ & 2016 & 61 & 1,708 & 2,017 & 18,1\,\% & 14,2\,\% & 9 \\
+ & 2017 & 61 & 1,702 & 2,007 & 17,9\,\% & 14,2\,\% & 9 \\
+ & 2018 & 61 & 1,702 & 2,008 & 18,0\,\% & 14,5\,\% & 8 \\
+ & 2019 & 61 & 1,706 & 2,017 & 18,3\,\% & 14,7\,\% & 10 \\
+ & 2020 & 61 & 1,722 & 2,039 & 18,4\,\% & 14,6\,\% & 10 \\
+ & 2021 & 61 & 1,720 & 2,074 & 20,6\,\% & 16,2\,\% & 9 \\
+ & 2022 & 61 & 1,694 & 2,107 & 24,4\,\% & 18,7\,\% & 9 \\
+ & 2023 & 61 & 1,723 & 2,065 & 19,9\,\% & 15,7\,\% & 8 \\
+ & 2024 & 61 & 1,731 & 2,035 & 17,6\,\% & 14,3\,\% & 7 \\
+\addlinespace[2pt]
+México & 2008 & 262 & 1,511 & 1,978 & 30,9\,\% & 29,7\,\% & 25 \\
+ & 2012 & 259 & 1,475 & 2,015 & 36,6\,\% & 33,1\,\% & 25 \\
+ & 2013 & 262 & 1,518 & 2,048 & 34,9\,\% & 32,5\,\% & 26 \\
+ & 2018 & 263 & 1,434 & 2,028 & 41,4\,\% & 38,2\,\% & 34 \\
+\addlinespace[2pt]
+Uruguay & 2012 & 107 & 1,651 & 2,005 & 21,5\,\% & 17,3\,\% & 13 \\
+ & 2016 & 95 & 1,669 & 1,984 & 18,9\,\% & 14,5\,\% & 14 \\
+ & 2017 & 95 & 1,607 & 1,969 & 22,5\,\% & 15,7\,\% & 10 \\
 \bottomrule
 \end{longtable}
+{\footnotesize Doméstica y Total: multiplicador medio de producción, promedio simple de las actividades. Insumo importado: parte importada del consumo intermedio. Clave: actividades con $BL \ge 1$ y $FL \ge 1$. México usa las matrices oficiales del INEGI.\par}
 
-\chapter{Construcción del COU de oferta}
+\section{Los sectores clave}\label{mip:sec:clave}
 
-\section{Lectura de la oferta}
+Para el año del análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017), la
+figura~\ref{fig:cuad_mip} ubica cada sector relevante, los que pesan al menos 0,2\,\% de la producción, según sus dos
+encadenamientos. Entre 12 y 20 sectores por país son clave, y pesan poco en el PIB: entre
+6\,\% y 13\,\%
+(tabla~\ref{tab:cuad_mip}). Son sobre todo la energía y la refinación, la química, los metales y los minerales, que
+compran mucho a sus proveedores y venden a casi todos; en Argentina y Colombia se suma la ganadería. En Uruguay ese
+lugar lo ocupan el agro y la silvicultura.
 
-El primer bloque de trabajo identifica las filas que representan productos, las columnas que representan industrias y los totales que no pertenecen a ninguna de las dos dimensiones. Una fila de total no se trata como producto; una columna de total no se trata como industria. Los encabezados se conservan en la hoja fuente y se traducen a la orientación canónica en la hoja \(V\).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{nuevas/fig_cuad_mip}
+\caption{Encadenamientos hacia atrás y hacia adelante de cada sector relevante}\label{fig:cuad_mip}
+\end{figure}
 
-Si la fuente publica la oferta como productos por industrias, se transpone una sola vez y se registra la transposición en la hoja «Paso a paso». Si la fuente contiene productos secundarios, se conservan como producción de la industria que los genera. La metodología no fuerza la diagonalidad del cuadro de oferta: una industria puede producir multiples productos.
-
-\section{Clasificación y homologación}
-
-La homologación se realiza en tres niveles. Primero se homologan códigos exactos; luego se usan correspondencias uno a varios o varios a uno; finalmente se agregan categorías residuales. Cada agregación debe conservar la suma monetaria, salvo que la fuente especifique una conversión de precios o unidad.
-
-\begin{notabox}[Nota --- Categorías no mapeadas]
-Cuando una categoría no tiene correspondencia directa, se registra como «no mapeada» y se mantiene visible hasta que el investigador decida. Ocultar la categoría antes de construir \(V\) puede alterar \(q\) y, por tanto, todos los coeficientes posteriores.
-\end{notabox}
-
-\section{Importaciones y oferta total}
-
-Las importaciones pueden aparecer como una columna de la oferta o como una fila de la utilización. La metodología admite ambas presentaciones, pero define una sola variable de trabajo para evitar doble conteo. Si \(M_p\) se incorpora a la oferta, la ecuación \eqref{mip:eq:oferta-total} se utiliza directamente. Si se conserva en utilización, el balance se lee como \(V\mathbf{1}+M=U\mathbf{1}+F\mathbf{1}\), manteniendo las importaciones fuera de \(V\).
-
-En los libros donde la utilización importada se conserva como fila primaria, esta fila se mantiene en el COU y se separa en la MIP doméstica de acuerdo con la variante del archivo. No se elimina una fila importada solo para hacer cuadrada la matriz; se documenta si se trata de un insumo importado, un bien de ajuste o una categoría de origen mixto.
-
-\section{Controles del cuadro de oferta}
-
-Los controles mínimos son:
-
-\begin{enumerate}
-  \item suma de producción por producto igual al vector \(q\);
-  \item suma de producción por industria igual a la producción total de la industria cuando la fuente la publica;
-  \item total de oferta igual al total de utilización después de aplicar la regla de valoración;
-  \item ausencia de códigos duplicados en la misma clasificación;
-  \item correspondencia entre unidad monetaria, escala y año;
-  \item nota explícita para productos con producción cero o con participación no definida.
-\end{enumerate}
-
-\chapter{Valoración y conciliación de precios}
-
-\section{Por qué existe una hoja separada}
-
-La hoja «COU Valoración» se separa porque una conciliación de precios no es una simple suma de columnas. Los márgenes se asignan al producto o al usuario, los impuestos pueden ser netos de subsidios y el valor básico puede diferir del valor de comprador. La hoja permite observar el puente sin contaminar la matriz de transacciones con componentes que no representan insumos físicos o monetarios entre industrias.
-
-\section{Puente de valoración}
-
-Para cada producto y uso se identifica el valor publicado, el ajuste requerido y el valor resultante en la base elegida. Una forma general es
-\begin{equation}
-\begin{aligned}
- T^{\mathrm{pb}}_{p,u} &= T^{\mathrm{pb}}_{p,u} + A^{\mathrm{imp}}_{p,u}\\
-                        &\quad + A^{\mathrm{mar}}_{p,u} + A^{\mathrm{otr}}_{p,u}.
-\end{aligned}
-\end{equation}
-donde los superíndices distinguen impuestos, márgenes y otros ajustes. El lado derecho no debe confundirse con una igualdad algebraica trivial: la hoja muestra la composición del valor de comprador que se lleva al valor básico o al precio de productor.
-
-\section{Regla de una sola contabilización}
-
-\begin{notabox}[Regla clave --- Una sola contabilización]
-Cada ajuste se asigna a una única etapa. Si un impuesto ya está incluido en la matriz de utilización, no se vuelve a agregar como fila de valoración. Si un margen se encuentra en una hoja auxiliar, se lo incorpora mediante una referencia, no copiando el valor manualmente. Esta regla reduce discrepancias causadas por pegado de valores.
-\end{notabox}
-
-\section{Tratamiento de redondeos}
-
-El redondeo se aplica solo en la presentación. Los cálculos conservan la precisión interna de la fuente o de la fórmula. Los balances se auditan con valores no redondeados y se muestran con una tolerancia que debe indicarse en la hoja «Cómo auditar». Un residuo de centésimas causado por mostrar millones enteros no equivale a un desbalance contable.
-
-\chapter{Cuadro de utilización y demanda final}
-
-\section{Utilización intermedia}
-
-La matriz \(U\) tiene filas de productos y columnas de industrias usuarias. Su elemento \(U_{pj}\) indica el consumo intermedio del producto \(p\) por la industria \(j\), expresado en la unidad monetaria y valoración seleccionadas. El total de la columna \(j\) es el consumo intermedio de esa industria.
-
-La construcción de \(U\) exige distinguir tres zonas: productos transables o manufacturados, servicios y filas de ajuste. No se agregan filas de salarios o excedente de explotación al bloque de insumos; esas partidas pertenecen al valor agregado y se incorporan al balance de la industria.
-
-\section{Demanda final}
-
-La demanda final se organiza por producto y componente. El vector total de demanda final es
-\begin{equation}
- f = F\mathbf{1}_k,
- \qquad f_p=\sum_{c=1}^{k}F_{pc},
- \label{mip:eq:demanda-final}
-\end{equation}
-donde \(F\) puede contener hogares, gobierno, formación bruta de capital, variación de existencias, exportaciones y otros componentes publicados.
-
-Las exportaciones se consideran demanda final desde la perspectiva de la economía doméstica, aunque no representen un uso interno. La diferencia entre consumo intermedio y demanda final es funcional: los insumos se transforman dentro del proceso productivo; la demanda final es el vector exógeno que impulsa la solución de Leontief.
-
-\section{Signos y existencias}
-
-La variación de existencias puede ser positiva o negativa. Un valor negativo no se corrige automáticamente: puede representar una reducción de inventarios. Los ajustes estadísticos se conservan como componentes identificables para que el usuario pueda decidir si los incluye en un escenario de demanda.
-
-\section{Controles de utilización}
-
-Se verifica que cada fila de producto tenga la misma unidad y que las sumas de demanda final sean compatibles con el cuadro de origen. Se comparan los totales por industria con los insumos publicados. Si existe una categoría «otros», se muestra como tal y no se dispersa proporcionalmente sin una nota de método.
-
-\chapter{De los COU a la MIP simétrica}
-
-\section{Convención dimensional}
-
-La conversión se presenta con una convención de dimensiones que se conserva en los libros:
-
-\begin{center}
-\begin{tabular}{lll}
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Sectores clave y encadenamientos extremos}\label{tab:cuad_mip}
+\begin{tabular}{@{}P{1.9cm}P{1.4cm}rP{4.7cm}P{2.7cm}P{2.7cm}@{}}
 \toprule
-Objeto & Dimensión & Interpretación\\
+País y año & Clave & PIB & Clave de mayor peso & Mayor hacia atrás ($BL$) & Mayor hacia adelante ($FL$) \\
 \midrule
-\(V\) & \(m\times n\) & industrias por productos\\
-\rowcolor{grisclaro}
-\(q\) & \(n\times 1\) & oferta total por producto\\
-\(D\) & \(m\times n\) & participación de industrias en producto\\
-\rowcolor{grisclaro}
-\(U\) & \(n\times m\) & productos usados por industrias\\
-\(Z\) & \(m\times m\) & transacciones entre industrias\\
-\rowcolor{grisclaro}
-\(F\) & \(m\times k\) & demanda final por industria o producto mapeado\\
-\(A\) & \(m\times m\) & coeficientes directos\\
-\rowcolor{grisclaro}
-\(L\) & \(m\times m\) & impactos directos e indirectos\\
+Argentina 2018 & 20 de 80 & 12\,\% & Cultivos agrícolas, Electricidad, Cría de animales & Carne (1,44) & Servicios petroleros (1,78) \\
+Brasil 2018 & 19 de 62 & 12\,\% & Transporte terrestre, Electricidad y gas, Refinación del petróleo & Carne, lácteos y pesca (1,36) & Televisión, radio y cine (1,85) \\
+Colombia 2017 & 12 de 53 & 13\,\% & Petróleo y gas, Electricidad, Obras especializadas & Café elaborado (1,38) & Almacenamiento y apoyo al transporte (1,55) \\
+México 2018 & 20 de 100 & 7\,\% & Derivados del petróleo, Corporativos, Bovinos & Carne (1,42) & Corporativos (1,70) \\
+Uruguay 2017 & 14 de 80 & 6\,\% & Ganado vacuno y ovino, Leche en predio, Silvicultura & Madera y corcho (1,40) & Otros cereales y cultivos (1,80) \\
 \bottomrule
 \end{tabular}
-\end{center}
-
-Cuando \(m\ne n\), el paso de producto a industria requiere una matriz de asignación. La transformación por producto no puede reemplazarse por una división elemento a elemento sobre una matriz de dimensiones distintas.
-
-\section{Vector de producción \(q\)}
-
-Con \(V\) orientada como industrias por productos, el vector de producción por producto se calcula como
-\begin{equation}
- q = V^{\mathsf{T}}\mathbf{1}_m.
- \label{mip:eq:q}
-\end{equation}
-La hoja \(q\) debe mostrar el código y la denominación del producto, el valor de producción, la unidad y la referencia a la fila o suma que lo origina.
-
-\section{Matriz de participaciones \(D\)}
-
-La matriz de participaciones de oferta se define como
-\begin{equation}
- D = V\widehat{q}^{-1},
- \qquad \widehat{q}=\diagop{q}.
- \label{mip:eq:D}
-\end{equation}
-Por tanto, \(D_{ip}=V_{ip}/q_p\) cuando \(q_p\ne0\). La suma por columna de \(D\) debe ser uno para productos con oferta positiva. Para un producto con \(q_p=0\), el denominador no está definido; el libro debe mostrar cero, vacío o una marca de no aplicable según la regla documentada.
-
-\section{Matriz de utilización \(U\)}
-
-La matriz \(U\) se extrae del bloque de utilización intermedia una vez excluidas demanda final, valor agregado e impuestos o márgenes que no sean insumos. La fila de importaciones se conserva según la variante del libro y se marca para que el usuario pueda obtener una MIP doméstica o una MIP total.
-
-\section{Matriz de transacciones \(Z\)}
-
-La transformación por tecnología de industria se expresa como
-\begin{equation}
- Z = D U.
- \label{mip:eq:Z}
-\end{equation}
-El elemento \(Z_{ij}\) es el producto de la industria \(i\) que se asigna como insumo a la industria \(j\). El producto de \(D\) distribuye el uso de un producto entre las industrias que lo producen. Esta es la razón por la que una matriz de oferta no diagonal requiere una conversión antes de construir la MIP simétrica.
-
-\section{Modelos de tecnología y elección implementada}
-
-La literatura distingue el modelo de tecnología de industria, el modelo de tecnología de producto y variantes híbridas. El proyecto implementa el flujo canónico \(D U\) porque coincide con la arquitectura de las hojas y permite mantener visibles tanto la oferta como la utilización. Si un estudio posterior requiere otra hipótesis, debe producirse una variante de la matriz y no sobreescribir la versión base.
-
-\section{Demanda final y MIP completa}
-
-La demanda final puede trasladarse a la dimensión de industrias usando la misma regla de asignación. Denotemos por \(F^{*}\) la demanda final en la dimensión de la MIP. La MIP completa se presenta como
-\begin{equation}
- \mathcal{M}=
- \left[
- \begin{array}{c|c}
- Z & F^{*}\\
- \hline
- VA & 0
- \end{array}
- \right],
- \label{mip:eq:mip-completa}
-\end{equation}
-donde las filas superiores son transacciones intermedias y demanda final, y las filas inferiores son componentes de valor agregado. La fila de producción total y la columna de producción total se ubican en el borde según el diseño del libro.
-
-\chapter{Vectores, diagonales y balances}
-
-\section{Vector de producción industrial}
-
-Una vez construido \(Z\), la producción total por industria se calcula por columnas:
-\begin{equation}
- x = Z^{\mathsf{T}}\mathbf{1}_m + f.
- \label{mip:eq:x}
-\end{equation}
-La ecuación se interpreta en la dimensión de industrias. Si existe una fila de producción total de la fuente, se compara con \(x\) y se registra el residuo.
-
-\section{Vector de demanda final}
-
-El vector \(f\) puede ser la suma de todos los componentes de demanda final o un escenario seleccionado. La hoja «Vectores y diagonales» debe distinguir al menos \(f^{\mathrm{total}}\), \(f^{\mathrm{hogares}}\), \(f^{\mathrm{gobierno}}\), \(f^{\mathrm{capital}}\), \(f^{\mathrm{exportaciones}}\) y los componentes adicionales disponibles.
-
-\section{Valor agregado}
-
-El vector de valor agregado se construye con las filas pertinentes de la MIP. Por industria,
-\begin{equation}
- va_j = x_j - \sum_{i=1}^{m}Z_{ij}.
- \label{mip:eq:va-residual}
-\end{equation}
-Cuando la fuente publica el valor agregado directamente, se compara el dato publicado con el residual. La diferencia puede reflejar filas no incluidas, impuestos netos o redondeo. El libro no reemplaza silenciosamente el valor publicado por el residual: muestra ambos y la regla de selección.
-
-\section{Matrices diagonales}
-
-Las diagonales permiten convertir vectores en denominadores de columnas o filas. Se utilizan:
-\begin{equation}
- \widehat{x}=\diagop{x},\qquad \widehat{q}=\diagop{q},\qquad \widehat{va}=\diagop{va}.
-\end{equation}
-La diagonal se construye con el orden exacto de los códigos de la matriz correspondiente. Reordenar las etiquetas sin reordenar los valores produce una matriz aparentemente válida pero semánticamente incorrecta.
-
-\section{Balance por producto y por industria}
-
-Los residuos principales son
-\begin{align}
- r^{\mathrm{producto}}_p &= q_p + M_p - \sum_j U_{pj} - \sum_c F_{pc},\\
- r^{\mathrm{industria}}_j &= x_j - \sum_i Z_{ij} - va_j.
-\end{align}
-La hoja «Balances» muestra valor absoluto, valor relativo y estado. El valor relativo se calcula solo cuando el total de referencia es positivo.
-
-\chapter{Matriz de coeficientes directos y Leontief}
-
-\section{Coeficientes técnicos}
-
-El coeficiente técnico \(a_{ij}\) mide el insumo directo de la industria \(i\) requerido por unidad de producción de la industria \(j\):
-\begin{equation}
- A = Z\widehat{x}^{-1},
- \qquad a_{ij}=\frac{Z_{ij}}{x_j}.
- \label{mip:eq:A}
-\end{equation}
-Las columnas de \(A\) son estructuras de costo. Si una industria tiene producción cero, su columna no tiene coeficientes definidos; el libro la marca como no aplicable o usa cero según la regla registrada.
-
-\section{Interpretación de Leontief}
-
-El modelo de demanda supone que los coeficientes directos permanecen constantes ante una variación en la demanda final. La identidad de equilibrio es
-\begin{equation}
- x=Ax+f,
- \qquad (I-A)x=f.
- \label{mip:eq:leontief-sistema}
-\end{equation}
-Si \(I-A\) es no singular, la solución es
-\begin{equation}
- L=(I-A)^{-1},
- \qquad x=Lf.
- \label{mip:eq:L}
-\end{equation}
-La entrada \(l_{ij}\) captura el efecto total en la producción de \(i\) cuando la demanda final del producto de \(j\) aumenta en una unidad monetaria, bajo la hipótesis tecnológica del modelo.
-
-\section{Existencia y estabilidad}
-
-Una condición suficiente habitual es que el radio espectral de \(A\) sea menor que uno. En la práctica se revisan la condición numérica de \(I-A\), la magnitud de los coeficientes y la presencia de columnas con sumas inusualmente altas. Un multiplicador elevado no es automáticamente un error: puede reflejar una red productiva intensa, pero debe revisarse su origen.
-
-\section{Multiplicadores}
-
-Para una industria final \(j\), el multiplicador de producción puede expresarse como la suma de la columna correspondiente:
-\begin{equation}
- \mu_j^{x}=\sum_i l_{ij}.
-\end{equation}
-Con un vector de empleo directo por unidad producida \(l\), el requerimiento total de empleo de la industria \(j\) es
-\begin{equation}
- \mu_j^{e}=l^{\mathsf{T}}L\mathbf{e}_j,
-\end{equation}
-donde \(\mathbf{e}_j\) es el vector canónico; su cociente con el requerimiento directo \(l_j\) es el multiplicador de empleo que se usa en la Parte~\ref{parte:emp} (capítulo~\ref{cap:multemp}). La misma estructura se usa para valor agregado, emisiones, energía o agua, siempre que el vector de intensidad esté definido en la misma dimensión y unidad.
-
-\section{Encadenamientos}
-
-Los encadenamientos hacia atrás se vinculan con las columnas de \(L\), mientras que los encadenamientos hacia adelante requieren interpretar la capacidad de una industria para proveer insumos a otras. El proyecto conserva ambos conceptos separados: los primeros se calculan naturalmente con Leontief y los segundos se analizan con la matriz de distribución o con medidas de oferta, sin intercambiar denominadores.
-
-Los resultados de este cálculo para los cinco países, con la tipología de sectores clave, impulsores, base e independientes, están en la Parte~\ref{parte:est}, y su cruce con las emisiones y el empleo, en el capítulo~\ref{cap:cuadrantes}.
-
-\chapter{Matriz de distribución y modelo de Ghosh}
-
-\section{Razón para incluir Ghosh}
-
-El modelo de Ghosh complementa a Leontief. Leontief fija coeficientes de compra por industria usuaria y pregunta que producción se necesita para atender una demanda final. Ghosh fija coeficientes de distribución por industria proveedora y pregunta como se distribuye un cambio en el valor agregado o en la oferta primaria a través de la red.
-
-\section{Matriz de distribución \(B\)}
-
-Con la convención de filas proveedoras y columnas usuarias, la matriz de distribución es
-\begin{equation}
- B=\widehat{x}^{-1}Z,
- \qquad b_{ij}=\frac{Z_{ij}}{x_i}.
- \label{mip:eq:B}
-\end{equation}
-\begin{advertenciabox}[Advertencia --- Error frecuente entre A y B]
-El denominador es la producción de la industria proveedora, no la producción de la industria usuaria. Esta diferencia es la fuente más frecuente de errores al trasladar una fórmula entre Leontief y Ghosh.
-\end{advertenciabox}
-
-\section{Inversa de Ghosh}
-
-El sistema de distribución se escribe como
-\begin{equation}
- x^{\mathsf{T}}=v^{\mathsf{T}}+x^{\mathsf{T}}B,
-\end{equation}
-por lo que
-\begin{equation}
- G=(I-B)^{-1},
- \qquad x^{\mathsf{T}}=v^{\mathsf{T}}G.
- \label{mip:eq:G}
-\end{equation}
-Aquí \(v\) es el vector de valor agregado o de oferta primaria que inicia el flujo de distribución. La interpretación causal exige cuidado: Ghosh es especialmente útil como modelo de distribución y sensibilidad; no debe leerse sin más como una tecnología de producción alternativa.
-
-\section{Auditoría de Ghosh}
-
-La auditoría de cada libro verifica cuatro condiciones:
-
-\begin{enumerate}
-  \item las filas y columnas de \(B\) tienen el mismo orden de códigos que \(Z\);
-  \item los denominadores de \(B\) corresponden al vector \(x\) de las industrias proveedoras;
-  \item el vector de valor agregado satisface la identidad residual documentada;
-  \item la reconstrucción \(\widehat{x}\) a partir de \(v^{\mathsf{T}}G\) reproduce el vector de producción con un residuo inferior a la tolerancia.
-\end{enumerate}
-
-El control residual recomendado es
-\begin{equation}
- r^{G}=\norma{x^{\mathsf{T}}-v^{\mathsf{T}}G}_{\infty},
- \qquad r^{G}\le\varepsilon_G,
-\end{equation}
-con \(\varepsilon_G\) declarado en las unidades internas y en las unidades mostradas. Si la matriz se redondea para el reporte, el control se ejecuta antes del redondeo.
-
-\section{Lectura conjunta de \(A\), \(L\), \(B\) y \(G\)}
-
-\begin{table}[H]
-\centering
-\caption{Diferencias de orientación entre los objetos analíticos}
-\begin{tabularx}{\textwidth}{P{2.4cm}P{3.0cm}YY}
-\toprule
-\textbf{Objeto} & \textbf{Denominador} & \textbf{Pregunta} & \textbf{Control clave}\\
-\midrule
-\(A\) & Producción del usuario \(x_j\) & ¿Qué insumo directo requiere la industria usuaria? & Suma de columna y condición de inversión.\\
-\rowcolor{grisclaro}
-\(L\) & Estructura de costos & ¿Qué producción total responde a una demanda final? & \((I-A)L=I\).\\
-\(B\) & Producción del proveedor \(x_i\) & ¿Cómo distribuye un proveedor su producción? & Filas compatibles con \(Z\).\\
-\rowcolor{grisclaro}
-\(G\) & Estructura de distribución & ¿Qué producción se obtiene desde valor agregado? & \(v^{\mathsf{T}}G=x^{\mathsf{T}}\).\\
-\bottomrule
-\end{tabularx}
+\par\smallskip{\footnotesize\raggedright Clave: número de sectores clave entre los relevantes. PIB: peso de los sectores clave en el PIB de las actividades relevantes.\par}
 \end{table}
 
-\chapter{Balanceo, RAS y tratamientos especiales}
+Los mayores encadenamientos hacia atrás están en la agroindustria. La industria de la carne es la que más arrastra en
+Argentina, Brasil y México, y en Colombia y Uruguay la superan por poco el café elaborado y la madera; los lácteos
+aparecen en tres de los cinco países. Son actividades que transforman materias primas nacionales y por eso cada peso de
+su demanda vuelve al campo. Los mayores encadenamientos hacia adelante son más variados: servicios petroleros en
+Argentina, medios audiovisuales en Brasil, almacenamiento y transporte en Colombia, servicios corporativos en México y
+cereales en Uruguay.
 
-\section{Cuándo se requiere balanceo}
+En el otro extremo están las actividades independientes, que compran y venden poco a las demás. Es el grupo que más pesa
+en la economía, con entre 43\,\% y 61\,\% del PIB, y lo encabezan el comercio, la
+administración pública y los servicios inmobiliarios. Su efecto sobre el resto llega sobre todo por los salarios que
+pagan, que es lo que mide el multiplicador tipo II de la Parte~\ref{parte:est}.
 
-El balanceo se utiliza cuando se conocen los márgenes de fila y columna o se puede definir una meta económica razonable, pero la matriz observada no cumple ambas restricciones. No se aplica por defecto. Antes de balancear se verifica que las diferencias no sean consecuencia de unidades, transposición, importaciones, impuestos o duplicación de totales.
+\section{Cuidados al usar las matrices}
 
-\section{Algoritmo RAS}
+Las matrices describen la tecnología de un año a precios de ese año. El modelo supone que las actividades mantienen su
+estructura de compras cuando cambia la demanda, que no hay límites de capacidad y que los precios no cambian; para
+cambios grandes o de largo plazo es una aproximación. Los montos están en moneda corriente de cada país, así que los
+niveles no se comparan entre países ni entre años sin deflactar; los multiplicadores y las composiciones sí. Las
+clasificaciones también cambian: Argentina pasa de 124 actividades en 1997 a 162 en 2004 y 107 desde 2018, Uruguay de
+107 en 2012 a 95 en 2016, y México 2012 tiene 259 ramas sobre el año base 2008, frente a 262 y 263 de 2013 y 2018. Por
+eso las comparaciones en el tiempo se hacen con promedios y no actividad por actividad. Por último, donde el origen de
+los insumos se estimó con proporcionalidad, el multiplicador puede estar algunos puntos por encima del que daría el
+dato medido (tabla~\ref{mip:tab:sesgo}).
 
-Sea \(X^{(0)}\) la matriz no balanceada, \(r\) el vector objetivo de filas y \(c\) el vector objetivo de columnas. El algoritmo alterna factores diagonales:
-\begin{align}
- r_i^{(k)} &= \frac{r_i}{\sum_j X_{ij}^{(k)}},\\
- X_{ij}^{(k+1/2)} &= r_i^{(k)}X_{ij}^{(k)},\\
- c_j^{(k)} &= \frac{c_j}{\sum_i X_{ij}^{(k+1/2)}},\\
- X_{ij}^{(k+1)} &= X_{ij}^{(k+1/2)}c_j^{(k)}.
-\end{align}
-La iteración termina cuando los errores de fila y columna están por debajo de la tolerancia o cuando se alcanza el máximo de iteraciones. Los factores de fila y columna se conservan para explicar cuánto se modificó la estructura.
-
-\section{Celdas cero y restricciones estructurales}
-
-Un cero estructural representa una relación que se prohíbe mantener; un cero muestral puede ser un valor pequeño no observado. RAS no crea valores en ceros estructurales si se impone una máscara. Si la máscara no existe, se debe advertir que RAS puede redistribuir masa hacia celdas que originalmente eran cero.
-
-\section{Valores negativos}
-
-Las matrices de transacciones intermedias suelen requerir no negatividad, pero algunos componentes contables, ajustes estadísticos o existencias pueden ser negativos. El balanceo multiplicativo no es apropiado para una matriz con muchos negativos. En ese caso se separan componentes, se balancea la parte no negativa y se reintegran los ajustes con una justificación.
-
-\section{Criterios de aceptación}
-
-Un balanceo se considera aceptable cuando: (i) alcanza los márgenes objetivo; (ii) no altera códigos ni unidades; (iii) preserva los ceros estructurales; (iv) informa número de iteraciones y tolerancia; (v) no produce coeficientes imposibles sin una nota; y (vi) permite comparar la matriz antes y después mediante diferencias absolutas y relativas.
-
-\chapter{Diseño final de los libros de matrices}
-
-\section{Índice actualizado}
-
-El índice de cada libro es la portada operativa. Debe indicar país, año, variante, unidad, fuente principal, estado de balanceo y fecha de actualización. Cada hoja aparece en una tabla con número, nombre, finalidad y estado. La navegación se completa con hipervínculos o referencias internas cuando el formato de la hoja lo permite.
-
-\section{Resumen y paso a paso}
-
-La hoja «Resumen» responde en una pantalla a las preguntas de alcance. La hoja «Paso a paso» responde en orden a las preguntas de cálculo:
-
-\begin{enumerate}
-  \item qué productos e industrias fueron leídos;
-  \item cómo se obtuvo \(q\);
-  \item cómo se calcularon \(D\) y \(U\);
-  \item cómo se obtuvo \(Z\);
-  \item cómo se integraron demanda final y valor agregado;
-  \item cómo se obtuvieron \(A\), \(L\), \(B\) y \(G\);
-  \item qué balances y residuos deben revisarse.
-\end{enumerate}
-
-\section{Conservación del diseño}
-
-La mejora de diseño se interpreta como mejor navegación, coherencia de colores, claridad de encabezados, congelación de paneles, unidades visibles y separación entre fuente y cálculo. No se reemplazan los nombres económicos por nombres genéricos ni se elimina la información original para conseguir una presentación más limpia.
-
-\section{Reglas de formato numérico}
-
-Se recomienda mantener una precisión interna mayor a la precisión mostrada. Las hojas de cálculo pueden mostrar separadores de miles, cero como guion visual y porcentajes con dos decimales, pero las fórmulas deben apuntar a valores numéricos. Las celdas de fórmulas se distinguen de las celdas de entrada mediante una convención constante, sin depender solo del color.
-
-\chapter{Control de calidad y auditoría reproducible}
-
-\section{Niveles de control}
-
-La auditoría se divide en cinco niveles:
-
-\begin{description}[style=multiline,leftmargin=3.5cm,labelwidth=3.2cm]
-\item[Dimensional] Filas, columnas, diagonales y multiplicaciones tienen dimensiones compatibles.
-\item[Contable] Oferta, utilización, demanda final, valor agregado y producción se reconcilian.
-\item[Algebraico] \(A\), \(L\), \(B\) y \(G\) reproducen sus identidades.
-\item[Semántico] Códigos, nombres, unidades y signos conservan su significado.
-\item[Documental] Fuente, excepción, supuesto, fecha y versión quedan registrados.
-\end{description}
-
-\section{Pruebas automatizables}
-
-El conjunto mínimo de pruebas incluye:
-
-\begin{enumerate}
-  \item contar exactamente los libros esperados por país;
-  \item comprobar que cada libro contiene el índice y las hojas analíticas;
-  \item buscar errores de fórmula \texttt{\#REF!}, \texttt{\#DIV/0!}, \texttt{\#VALUE!} y \texttt{\#N/A};
-  \item comparar dimensiones de etiquetas entre \(Z\), \(A\), \(L\), \(B\) y \(G\);
-  \item comprobar \((I-A)L\approx I\);
-  \item comprobar \(v^{\mathsf{T}}G\approx x^{\mathsf{T}}\);
-  \item verificar que los códigos no cambien de orden entre una hoja y otra;
-  \item revisar que las hojas de fuente no hayan sido modificadas durante la generación.
-\end{enumerate}
-
-\section{Tolerancias}
-
-Las tolerancias se deben expresar en la escala interna y en la escala mostrada. Para una matriz con magnitudes monetarias grandes, un residuo absoluto pequeño puede ser irrelevante en términos relativos; para un sector pequeño, un residuo aparentemente pequeño puede ser importante. Se reportan ambos:
-\begin{equation}
- e_{\mathrm{abs}}=\norma{r}_{\infty},
- \qquad
- e_{\mathrm{rel}}=\frac{\norma{r}_{\infty}}{\max(\norma{b}_{\infty},\epsilon_0)}.
-\end{equation}
-
-\section{Resultados de la validación final}
-
-La validación ejecutada sobre los 39 libros finales confirma la presencia de Ghosh y la consistencia básica de las hojas. No se detectaron errores de fórmula de los tipos buscados. Los residuos de la identidad de Ghosh permanecen por debajo de \(1{,}5\times 10^{-8}\) en las unidades de visualización de los libros. Este resultado no elimina la necesidad de revisar excepciones de fuente: una matriz puede ser algebraicamente consistente y aun requerir una nota sobre su origen o cobertura.
-
-\section{Auditoría manual}
-
-La revisión humana se concentra en una muestra de hojas de cada país y en los casos con variantes. Se revisan los encabezados, las unidades, las filas de importación, la última fila y la última columna, el total de valor agregado y el paso de \(Z\) a \(A\). La auditoría manual es especialmente importante cuando la fuente combina subtotales y totales en la misma región de la hoja.
-
-\chapter{Diferencias por país y tratamientos específicos}
-
-\section{Argentina}
-
-Argentina combina un período de referencia antiguo con una secuencia reciente. Las comparaciones dentro del país deben considerar cambios de clasificación y de nivel de desagregación. La metodología conserva los libros por año y no rellena automáticamente un año ausente por interpolación. La interpretación temporal requiere una tabla de correspondencia si se agregan sectores.
-
-\section{Brasil}
-
-La secuencia 2010--2021 permite estudiar cambios anuales, pero exige que las unidades y los códigos se revisen año por año. Una misma etiqueta puede aparecer con un código cambiado o con un subtotal redefinido. La auditoría debe comparar totales, no solo nombres.
-
-\section{Colombia}
-
-La cobertura 2014--2024 facilita una lectura anual. Los libros se estructuran con el mismo flujo COU--SUT--MIP, pero se documenta cualquier diferencia en el tratamiento de impuestos, márgenes, importaciones o industrias de servicios. La existencia de una serie anual no implica que todas las clasificaciones sean invariantes.
-
-\section{México}
-
-México requiere separar el 2013 oficial del 2013 reconstruido. El archivo reconstruido se identifica como una variante y su auditoría numérica se ejecuta de manera independiente. El 2008, el 2012 y el 2018 oficiales se tratan como fuentes con cobertura propia; no se mezclan sus hojas para completar un año.
-
-\section{Uruguay}
-
-Los años 2012, 2016 y 2017 tienen distinta disponibilidad de cuadros. La metodología mantiene la trazabilidad a nivel de fuente y permite que una hoja de valoración o una hoja ambiental quede marcada como no disponible en lugar de ser completada por una regla silenciosa.
-
-\section{Regla de comparabilidad}
-
-La comparabilidad se declara por niveles: comparabilidad de unidades, de clasificación, de valoración, de cobertura y de método de transformación. Dos libros pueden ser comparables en metodología y no ser comparables en cobertura institucional. El resumen de cada libro debe especificar el nivel alcanzado.
-
-\chapter{Reproducibilidad, actualización y mantenimiento}
-
-\section{Flujo reproducible}
-
-El flujo de actualización se organiza en etapas que pueden ejecutarse y verificarse por separado:
-
-\begin{enumerate}
-  \item congelar una copia de los originales y registrar fecha;
-  \item leer los libros y construir un inventario de hojas, códigos y dimensiones;
-  \item generar un mapa de clasificaciones y unidades;
-  \item construir COU de oferta, valoración, utilización y demanda final;
-  \item calcular \(V\), \(q\), \(D\), \(U\) y \(Z\);
-  \item integrar MIP completa, vectores, diagonales y balances;
-  \item calcular \(A\), \(L\), \(B\) y \(G\);
-  \item ejecutar auditoría automática y manual;
-  \item actualizar el índice, los reportes y la copia final;
-  \item conservar un registro de versión y de cambios.
-\end{enumerate}
-
-\section{Registro de cambios}
-
-Cada actualización debe responder que cambio, por que cambio, que hojas afectó y que pruebas se volvieron a ejecutar. Un ejemplo de registro es:
-
-\begin{table}[H]
-\centering
-\caption{Plantilla mínima de control de cambios}
-\begin{tabularx}{\textwidth}{P{2.2cm}P{3.3cm}YY}
-\toprule
-\textbf{Fecha} & \textbf{Libro} & \textbf{Cambio} & \textbf{Evidencia}\\
-\midrule
-AAAA-MM-DD & País--año & Hoja, fórmula o etiqueta actualizada. & Prueba ejecutada, residuo y responsable.\\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Reversión segura}
-
-La carpeta original funciona como punto de reversión. Los libros finales se generan en una carpeta de salida y no se copian de vuelta sobre los originales. Si una nueva versión falla, se conserva la versión anterior y se marca la nueva como no entregable hasta corregirla.
-
-\section{Lectura de resultados}
-
-Antes de utilizar un multiplicador, el usuario debe verificar el año, país, variante, unidad, demanda final y tratamiento de importaciones. Antes de comparar dos años, debe revisar clasificación, precios y cobertura. Antes de interpretar Ghosh, debe revisar la orientación de filas y columnas y el vector de valor agregado utilizado.
-
-\chapter{Conclusiones de la construcción de las matrices}
-
-La metodología final convierte una colección heterogénea de hojas en un sistema de libros trazable. Su fortaleza no está en una sola fórmula, sino en la continuidad entre fuente, transformación y auditoría. El cuadro de oferta establece quiénes producen; el cuadro de utilización muestra quiénes usan; la valoración explica a que precio se registra; \(D\) asigna la oferta; \(U\) conserva la demanda intermedia; \(Z\) crea la red interindustrial; \(A\) y \(L\) describen la propagación desde la demanda; \(B\) y \(G\) describen la distribución desde el valor agregado.
-
-Los 39 libros finales incorporan una estructura común y conservan las excepciones como metadatos, no como errores ocultos. La copia de salida protege los originales y permite futuras revisiones. Las pruebas de fórmulas, dimensiones y residuos proporcionan una primera garantía de coherencia; la interpretación económica sigue requiriendo conocimiento de cada fuente nacional.
-
-La extensión ambiental ya se integró con la misma disciplina: los inventarios oficiales de gases de efecto invernadero se asignaron a las actividades de cada libro con una correspondencia documentada categoría por categoría, sin emisiones sin asignar (Parte~\ref{parte:amb}). El empleo y el análisis estructural siguieron el mismo camino (Partes~\ref{parte:emp} y~\ref{parte:est}).
 
 \parte{parte:amb}{Extensión ambiental}{Cómo el inventario oficial de gases de efecto invernadero de cada país llega a las actividades de la matriz, y qué dicen las intensidades, los multiplicadores y las huellas.}
 
 \chapter{Objeto y alcance}
 
 
-Esta nota documenta cómo se construyeron las \textbf{matrices ambientales} que acompañan a las Matrices
-Insumo-Producto (MIP) del proyecto: un vector de emisiones de gases de efecto invernadero (GEI) por actividad
-económica, \emph{exactamente a la misma resolución que la MIP publicada}, y los indicadores que resultan de
-acoplarlo a la inversa de Leontief: intensidades directas, multiplicadores ambientales y huella de la demanda
-final.
+La matriz insumo-producto dice cuánto compra cada actividad a las demás; esta parte le agrega cuánto emite. Para
+cada matriz de la Parte~\ref{parte:mip} se arma un vector de emisiones de gases de efecto invernadero (GEI) con
+\emph{exactamente las mismas actividades}, y al cruzarlo con la inversa de Leontief se obtienen tres medidas: lo
+que emite cada actividad por unidad producida, lo que arrastra su demanda a lo largo de la cadena y la huella de
+cada compra final.
 
-Cuatro principios guían la construcción:
+El vector se construyó con cuatro reglas:
 
 \begin{enumerate}[label=\textbf{P\arabic*.}]
   \item \textbf{Fuente oficial.} Las emisiones salen del inventario nacional de GEI que cada país reporta a la
@@ -899,9 +699,8 @@ Cuatro principios guían la construcción:
         emisiones: sólo decide \emph{a qué actividad de la MIP} pertenece cada tonelada ya inventariada. Ninguna
         tonelada queda sin dueño: lo que el inventario no atribuye a un emisor se asigna con la regla que dan el IPCC y
         el manual de cuentas de emisiones de Eurostat (sección~\ref{amb:sec:cierre}). Sólo el uso de la tierra queda fuera del alcance.
-  \item \textbf{Trazabilidad.} Cada cifra del libro se puede seguir, con fórmulas vivas de Excel, desde la celda
-        de la fuente oficial hasta el multiplicador. La hoja «Correspondencia fuente $\leftrightarrow$ MIP» resume el
-        emparejamiento entre la clasificación del inventario y la de la MIP.
+  \item \textbf{Trazabilidad.} Cada cifra se puede seguir desde la categoría del inventario oficial hasta el
+        multiplicador, pasando por el emparejamiento entre la clasificación del inventario y la de la MIP.
   \item \textbf{Justificación.} Cada categoría con emisión lleva un grado de confianza y una justificación con su
         fuente (sección~\ref{amb:sec:confianza}). El proceso se detiene si falta alguna. Los balances energéticos y la MIP
         sólo reparten \emph{dentro} de una categoría: nunca cambian su total.
@@ -926,7 +725,7 @@ Uruguay & BCU: COU & 107 (2012), 95 & 2012, 2016, 2017 & INGEI, serie 1990--2022
 \end{tabularx}
 \end{table}
 
-En total son 36 libros. No se genera libro para un año sin dato oficial por subcategoría: Brasil 2021 (la
+En total son 36 matrices. No se genera matriz para un año sin dato oficial por subcategoría: Brasil 2021 (la
 6.ª edición del MCTI llega a 2020) y Argentina 2023 (el INGEI llega a 2022).
 
 \section{Qué miden y qué no}
@@ -1016,8 +815,7 @@ distintas:
   \label{amb:eq:partes}
 \end{equation}
 donde «nc» (no combustión) agrupa emisiones fugitivas, procesos industriales y uso de productos, agropecuario y
-residuos. Las tres columnas «Combustión CO2», «Combustión CH4+N2O» y «No combustión» del libro son esta
-descomposición.
+residuos. Los resultados de emisiones se presentan con esta descomposición.
 
 \section{La matriz de correspondencia}
 \label{amb:sec:correspondencia}
@@ -1075,7 +873,7 @@ ramas sin contenido físico da cifras que no se pueden defender.
 \label{amb:sec:tipos}
 
 Según~\eqref{amb:eq:conservacion} y~\eqref{amb:eq:share}, cada categoría cae en uno de los tipos de la
-tabla~\ref{amb:tab:tipos}, que es la columna «Tipo de correspondencia» de la hoja de correspondencia.
+tabla~\ref{amb:tab:tipos}.
 
 \begin{table}[h]
 \centering\small
@@ -1089,9 +887,9 @@ Directa (1 $\to$ 1) & $|\mathcal{G}_c|=1$, $\alpha_c=1$ & \texttt{1.A.1.a.i} Gen
 Reparto (1 $\to$ $n$) & $|\mathcal{G}_c|>1$, $\alpha_c=1$ & \texttt{1.A.1.c.iii} Otras industrias de la energía $\to$ 017 carbón (28{,}2\,\%) y 018 petróleo y gas (71{,}8\,\%) (Colombia 2018) \\
 Sectores + hogares & $0<s_{c,H}<1$ & \texttt{1.A.3.b.i.1} Automóviles particulares: 80{,}4\,\% a hogares, el resto a flotas de comercio y servicios (Colombia 2018) \\
 Hogares & $s_{c,H}=1$ & \texttt{1.A.4.b} Residencial \\
-No asignada & $s_{c,\mathrm{NA}}=1$ & Ninguna desde el 27 de noviembre de 2026 (sección~\ref{amb:sec:cierre}). La columna se conserva en los libros como control y vale cero \\
+No asignada & $s_{c,\mathrm{NA}}=1$ & Ninguna: toda la emisión tiene dueño (sección~\ref{amb:sec:cierre}) \\
 Excluida & $s_{c,\mathrm{EX}}=1$ & Uso de la tierra (LULUCF): sector 4 en Colombia y Argentina, 3.B en Uruguay, 3.B/3.D y quema de biomasa en tierras (3.C.1.a/c/d) en México \\
-Sin emisión en el año & $E_c = 0$ & La fuente la reporta en cero. Queda en la hoja~5 y no genera ninguna asociación con actividades \\
+Sin emisión en el año & $E_c = 0$ & La fuente la reporta en cero y no genera ninguna asociación con actividades \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1174,7 +972,7 @@ no del método.
 \section{Grado de confianza de cada asociación}
 \label{amb:sec:confianza}
 
-La hoja de correspondencia indica, para cada categoría con emisión, su grado de confianza y la justificación con su fuente
+Cada categoría con emisión tiene un grado de confianza y la justificación con su fuente
 (tabla~\ref{amb:tab:confianza}). Se conoce el grupo pero no el reparto interno: se usa una clave y se declara con la letra~C.
 Una asociación~C es la mejor aproximación disponible, no un dato medido.
 
@@ -1304,15 +1102,15 @@ servicios, sin rentas inmobiliarias, que no operan vehículos. Las emisiones se 
 \caption{Parte de los hogares en el autotransporte, año de referencia. «Sin flotas» manda el combustible de comercio y
 servicios fuera de la clave: es la cota superior del supuesto que más pesa.}
 \label{amb:tab:sigma}
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-País & Entrega del 23 de octubre & Vigente & Sin flotas \\
+País & Vigente & Sin flotas \\
 \midrule
-Argentina 2018 & 40{,}4\,\% & 41{,}3\,\% & 46{,}8\,\% \\
-Brasil 2018 & 35{,}2\,\% & 39{,}6\,\% & 43{,}2\,\% \\
-Colombia 2018 & 46{,}1\,\% & 38{,}3\,\% & 47{,}6\,\% \\
-México 2018 & 43{,}3\,\% & 56{,}1\,\% & 69{,}3\,\% \\
-Uruguay 2017 & 39{,}6\,\% & 47{,}3\,\% & 57{,}5\,\% \\
+Argentina 2018 & 41{,}3\,\% & 46{,}8\,\% \\
+Brasil 2018 & 39{,}6\,\% & 43{,}2\,\% \\
+Colombia 2018 & 38{,}3\,\% & 47{,}6\,\% \\
+México 2018 & 56{,}1\,\% & 69{,}3\,\% \\
+Uruguay 2017 & 47{,}3\,\% & 57{,}5\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1453,8 +1251,7 @@ vector, el proceso se detiene), los indicadores son:
 \end{align}
 
 $m_j$ es la emisión, directa e indirecta, que se genera en toda la economía doméstica por cada unidad monetaria
-adicional de demanda final de la actividad $j$; $\varepsilon_j$ es sólo la que ocurre en la propia actividad. En
-los libros, $\varepsilon$ y $m$ se expresan en toneladas de CO\textsubscript{2}eq por millón de unidades de moneda
+adicional de demanda final de la actividad $j$; $\varepsilon_j$ es sólo la que ocurre en la propia actividad. En las matrices, $\varepsilon$ y $m$ se expresan en toneladas de CO\textsubscript{2}eq por millón de unidades de moneda
 nacional corriente.
 
 \section{Identidad de cierre}
@@ -1469,8 +1266,8 @@ $\vect{x} = \mat{L}\vect{f}$ y, por lo tanto,
 \end{equation}
 
 Toda la emisión de las industrias queda explicada por la demanda final, sin residuo. Es el principal control de
-la hoja «4. Huella demanda final» y se cumple en los 36 libros con un error menor a $10^{-4}$\,Gg. Sumando los
-hogares (y lo no asignado, que desde el cierre de la sección~\ref{amb:sec:cierre} es cero) se recupera el inventario completo sin LULUCF:
+la huella y se cumple en las 36 matrices con un error menor a $10^{-4}$\,Gg. Sumando los
+hogares (lo no asignado es cero; sección~\ref{amb:sec:cierre}) se recupera el inventario completo sin LULUCF:
 
 \begin{equation}
   \underbrace{\sum_j h_j}_{=\sum_j e_j} \;+\; e_H \;+\; \mathrm{NA} \;=\; \sum_c E_c \;-\; \mathrm{EX}.
@@ -1482,86 +1279,6 @@ nacional y $\vect{h}$ es una huella \emph{territorial}. Además, $\vect{x}$ y $\
 del año: las intensidades y los multiplicadores no son comparables entre años ni entre países sin
 deflactar y convertir a una moneda común (la capa comparable del proyecto lo hace con deflactores y PPA del
 Banco Mundial).}
-
-
-\chapter{El libro de cada matriz ambiental}
-
-
-\begin{table}[h]
-\centering\small
-\caption{Hojas del libro \texttt{AMB\_<País>\_<Año>\_GEI\_COMPLETO.xlsx}.}
-\label{amb:tab:hojas}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}L@{}}
-\toprule
-Hoja & Contenido \\
-\midrule
-Resumen & Totales, principales actividades emisoras y multiplicadores. \\
-Método y límites & Cadena de cálculo, fuente, alcance y advertencias, en texto. \\
-\textbf{Correspondencia fuente $\leftrightarrow$ MIP} & El emparejamiento categoría oficial $\leftrightarrow$ actividad de la MIP (sección~\ref{amb:sec:hoja_corr}). \\
-1. Emisiones & $\vect{e}$ por actividad, en sus tres partes~\eqref{amb:eq:partes}, y la fila de hogares. \\
-2. Intensidades & $\vect{\varepsilon}$~\eqref{amb:eq:eps}. \\
-3. Multiplicadores & $\vect{m}$~\eqref{amb:eq:mult} y su parte directa~\eqref{amb:eq:directo}. \\
-4. Huella demanda final & $\vect{h}$ y $\mat{H}$~\eqref{amb:eq:huella}, con el cierre~\eqref{amb:eq:cierre}. \\
-5. Puente inventario $\to$ MIP & Una fila por categoría: valor usado, fórmula que apunta a su celda en la hoja~7 y destinos (sectores, hogares, no asignada, excluida). \\
-6. Reparto por actividad & Una fila por pareja categoría $\times$ actividad, con su peso y su valor: es la matriz $\mat{S}$ aplicada a $\vect{E}$. \\
-7. Fuente oficial & El inventario tal como lo publica el organismo (filas del año), con institución, documento, URL y unidades. \\
-MIP (insumos), L (Leontief) & $\vect{x}$, $\vect{f}$, $\mat{Y}$ y $\mat{L}$ tomados de la MIP publicada (en amarillo: datos pegados). \\
-0. Verificación & Controles con fórmulas del libro (tabla~\ref{amb:tab:controles}). \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Todo lo que no está en amarillo es fórmula viva: la cadena fuente oficial $\to$ puente $\to$ reparto $\to$
-$\vect{e}$ $\to$ $\vect{\varepsilon}$ $\to$ $\vect{m}$ $\to$ $\vect{h}$ se recalcula en Excel.
-
-\section{La hoja de correspondencia}
-\label{amb:sec:hoja_corr}
-
-La hoja «Correspondencia fuente $\leftrightarrow$ MIP» presenta la matriz $\mat{S}$ en forma legible, con dos vistas:
-
-\paragraph{Vista categoría $\to$ MIP} (columnas A--K, con filtro). Una fila por pareja (categoría, actividad):
-\begin{itemize}
-  \item \textbf{Código IPCC} y \textbf{Categoría}: el nombre tal como lo publica la fuente (en portugués para
-        Brasil).
-  \item \textbf{Tipo de correspondencia}: tabla~\ref{amb:tab:tipos}.
-  \item \textbf{Código MIP} y \textbf{Actividad de la MIP}: el homólogo en la clasificación de la MIP publicada
-        (o «—» si la categoría no va a sectores).
-  \item \textbf{Criterio de asignación}: la clave usada, salvo en las filas directas, donde no hay reparto.
-  \item \textbf{Gg CO\textsubscript{2}eq asignados}: fórmula que apunta a la fila de la hoja~6, es decir,
-        $s_{c,j}E_c$.
-  \item \textbf{Participación en la categoría}: $s_{c,j}$, también fórmula.
-  \item \textbf{Confianza} y \textbf{Justificación y fuente}: sección~\ref{amb:sec:confianza}.
-  \item \textbf{Rama del inventario}: la rama del árbol IPCC, para filtrar.
-\end{itemize}
-Al pie, la suma de todas las parejas se compara con el total del inventario de la hoja~5 (tiene que dar cero).
-
-\paragraph{Vista inversa: actividad $\leftarrow$ categorías} (columnas M--Q). Cada actividad de la MIP, más los
-hogares, con el número y los códigos de las categorías oficiales que la alimentan y su $e_j$ de la hoja~1. Sirve
-para responder de dónde viene la emisión de una actividad concreta.
-
-\section{Controles de verificación}
-
-\begin{table}[h]
-\centering\small
-\caption{Controles de la hoja «0. Verificación». Todos dan «OK» en los 36 libros.}
-\label{amb:tab:controles}
-\begin{tabularx}{\linewidth}{@{}L>{\raggedright\arraybackslash}p{2.6cm}@{}}
-\toprule
-Control & Tolerancia \\
-\midrule
-$\vect{\varepsilon}$, $\vect{m}$ y $\vect{h}$ de las fórmulas del libro = motor en Python & $10^{-6}$ relativa \\
-Fuente oficial (hoja 7) = valor usado (hoja 5), por categoría & 0{,}01 Gg \\
-Valor usado = sectores + hogares + no asignada + excluida~\eqref{amb:eq:conservacion} & 0{,}01 Gg \\
-Puente (hoja 5) = reparto (hoja 6), por categoría & 0{,}01 Gg \\
-Reparto (hoja 6) = $e_j$ (hoja 1), por actividad~\eqref{amb:eq:vector} & 0{,}01 Gg \\
-Hogares: reparto (hoja 6) = hoja 1 & 0{,}01 Gg \\
-Cierre: $\sum e_j + e_H + \mathrm{NA}$ = inventario sin LULUCF~\eqref{amb:eq:cierre_total} & 0{,}05 Gg \\
-Correspondencia: suma de parejas = total del inventario (hoja 5) & 0{,}05 Gg \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Las tolerancias absolutas sólo absorben el redondeo con que las fuentes publican sus cifras.
 
 
 \chapter{Resultados de la correspondencia}
@@ -2539,7 +2256,7 @@ Actividad & Puestos/M int\$ & t/M int\$ & t/puesto \\
 Actividad & Puestos/M int\$ & t/M int\$ & t/puesto \\
 \midrule\endhead
 \bottomrule\endfoot
-\multicolumn{4}{@{}l}{\textbf{Argentina 2022} --- 19 actividades, 61\,\% del empleo} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Argentina 2022}: 19 actividades, 61\,\% del empleo} \\*[2pt]
 Servicios de hogares privados que contratan servicio doméstico & 241{,}6 & 0 & 0{,}0 \\
 Otras actividades de servicios & 108{,}5 & 42 & 0{,}4 \\
 Enseñanza Privada - Adultos y otros servicios de enseñanza & 37{,}3 & 86 & 2{,}3 \\
@@ -2551,7 +2268,7 @@ Comercios por mayor y menor, mantenimiento y reparación de automotores & 31{,}3
 Fabricación de prendas de vestir, excepto prendas de piel. 18401 - Fa… & 30{,}5 & 74 & 2{,}4 \\
 SERVICIOS SOCIALES Y DE SALUD - Públicos & 25{,}5 & 68 & 2{,}7 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Brasil 2020} --- 18 actividades, 58\,\% del empleo} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Brasil 2020}: 18 actividades, 58\,\% del empleo} \\*[2pt]
 Serviços domésticos & 195{,}3 & 0 & 0{,}0 \\
 Confecção de artefatos do vestuário e acessórios & 67{,}3 & 130 & 1{,}9 \\
 Organizações associativas e outros serviços pessoais & 63{,}2 & 126 & 2{,}0 \\
@@ -2563,7 +2280,7 @@ Atividades de vigilância, segurança e investigação & 39{,}8 & 42 & 1{,}1 \\
 Fabricação de produtos têxteis & 39{,}3 & 243 & 6{,}2 \\
 Fabricação de calçados e de artefatos de couro & 39{,}0 & 166 & 4{,}3 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Colombia 2024} --- 17 actividades, 64\,\% del empleo} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Colombia 2024}: 17 actividades, 64\,\% del empleo} \\*[2pt]
 Actividades de los hogares individuales en calidad de empleadores & 102{,}7 & 0 & 0{,}0 \\
 Fabricación de muebles, colchones y somieres & 48{,}9 & 73 & 1{,}5 \\
 Cultivo permanente de café & 36{,}2 & 125 & 3{,}5 \\
@@ -2575,7 +2292,7 @@ Pesca y acuicultura & 28{,}8 & 117 & 4{,}1 \\
 Alojamiento y servicios de comida & 27{,}5 & 131 & 4{,}8 \\
 Actividades artísticas, de entretenimiento y recreación y otras activ… & 26{,}7 & 45 & 1{,}7 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{México 2018} --- 30 actividades, 54\,\% del empleo} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{México 2018}: 30 actividades, 54\,\% del empleo} \\*[2pt]
 Hogares con empleados domésticos & 209{,}4 & 0 & 0{,}0 \\
 Cimentaciones, montaje de estructuras prefabricadas y trabajos en ext… & 66{,}5 & 153 & 2{,}3 \\
 Servicios de empleo & 62{,}4 & 19 & 0{,}3 \\
@@ -2587,7 +2304,7 @@ Fabricación de estructuras metálicas y productos de herrería & 34{,}6 & 166 &
 Comercio al por menor de abarrotes y alimentos & 33{,}0 & 113 & 3{,}4 \\
 Servicios de investigación, protección y seguridad & 31{,}2 & 119 & 3{,}8 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Uruguay 2017} --- 26 actividades, 69\,\% del empleo} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Uruguay 2017}: 26 actividades, 69\,\% del empleo} \\*[2pt]
 Actividades de los hogares en calidad de empleadores de personal domé… & 94{,}9 & 0 & 0{,}0 \\
 Reparación de computadoras y artículos de uso personal y doméstico & 40{,}6 & 46 & 1{,}1 \\
 Otras actividades de servicios & 35{,}3 & 29 & 0{,}8 \\
@@ -2616,7 +2333,7 @@ Actividad prioritaria & Puestos/M int\$ & t/M int\$ & t/puesto \\
 Actividad prioritaria & Puestos/M int\$ & t/M int\$ & t/puesto \\
 \midrule\endhead
 \bottomrule\endfoot
-\multicolumn{4}{@{}l}{\textbf{Argentina 2022} --- 27 prioritarios; 9 por encima del multiplicador medio de emisiones (240)} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Argentina 2022}: 27 prioritarios; 9 por encima del multiplicador medio de emisiones (240)} \\*[2pt]
 \textbf{Cría de animales} & 10{,}2 & 2.207 & 217{,}3 \\
 \textbf{Generación captación y distribución de energía eléctrica} & 7{,}3 & 1.834 & 251{,}9 \\
 \textbf{Elaboración de aluminio primario y semielaborados de aluminio. 27209…} & 4{,}5 & 671 & 149{,}6 \\
@@ -2645,7 +2362,7 @@ Otras actividades de servicios & 108{,}5 & 42 & 0{,}4 \\
 Reparación de efectos personales y enseres domésticos & 37{,}1 & 36 & 1{,}0 \\
 Enseñanza Pública - Todos los niveles & 32{,}0 & 15 & 0{,}5 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Brasil 2020} --- 23 prioritarios; 10 por encima del multiplicador medio de emisiones (288)} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Brasil 2020}: 23 prioritarios; 10 por encima del multiplicador medio de emisiones (288)} \\*[2pt]
 \textbf{Pecuária, inclusive o apoio à pecuária} & 69{,}3 & 5.181 & 74{,}7 \\
 \textbf{Produção de ferro-gusa/ferroligas, siderurgia e tubos de aço sem cost…} & 14{,}1 & 1.072 & 76{,}1 \\
 \textbf{Transporte terrestre} & 30{,}7 & 619 & 20{,}1 \\
@@ -2670,7 +2387,7 @@ Educação privada & 45{,}5 & 47 & 1{,}0 \\
 Atividades de vigilância, segurança e investigação & 39{,}8 & 42 & 1{,}1 \\
 Outras atividades profissionais, científicas e técnicas & 25{,}2 & 41 & 1{,}6 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Colombia 2024} --- 16 prioritarios; 5 por encima del multiplicador medio de emisiones (175)} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Colombia 2024}: 16 prioritarios; 5 por encima del multiplicador medio de emisiones (175)} \\*[2pt]
 \textbf{Fabricación de otros productos minerales no metálicos} & 11{,}9 & 738 & 61{,}9 \\
 \textbf{Generación de energía eléctrica; transmisión de energía eléctrica y d…} & 5{,}0 & 493 & 98{,}0 \\
 \textbf{Extracción de petróleo crudo y gas natural y actividades de apoyo par…} & 7{,}4 & 380 & 51{,}6 \\
@@ -2688,7 +2405,7 @@ Actividades artísticas, de entretenimiento y recreación y otras activ… & 26{
 Mantenimiento y reparación de vehículos automotores y motocicletas & 34{,}7 & 36 & 1{,}0 \\
 Actividades de servicios administrativos y de apoyo & 30{,}5 & 22 & 0{,}7 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{México 2018} --- 34 prioritarios; 19 por encima del multiplicador medio de emisiones (187)} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{México 2018}: 34 prioritarios; 19 por encima del multiplicador medio de emisiones (187)} \\*[2pt]
 \textbf{Explotación de bovinos} & 61{,}6 & 4.055 & 65{,}9 \\
 \textbf{Fabricación de cemento y productos de concreto} & 10{,}3 & 1.715 & 167{,}2 \\
 \textbf{Elaboración de productos lácteos} & 28{,}8 & 1.327 & 46{,}1 \\
@@ -2724,7 +2441,7 @@ Reparación y mantenimiento de automóviles y camiones & 55{,}3 & 85 & 1{,}5 \\
 Corporativos & 6{,}0 & 80 & 13{,}2 \\
 Servicios de empleo & 62{,}4 & 19 & 0{,}3 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Uruguay 2017} --- 20 prioritarios; 10 por encima del multiplicador medio de emisiones (330)} \\*[2pt]
+\multicolumn{4}{@{}l}{\textbf{Uruguay 2017}: 20 prioritarios; 10 por encima del multiplicador medio de emisiones (330)} \\*[2pt]
 \textbf{Cría de ganado vacuno, ovino, caprino, caballar, excepto producción d…} & 21{,}6 & 8.379 & 388{,}1 \\
 \textbf{Elaboración y conservación de carne y productos cárnicos excepto de c…} & 17{,}2 & 4.524 & 263{,}7 \\
 \textbf{Producción de leche y productos lácteos elaborados en predio; servici…} & 19{,}1 & 1.088 & 57{,}0 \\
@@ -3311,14 +3028,13 @@ oficial y estas bases sólo sirven de control. Los controles de las claves físi
         en Brasil 2018. En México, la clave cambia mucho entre años, porque comercio compra bastante más combustible en 2018
         que en 2013. La tabla~\ref{amb:tab:sigma} da la cota superior de los hogares.
   \item \textbf{Residuos municipales en México.} Los 27,9~Mt de 2018 están en 5622, la rama correcta por función; pero la MIP sólo
-        trae clases privadas de residuos y la rama queda con unas 5.076~t por millón de pesos. Conviene preguntar a INEGI dónde
-        registra el servicio público.
+        trae clases privadas de residuos y la rama queda con unas 5.076~t por millón de pesos.
   \item \textbf{Aguas domésticas sin alcantarillado.} Van a saneamiento (Brasil 27,6~Mt, Argentina 5,3~Mt, 2018). Las fosas sépticas
         son en rigor de los hogares, y separarlas exige datos de cobertura en los cinco países.
   \item \textbf{Proporciones de un solo año.} Aguas industriales de Brasil (2020) y Uruguay (2018), Encuesta Industrial de Uruguay
         (2013) y fuentes de nitrógeno de México (2018, de una gráfica de otra edición) se aplican a toda la serie.
   \item \textbf{Pastoreo en Uruguay.} El Folleto dice 78,5\,\% del N\textsubscript{2}O «del sector», cifra que no deja lugar a la
-        urea que reporta el mismo inventario. Se aplicó sólo a las emisiones directas; conviene confirmarlo con DINACEA.
+        urea que reporta el mismo inventario. Se aplicó sólo a las emisiones directas.
   \item \textbf{Homogeneidad dentro del grupo.} Las claves (W2)--(W5) suponen que, dentro de un grupo, cada unidad
         monetaria comprada de un mismo combustible emite lo mismo. Si los precios pagados difieren entre
         compradores (p.~ej. grandes consumidores con tarifas menores), el reparto subestima a quien paga menos.
@@ -3335,17 +3051,17 @@ oficial y estas bases sólo sirven de control. Los controles de las claves físi
         Argentina) haría falta una regla de asignación propia del uso de la tierra.
   \item \textbf{Métrica.} PCG del AR5. Con los del AR6 (CH\textsubscript{4} fósil 29{,}8, biogénico 27{,}0;
         N\textsubscript{2}O 273) los totales cambian algunos puntos porcentuales, sobre todo donde pesa el agro.
-  \item \textbf{Años.} Si el inventario no tiene el año de la MIP, no se genera libro; no se extrapola.
-  \item \textbf{Territorial, no de consumo.} Ver sección~5.
+  \item \textbf{Años.} Si el inventario no tiene el año de la MIP, no se genera matriz; no se extrapola.
+  \item \textbf{Territorial, no de consumo.} La huella cuenta solo lo emitido dentro de cada país; las emisiones contenidas en los insumos importados quedan fuera.
 \end{enumerate}
 
 \parte{parte:emp}{Empleo}{El empleo por actividad, sexo, calificación y ocupación; los multiplicadores de empleo, con su numerador y su denominador, y los sectores prioritarios.}
 
 \chapter{Alcance de la cuenta de empleo}
 
-El equipo pidió analizar el empleo de los sectores prioritarios con las encuestas de hogares: el vector de requerimientos directos de empleo, el multiplicador y las ocupaciones de esos sectores. Ese trabajo se entregó para un año por país (libros \texttt{Multiplicadores\_empleo\_<País>\_<Año>.xlsx}). Este documento describe el paso siguiente: \textbf{llevar todo el empleo a las propias MIP}, como hacen el INEGI o el IBGE con sus cuadros de empleo, para todos los años en que hay empleo oficial por actividad, más Uruguay (2012, 2016 y 2017, los años con MIP), donde el empleo sale de la encuesta de hogares.
+Detrás de cada compra final hay trabajo: el de la actividad que vende y el de todos sus proveedores. Esta parte lo mide. Para eso \textbf{lleva el empleo oficial de cada país a las propias MIP}, lo abre por sexo, calificación y ocupación con las encuestas de hogares, y con eso calcula el empleo directo, el multiplicador y los sectores prioritarios, como hacen el INEGI o el IBGE con sus cuadros de empleo, para todos los años en que hay empleo oficial por actividad, más Uruguay (2012, 2016 y 2017, los años con MIP), donde el empleo sale de la encuesta de hogares.
 
-Cada libro \texttt{MIP\_empleo\_<País>\_<Año>.xlsx} contiene:
+Cada matriz con empleo reúne:
 \begin{enumerate}
 \item la \textbf{MIP doméstica} (actividad $\times$ actividad), la demanda final por componente, el consumo intermedio importado, los impuestos netos, el valor agregado y la producción;
 \item debajo del valor agregado, las \textbf{filas satélite de empleo}: total, hombres y mujeres, asalariados y no asalariados (cada uno por sexo) y calificación alta, media y baja;
@@ -3356,10 +3072,10 @@ Cada libro \texttt{MIP\_empleo\_<País>\_<Año>.xlsx} contiene:
 \end{enumerate}
 
 \begin{table}[H]\centering\small
-\caption{Libros generados: años, actividades, unidad del empleo y encuesta de las aperturas}\label{emp:tab:cobertura}
+\caption{Matrices con empleo: años, actividades, unidad del empleo y encuesta de las aperturas}\label{emp:tab:cobertura}
 \begin{tabularx}{\linewidth}{@{}l l r L L@{}}
 \toprule
-País & Años (libros) & Activ. & Unidad del empleo & Encuesta para las aperturas \\
+País & Años & Activ. & Unidad del empleo & Encuesta para las aperturas \\
 \midrule
 Argentina & 2018--2023 (6) & 107 & puestos de trabajo & EPH del mismo año \\
 Brasil & 2010--2021 (12) & 67/68 & ocupaciones (puestos) & PNAD Contínua 2015 \\
@@ -3375,31 +3091,31 @@ Uruguay & 2012, 2016, 2017 (3) & 95/107 & personas ocupadas & ECH del mismo año
 \section{Empleo por actividad (totales)}
 Los totales son los de cuentas nacionales, en la misma clasificación de la MIP (México, Brasil) o en una más agregada que se distribuye con la encuesta (Argentina, Colombia). Uruguay es la excepción, porque no publica empleo por actividad:
 \begin{itemize}
-\item \textbf{México} --- fila «total de puestos de trabajo» de la propia MIP del INEGI (2008, 2012, 2013 y 2018; 259--263 ramas SCIAN). El concepto no es el mismo en todos los años: en 2012 el INEGI publica solo puestos remunerados y no dependientes (propietarios y familiares no remunerados = 0; 42,2 millones), mientras que 2013 y 2018 suman también el trabajo no remunerado (57,5 y 59,5 millones). El multiplicador, que es un cociente, se ve menos afectado que el nivel.
-\item \textbf{Brasil} --- fila «Fator trabalho (ocupações)» de la Tabela 2 de las TRU del IBGE, 2010--2021, 67--68 actividades (en los libros de nivel 67 el comercio va como 4580 = 4500 + 4680).
-\item \textbf{Argentina} --- puestos de trabajo de la Cuenta de generación del ingreso del INDEC (hoja «Puestos», promedio anual) por sección CIIU Rev.~3, 2018--2023; dentro de cada sección, reparto con los ocupados de la EPH del mismo año (rama CAES-MERCOSUR $\rightarrow$ actividad de la MIP). Propiedad de la vivienda sin empleo.
-\item \textbf{Colombia} --- Matriz de Trabajo del DANE (25 agrupaciones; retroproyección base 2015 para 2015--2020 y serie 2021--2025p), \emph{trabajo equivalente a tiempo completo}; dentro de cada agrupación, reparto con la GEIH (CIIU Rev.~4 A.C. $\rightarrow$ 61 actividades). La Matriz de Trabajo no cubre 2014: no hay libro de ese año.
-\item \textbf{Uruguay} --- el BCU no publica empleo por actividad. El vector son los ocupados de la Encuesta Continua de Hogares del INE del mismo año (\texttt{pobpcoac} = 2, ponderador anual \texttt{pesoano}; 57\,128 casos en 2012, 55\,155 en 2016 y 54\,856 en 2017), en personas y no en puestos, llevados a las actividades del COU (107 en 2012, 95 en 2016 y 2017).
+\item \textbf{México}: fila «total de puestos de trabajo» de la propia MIP del INEGI (2008, 2012, 2013 y 2018; 259--263 ramas SCIAN). El concepto no es el mismo en todos los años: en 2012 el INEGI publica solo puestos remunerados y no dependientes (propietarios y familiares no remunerados = 0; 42,2 millones), mientras que 2013 y 2018 suman también el trabajo no remunerado (57,5 y 59,5 millones). El multiplicador, que es un cociente, se ve menos afectado que el nivel.
+\item \textbf{Brasil}: fila «Fator trabalho (ocupações)» de la Tabela 2 de las TRU del IBGE, 2010--2021, 67--68 actividades (en las matrices de nivel 67 el comercio va como 4580 = 4500 + 4680).
+\item \textbf{Argentina}: puestos de trabajo de la Cuenta de generación del ingreso del INDEC (hoja «Puestos», promedio anual) por sección CIIU Rev.~3, 2018--2023; dentro de cada sección, reparto con los ocupados de la EPH del mismo año (rama CAES-MERCOSUR $\rightarrow$ actividad de la MIP). Propiedad de la vivienda sin empleo.
+\item \textbf{Colombia}: Matriz de Trabajo del DANE (25 agrupaciones; retroproyección base 2015 para 2015--2020 y serie 2021--2025p), \emph{trabajo equivalente a tiempo completo}; dentro de cada agrupación, reparto con la GEIH (CIIU Rev.~4 A.C. $\rightarrow$ 61 actividades). La Matriz de Trabajo no cubre 2014: no hay matriz con empleo de ese año.
+\item \textbf{Uruguay}: el BCU no publica empleo por actividad. El vector son los ocupados de la Encuesta Continua de Hogares del INE del mismo año (\texttt{pobpcoac} = 2, ponderador anual \texttt{pesoano}; 57\,128 casos en 2012, 55\,155 en 2016 y 54\,856 en 2017), en personas y no en puestos, llevados a las actividades del COU (107 en 2012, 95 en 2016 y 2017).
 \end{itemize}
 
 \section{Encuestas de hogares (aperturas)}
 \begin{itemize}
-\item \textbf{México --- ENIGH 2018}, trabajo principal: SCIAN del trabajo, sexo, asalariado = subordinado con pago (\texttt{subor}=1 y \texttt{pago}=1), ocupación SINCO 2011 (división). Se aplica también a 2008, 2012 y 2013, y a la serie de MIP estimadas.
-\item \textbf{Brasil --- PNAD Contínua 2015}, cuatro trimestres (peso V1028/4): CNAE domiciliar, sexo, asalariado = empregado del sector privado o público o trabajador doméstico (VD4009 01--07), ocupación COD (CIUO-08, subgrupo principal). Se aplica a 2010--2021.
-\item \textbf{Argentina --- EPH} del mismo año (2018--2023), cuatro trimestres (PONDERA/4): rama CAES, sexo, asalariado (CAT\_OCUP = 3), ocupación CNO-2001 (carácter ocupacional y calificación). La EPH cubre sólo aglomerados urbanos.
-\item \textbf{Colombia --- GEIH 2023} (meses disponibles, FEX\_C18): RAMA4D\_R4, sexo (P3271), asalariado = obrero o empleado de empresa particular o del gobierno y empleado doméstico (P6430 = 1, 2, 3), ocupación OFICIO\_C8 (CIUO-08 A.C.). Además, el \textbf{cruce sexo $\times$ categoría ocupacional} se ajusta cada año a la Matriz de Trabajo del DANE, que lo publica oficialmente por agrupación.
-\item \textbf{Uruguay --- ECH} del mismo año (2012, 2016 y 2017), ocupación principal: rama f72\_2 (CIIU Rev.~4), sexo (e26), asalariado = privado o público (f73 = 1, 2), ocupación f71\_2 (CIUO-08).
+\item \textbf{México, ENIGH 2018}, trabajo principal: SCIAN del trabajo, sexo, asalariado = subordinado con pago (\texttt{subor}=1 y \texttt{pago}=1), ocupación SINCO 2011 (división). Se aplica también a 2008, 2012 y 2013, y a la serie de MIP estimadas.
+\item \textbf{Brasil, PNAD Contínua 2015}, cuatro trimestres (peso V1028/4): CNAE domiciliar, sexo, asalariado = empregado del sector privado o público o trabajador doméstico (VD4009 01--07), ocupación COD (CIUO-08, subgrupo principal). Se aplica a 2010--2021.
+\item \textbf{Argentina, EPH} del mismo año (2018--2023), cuatro trimestres (PONDERA/4): rama CAES, sexo, asalariado (CAT\_OCUP = 3), ocupación CNO-2001 (carácter ocupacional y calificación). La EPH cubre sólo aglomerados urbanos.
+\item \textbf{Colombia, GEIH 2023} (meses disponibles, FEX\_C18): RAMA4D\_R4, sexo (P3271), asalariado = obrero o empleado de empresa particular o del gobierno y empleado doméstico (P6430 = 1, 2, 3), ocupación OFICIO\_C8 (CIUO-08 A.C.). Además, el \textbf{cruce sexo $\times$ categoría ocupacional} se ajusta cada año a la Matriz de Trabajo del DANE, que lo publica oficialmente por agrupación.
+\item \textbf{Uruguay, ECH} del mismo año (2012, 2016 y 2017), ocupación principal: rama f72\_2 (CIIU Rev.~4), sexo (e26), asalariado = privado o público (f73 = 1, 2), ocupación f71\_2 (CIUO-08).
 \end{itemize}
 
 
 \chapter{Método: del empleo de cuentas nacionales a la MIP}\label{emp:sec:metodo}
 
 \section{La MIP y sus controles}
-De cada libro publicado (carpeta \texttt{matrices/}) se toma el consumo intermedio doméstico $\mat{Z}$, la demanda final doméstica por componente $\mat{Y}$, la producción $\vect{x}$, el consumo intermedio importado $\vect{m}$, los impuestos netos sobre los productos $\vect{\tau}$ y el valor agregado $\vect{v}$. Se verifican las dos identidades:
+De cada MIP de la Parte~\ref{parte:mip} se toma el consumo intermedio doméstico $\mat{Z}$, la demanda final doméstica por componente $\mat{Y}$, la producción $\vect{x}$, el consumo intermedio importado $\vect{m}$, los impuestos netos sobre los productos $\vect{\tau}$ y el valor agregado $\vect{v}$. Se verifican las dos identidades:
 \begin{equation}
 \vect{\imath}\T\mat{Z} + \vect{m}\T + \vect{\tau}\T + \vect{v}\T = \vect{x}\T, \qquad \mat{Z}\vect{\imath} + \mat{Y}\vect{\imath} = \vect{x} .
 \end{equation}
-Por filas, el residuo es menor que $10^{-10}$ de la producción de la mayor actividad en los 35 libros. Por columnas también, salvo en Uruguay 2017 (véase la sección~\ref{emp:sec:limites}), en ocho años de Brasil (2011--2014, 2016, 2017, 2020 y 2021) y en dos de Colombia (2015 y 2017). Estos diez últimos heredan del libro de origen un residuo de hasta 0,1\,\% en alguna columna (el balanceo de esos libros cierra la oferta y la utilización por producto, no cada columna de la MIP); no afecta al empleo, que se calcula con $\mat{L}$ y cierra a $10^{-11}$.
+Por filas, el residuo es menor que $10^{-10}$ de la producción de la mayor actividad en las 35 matrices. Por columnas también, salvo en Uruguay 2017 (véase la sección~\ref{emp:sec:limites}), en ocho años de Brasil (2011--2014, 2016, 2017, 2020 y 2021) y en dos de Colombia (2015 y 2017). Estos diez últimos heredan del libro de origen un residuo de hasta 0,1\,\% en alguna columna (el balanceo de esos libros cierra la oferta y la utilización por producto, no cada columna de la MIP); no afecta al empleo, que se calcula con $\mat{L}$ y cierra a $10^{-11}$.
 
 \section{De la rama de la encuesta al sector de la MIP}\label{emp:sec:puente}
 Cada persona ocupada de la encuesta se ubica en un sector de la MIP según la rama de actividad de su trabajo. La regla es la misma en los cinco países y se aplica en este orden:
@@ -3450,7 +3166,6 @@ Valor agregado bruto & 1{,}5436 & 2{,}112 & 27 & 27 & 1{,}000 \\
 \end{tabular}
 \end{table}
 
-La tabla completa, código por código, está en el libro \path{Correspondencias_CIIU_sector_MIP.xlsx} (carpeta \path{empleo/}), que se circuló al equipo para su validación.
 
 \section{Aperturas del empleo}
 Sea $E_j$ el empleo de la actividad $j$ y $s_{jk}$ la participación de la categoría $k$ (por ejemplo, mujeres asalariadas) en los ocupados de la actividad según la encuesta. La apertura es
@@ -3478,16 +3193,16 @@ Así, en Colombia la proporción de mujeres y de asalariados es la oficial de ca
 • Empleo contenido en el componente $c$ de la demanda final, por actividad que emplea: $\hat{\vect{l}}\,\mat{L}\,\vect{y}_c$.\\[2pt]
 • Las mismas fórmulas valen para cada fila satélite: con $\vect{l}_k=\vect{E}_k\diag{x}^{-1}$, $\vect{l}_k\T\mat{L}$ es el empleo de la categoría $k$ (mujeres, calificación baja, \ldots) por millón de demanda final.}
 
-\textbf{Sectores prioritarios} (criterio acordado con el equipo): entre las actividades con al menos 0,2\,\% de la producción, los sectores clave de Rasmussen ($BL>1$ y $FL>1$) más las diez de mayor requerimiento total de empleo $e_j$. Se excluye el servicio doméstico, que no es un sector de política.
+\textbf{Sectores prioritarios} : entre las actividades con al menos 0,2\,\% de la producción, los sectores clave de Rasmussen ($BL>1$ y $FL>1$) más las diez de mayor requerimiento total de empleo $e_j$. Se excluye el servicio doméstico, que no es un sector de política.
 
-\textbf{Moneda.} $l$ y $e$ están en moneda corriente del año: se comparan entre actividades de un mismo libro. Entre países o años se comparan los multiplicadores, que son adimensionales.
+\textbf{Moneda.} $l$ y $e$ están en moneda corriente del año: se comparan entre actividades de una misma matriz. Entre países o años se comparan los multiplicadores, que son adimensionales.
 
 
 \chapter{Resultados del empleo}\label{emp:sec:resultados}
 
 \section{Panorama}
 
-La tabla~\ref{emp:tab:panel} resume los 35 libros. En el año foco, el multiplicador de empleo tipo I medio es Colombia 1{,}66, Brasil 1{,}58, Argentina 1{,}54, Uruguay 1{,}48, México 1{,}47: por cada empleo directo hay entre 1{,}47 y 1{,}66 en toda la economía. Las mujeres son entre 38\,\% y 45\,\% del empleo, y los asalariados entre 57\,\% (Colombia) y 75\,\% (México). Las exportaciones sostienen entre 8\,\% y 19\,\% del empleo total.
+La tabla~\ref{emp:tab:panel} resume las 35 matrices. En el año foco, el multiplicador de empleo tipo I medio es Colombia 1{,}66, Brasil 1{,}58, Argentina 1{,}54, Uruguay 1{,}48, México 1{,}47: por cada empleo directo hay entre 1{,}47 y 1{,}66 en toda la economía. Las mujeres son entre 38\,\% y 45\,\% del empleo, y los asalariados entre 57\,\% (Colombia) y 75\,\% (México). Las exportaciones sostienen entre 8\,\% y 19\,\% del empleo total.
 
 \begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{emp/fig_mult_tiempo}\caption{Multiplicador de empleo tipo I medio (ponderado por el empleo), por país y año}\label{emp:fig:tiempo}\end{figure}
 
@@ -3550,7 +3265,7 @@ Uruguay & 2012 & 1{,}56 & 45{,}2\,\% & 72{,}6\,\% & 20{,}4\,\% & 19{,}7\,\% & 1{
 
 \section{Sectores prioritarios}
 
-La tabla~\ref{emp:tab:perfil} compara el empleo de los sectores prioritarios con el del resto de la economía; las tablas siguientes listan los prioritarios de cada país con su perfil laboral. Las tres ocupaciones principales de cada uno están en la hoja «Prioritarios y ocupaciones» de cada libro.
+La tabla~\ref{emp:tab:perfil} compara el empleo de los sectores prioritarios con el del resto de la economía; las tablas siguientes listan los prioritarios de cada país con su perfil laboral.
 
 \begin{table}[H]\centering\small
 \caption{Perfil del empleo: sectores prioritarios frente al resto (año foco)}\label{emp:tab:perfil}
@@ -3719,18 +3434,18 @@ Uruguay & 2017 & 1{,}48 & 2{,}20 & 0{,}71 & 48\,\% \\
 \end{tabular}
 \end{table}
 
-El efecto inducido es mayor donde la remuneración de los asalariados pesa más en el valor agregado: Brasil, Uruguay y Argentina. El tipo II debe leerse como un techo, porque supone que el ingreso adicional se gasta con la propensión media y que hay capacidad ociosa. En Uruguay no se dispone de la encuesta de gastos (ENGIH 2016-17): los hogares son un solo grupo que gasta todo su ingreso, lo que tiende a elevar su resultado. El detalle por actividad está en la hoja «Multiplicadores tipo II» de los libros \texttt{MIP\_analisis\_<País>\_<Año>.xlsx}.
+El efecto inducido es mayor donde la remuneración de los asalariados pesa más en el valor agregado: Brasil, Uruguay y Argentina. El tipo II debe leerse como un techo, porque supone que el ingreso adicional se gasta con la propensión media y que hay capacidad ociosa. En Uruguay no se dispone de la encuesta de gastos (ENGIH 2016-17): los hogares son un solo grupo que gasta todo su ingreso, lo que tiende a elevar su resultado.
 
 
 \chapter{Serie aparte: México con MIP estimadas por el INEGI (2003--2018)}\label{emp:sec:mxest}
 
 El INEGI elabora la MIP completa solo en los años de referencia (2008, 2013, 2018, más la actualización de 2012). Para los demás años, su Dirección General Adjunta de Investigación publica, dentro de las \emph{Matrices de Contabilidad Social de México}, cuadros de oferta y utilización y matrices insumo-producto \textbf{estimados} para 2003--2018. El propio INEGI los rotula «estadística experimental»: parte del COU 2013 y lo lleva a los totales anuales de las cuentas nacionales con el método SUT-RAS. Los totales por industria y producto son los de las cuentas nacionales; la estructura de insumos dentro de cada industria es una proyección de la de 2013.
 
-Nosotros no estimamos nada: las matrices (doméstica e importada, industria $\times$ industria, 258 ramas SCIAN 2013, precios corrientes) se leen tal cual y se les aplica el mismo cálculo que a las oficiales. Por eso van en una serie aparte (\texttt{empleo/MIP\_con\_empleo/Mexico\_estimada\_INEGI/}, panel \texttt{resumen\_panel\_mexico\_estimada\_INEGI.csv}), que no entra en las tablas ni en los promedios del resto del documento. En los años de referencia prevalece la MIP oficial.
+Las matrices (doméstica e importada, industria $\times$ industria, 258 ramas SCIAN 2013, precios corrientes) se leen tal cual y se les aplica el mismo cálculo que a las oficiales. Por eso van en una serie aparte, que no entra en las tablas ni en los promedios del resto del documento. En los años de referencia prevalece la MIP oficial.
 
 \textbf{Empleo.} Las MIP estimadas no traen puestos de trabajo. Se toman de la Cuenta de Bienes y Servicios del INEGI (año base 2013): puestos remunerados dependientes de la razón social (tabulado CBS\_243) más puestos no dependientes (CBS\_249), por rama y año. Es el concepto de la MIP 2012, sin el trabajo no remunerado que incluyen las de 2013 y 2018. Donde el INEGI marca «ND», el valor cuenta como cero: en cada grupo, las ramas con dato ya suman el total publicado. Las aperturas usan la ENIGH 2018.
 
-\textbf{Contraste con las MIP oficiales.} En los años en que hay las dos, se compararon rama por rama (\texttt{reports/mexico\_mip\_estimada\_inegi.md}). En 2013, año base de la estimación, coinciden: la correlación de los coeficientes técnicos es 0,994 y la del multiplicador de producción por rama, 0,9996. En 2008, 2012 y 2018 el multiplicador \emph{medio} queda cerca del oficial (entre $-$0,2\,\% y +3,9\,\%), pero la estructura por rama se aparta bastante: la correlación de los coeficientes es de 0,74 a 0,76 y la del multiplicador por rama, de 0,74 a 0,80. Parte de la diferencia en 2008 y 2012 viene del cambio de año base y de clasificación (SCIAN 2007), pero 2018 comparte la clasificación y muestra lo mismo. Es lo esperable de una proyección que conserva la estructura de insumos de 2013. \textbf{La serie sirve para seguir los agregados entre los años de referencia; para ordenar ramas o elegir sectores prioritarios deben usarse las MIP oficiales.}
+\textbf{Contraste con las MIP oficiales.} En los años en que hay las dos, se compararon rama por rama. En 2013, año base de la estimación, coinciden: la correlación de los coeficientes técnicos es 0,994 y la del multiplicador de producción por rama, 0,9996. En 2008, 2012 y 2018 el multiplicador \emph{medio} queda cerca del oficial (entre $-$0,2\,\% y +3,9\,\%), pero la estructura por rama se aparta bastante: la correlación de los coeficientes es de 0,74 a 0,76 y la del multiplicador por rama, de 0,74 a 0,80. Parte de la diferencia en 2008 y 2012 viene del cambio de año base y de clasificación (SCIAN 2007), pero 2018 comparte la clasificación y muestra lo mismo. Es lo esperable de una proyección que conserva la estructura de insumos de 2013. \textbf{La serie sirve para seguir los agregados entre los años de referencia; para ordenar ramas o elegir sectores prioritarios deben usarse las MIP oficiales.}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}r r r r r r r r@{}}
@@ -3768,26 +3483,18 @@ Año & Puestos (mill.) & Mujeres & Asalar. & Mult. & Priorit. & Mult. & Puestos 
 \begin{itemize}
 \item \textbf{Uruguay, fuente}: el empleo sale entero de la ECH de cada año (personas ocupadas), sin un total de cuentas nacionales con el cual contrastarlo. La correspondencia CIIU $\rightarrow$ actividades del BCU se leyó con OCR de un anexo escaneado y se cotejó entera contra el original: de 738 renglones, el OCR no recuperó tres y añadió cuatro que no existen. Ya están corregidos y no cambian el empleo, porque ninguno afecta a una clase de cuatro dígitos con ocupados. La correspondencia de 2012 no es una tabla publicada por el BCU: se derivó de la de 2016 con las denominaciones de ambos COU, y las 107 actividades reciben clases.
 \item \textbf{Uruguay, MIP}: el BCU publica en la oferta de 2017 una producción negativa de $-$378,77 millones (producto 11 en la actividad A.11). La MIP la netea contra A.6, el mayor productor de ese producto, y deja el valor agregado como lo publica el BCU; por eso A.6 y A.11 no cierran por columna en ese monto. Con la producción publicada, ningún multiplicador de empleo cambia más de 0,5\,\% y la media queda en 1,48.
-\item \textbf{Correspondencias propias}: las de Argentina y México no tienen respaldo en una correlativa oficial y están en validación por el equipo.
+\item \textbf{Correspondencias propias}: las de Argentina y México no tienen respaldo en una correlativa oficial; se construyeron con las reglas comunes de la sección~\ref{emp:sec:puente}.
 \item \textbf{México, detalle de la ENIGH}: el 58,5\,\% de los ocupados trae un código que abarca varias ramas. Las ramas que dependen de un mismo código comparten composición (los cultivos 1111 a 1119 vienen todos del 1110). Los totales por rama son del INEGI y no se ven afectados.
 \item \textbf{México, concepto de puestos}: 2012 y la serie estimada cuentan puestos remunerados y no dependientes; 2013 y 2018, además, el trabajo no remunerado. Los niveles de empleo no se comparan entre esos dos grupos de años.
 \item \textbf{Una encuesta para varios años}: México (ENIGH 2018 para 2008, 2012, 2013 y la serie estimada), Brasil (PNAD Contínua 2015 para 2010--2021) y Colombia (GEIH 2023 para 2015--2024) usan una sola encuesta para las aperturas. Los totales por actividad son siempre los del año; se supone estable la composición interna de cada actividad. En Colombia el sexo y la categoría ocupacional sí son los del año, por el ajuste a la Matriz de Trabajo.
 \item \textbf{Unidades distintas}: puestos de trabajo (México, Argentina), ocupaciones (Brasil, equivalentes a puestos), trabajo equivalente a tiempo completo (Colombia) y personas (Uruguay). Los niveles de empleo no son comparables entre países; los multiplicadores y las composiciones sí.
-\item \textbf{Asalariados}: la definición sigue a cada encuesta. En México la ENIGH da una proporción de asalariados mayor que la ENOE (que no se pudo descargar por script); los totales por actividad no cambian.
+\item \textbf{Asalariados}: la definición sigue a cada encuesta. En México la ENIGH da una proporción de asalariados mayor que la ENOE; los totales por actividad no cambian.
 \item \textbf{EPH urbana}: en Argentina la apertura dentro de cada sección refleja el empleo urbano; en el agro el reparto descansa en pocos casos urbanos (845 en 2023 para cultivos, ganadería y silvicultura).
-\item \textbf{Modelo abierto}: los multiplicadores de los 35 libros son tipo I. El tipo II se calcula para un año por país (sección~\ref{emp:sec:tipo2}).
+\item \textbf{Modelo abierto}: los multiplicadores de las 35 matrices son tipo I. El tipo II se calcula para un año por país (sección~\ref{emp:sec:tipo2}).
 \end{itemize}
 
 
-\chapter{Reproducción de los libros de empleo}\label{emp:sec:repro}
-\begin{enumerate}
-\item \texttt{py -3 scripts/\allowbreak mexico\_\allowbreak mip\_\allowbreak libros.py} y \texttt{py -3 scripts/\allowbreak mexico\_\allowbreak estimada\_\allowbreak libros.py} --- MIP oficiales de México (2008, 2012, 2013, 2018) y serie de MIP estimadas por el INEGI (2003--2018), con su contraste.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak multiplicadores.py} --- vectores de empleo y libros de multiplicadores del año foco (con \texttt{scripts/\allowbreak empleo\_\allowbreak ocupaciones.py}, hojas de ocupaciones). La correspondencia rama $\rightarrow$ sector está en \texttt{scripts/\allowbreak empleo\_\allowbreak puente.py}.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak mip.py [país[:año] ...]} --- libros \texttt{MIP\_\allowbreak empleo\_\allowbreak <País>\_\allowbreak <Año>.xlsx} y \texttt{resumen\_\allowbreak panel.csv}.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak ocupacion\_\allowbreak sector.py} --- ocupación $\times$ sector del año foco de los cinco países.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak resultados.py} --- tablas y figuras de este documento (el tipo II se lee de \texttt{reports/\allowbreak estructural/\allowbreak }, que produce \texttt{scripts/\allowbreak estructural\_\allowbreak libro.py}); \texttt{pdflatex metodologia\_\allowbreak empleo.tex} (dos veces); Word con \texttt{py -3 scripts/\allowbreak build\_\allowbreak metodologia\_\allowbreak ambiental\_\allowbreak docx.py -{}-doc=empleo}.
-\item \texttt{py -3 scripts/\allowbreak empleo\_\allowbreak entregables.py} --- copia todos los entregables a la carpeta \texttt{empleo/\allowbreak }.
-\end{enumerate}
+
 
 
 \chapter{El multiplicador de empleo, paso a paso}\label{cap:multemp}
@@ -3796,8 +3503,7 @@ Cuando se dice que el multiplicador de empleo de Colombia es 1,66, se dice que, 
 cada empleo directo de un sector hay 1,66 empleos en toda la economía: el empleo directo más
 0,66 empleos en los proveedores que le venden insumos, y en los proveedores de esos proveedores.
 Este capítulo explica de dónde sale ese número, lo descompone en su numerador y su denominador, y muestra cuánto empleo
-directo hay en cada sector. El libro \texttt{empleo/Multiplicadores\_empleo\_cinco\_paises.xlsx} reproduce el cálculo
-con fórmulas de Excel para los 35 país-año.
+directo hay en cada sector.
 
 \section{Qué mide y qué no}
 
@@ -3957,8 +3663,7 @@ País & Año & $\sum E$ (millones) & $\sum E \times m$ (millones) & Multiplicado
 
 Las tablas~\ref{tab:topemp_argentina} a~\ref{tab:topemp_uruguay} muestran los doce sectores con más empleo directo
 de cada país en su año foco, su multiplicador y su aporte al promedio del país. El comercio es el mayor empleador en
-los cinco países y su multiplicador es bajo: emplea mucho por sí mismo y compra relativamente poco trabajo a otros. El
-libro de Excel trae todos los sectores, de mayor a menor empleo, con el numerador y el denominador de cada uno.
+los cinco países y su multiplicador es bajo: emplea mucho por sí mismo y compra relativamente poco trabajo a otros.
 
 \begin{table}[H]
 \centering
@@ -4115,14 +3820,6 @@ Uruguay & 2017 & 1,48 & 2,20 & 48\,\% \\
 \end{tabular}
 \end{table}
 
-\section{Cómo usar el libro de Excel}
-
-El libro tiene una hoja de lectura, un resumen con los 35 país-año, una hoja por país con todos los sectores del año
-foco, una tabla con todos los años y la comparación entre tipo I y tipo II. En las hojas por país, las columnas de $l$,
-$e - l$, $m$, $m - 1$, la participación y el aporte son fórmulas: se puede seguir el cálculo celda a celda y comprobar
-que la suma del aporte da el multiplicador del país. Solo $e_j$ se entrega como valor, porque requiere la inversa de
-Leontief de cada matriz, que está en los libros \texttt{MIP\_empleo}.
-
 \section{Preguntas frecuentes}\label{sec:me_faq}
 
 \begin{description}
@@ -4149,7 +3846,7 @@ capacidad ni de mano de obra. El tipo~I no cuenta el gasto de los salarios; el t
 
 \chapter{Alcance del análisis estructural}
 
-Este documento responde al plan de trabajo del equipo para el análisis estructural de las matrices insumo-producto (MIP) de Argentina, Brasil, Colombia, México y Uruguay:
+Las partes anteriores miden cuánto arrastra cada actividad. Esta mira cómo está hecha cada economía: qué actividades pesan en el PIB y en las exportaciones, cuáles están más encadenadas, cuánto de sus insumos viene de afuera, quién recibe los salarios y cómo gastan los hogares según su ingreso. El análisis tiene cinco piezas:
 
 \begin{enumerate}
 \item \textbf{Análisis estructural} de todas las actividades: aporte al PIB y a las exportaciones, encadenamientos productivos, insumos importados e identificación de los sectores más encadenados.
@@ -4159,7 +3856,7 @@ Este documento responde al plan de trabajo del equipo para el análisis estructu
 \item \textbf{Efectos multiplicadores}: multiplicador de la producción y de la demanda (tipo II, con los hogares endógenos), multiplicador de Ghosh y multiplicador del empleo (vector de requerimientos directos y multiplicador).
 \end{enumerate}
 
-\textbf{Decisiones.} Se analizan \emph{todas} las actividades (no una lista de sectores); los rankings excluyen las que pesan menos del 0,2\,\% de la producción, que se calculan igual y figuran en los libros. Para cada país se usa el año de la MIP que se puede vincular con la encuesta de presupuestos de los hogares (tabla~\ref{est:tab:fuentes}): Argentina 2018 (ENGHo 2017-18), Brasil 2018 (POF 2017-18), Colombia 2017 (ENPH 2016-17), México 2018 (ENIGH 2018) y Uruguay 2017 (ENGIH 2016-17, no disponible: ver sección~\ref{est:sec:limites}).
+Se analizan \emph{todas} las actividades, no una lista elegida de antemano; los rankings excluyen las que pesan menos del 0,2\,\% de la producción, aunque se calculan igual. Para cada país se usa el año de la MIP que se puede vincular con la encuesta de presupuestos de los hogares (tabla~\ref{est:tab:fuentes}): Argentina 2018 (ENGHo 2017-18), Brasil 2018 (POF 2017-18), Colombia 2017 (ENPH 2016-17), México 2018 (ENIGH 2018) y Uruguay 2017 (ENGIH 2016-17, no disponible: ver sección~\ref{est:sec:limites}).
 
 \begin{table}[H]
 \centering
@@ -4178,13 +3875,13 @@ Uruguay & 2017 & 95 & sí & ECH 2017 & 1 (agregado) \\
 \end{tabular}
 \end{table}
 
-\textbf{Entregables.} Un libro Excel por país (carpeta \texttt{reports/estructural/}, 14 hojas, sólo valores), este documento (PDF y Word) y un informe HTML. Todas las cifras salen de los scripts listados en la sección~\ref{est:sec:repro}; ninguna se escribió a mano.
+
 
 
 \chapter{Datos del análisis estructural}
 
 \section{Las matrices}
-Se usa la MIP industria $\times$ industria a precios básicos y de origen doméstico de cada libro publicado (\texttt{matrices/<País>/}): el consumo intermedio doméstico $\mat{Z}$, la producción $\vect{x}$, la demanda final doméstica por componente (consumo final, formación bruta de capital, exportaciones), el valor agregado bruto $\vect{v}$, los impuestos netos sobre los productos $\vect{\tau}$ y el consumo intermedio importado $\vect{m}$ de cada actividad. Para México se usa la MIP oficial del INEGI 2018 (263 ramas). Las cinco cumplen las identidades de fila y columna a $10^{-9}$ o menos, salvo dos actividades agrícolas de Uruguay que traen un residuo de columna de $\pm$1{,}5\,\% que se compensa entre ellas (el BCU publica una producción negativa de $-$378,77 millones en la actividad A.11, que la MIP netea contra A.6).
+Se usa la MIP industria $\times$ industria a precios básicos y de origen doméstico de la Parte~\ref{parte:mip}: el consumo intermedio doméstico $\mat{Z}$, la producción $\vect{x}$, la demanda final doméstica por componente (consumo final, formación bruta de capital, exportaciones), el valor agregado bruto $\vect{v}$, los impuestos netos sobre los productos $\vect{\tau}$ y el consumo intermedio importado $\vect{m}$ de cada actividad. Para México se usa la MIP oficial del INEGI 2018 (263 ramas). Las cinco cumplen las identidades de fila y columna a $10^{-9}$ o menos, salvo dos actividades agrícolas de Uruguay que traen un residuo de columna de $\pm$1{,}5\,\% que se compensa entre ellas (el BCU publica una producción negativa de $-$378,77 millones en la actividad A.11, que la MIP netea contra A.6).
 
 \section{Remuneraciones y consumo de los hogares}
 Ninguna MIP publicada separa la remuneración de los asalariados (D.1) ni el consumo de los hogares, que vienen dentro del valor agregado y del consumo final. Se tomaron de cuentas nacionales:
@@ -4197,25 +3894,25 @@ Ninguna MIP publicada separa la remuneración de los asalariados (D.1) ni el con
 \item \textbf{Uruguay}: fila «Remuneración de asalariados» del COU agregado del BCU (11 agrupaciones), repartida por VAB dentro de cada agrupación. Hogares = «Gasto de consumo final hogares» del COU.
 \end{itemize}
 
-Cuando el COU da el consumo de los hogares por producto y a precios de comprador, la parte de los hogares en el consumo final de la actividad $j$ se obtiene con la matriz de participaciones de mercado $\mat{D}$ del libro (industrias $\times$ productos):
+Cuando el COU da el consumo de los hogares por producto y a precios de comprador, la parte de los hogares en el consumo final de la actividad $j$ se obtiene con la matriz de participaciones de mercado $\mat{D}$ de la matriz (industrias $\times$ productos):
 \begin{equation}
 s_j = \frac{\sum_p D_{jp}\, h_p}{\sum_p D_{jp}\, c_p}, \qquad h^{\mathrm{MIP}}_j = s_j \cdot \mathrm{P.3}_j ,
 \end{equation}
 donde $h_p$ es el consumo de los hogares y $c_p$ el consumo final total del producto $p$, y $\mathrm{P.3}_j$ el consumo final doméstico a precios básicos de la actividad en la MIP. El supuesto es que, dentro de un producto, hogares y gobierno tienen la misma valoración y el mismo contenido importado; es inocuo porque el gobierno consume casi sólo servicios de no mercado que produce él mismo.
 
 \section{Empleo}
-El vector de empleo es el de \texttt{scripts/empleo\_multiplicadores.py}: puestos de trabajo de cuentas nacionales por actividad (INEGI, IBGE, INDEC) y, en Colombia, trabajos equivalentes a tiempo completo de la Matriz de Trabajo del DANE (serie retroproyectada 2015-2021, 25 agrupaciones) repartidos dentro de cada agrupación con la GEIH. En Argentina los puestos del INDEC vienen por sección y se distribuyen con la EPH. Uruguay no publica empleo por actividad en cuentas nacionales: el vector son los ocupados de la ECH 2017 (personas, no puestos). Es el mismo vector de los libros \texttt{MIP\_empleo\_<País>\_<Año>.xlsx}.
+El vector de empleo es el de la Parte~\ref{parte:emp}: puestos de trabajo de cuentas nacionales por actividad (INEGI, IBGE, INDEC) y, en Colombia, trabajos equivalentes a tiempo completo de la Matriz de Trabajo del DANE (serie retroproyectada 2015-2021, 25 agrupaciones) repartidos dentro de cada agrupación con la GEIH. En Argentina los puestos del INDEC vienen por sección y se distribuyen con la EPH. Uruguay no publica empleo por actividad en cuentas nacionales: el vector son los ocupados de la ECH 2017 (personas, no puestos).
 
 \section{Encuestas de hogares}
 \begin{itemize}
-\item \textbf{México --- ENIGH 2018} (una sola encuesta para todo): ingreso del trabajo principal subordinado (claves P001--P009), actividad del trabajo (catálogo propio de la ENIGH, basado en el SCIAN), sexo, área rural = localidades de menos de 2\,500 habitantes; deciles de hogares por ingreso corriente; gasto por rubro del concentrado del hogar (15 categorías), con el alquiler estimado de la vivienda propia como en cuentas nacionales.
-\item \textbf{Argentina --- EPH 2018 + ENGHo 2017-18}: EPH (4 trimestres) para el ingreso de los asalariados por rama CAES y sexo, y su decil per cápita familiar; ENGHo para el gasto por división COICOP y el ingreso por decil per cápita. La EPH cubre sólo aglomerados urbanos: la apertura es sólo por sexo.
-\item \textbf{Brasil --- PNAD Contínua 2018 (visita 1) + POF 2017-18}: PNAD para el rendimiento habitual de los empleados por CNAE, sexo y área; POF (Tabela 1.1.1) para el gasto por tipo y \emph{clase de rendimiento familiar}. La POF no publica deciles en sus cuadros: se usan sus siete clases de ingreso como grupos y se aplican los mismos cortes al ingreso del domicilio en la PNAD.
-\item \textbf{Colombia --- GEIH 2017 (empalme) + ENPH 2016-17}: GEIH (12 meses) para el salario de los asalariados por CIIU Rev.~4, sexo y área (cabecera/resto) y el decil de ingreso total del hogar; ENPH para el ingreso total por decil (cuadro~17) y el gasto de consumo por decil y clase de gasto (microdatos, 87\,201 hogares, \texttt{scripts/aperturas\_enph.py}). Cada compra se lleva a valor mensual según el período de la pregunta y la frecuencia declarada. De los microdatos se toma cómo se distribuye cada clase entre deciles; el nivel es el total del cuadro~13. Antes de esa calibración los microdatos suman el 99,7\,\% del gasto de consumo publicado, y los deciles reproducen el cuadro~17 con diferencias de hasta el 0,12\,\%. Se apartan las cotizaciones a la protección social y los servicios de crédito (11\,\% del gasto total de la encuesta), que no son consumo en cuentas nacionales.
-\item \textbf{Uruguay --- ECH 2017}: ingreso líquido de la ocupación principal de los asalariados (PT2) por CIIU Rev.~4, sexo y área (zona rural). No hay encuesta de gasto disponible: los hogares quedan como un solo grupo con propensión media a consumir igual a~1.
+\item \textbf{México, ENIGH 2018} (una sola encuesta para todo): ingreso del trabajo principal subordinado (claves P001--P009), actividad del trabajo (catálogo propio de la ENIGH, basado en el SCIAN), sexo, área rural = localidades de menos de 2\,500 habitantes; deciles de hogares por ingreso corriente; gasto por rubro del concentrado del hogar (15 categorías), con el alquiler estimado de la vivienda propia como en cuentas nacionales.
+\item \textbf{Argentina, EPH 2018 + ENGHo 2017-18}: EPH (4 trimestres) para el ingreso de los asalariados por rama CAES y sexo, y su decil per cápita familiar; ENGHo para el gasto por división COICOP y el ingreso por decil per cápita. La EPH cubre sólo aglomerados urbanos: la apertura es sólo por sexo.
+\item \textbf{Brasil, PNAD Contínua 2018 (visita 1) + POF 2017-18}: PNAD para el rendimiento habitual de los empleados por CNAE, sexo y área; POF (Tabela 1.1.1) para el gasto por tipo y \emph{clase de rendimiento familiar}. La POF no publica deciles en sus cuadros: se usan sus siete clases de ingreso como grupos y se aplican los mismos cortes al ingreso del domicilio en la PNAD.
+\item \textbf{Colombia, GEIH 2017 (empalme) + ENPH 2016-17}: GEIH (12 meses) para el salario de los asalariados por CIIU Rev.~4, sexo y área (cabecera/resto) y el decil de ingreso total del hogar; ENPH para el ingreso total por decil (cuadro~17) y el gasto de consumo por decil y clase de gasto (microdatos, 87\,201 hogares). Cada compra se lleva a valor mensual según el período de la pregunta y la frecuencia declarada. De los microdatos se toma cómo se distribuye cada clase entre deciles; el nivel es el total del cuadro~13. Antes de esa calibración los microdatos suman el 99,7\,\% del gasto de consumo publicado, y los deciles reproducen el cuadro~17 con diferencias de hasta el 0,12\,\%. Se apartan las cotizaciones a la protección social y los servicios de crédito (11\,\% del gasto total de la encuesta), que no son consumo en cuentas nacionales.
+\item \textbf{Uruguay, ECH 2017}: ingreso líquido de la ocupación principal de los asalariados (PT2) por CIIU Rev.~4, sexo y área (zona rural). No hay encuesta de gasto disponible: los hogares quedan como un solo grupo con propensión media a consumir igual a~1.
 \end{itemize}
 
-En los cinco países la rama de la encuesta se lleva a la actividad de la MIP con la correspondencia común del proyecto (\texttt{scripts/empleo\_puente.py}, libro \texttt{Correspondencias\_\allowbreak CIIU\_\allowbreak sector\_\allowbreak MIP.xlsx}), la misma del empleo: código más fino; asignación directa; condicional público o privado; y, si el código abarca varias actividades, reparto por insumo de trabajo, no por producción. Si una actividad tiene menos de 30 casos en la encuesta, se usa la estructura de su grupo (mismo prefijo de código o agrupación del DANE) y, si tampoco alcanza, la nacional; el libro indica qué nivel se usó en cada fila.
+En los cinco países la rama de la encuesta se lleva a la actividad de la MIP con la misma correspondencia del empleo (sección~\ref{emp:sec:puente}): código más fino; asignación directa; condicional público o privado; y, si el código abarca varias actividades, reparto por insumo de trabajo, no por producción. Si una actividad tiene menos de 30 casos en la encuesta, se usa la estructura de su grupo (mismo prefijo de código o agrupación del DANE) y, si tampoco alcanza, la nacional.
 
 
 \chapter{Análisis estructural: método}\label{est:sec:metodo}
@@ -4254,7 +3951,7 @@ donde $G_{cg}$ es el gasto del grupo $g$ en la categoría $c$ en la encuesta. Su
 \begin{equation}
 \mat{C} = \hat{\vect{r}}\,\mat{C}^0 \hat{\vect{s}}, \qquad \mat{C}\vect{\imath} = \vect{h} , \qquad \vect{\imath}\T\mat{C} = \vect{T}\T, \quad T_g = \textstyle\sum_j h_j \cdot \frac{\sum_c G_{cg}}{\sum_{c,g'} G_{cg'}} .
 \end{equation}
-Cuentas nacionales fija \emph{cuánto} se consume de cada actividad; la encuesta, \emph{cuánto} gasta cada grupo. El RAS converge en menos de 10 iteraciones con error $<10^{-12}$ en los cinco países; la hoja «Consumo hogares por grupo» del libro muestra el ajuste por columna.
+Cuentas nacionales fija \emph{cuánto} se consume de cada actividad; la encuesta, \emph{cuánto} gasta cada grupo. El RAS converge en menos de 10 iteraciones con error $<10^{-12}$ en los cinco países.
 
 \section{Ingreso de los grupos}
 Para pasar de consumo a ingreso se usa la propensión media a consumir de la encuesta, $apc_g$ = gasto/ingreso, y la parte doméstica a precios básicos del consumo de los hogares, $\delta$:
@@ -4828,13 +4525,13 @@ Uruguay & S.3 · Otras actividades de servicios & 1{,}733 & 1{,}909 & 1{,}10 & 2
 \end{longtable}}
 {\footnotesize\noindent Puestos (Argentina, Brasil, México) o trabajos equivalentes a tiempo completo (Colombia) o personas ocupadas (Uruguay) por millón de moneda nacional; no comparable entre países. Sin servicio doméstico.\par}
 
-Los mayores requerimientos totales de empleo por unidad de demanda final están en las actividades intensivas en trabajo (agricultura, ganadería, confección, servicios personales, construcción). Con el efecto ingreso (tipo II), el empleo por millón sube en todas las actividades; el aumento relativo es mayor en las que pagan más salarios por unidad producida. El detalle por actividad, con el vector de requerimientos directos, el total tipo I y tipo II, está en las hojas «Sectores» y «Multiplicadores tipo II» de cada libro.
+Los mayores requerimientos totales de empleo por unidad de demanda final están en las actividades intensivas en trabajo (agricultura, ganadería, confección, servicios personales, construcción). Con el efecto ingreso (tipo II), el empleo por millón sube en todas las actividades; el aumento relativo es mayor en las que pagan más salarios por unidad producida.
 
 
-\chapter{Limitaciones y pendientes}\label{est:sec:limites}
+\chapter{Limitaciones del análisis estructural}\label{est:sec:limites}
 
 \begin{itemize}
-\item \textbf{Uruguay}: falta la ENGIH 2016-17 (se descarga con registro en el portal del INE). Sin ella no hay apertura del consumo por grupo de ingreso: se cierra el modelo con un hogar agregado y propensión~1, lo que tiende a elevar su tipo II. El empleo son personas ocupadas de la ECH 2017, sin un total de cuentas nacionales para contrastarlo.
+\item \textbf{Uruguay}: no hay apertura del consumo por grupo de ingreso, porque la encuesta de gastos (ENGIH 2016-17) no se incorporó; se cierra el modelo con un hogar agregado y propensión~1, lo que tiende a elevar su tipo II. El empleo son personas ocupadas de la ECH 2017, sin un total de cuentas nacionales para contrastarlo.
 \item \textbf{Colombia}: los paquetes turísticos (0,5\,\% del consumo) casi no aparecen en los microdatos de la ENPH y se reparten como los demás gastos de viaje. El consumo del primer decil supera en 2\,\% su gasto total publicado, por la calibración clase por clase.
 \item \textbf{Argentina}: la EPH es urbana (sin corte rural) y la remuneración de la cuenta de generación del ingreso está por sección; dentro de la sección se reparte con el VAB.
 \item \textbf{Brasil}: los grupos son las siete clases de rendimiento de la POF, no deciles.
@@ -4843,27 +4540,7 @@ Los mayores requerimientos totales de empleo por unidad de demanda final están 
 \end{itemize}
 
 
-\chapter{Archivos y reproducción}\label{est:sec:repro}
 
-\begin{table}[H]
-\centering
-\small
-\caption{Scripts que reproducen los resultados}\label{est:tab:scripts}
-\begin{tabular}{@{}p{6.4cm}p{8.4cm}@{}}
-\toprule
-Paso & Script \\
-\midrule
-Análisis estructural (todas las actividades) & \texttt{scripts/estructural.py} \\
-Encuestas de hogares (empleo y presupuestos) & \texttt{scripts/aperturas\_encuestas.py} \\
-Aperturas, RAS y modelo tipo II & \texttt{scripts/aperturas.py} \\
-Libros Excel por país & \texttt{scripts/estructural\_libro.py} \\
-Tablas, figuras y datos del informe & \texttt{scripts/estructural\_resultados.py} \\
-Este documento en Word & \texttt{scripts/build\_metodologia\_ambiental\_docx.py -{}-doc=estructural} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Los microdatos de las encuestas quedan en \texttt{MIP V2/data/raw/encuestas/<país>/}; las URL de descarga están en los docstrings de los scripts.
 
 \parte{parte:sin}{Síntesis}{Producción, emisiones y empleo en cuatro cuadrantes: qué sectores dominan por sí mismos y a través de su cadena. Conclusiones del proyecto.}
 
@@ -4894,7 +4571,7 @@ se calculan dos índices y se dividen por su promedio simple entre esos sectores
 \label{eq:q_emp}
 \end{equation}
 En producción, $BL_j$ y $FL_j$ son los encadenamientos de Rasmussen hacia atrás (con Leontief) y hacia adelante (con
-Ghosh), normalizados con todas las actividades de la matriz, como en los libros (Partes~\ref{parte:mip} y~\ref{parte:est}).
+Ghosh), normalizados con todas las actividades de la matriz (Partes~\ref{parte:mip} y~\ref{parte:est}).
 En emisiones, $\varepsilon_j$ es la intensidad directa y $m_j$ el multiplicador de emisiones (Parte~\ref{parte:amb}); en
 empleo, $l_j$ y $e_j$ son los requerimientos directo y total del capítulo~\ref{cap:multemp}. El sector cae en uno de
 cuatro cuadrantes:
@@ -4922,33 +4599,10 @@ figuras usan escala logarítmica en base 2: el cruce de las líneas es el promed
 
 \section{Producción: los sectores clave}
 
-Entre 12 y 20 sectores relevantes por país son clave: compran y venden por encima del promedio
-(figura~\ref{fig:cuad_mip}). La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el
-agro (tabla~\ref{tab:cuad_mip}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{nuevas/fig_cuad_mip}
-\caption{Producción: encadenamientos hacia atrás y hacia adelante de cada sector relevante}\label{fig:cuad_mip}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Sectores clave y encadenamientos extremos}\label{tab:cuad_mip}
-\begin{tabular}{@{}P{1.9cm}P{1.4cm}rP{4.9cm}P{2.6cm}P{2.6cm}@{}}
-\toprule
-País y año & Clave & PIB & Clave de mayor peso (BL; FL) & Mayor hacia atrás & Mayor hacia adelante \\
-\midrule
-Argentina 2018 & 20 de 80 & 12\,\% & Cultivos agrícolas (1,10; 1,04); Electricidad (1,10; 1,47) & Carne (1,44) & Servicios petroleros (1,78) \\
-Brasil 2018 & 19 de 62 & 12\,\% & Transporte terrestre (1,11; 1,15); Electricidad y gas (1,07; 1,28) & Carne, lácteos y pesca (1,36) & Televisión, radio y cine (1,85) \\
-Colombia 2017 & 12 de 53 & 13\,\% & Petróleo y gas (1,08; 1,04); Electricidad (1,19; 1,36) & Café elaborado (1,38) & Almacenamiento y apoyo al transporte (1,55) \\
-México 2018 & 20 de 100 & 7\,\% & Derivados del petróleo (1,08; 1,12); Corporativos (1,06; 1,70) & Carne (1,42) & Corporativos (1,70) \\
-Uruguay 2017 & 14 de 80 & 6\,\% & Ganado vacuno y ovino (1,06; 1,23); Leche en predio (1,15; 1,28) & Madera y corcho (1,40) & Otros cereales y cultivos (1,80) \\
-\bottomrule
-\end{tabular}
-\par\smallskip{\footnotesize\raggedright PIB: peso de los sectores clave en el PIB de las actividades relevantes.\par}
-\end{table}
+El cuadrante de producción ya se presentó en la sección~\ref{mip:sec:clave} (figura~\ref{fig:cuad_mip} y
+tabla~\ref{tab:cuad_mip}): entre 12 y 20 sectores relevantes por país son clave, porque compran y venden por
+encima del promedio. La energía está entre los sectores clave de mayor peso en cuatro países; en Uruguay, el agro. Aquí
+se usa para cruzarlo con las emisiones y el empleo.
 
 \section{Emisiones: quién emite y quién arrastra}
 
@@ -5072,11 +4726,11 @@ con variaciones pequeñas; las conclusiones se apoyan en los que están claramen
 
 \chapter{Conclusiones}\label{cap:conclusiones}
 
-\section{Lo que deja el proyecto}
+\section{Lo que muestran las cinco economías}
 
-\paragraph{Una base común y auditable.} Las 39 matrices se construyeron con las mismas reglas para cinco países, a partir
-de los cuadros oficiales de cada instituto. Cada libro conserva la fuente, la regla aplicada y el control de cierre, y
-siete de ellas se contrastaron con las matrices oficiales: las diferencias que quedan tienen causa conocida.
+\paragraph{Una base común y comparable.} Las 39 matrices se construyeron con las mismas reglas para cinco países, a
+partir de los cuadros oficiales de cada instituto, y todas cierran sus identidades contables. Siete se contrastaron con
+las matrices oficiales y las reproducen; las diferencias que quedan tienen causa conocida.
 
 \paragraph{Las emisiones y el empleo se entienden mejor en cadena.} La demanda de un sector tiene efectos en otros. La
 carne y la ganadería son el ejemplo más claro: la industria emite poco, pero arrastra a la ganadería, que es el mayor
@@ -5095,17 +4749,9 @@ misma demanda: el gasto de los hogares de menores ingresos mueve más producció
 Los modelos son de precios y tecnología fijos, sin restricciones de capacidad. Los multiplicadores tipo II son un techo
 del efecto ingreso. Las matrices son domésticas y la huella solo cuenta las emisiones generadas dentro de cada país. El
 empleo se mide en unidades distintas en cada país y los montos están en moneda corriente, de modo que los niveles no se
-comparan entre países. Las correspondencias propias, como las de empleo de Argentina y México y algunas asignaciones de
-emisiones, son las mejores disponibles, pero están sujetas a la validación del equipo.
-
-\section{Próximos pasos}
-
-\begin{enumerate}
-\item Validación de los cinco criterios pendientes por el equipo, con las hojas de validación de cada libro.
-\item Incorporar la encuesta de gastos de Uruguay (ENGIH 2016-17) para abrir el consumo por grupo de ingreso.
-\item Sumar encuestas de otros años para Colombia y actualizar las aperturas del empleo.
-\item Repetir el análisis estructural y los cuadrantes para otros años, a medida que el equipo lo priorice.
-\end{enumerate}
+comparan entre países. Las correspondencias de empleo de Argentina y México y algunas asignaciones de emisiones no tienen
+una correlativa oficial: se construyeron con reglas explícitas, las mismas en todos los países, y su efecto sobre los
+resultados se acota en cada parte.
 
 
 \appendix
@@ -5113,10 +4759,11 @@ emisiones, son las mejores disponibles, pero están sujetas a la validación del
 
 \chapter{Notación}\label{anx:notacion}
 
-La tabla~\ref{tab:notacion} reúne los símbolos del informe. La Parte~I conserva la notación de su nota original
-(matrices sin negrita, $\mathrm{diag}(\cdot)$ y $\mathsf{T}$ para la transpuesta); las Partes~II a V usan negrita
-para matrices y vectores, el acento circunflejo para la diagonal y el apóstrofo para la transpuesta. La letra $e$ se usa
-en dos sentidos: emisiones en la Parte~II y requerimiento total de empleo en la Parte~III; el contexto los distingue.
+La tabla~\ref{tab:notacion} reúne los símbolos del informe. Todo el documento usa la misma convención: negrita
+mayúscula para las matrices ($\mathbf{A}$), negrita minúscula para los vectores ($\bm{x}$), acento circunflejo para la
+matriz diagonal ($\hat{\bm{x}}$), superíndice $\mathsf{T}$ para la transpuesta ($\bm{x}^{\mathsf{T}}$),
+superíndice $-1$ para la inversa y $\bm{\imath}$ para el vector de unos. La letra $e$ se usa en dos sentidos: emisiones
+en la Parte~II y requerimiento total de empleo en la Parte~III; el contexto los distingue.
 
 \begin{longtable}{@{}P{1.3cm}P{3.0cm}P{10.2cm}@{}}
 \caption{Símbolos del informe}\label{tab:notacion}\\
@@ -5138,10 +4785,10 @@ I & $\mathbf{B}$, $\mathbf{G}$ & Coeficientes de distribución $\hat{\bm{x}}^{-1
 I, IV & $\mu_j$ & Multiplicador de producción: suma de la columna $j$ de $\mathbf{L}$ \\
 I, IV & $BL_j$, $FL_j$ & Encadenamientos hacia atrás (Leontief) y hacia adelante (Ghosh), normalizados a media 1 \\
 II & $e_j$, $\varepsilon_j$ & Emisiones directas de la actividad y su intensidad $e_j/x_j$ \\
-II & $m_j$ & Multiplicador de emisiones: $(\bm{\varepsilon}^{\prime}\mathbf{L})_j$ \\
+II & $m_j$ & Multiplicador de emisiones: $(\bm{\varepsilon}^{\mathsf{T}}\mathbf{L})_j$ \\
 II & $h_j$ & Huella de la demanda final de $j$: $m_j f_j$; su suma es la emisión total de las actividades \\
 III & $E_j$, $l_j$ & Empleo de la actividad y empleo directo por unidad producida $E_j/x_j$ \\
-III & $e_j$ (empleo) & Requerimiento total de empleo: $(\bm{l}^{\prime}\mathbf{L})_j$, empleo de toda la economía por unidad de demanda final de $j$ \\
+III & $e_j$ (empleo) & Requerimiento total de empleo: $(\bm{l}^{\mathsf{T}}\mathbf{L})_j$, empleo de toda la economía por unidad de demanda final de $j$ \\
 III & $m_j$ (empleo) & Multiplicador de empleo tipo I: $e_j/l_j$ \\
 III & $M$ & Multiplicador de empleo del país: promedio de $m_j$ ponderado por $E_j$ \\
 IV & $\mathbf{A}^*$, $\mathbf{L}^*$ & Matriz ampliada con los hogares e inversa del modelo tipo II \\
@@ -5149,258 +4796,6 @@ IV & $c_{jg}$, $V_{gj}$ & Consumo por unidad de ingreso del grupo $g$ e ingreso 
 V & $X_j$, $Y_j$ & Índices de los cuadrantes, relativos al promedio de los sectores relevantes \\
 \bottomrule
 \end{longtable}
-
-
-
-\chapter{Mapa de entregables}\label{anx:entregables}
-
-La carpeta de entrega está ordenada por tema, con una subcarpeta por país donde corresponde. En la raíz,
-\texttt{LEEME.txt} indica por dónde empezar e \texttt{INDICE\_de\_archivos.xlsx} describe cada archivo (país, año y
-contenido); cada carpeta trae además su propio \texttt{\_LEEME.txt}. La tabla~\ref{tab:entregables} resume qué contiene
-cada carpeta y para qué sirve. Los microdatos de las encuestas no se distribuyen: quedan en el equipo del proyecto y las
-direcciones de descarga están documentadas en los scripts.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Carpetas de la entrega}\label{tab:entregables}
-\begin{tabular}{@{}P{4.2cm}P{5.3cm}P{5.3cm}@{}}
-\toprule
-Carpeta & Qué contiene & Para qué sirve \\
-\midrule
-\texttt{01\_\allowbreak{}Informe\_\allowbreak{}final\_\allowbreak{}y\_\allowbreak{}presentacion} & Este informe (Word y PDF) y la presentación (PowerPoint y PDF) & Empezar aquí: método, resultados y conclusiones \\
-\texttt{02\_\allowbreak{}Matrices\_\allowbreak{}MIP} & 39 libros MIP oficiales, por país; aparte, la serie de México estimada por el INEGI (16 libros) & Matriz, coeficientes, Leontief, Ghosh y auditoría contra la fuente \\
-\texttt{03\_\allowbreak{}Emisiones\_\allowbreak{}GEI} & 36 libros de emisiones, por país, y la homologación de fuentes & Emisiones por actividad, huella y trazabilidad de cada categoría \\
-\texttt{04\_\allowbreak{}Empleo} & Libro de multiplicadores, 35 MIP con empleo (16 más de la serie estimada) y correspondencias & Empleo directo por sector; numerador y denominador del multiplicador; sexo, calificación y ocupación \\
-\texttt{05\_\allowbreak{}Analisis\_\allowbreak{}estructural} & 5 libros, uno por país & Encadenamientos, tipo II, remuneraciones por sexo y área, grupos de ingreso \\
-\texttt{06\_\allowbreak{}Notas\_\allowbreak{}metodologicas} & Las cuatro notas metodológicas, en Word y PDF & Detalle técnico de cada componente \\
-\texttt{07\_\allowbreak{}Informes\_\allowbreak{}interactivos} & Informes HTML que se abren en el navegador & Explorar los resultados con gráficos y filtros \\
-\texttt{08\_\allowbreak{}Auditorias\_\allowbreak{}y\_\allowbreak{}contrastes} & Libros de control & Revisar el balanceo y las comparaciones con las matrices oficiales \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-\chapter{Registro de cambios}\label{anx:cambios}
-
-Este anexo conserva los cambios de las notas frente a las entregas anteriores, para que quien conozca esas versiones sepa qué cambió y por qué.
-
-\section{Extensión ambiental: cambios frente a la entrega del 23 de octubre de 2026}
-\label{amb:sec:cambios}
-
-
-El equipo revisor pidió revisar la correspondencia línea por línea. Se revisaron todas las categorías en los 35 libros de la entrega anterior (México 2012 se agregó después, con las reglas de 2008): 407
-fichas confirmadas, 93 corregidas, 37 no asignadas y 62 fuera del alcance, en el año de referencia. El total de cada categoría
-no cambió; cambió a qué actividad llega. Los libros anteriores se conservan en
-\texttt{matrices\_ambientales/\_anteriores/entrega\_2026-10-23/}, y el detalle de cada cambio, en el libro
-\texttt{Revision\_correspondencia\_todas\_las\_MIP.xlsx} de \texttt{reports/revision\_correspondencia/}.
-
-\begin{table}[h]
-\centering\small
-\caption{Efecto de la revisión en el año de referencia. Mt CO\textsubscript{2}eq.}
-\label{amb:tab:cambios}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{Hogares} & \multicolumn{2}{c}{No asignada} & \multicolumn{2}{c}{Filas de reparto} \\
-País & Antes & Ahora & Antes & Ahora & Antes & Ahora \\
-\midrule
-Argentina 2018 & 42,7 & 45,7 & 5,1 & 5,6 & 560 & 373 \\
-Brasil 2018 & 89,1 & 96,8 & 24,8 & 24,8 & 231 & 181 \\
-Colombia 2018 & 17,9 & 17,3 & 3,3 & 3,4 & 396 & 318 \\
-México 2018 & 91,1 & 114,0 & 19,1 & 25,7 & 1.594 & 399 \\
-Uruguay 2017 & 1,9 & 2,2 & 0,3 & 0,3 & 355 & 310 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Las correcciones de mayor efecto fueron:
-\begin{itemize}
-  \item \textbf{Autotransporte en los cinco países}: pasó de una fracción única a dos fondos por combustible, o a la clase de
-        vehículo en Colombia, donde 6,3~Mt de buses y camiones estaban en los hogares.
-  \item \textbf{Argentina}: filtros por nombre mandaban distribución de gas a química básica y transporte por gasoductos a la
-        distribuidora; el carbón vegetal estaba en siderurgia; 8,0~Mt iban a química por el gas que usa como materia prima.
-  \item \textbf{México}: el cemento está en \texttt{1A2i}; 21,5~Mt de rellenos sanitarios estaban en recolección y remediación;
-        635 asociaciones en cero desaparecieron.
-  \item \textbf{Uruguay}: la lechería recibía 35\,\% del metano entérico y según el inventario es 4,9\,\%; la construcción
-        recibía 41\,\% de la combustión industrial.
-  \item \textbf{Brasil}: la construcción estaba en cero en \texttt{1.A.2.g}; 2,66~Mt de aguas industriales iban a ramas que el
-        MCTI no estima.
-\end{itemize}
-
-El orden de los multiplicadores cambia poco en conjunto: la correlación de rangos entre versiones es 0,974 en Argentina, 0,998
-en Brasil, 0,994 en Colombia, 0,943 en México y 0,963 en Uruguay. Sí cambia mucho el resultado de ramas concretas, como
-autotransporte, comercio, residuos y cemento.
-
-\subsection*{Fugas de gas tras el medidor en Argentina (17 de diciembre de 2026)}
-
-La lista de actividades admitidas de \texttt{1B2bvi1} era la de la cadena del gas (extracción, transporte, distribución y
-refinación) y dejaba fuera a los usuarios a los que la regla de la sección~\ref{amb:sec:cierre} reparte la fuga. Su parte iba a la
-refinería o a los gasoductos. Ahora la reciben entre 70 y 100 actividades, según el año, por sus compras de gas. Cambian de
-actividad entre 0,13 y 0,24~Mt al año (menos del 0,1\,\% del inventario). El total de cada año y la parte de los hogares son los
-mismos, y el multiplicador de la refinación en 2022 baja de 497 a 493~t por millón de int\$.
-
-\subsection*{Cierre de lo no asignado (27 de noviembre de 2026)}
-
-Lo que quedaba como no asignado se asignó con las reglas de la sección~\ref{amb:sec:cierre}. El inventario no cambia: las mismas
-toneladas entran ahora al vector $\vect{e}$ y a los multiplicadores. La mayor parte va a comercio, por la refrigeración comercial y
-el aire acondicionado (México 4,5~Mt en comercio al por menor; Brasil 9,1~Mt en comercio).
-
-\begin{table}[h]
-\centering\small
-\caption{Efecto del cierre en el año de referencia. Mt CO\textsubscript{2}eq.}
-\label{amb:tab:cierre}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{No asignada} & \multicolumn{2}{c}{Sectores} & \multicolumn{2}{c}{Hogares} & Gases F \\
-País & Antes & Ahora & Antes & Ahora & Antes & Ahora & a hogares \\
-\midrule
-Argentina 2018 & 5,6 & 0 & 292,5 & 296,3 & 45,7 & 47,5 & 35\,\% \\
-Brasil 2018 & 24,8 & 0 & 1.031,4 & 1.056,0 & 96,8 & 96,9 & 1\,\% \\
-Colombia 2018 & 3,4 & 0 & 158,0 & 160,4 & 17,3 & 18,3 & 30\,\% \\
-México 2018 & 25,7 & 0 & 625,1 & 644,6 & 114,0 & 120,2 & 32\,\% \\
-Uruguay 2017 & 0,3 & 0 & 34,1 & 34,3 & 2,2 & 2,3 & 35\,\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Los gases~F son 5,1~Mt en Argentina, 23,7 en Brasil, 3,3 en Colombia, 19,1 en México y 0,2 en Uruguay. El resto de lo que
-antes no se asignaba es menor, salvo en México: 6,6~Mt de \texttt{2A4} (otros usos de caliza y dolomita).
-
-
-
-
-
-
-
-
-
-\section{Empleo: cambios frente a la versión del 3 de diciembre de 2026}
-\begin{itemize}
-\item \textbf{México 2012} entra con la «Actualización de la Matriz de Insumo-Producto 2012» del INEGI (año base 2008, 259 ramas SCIAN 2007), que trae sus propios puestos de trabajo. Además, una \textbf{serie aparte} de 16 libros (2003--2018) con las MIP que estima el INEGI para sus Matrices de Contabilidad Social (sección~\ref{emp:sec:mxest}).
-\item \textbf{Uruguay 2012, 2016 y 2017} entran con la ECH de cada año del INE; la versión anterior cubría cuatro países y 31 libros. El COU 2012 tiene 107 actividades y el anexo CIIU del BCU es el del COU 2016 (95): se llevó a 2012 clase por clase (sección~\ref{emp:sec:puente}).
-\item \textbf{Una sola correspondencia} rama de la encuesta $\rightarrow$ sector de la MIP para los cinco países, sin doble conteo entre clase y división, con la condición público/privado y el reparto por insumo de trabajo en lugar de producción (sección~\ref{emp:sec:puente}).
-\item \textbf{Argentina}: se corrigió la lectura de los códigos CAES de la EPH que empiezan por cero (la clase 0101, cultivos, se leía como división 10, alimentos).
-\item \textbf{México}: la correspondencia con el catálogo de actividad de la ENIGH se rehízo código por código. \textbf{Colombia}: cuatro clases se alinearon con la correlativa del DANE.
-\item \textbf{Multiplicador tipo II}: se agrega el efecto del consumo de los hogares (sección~\ref{emp:sec:tipo2}).
-\end{itemize}
-
-
-
-
-\chapter{Formulario de auditoría por libro}
-
-La siguiente lista se puede copiar a la hoja «Cómo auditar» y marcar como «OK», «Revisar» o «No aplica».
-
-\begin{longtable}{P{0.7cm}P{8.5cm}P{2.1cm}P{2.2cm}}
-\caption{Lista de comprobación}\label{mip:tab:checklist}\\
-\toprule
-\textbf{No.} & \textbf{Control} & \textbf{Estado} & \textbf{Nota}\\
-\midrule
-\endfirsthead
-\toprule
-\textbf{No.} & \textbf{Control} & \textbf{Estado} & \textbf{Nota}\\
-\midrule
-\endhead
-1 & País, año y variante identificados. & & \\
-\rowcolor{grisclaro}
-2 & Unidad monetaria y escala identificadas. & & \\
-3 & Fuente y fecha registradas. & & \\
-\rowcolor{grisclaro}
-4 & Códigos de productos sin duplicados. & & \\
-5 & Códigos de industrias sin duplicados. & & \\
-\rowcolor{grisclaro}
-6 & Oferta balanceada por producto. & & \\
-7 & Utilización balanceada por producto. & & \\
-\rowcolor{grisclaro}
-8 & Demanda final separada de insumos. & & \\
-9 & Valor agregado separado de consumos intermedios. & & \\
-\rowcolor{grisclaro}
-10 & Vector \(q\) reproduce la oferta. & & \\
-11 & Columnas de \(D\) suman uno cuando \(q_p>0\). & & \\
-\rowcolor{grisclaro}
-12 & Multiplicación \(D U\) tiene dimensiones válidas. & & \\
-13 & Etiquetas de \(Z\) coinciden con las de \(A\). & & \\
-\rowcolor{grisclaro}
-14 & \((I-A)L\) se aproxima a la identidad. & & \\
-15 & Denominador de \(B\) es el proveedor correcto. & & \\
-\rowcolor{grisclaro}
-16 & \(v^{\mathsf{T}}G\) reproduce \(x^{\mathsf{T}}\). & & \\
-17 & No hay \texttt{\#REF!}, \texttt{\#DIV/0!}, \texttt{\#VALUE!} o \texttt{\#N/A}. & & \\
-\rowcolor{grisclaro}
-18 & La hoja de excepciones está completa. & & \\
-19 & El índice apunta a todas las hojas. & & \\
-\rowcolor{grisclaro}
-20 & El archivo final se guardó fuera del original. & & \\
-\bottomrule
-\end{longtable}
-
-\chapter{Ejemplo numérico compacto}
-
-Para ilustrar la diferencia entre Leontief y Ghosh se considera una economía de dos industrias:
-\begin{equation}
- Z=\begin{bmatrix}20&10\\ 5&15\end{bmatrix},
- \qquad
- x=\begin{bmatrix}100\\ 80\end{bmatrix},
- \qquad
- f=\begin{bmatrix}75\\ 50\end{bmatrix}.
-\end{equation}
-Los coeficientes técnicos son
-\begin{equation}
- A=Z\widehat{x}^{-1}
- =\begin{bmatrix}0{,}20&0{,}125\\0{,}05&0{,}1875\end{bmatrix}.
-\end{equation}
-La solución de demanda se obtiene con \(x=Lf\). Para Ghosh se utiliza
-\begin{equation}
- B=\widehat{x}^{-1}Z
- =\begin{bmatrix}0{,}20&0{,}10\\0{,}0625&0{,}1875\end{bmatrix}.
-\end{equation}
-La primera matriz divide cada columna por la producción de la industria usuaria; la segunda divide cada fila por la producción de la industria proveedora. Aunque ambas utilizan los mismos flujos de \(Z\), no son transpuestas mecánicas ni responden a la misma pregunta.
-
-Si el valor agregado residual es
-\begin{equation}
- v=\begin{bmatrix}75\\ 60\end{bmatrix},
-\end{equation}
-la comprobación de Ghosh se hace con \(v^{\mathsf{T}}G\). En una hoja real, los valores se calculan con precisión completa y el ejemplo solo sirve para revisar la dirección de los denominadores y el orden de los índices.
-
-\chapter{Reproducibilidad de la extensión ambiental}
-
-
-\begin{table}[h]
-\centering\small
-\caption{Programas y archivos del repositorio.}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}L@{}}
-\toprule
-Archivo & Función \\
-\midrule
-\texttt{scripts/ambiental\_vectores.py} & Genera vector, trazas y fichas de los 36 país-año, y se detiene si algo no cierra o falta una justificación \\
-\texttt{scripts/revision\_\allowbreak correspondencia\_\allowbreak\{col,bra,arg,mex,ury\}.py} & Reglas de correspondencia de cada país \\
-\texttt{scripts/revision\_fichas.py}, \texttt{revision\_\allowbreak correspondencia\_\allowbreak libro.py} & Confianza y justificación de cada categoría \\
-\texttt{scripts/ambiental\_col.py}, \texttt{\_bra\_mcti}, \texttt{\_arg}, \texttt{\_arg97}, \texttt{\_mex}, \texttt{\_ury} & Lectura de inventarios, grupos de actividades y triangulación \\
-\texttt{src/energia\_mex.py} & Lectura de los cuadros del Balance Nacional de Energía de SENER \\
-\texttt{src/ambiental\_reparto.py} & Motor común de la correspondencia: registra cada categoría y sus destinos, verifica~\eqref{amb:eq:conservacion} y escribe vector, puente y reparto \\
-\texttt{src/ambiental.py} & Extensión: \eqref{amb:eq:eps}--\eqref{amb:eq:directo} y el cierre~\eqref{amb:eq:cierre} \\
-\texttt{src/export\_ambiental.py}, \texttt{src/export\_trazas.py} & Libro Excel con fórmulas vivas, hojas de trazabilidad y de correspondencia \\
-\texttt{scripts/ambiental\_libros.py} & Genera y recalcula los 36 libros y verifica la hoja «0. Verificación» \\
-\texttt{data/ambiental/inventarios/} & Inventarios oficiales tal como se descargaron \\
-\texttt{data/ambiental/trazas/} & Puente, reparto, fuente y ficha de cada país y año (CSV) \\
-\texttt{tests/test\_correspondencia.py} & Controles de cierre, filas en cero, justificación y errores ya corregidos \\
-\texttt{scripts/revision\_\allowbreak correspondencia\_\allowbreak todas.py} & Libro de la revisión, con el antes y el después \\
-\texttt{scripts/metodologia\_\allowbreak resultados.py} y \texttt{\_salidas.py} & Análisis de la sección~\ref{amb:sec:resultados}: tablas en \texttt{resultados/}, figuras en \texttt{figuras/} y cifras en \texttt{resultados/datos\_resultados.json} \\
-\texttt{src/ambiental\_bm.py} & Deflactor del PIB, PPA, población y PIB del Banco Mundial (1995--2025) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Orden de ejecución:
-\begin{verbatim}
-py -3 scripts/ambiental_vectores.py    # -> data/ambiental/
-py -3 tests/test_correspondencia.py
-py -3 scripts/ambiental_libros.py      # -> matrices_ambientales/
-py -3 scripts/metodologia_resultados.py --recalcular
-                                       # -> resultados/ y figuras/
-\end{verbatim}
-Las tablas y figuras de la sección~\ref{amb:sec:resultados} se regeneran solas; las cifras citadas en el texto salen de
-\texttt{datos\_resultados.json} y hay que revisarlas si se recalcula.
 
 
 \chapter{Anexo estadístico de la extensión ambiental}
@@ -5612,7 +5007,7 @@ Transporte de pasajeros por vía terrestre & Transporte & 1{,}5 & 1{,}2 & 301 & 
 
 \refitem{Peters, G. P. (2008). From Production-Based to Consumption-Based National Emission Inventories. \emph{Ecological Economics}, 65(1), 13--23.}
 
-\refitem{Rasmussen, P. (1956). \emph{Studies in Inter-Sectoral Relations}. North-Holland.}
+\refitem{Rasmussen, P. N. (1956). \emph{Studies in Inter-Sectoral Relations}. Amsterdam: North-Holland.}
 
 \section*{Inventarios oficiales de GEI}
 

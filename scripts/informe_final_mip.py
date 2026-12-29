@@ -1,0 +1,672 @@
+"""
+Parte I del informe final: las matrices insumo-producto, método y resultados.
+
+Reemplaza la nota técnica de septiembre (que describía el repositorio y el formato de los libros) por un texto de
+método y resultados. Las cifras salen de los reportes del proyecto:
+    reports/comparacion_dom_total.csv   multiplicadores doméstico y total, contenido importado, sectores clave
+    reports/estado_ras.csv, ras_celdas.csv   cómo se cerró cada cuadro y cuánto movió el RAS
+    reports/validacion_oficiales.csv, multiplicadores_oficiales.csv   contraste con las matrices de los institutos
+    output/presentacion/cuadrantes.json   sectores clave del año del análisis estructural
+El sesgo de la proporcionalidad viene de reports/sesgo_proporcionalidad.md y la validación de Uruguay 2016 de
+reports/uruguay_validacion.md (tablas de esos documentos).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from informe_final import AZ, CIE, COLOR, GRI, MAR, NAR, PA, QD, ROOT, _mpl, es, guardar, pc, tx
+
+R = ROOT / "reports"
+D = pd.read_csv(R / "comparacion_dom_total.csv")
+D["pais"] = D["pais"].replace({"Mexico": "México"})
+# México: la serie usa las MIP oficiales; la reconstruida desde el COU 2013 queda como contraste
+SERIE = D[~((D.pais == "México") & (D.variante == "COU · medido"))].copy()
+RAS = pd.read_csv(R / "ras_celdas.csv").drop_duplicates(["pais", "anio"])
+EST = pd.read_csv(R / "estado_ras.csv")
+VAL = pd.read_csv(R / "validacion_oficiales.csv")
+MOF = pd.read_csv(R / "multiplicadores_oficiales.csv", encoding="utf-8")
+MOF["ad"] = MOF.dif_pct.abs()
+
+# reports/sesgo_proporcionalidad.md: multiplicador medio con proporcionalidad y con el dato medido
+SESGO = [("México", 2013, 1.6032, 1.5174), ("Uruguay", 2017, 1.6689, 1.6023), ("Colombia", 2020, 1.7728, 1.7046),
+         ("Colombia", 2019, 1.7553, 1.7073), ("Brasil", 2015, 1.8411, 1.8118), ("Brasil", 2010, 1.8372, 1.8132)]
+# reports/uruguay_validacion.md
+URU16 = {"vbp": (2778445, 2778447), "vab": (1544203, 1544182), "ci": 2.25}
+
+FUENTE = {"Argentina": "INDEC", "Brasil": "IBGE", "Colombia": "DANE", "México": "INEGI", "Uruguay": "BCU"}
+ORIGEN = {"Argentina": "Medido en 1997 (MIPAr97); proporcionalidad en 2004 y 2018--2023",
+          "Brasil": "Medido en 2010 y 2015 (matrices del IBGE); proporcionalidad en los otros diez años",
+          "Colombia": "Medido en 2014--2023 (matriz de utilización nacional e importada del DANE); 2024 con la estructura de 2023",
+          "México": "Medido: las cuatro MIP oficiales del INEGI y el COU 2013, que separa el origen",
+          "Uruguay": "Medido en 2017 (BCU); proporcionalidad en 2012 y 2016"}
+
+
+def anios(p: str) -> str:
+    a = sorted(SERIE[SERIE.pais == p].anio.unique())
+    tramos, ini = [], a[0]
+    for k in range(1, len(a) + 1):
+        if k == len(a) or a[k] != a[k - 1] + 1:
+            fin = a[k - 1]
+            tramos.append(str(ini) if ini == fin else f"{ini}--{fin}")
+            if k < len(a):
+                ini = a[k]
+    return ", ".join(tramos)
+
+
+# ═══════════════════════════════════════════ figuras ═══════════════════════════════════════════
+
+def fig_flujo():
+    plt = _mpl()
+    from matplotlib.patches import FancyBboxPatch
+    pasos = [("Cuadro de oferta\ny utilización", "precios de comprador"), ("Precios básicos", "se retiran impuestos\ny márgenes"),
+             ("Nacional e\nimportado", "dato medido o\nproporcionalidad"), ("Cierre del cuadro", "sin ajuste, discrepancia\no RAS"),
+             ("Matriz simétrica", "Z = D U (modelo D)"), ("Análisis", "A, L, B, G,\nmultiplicadores")]
+    fig, ax = plt.subplots(figsize=(7.2, 1.9))
+    w, h, g = 1.0, 0.92, 0.22
+    for k, (t, s) in enumerate(pasos):
+        x0 = k * (w + g)
+        col = MAR if k in (0, 5) else AZ
+        ax.add_patch(FancyBboxPatch((x0, 0), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc=col, ec="none"))
+        ax.text(x0 + w / 2, h * 0.66, t, ha="center", va="center", color="white", fontsize=8.6, fontweight="bold", linespacing=1.05)
+        ax.text(x0 + w / 2, h * 0.22, s, ha="center", va="center", color="#DCEAF5", fontsize=7.2, linespacing=1.05)
+        if k < len(pasos) - 1:
+            ax.annotate("", xy=(x0 + w + g - 0.03, h / 2), xytext=(x0 + w + 0.03, h / 2),
+                        arrowprops=dict(arrowstyle="-|>", color=GRI, lw=1.0))
+    ax.set_xlim(-0.05, len(pasos) * (w + g) - g + 0.05)
+    ax.set_ylim(-0.05, h + 0.05)
+    ax.axis("off")
+    guardar(fig, "fig_mip_flujo")
+    plt.close(fig)
+
+
+def fig_multiplicadores():
+    plt = _mpl()
+    fig, ax = plt.subplots(figsize=(6.6, 3.1))
+    for p in PA:
+        s = SERIE[SERIE.pais == p].sort_values("anio")
+        ax.plot(s.anio, s.dom_mult_medio, color=COLOR[p], lw=1.4, marker="o", ms=4.2, label=p, zorder=3)
+        u = s.iloc[-1]
+        ax.text(u.anio + 0.5, u.dom_mult_medio, p, color=COLOR[p], fontsize=8.6, va="center", fontweight="bold")
+    ax.set_xlim(1996, 2028)
+    ax.set_ylim(1.38, 1.95)
+    ax.set_yticks(np.arange(1.4, 1.96, 0.1), [es(v, 1) for v in np.arange(1.4, 1.96, 0.1)])
+    ax.set_xticks([1997, 2004, 2008, 2012, 2016, 2020, 2024])
+    ax.grid(axis="y", color="#E3E9EF", lw=0.6)
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+    ax.set_ylabel("Multiplicador medio de producción")
+    guardar(fig, "fig_mip_mult")
+    plt.close(fig)
+
+
+def figuras():
+    fig_flujo()
+    fig_multiplicadores()
+
+
+# ═══════════════════════════════════════════ tablas ═══════════════════════════════════════════
+
+def tabla_cobertura() -> str:
+    modo = {"no hizo falta": "sin ajuste", "discrepancia": "discrepancia", "RAS": "RAS"}
+    filas = []
+    for p in PA:
+        s = SERIE[SERIE.pais == p]
+        dims = sorted(s.n.unique())
+        dim = str(dims[0]) if len(dims) == 1 else f"{dims[0]}--{dims[-1]}"
+        e = EST[EST.pais.replace({"Mexico": "México"}) == p]
+        cierre = ", ".join(f"{modo[m]} {c}" for m, c in e.modo.value_counts().reindex(list(modo)).dropna().astype(int).items())
+        if p == "México":
+            cierre = "las cuatro oficiales vienen cerradas; el COU 2013 cerraba sin ajuste"
+        filas.append(f"{p} & {FUENTE[p]} & {anios(p)} & {len(s) + (1 if p == 'México' else 0)} & {dim} & {ORIGEN[p]} & {cierre} \\\\")
+    return "\n".join(filas)
+
+
+def tabla_multiplicadores() -> str:
+    filas = []
+    for p in PA:
+        s = SERIE[SERIE.pais == p].sort_values("anio")
+        for _, r in s.iterrows():
+            filas.append(f"{p if r.anio == s.anio.min() else ''} & {r.anio} & {r.n} & {es(r.dom_mult_medio, 3)} & {es(r.tot_mult_medio, 3)} & "
+                         f"{es(r.dif_mult_medio_pct, 1)}\\,\\% & {es(r.importado_pct, 1)}\\,\\% & {r.dom_claves} \\\\")
+        filas.append("\\addlinespace[2pt]")
+    return "\n".join(filas[:-1])
+
+
+def tabla_cuadrante() -> str:
+    filas = []
+    for p in PA:
+        v = QD[p]
+        r = v["mip"]["resumen"]["Clave"]
+        claves = sorted([t for t in v["mip"]["puntos"] if t["q"] == "Clave"], key=lambda t: -t["w"])[:3]
+        bl = max(v["mip"]["puntos"], key=lambda t: t["x"])
+        fl = max(v["mip"]["puntos"], key=lambda t: t["y"])
+        filas.append(f"{p} {v['anio']} & {r['n']} de {v['mip']['n']} & {pc(r['peso'])} & {', '.join(tx(t['n']) for t in claves)} & "
+                     f"{tx(bl['n'])} ({es(bl['x'], 2)}) & {tx(fl['n'])} ({es(fl['y'], 2)}) \\\\")
+    return "\n".join(filas)
+
+
+def tabla_oficiales() -> str:
+    filas = []
+    for (p, a), g in MOF.groupby(["pais", "anio"], sort=False):
+        p = p.replace("Mexico", "México")
+        for obj, h in g.groupby("objeto", sort=False):
+            fuente = h.fuente.iloc[0].split(",")[0].split("(")[0].strip()
+            filas.append(f"{p} {a} & {fuente} & {obj} & {len(h)} & {es(h.mult_nuestro.mean(), 3)} & {es(h.mult_oficial.mean(), 3)} & "
+                         f"{es(h.ad.mean(), 2)}\\,\\% & {es(h.ad.max(), 1)}\\,\\% \\\\")
+    return "\n".join(filas)
+
+
+# ═══════════════════════════════════════════ texto ═══════════════════════════════════════════
+
+def parte_mip() -> str:
+    figuras()
+    s = SERIE
+    n_lib = len(D)
+    medido = {"Argentina": [1997], "Brasil": [2010, 2015], "Colombia": list(range(2014, 2024)), "México": [2008, 2012, 2013, 2018],
+              "Uruguay": [2017]}
+    n_medido = sum(len(v) for v in medido.values()) + 1  # + México 2013 desde el COU
+    modos = EST.modo.value_counts()
+    ras_ar, ras_co = RAS[(RAS.pais == "Argentina") & (RAS.anio == 1997)].iloc[0], RAS[(RAS.pais == "Colombia") & (RAS.anio == 2023)].iloc[0]
+    ult = {p: s[s.pais == p].sort_values("anio").iloc[-1] for p in PA}
+    rng = lambda col: (min(s[col]), max(s[col]))  # noqa: E731
+    dif = {p: s[s.pais == p].dif_mult_medio_pct for p in PA}
+    mx = s[s.pais == "México"].sort_values("anio")
+    br = s[s.pais == "Brasil"].sort_values("anio")
+    co = s[s.pais == "Colombia"].sort_values("anio")
+    ar = s[s.pais == "Argentina"].sort_values("anio")
+    ar97 = VAL[VAL.caso == "Argentina 1997"].iloc[0]
+    mof = lambda p, a, o: MOF[(MOF.pais.replace({"Mexico": "México"}) == p) & (MOF.anio == a) & (MOF.objeto == o)]  # noqa: E731
+    br_l = VAL[(VAL.caso == "Brasil 2015") & (VAL.objeto == "L")].iloc[0]
+    mx13 = D[(D.pais == "México") & (D.anio == 2013)]
+    mx_cou, mx_of = mx13[mx13.variante == "COU · medido"].iloc[0], mx13[mx13.variante != "COU · medido"].iloc[0]
+    sesgo = "\n".join(f"{p} {a} & {es(c, 4)} & {es(m, 4)} & +{es(100 * (c / m - 1), 2)}\\,\\% \\\\" for p, a, c, m in SESGO)
+    nmin = min(QD[p]["mip"]["resumen"]["Clave"]["n"] for p in PA)
+    nmax = max(QD[p]["mip"]["resumen"]["Clave"]["n"] for p in PA)
+    ind = {p: QD[p]["mip"]["resumen"]["Independiente"]["peso"] for p in PA}
+    return rf"""
+\chapter{{Qué es una matriz insumo-producto y de dónde sale}}\label{{mip:cap:intro}}
+
+Una matriz insumo-producto (MIP) cuenta quién le compra a quién dentro de una economía. Cada columna es una actividad
+y muestra qué compró para producir: insumos de las demás actividades, insumos importados, impuestos y el valor agregado
+que pagó a sus trabajadores y a su capital. Cada fila muestra a quién le vendió esa actividad, ya sea a otras
+actividades como insumo o a la demanda final (los hogares, el gobierno, la inversión y las exportaciones). Con esa
+red se puede seguir el efecto de una compra: cuando alguien demanda un producto, su productor compra insumos, sus
+proveedores compran los suyos, y así sucesivamente. Los multiplicadores resumen la suma de todas esas rondas.
+
+Pocos institutos publican la MIP cada año. Lo que sí publican, y con más frecuencia, son los \emph{{cuadros de oferta y
+utilización}} (COU), que describen la economía por productos: qué actividad produce cada producto, cuánto se importa y
+quién lo usa. La MIP se deriva de esos cuadros. Por eso este proyecto parte de los COU oficiales de cada país y los
+transforma en matrices simétricas actividad $\times$ actividad siguiendo el \emph{{Handbook on Supply, Use and
+Input-Output Tables}} de Naciones Unidas (2018). Cuando el instituto publica la MIP, como el INEGI en México, se usa
+la suya y se contrasta con la reconstruida.
+
+\begin{{figure}}[H]
+\centering
+\includegraphics[width=\linewidth]{{nuevas/fig_mip_flujo}}
+\caption{{Del cuadro de oferta y utilización a la matriz insumo-producto}}\label{{mip:fig:flujo}}
+\end{{figure}}
+
+La figura~\ref{{mip:fig:flujo}} resume el camino. Primero se llevan las transacciones a precios básicos, quitando los
+impuestos y los márgenes de comercio y transporte. Después se separa lo que cada actividad compró de producción
+nacional de lo que compró importado. Luego se verifica que el cuadro cierre (que la oferta de cada producto sea igual a
+su uso) y, con el cuadro cerrado, se construye la matriz simétrica. De ella salen los coeficientes técnicos, las
+inversas de Leontief y de Ghosh y los multiplicadores. Los capítulos siguientes recorren cada paso con sus fórmulas y
+terminan con lo que las 39 matrices muestran.
+
+\section{{Las 39 matrices}}
+
+La tabla~\ref{{mip:tab:cobertura}} resume qué hay por país. Son {n_lib} matrices de {s.groupby(['pais', 'anio']).ngroups} país-año
+entre 1997 y 2024: México 2013 tiene dos versiones, la oficial del INEGI y la reconstruida desde su COU, que se conserva
+porque sirve para comprobar el método (sección~\ref{{mip:sec:oficiales}}). Todas son actividad $\times$ actividad, a
+precios básicos y en moneda corriente del año.
+
+\begin{{table}}[H]
+\centering
+\footnotesize\setlength{{\tabcolsep}}{{3pt}}
+\caption{{Las matrices de cada país}}\label{{mip:tab:cobertura}}
+\begin{{tabular}}{{@{{}}P{{1.5cm}}P{{1.1cm}}P{{1.9cm}}P{{0.9cm}}P{{1.2cm}}P{{4.6cm}}P{{3.0cm}}@{{}}}}
+\toprule
+País & Fuente & Años & Matrices & Actividades & Origen de los insumos & Cierre del cuadro \\
+\midrule
+{tabla_cobertura()}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Origen de los insumos: si la separación entre insumo nacional e importado viene medida por el instituto o se estima con el supuesto de proporcionalidad (sección~\ref{{mip:sec:origen}}). Cierre del cuadro: número de matrices que cerraban sin ajuste, que anotan un residuo como discrepancia estadística o que necesitaron el balanceo RAS (sección~\ref{{mip:sec:cierre}}).\par}}
+\end{{table}}
+
+Aparte de estas 39, el informe usa una serie de 16 matrices de México para 2003--2018 que estima el INEGI como
+estadística experimental. Se presentan como serie separada en la Parte~\ref{{parte:emp}} y no se mezclan con las
+oficiales.
+
+\section{{Qué matriz es: la versión doméstica}}
+
+Una MIP puede presentarse de dos maneras. En la \emph{{versión total}}, cada celda suma lo que una actividad compró a otra
+sin importar si el insumo se produjo en el país o afuera. En la \emph{{versión doméstica}}, las celdas solo llevan insumo
+nacional, y lo importado se registra en una fila aparte, junto al valor agregado, como un costo más de cada actividad.
+Este proyecto usa la doméstica, que es la que publican el INDEC, el INEGI y el BCU y la que recomienda el Handbook para
+el análisis (§12.82): si los insumos importados quedan dentro de la matriz, el modelo supone que al crecer la demanda
+también crece la producción de lo que en realidad se importa, y los multiplicadores se inflan. Con la versión doméstica,
+un multiplicador mide cuánta producción se genera \emph{{dentro}} del país.
+
+\chapter{{Del cuadro de oferta y utilización a la matriz simétrica}}\label{{mip:cap:metodo}}
+
+\section{{Notación}}
+
+En toda esta parte, las matrices van en negrita mayúscula y los vectores en negrita minúscula. El acento circunflejo
+convierte un vector en matriz diagonal ($\hat{{\bm{{x}}}}$ tiene los valores de $\bm{{x}}$ en la diagonal y ceros fuera),
+el superíndice $\mathsf{{T}}$ indica la transpuesta y $\bm{{\imath}}$ es un vector de unos, que sirve para sumar filas o
+columnas. La economía tiene $n$ productos y $m$ actividades; los índices $i$ y $j$ recorren actividades y $p$, productos.
+
+\begin{{table}}[H]
+\centering
+\small
+\caption{{Objetos del cálculo}}\label{{mip:tab:objetos}}
+\begin{{tabular}}{{@{{}}llP{{9.6cm}}@{{}}}}
+\toprule
+Objeto & Dimensión & Qué representa \\
+\midrule
+$\mathbf{{V}}$ & $m \times n$ & Producción: cuánto produce cada actividad de cada producto \\
+$\bm{{q}}$ & $n \times 1$ & Producción total de cada producto \\
+$\mathbf{{U}}$ & $n \times m$ & Utilización intermedia: cuánto usa cada actividad de cada producto \\
+$\mathbf{{Y}}$ & $n \times k$ & Demanda final por producto, en $k$ componentes \\
+$\mathbf{{D}}$ & $m \times n$ & Cuotas de mercado: qué parte de cada producto produce cada actividad \\
+$\mathbf{{Z}}$ & $m \times m$ & Transacciones intermedias entre actividades \\
+$\bm{{x}}$, $\bm{{f}}$, $\bm{{v}}$ & $m \times 1$ & Producción, demanda final y valor agregado de cada actividad \\
+$\mathbf{{A}}$, $\mathbf{{L}}$ & $m \times m$ & Coeficientes técnicos e inversa de Leontief \\
+$\mathbf{{B}}$, $\mathbf{{G}}$ & $m \times m$ & Coeficientes de distribución e inversa de Ghosh \\
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+
+\section{{Las identidades de partida}}
+
+El COU se apoya en dos igualdades. Por producto, todo lo que se ofrece (producción nacional más importaciones) se usa
+como insumo o en la demanda final:
+\begin{{equation}}
+\bm{{q}} + \bm{{m}} = \mathbf{{U}}\bm{{\imath}} + \mathbf{{Y}}\bm{{\imath}},
+\label{{mip:eq:producto}}
+\end{{equation}}
+donde $\bm{{m}}$ son las importaciones de cada producto. Por actividad, lo que se produce paga los insumos y el valor
+agregado:
+\begin{{equation}}
+\bm{{x}}^{{\mathsf{{T}}}} = \bm{{\imath}}^{{\mathsf{{T}}}}\mathbf{{U}} + \bm{{v}}^{{\mathsf{{T}}}}.
+\label{{mip:eq:actividad}}
+\end{{equation}}
+Las dos tienen que cumplirse a la vez y en la misma valoración. Que se cumpla una no garantiza la otra: una matriz puede
+cerrar por actividad y no por producto si alguna columna del cuadro quedó mal leída.
+
+\section{{Precios básicos}}\label{{mip:sec:valoracion}}
+
+Los institutos publican la utilización a precios de comprador, que incluyen los impuestos sobre los productos y los
+márgenes de comercio y transporte. Para la MIP se necesitan precios básicos, que son los que recibe el productor:
+\begin{{equation}}
+\mathbf{{U}}^{{\mathrm{{pc}}}} = \mathbf{{U}}^{{\mathrm{{pb}}}} + \mathbf{{T}} + \mathbf{{M}}^{{\mathrm{{com}}}} + \mathbf{{M}}^{{\mathrm{{tr}}}},
+\label{{mip:eq:valoracion}}
+\end{{equation}}
+donde $\mathbf{{T}}$ son los impuestos netos de subsidios y $\mathbf{{M}}^{{\mathrm{{com}}}}$ y $\mathbf{{M}}^{{\mathrm{{tr}}}}$, los
+márgenes. Los márgenes no desaparecen: se suman a la fila del comercio y del transporte, que son las actividades que los
+producen. Cuando el instituto publica estas matrices celda a celda (Argentina 1997, Brasil 2010 y 2015, México 2013 y
+Colombia, que ya publica a precios básicos), se usan tal cual. Cuando solo publica el total por producto, se reparte en
+proporción a la utilización de cada fila (Handbook, §7.76). Este reparto tiene poco efecto: es dos órdenes de magnitud
+menor que el del paso siguiente.
+
+\section{{Insumo nacional e insumo importado}}\label{{mip:sec:origen}}
+
+La celda del cuadro que cruza un producto con una actividad dice cuánto de ese producto usó la actividad, pero no qué
+parte era nacional. Para la versión doméstica hay que separarlo. Si el instituto publica la matriz de importaciones, se
+usa el dato. Si no, se aplica el supuesto de proporcionalidad del Handbook (§8.33): cada actividad importa la misma
+fracción de un producto que la economía en su conjunto,
+\begin{{equation}}
+u^{{\mathrm{{nac}}}}_{{pj}} = \frac{{q_p}}{{q_p + m_p}}\, u_{{pj}}, \qquad u^{{\mathrm{{imp}}}}_{{pj}} = u_{{pj}} - u^{{\mathrm{{nac}}}}_{{pj}}.
+\label{{mip:eq:proporcionalidad}}
+\end{{equation}}
+Si el 90\,\% de las computadoras que se usan en el país son importadas, se supone que cada actividad que compra
+computadoras importa el 90\,\% de las suyas.
+
+El supuesto se puede poner a prueba donde el instituto mide el dato: basta con construir el mismo año por los dos
+caminos. La tabla~\ref{{mip:tab:sesgo}} muestra el resultado. La proporcionalidad siempre falla en la misma dirección:
+deja insumo importado dentro de la matriz nacional y eleva el multiplicador medio entre 1 y 6\,\%. Por eso se buscó el
+dato medido antes de suponer, y hoy {n_medido} de las {n_lib} matrices tienen el origen medido.
+
+\begin{{table}}[H]
+\centering
+\small
+\caption{{Cuánto eleva la proporcionalidad el multiplicador medio}}\label{{mip:tab:sesgo}}
+\begin{{tabular}}{{@{{}}lrrr@{{}}}}
+\toprule
+País y año & Con proporcionalidad & Con el dato medido & Diferencia \\
+\midrule
+{sesgo}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Multiplicador medio de producción de la versión doméstica, construido con el mismo cuadro por los dos caminos.\par}}
+\end{{table}}
+
+Colombia permite ver el mecanismo completo, porque el DANE publica la matriz nacional y la total. Construida con
+proporcionalidad, la matriz nacional de 2019 queda 3,8\,\% por encima del cuadro del DANE y el insumo importado, 21,7\,\%
+por debajo: es el mismo dinero mal ubicado. Construida con la matriz de utilización nacional e importada del DANE,
+reproduce su cuadro al peso.
+
+\section{{La matriz simétrica}}\label{{mip:sec:modeloD}}
+
+El COU es rectangular (productos por actividades) y la MIP es cuadrada (actividades por actividades). Para pasar de uno
+a otra hay que decidir a qué actividad atribuir el uso de cada producto, porque un mismo producto puede venir de varias
+actividades. Se usa el \emph{{modelo D}} del Handbook, el de estructura fija de ventas por producto: cada producto se
+reparte entre las actividades que lo producen según su cuota de mercado, sin importar quién lo compra. Es el método del
+INDEC y del BCU y nunca produce negativos. Primero se calculan la producción por producto y las cuotas de mercado,
+\begin{{equation}}
+\bm{{q}} = \mathbf{{V}}^{{\mathsf{{T}}}}\bm{{\imath}}, \qquad \mathbf{{D}} = \mathbf{{V}}\hat{{\bm{{q}}}}^{{-1}},
+\label{{mip:eq:D}}
+\end{{equation}}
+de modo que $d_{{ip}}$ es la parte del producto $p$ que produce la actividad $i$ y cada columna de $\mathbf{{D}}$ suma uno.
+Con ellas, la utilización nacional se convierte en transacciones entre actividades y la demanda final se lleva a la
+misma dimensión:
+\begin{{equation}}
+\mathbf{{Z}} = \mathbf{{D}}\,\mathbf{{U}}^{{\mathrm{{nac}}}}, \qquad \bm{{f}} = \mathbf{{D}}\,\mathbf{{Y}}^{{\mathrm{{nac}}}}\bm{{\imath}}.
+\label{{mip:eq:Z}}
+\end{{equation}}
+La utilización importada no entra en $\mathbf{{Z}}$: se suma por columna y forma la fila de consumo intermedio importado,
+$\bm{{z}}^{{\mathrm{{imp}}\,\mathsf{{T}}}} = \bm{{\imath}}^{{\mathsf{{T}}}}\mathbf{{U}}^{{\mathrm{{imp}}}}$. Como las columnas de
+$\mathbf{{D}}$ suman uno, da lo mismo sumar antes o después de transformar.
+
+La MIP queda armada así: arriba, $\mathbf{{Z}}$ y la demanda final; abajo de $\mathbf{{Z}}$, la fila de insumos importados, los
+impuestos sobre los productos y el valor agregado. Cada fila y cada columna suman la producción de la actividad:
+\begin{{equation}}
+\bm{{x}} = \mathbf{{Z}}\bm{{\imath}} + \bm{{f}}, \qquad \bm{{x}}^{{\mathsf{{T}}}} = \bm{{\imath}}^{{\mathsf{{T}}}}\mathbf{{Z}} + \bm{{z}}^{{\mathrm{{imp}}\,\mathsf{{T}}}} + \bm{{t}}^{{\mathsf{{T}}}} + \bm{{v}}^{{\mathsf{{T}}}}.
+\label{{mip:eq:cierre}}
+\end{{equation}}
+
+Los valores negativos que publica la fuente, como la variación de existencias cuando hay desacumulación, se conservan con
+su valor exacto. Caen en la demanda final y no en el consumo intermedio, de modo que $\mathbf{{Z}}$ queda sin negativos
+sin tocar ninguna celda del cuadro oficial.
+
+\section{{El cierre del cuadro}}\label{{mip:sec:cierre}}
+
+Antes de transformar, el cuadro tiene que cerrar: la identidad~\eqref{{mip:eq:producto}} debe cumplirse para cada producto.
+Se dieron tres situaciones:
+
+\begin{{itemize}}
+\item \textbf{{El cuadro cierra solo}} ({modos.get('no hizo falta', 0)} matrices). No se toca nada.
+\item \textbf{{Queda un residuo pequeño}} ({modos.get('discrepancia', 0)} matrices). Se anota en una columna de demanda
+final llamada discrepancia estadística, como hacen las cuentas nacionales. Ninguna celda leída cambia, así que la
+matriz se puede rehacer a mano desde el cuadro.
+\item \textbf{{El residuo es grande}} ({modos.get('RAS', 0)} matrices). Si supera el 2\,\% de la oferta de algún producto, se
+ajusta la utilización con el método RAS.
+\end{{itemize}}
+
+El RAS escala la matriz por filas y por columnas, alternadamente, hasta que cada fila sume la oferta de su producto y
+cada columna, el consumo intermedio de su actividad. Partiendo de la matriz observada $\mathbf{{U}}^{{(0)}}$, cada vuelta hace
+\begin{{equation}}
+\mathbf{{U}}^{{(k+1)}} = \hat{{\bm{{r}}}}^{{(k)}}\,\mathbf{{U}}^{{(k)}}\,\hat{{\bm{{s}}}}^{{(k)}},
+\label{{mip:eq:ras}}
+\end{{equation}}
+donde $\bm{{r}}^{{(k)}}$ corrige las filas y $\bm{{s}}^{{(k)}}$ las columnas, hasta que el error queda por debajo de $10^{{-12}}$.
+Las celdas en cero siguen en cero y los negativos se apartan del ajuste y se devuelven luego con su valor, porque el
+método es multiplicativo.
+
+Solo dos matrices lo necesitaron, y en las dos el ajuste es chico (tabla~\ref{{mip:tab:ras}}). En Argentina 1997 mueve
+{es(ras_ar.mueve_pct, 2)}\,\% del valor de la utilización y cambia el multiplicador medio en {es(abs(ras_ar.mult_dif_pct), 3)}\,\%;
+en Colombia 2023, que es un año provisional del DANE, {es(ras_co.mueve_pct, 2)}\,\% y {es(abs(ras_co.mult_dif_pct), 3)}\,\%.
+Ningún sector cambia su multiplicador en más de {es(max(ras_ar.peor_sector_dif_pct, ras_co.peor_sector_dif_pct), 2)}\,\%.
+
+\begin{{table}}[H]
+\centering
+\small
+\caption{{Las dos matrices que necesitaron balanceo}}\label{{mip:tab:ras}}
+\begin{{tabular}}{{@{{}}lrrrrr@{{}}}}
+\toprule
+Matriz & Desbalance inicial & Iteraciones & Valor movido & Cambio del multiplicador & Mayor cambio sectorial \\
+\midrule
+Argentina 1997 & {es(ras_ar.desbalance_entrada_pct, 1)}\,\% & {ras_ar.iteraciones} & {es(ras_ar.mueve_pct, 2)}\,\% & {es(ras_ar.mult_dif_pct, 3)}\,\% & {es(ras_ar.peor_sector_dif_pct, 2)}\,\% \\
+Colombia 2023 & {es(ras_co.desbalance_entrada_pct, 1)}\,\% & {ras_co.iteraciones} & {es(ras_co.mueve_pct, 2)}\,\% & {es(ras_co.mult_dif_pct, 3)}\,\% & {es(ras_co.peor_sector_dif_pct, 2)}\,\% \\
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Desbalance inicial: mayor diferencia entre oferta y uso de un producto, en \% de su oferta. Valor movido: suma de los cambios absolutos sobre el total de la utilización.\par}}
+\end{{table}}
+
+\chapter{{Coeficientes, Leontief y Ghosh}}\label{{mip:cap:analisis}}
+
+\section{{Coeficientes técnicos y la inversa de Leontief}}
+
+Dividir cada columna de $\mathbf{{Z}}$ por la producción de su actividad da los coeficientes técnicos: $a_{{ij}}$ es lo que
+la actividad $j$ compra a la actividad $i$ por cada peso que produce,
+\begin{{equation}}
+\mathbf{{A}} = \mathbf{{Z}}\hat{{\bm{{x}}}}^{{-1}}, \qquad a_{{ij}} = \frac{{z_{{ij}}}}{{x_j}}.
+\label{{mip:eq:A}}
+\end{{equation}}
+Cada columna de $\mathbf{{A}}$ es la estructura de costos de una actividad. Reemplazando en la identidad por filas,
+$\bm{{x}} = \mathbf{{A}}\bm{{x}} + \bm{{f}}$, y despejando,
+\begin{{equation}}
+\bm{{x}} = (\mathbf{{I}} - \mathbf{{A}})^{{-1}}\bm{{f}} = \mathbf{{L}}\bm{{f}}.
+\label{{mip:eq:L}}
+\end{{equation}}
+$\mathbf{{L}}$ es la inversa de Leontief. Su elemento $l_{{ij}}$ dice cuánto tiene que producir la actividad $i$, sumando
+todas las rondas de compras, para que la demanda final de $j$ aumente en un peso. La inversa existe y no tiene negativos
+porque las columnas de $\mathbf{{A}}$ suman menos de uno: ninguna actividad gasta en insumos nacionales más de lo que
+produce.
+
+\section{{Multiplicadores de producción}}
+
+El multiplicador de producción de la actividad $j$ es la suma de su columna de $\mathbf{{L}}$,
+\begin{{equation}}
+\mu_j = \sum_i l_{{ij}} = (\bm{{\imath}}^{{\mathsf{{T}}}}\mathbf{{L}})_j .
+\label{{mip:eq:mult}}
+\end{{equation}}
+Un multiplicador de 1,8 quiere decir que un peso de demanda final de $j$ genera 1,8 pesos de producción en toda la
+economía: el peso que produce la propia actividad y 0,8 en sus proveedores, en los proveedores de estos y así
+sucesivamente. Como la matriz es doméstica, el multiplicador solo cuenta producción hecha en el país. El mismo cálculo
+sirve para cualquier variable que se pueda expresar por unidad producida: con el empleo por unidad da el multiplicador
+de empleo (Parte~\ref{{parte:emp}}) y con las emisiones por unidad, el de emisiones (Parte~\ref{{parte:amb}}).
+
+\section{{Coeficientes de distribución y la inversa de Ghosh}}
+
+Leontief mira la economía desde la demanda: qué hace falta producir para atender una compra final. Ghosh la mira desde
+la oferta: a dónde va lo que produce cada actividad. Sus coeficientes dividen cada fila de $\mathbf{{Z}}$ por la producción
+de la actividad que vende,
+\begin{{equation}}
+\mathbf{{B}} = \hat{{\bm{{x}}}}^{{-1}}\mathbf{{Z}}, \qquad b_{{ij}} = \frac{{z_{{ij}}}}{{x_i}},
+\label{{mip:eq:B}}
+\end{{equation}}
+de modo que $b_{{ij}}$ es la parte de la producción de $i$ que se vende como insumo a $j$. La diferencia con $\mathbf{{A}}$ está
+solo en el denominador: la producción del que vende y no la del que compra. Por columnas, $\bm{{x}}^{{\mathsf{{T}}}} =
+\bm{{x}}^{{\mathsf{{T}}}}\mathbf{{B}} + \bm{{w}}^{{\mathsf{{T}}}}$, donde $\bm{{w}}$ reúne los insumos primarios de cada actividad (valor agregado,
+impuestos e importaciones), y despejando,
+\begin{{equation}}
+\bm{{x}}^{{\mathsf{{T}}}} = \bm{{w}}^{{\mathsf{{T}}}}(\mathbf{{I}} - \mathbf{{B}})^{{-1}} = \bm{{w}}^{{\mathsf{{T}}}}\mathbf{{G}}.
+\label{{mip:eq:G}}
+\end{{equation}}
+La inversa de Ghosh $\mathbf{{G}}$ se usa para medir encadenamientos hacia adelante: cuánto depende el resto de la
+economía de lo que vende una actividad. No conviene leerla como un modelo de causalidad (un aumento del valor agregado
+no obliga a nadie a comprar más), sino como una descripción de hacia dónde fluye la producción.
+
+\section{{Encadenamientos y sectores clave}}\label{{mip:sec:encadenamientos}}
+
+Con las dos inversas se miden los encadenamientos de cada actividad a la manera de Rasmussen. El encadenamiento hacia
+atrás ($BL$) compara lo que una actividad arrastra al comprar con el promedio de la economía; el hacia adelante ($FL$),
+lo que arrastra al vender:
+\begin{{equation}}
+BL_j = \frac{{\sum_i l_{{ij}}}}{{\tfrac{{1}}{{m}}\sum_{{i,k}} l_{{ik}}}}, \qquad FL_i = \frac{{\sum_j g_{{ij}}}}{{\tfrac{{1}}{{m}}\sum_{{k,j}} g_{{kj}}}}.
+\label{{mip:eq:rasmussen}}
+\end{{equation}}
+Los dos valen uno en promedio. Una actividad con $BL > 1$ compra más que el promedio a sus proveedores nacionales; una con
+$FL > 1$ es proveedora importante del resto. Cruzando los dos se forman cuatro grupos:
+
+\begin{{table}}[H]
+\centering
+\small
+\caption{{Tipología de los sectores según sus encadenamientos}}\label{{mip:tab:tipos}}
+\begin{{tabular}}{{@{{}}lllP{{8.0cm}}@{{}}}}
+\toprule
+Grupo & Hacia atrás & Hacia adelante & Qué significa \\
+\midrule
+Clave & $BL \ge 1$ & $FL \ge 1$ & Compra y vende por encima del promedio: conecta la economía en las dos direcciones \\
+Impulsor & $BL \ge 1$ & $FL < 1$ & Arrastra a sus proveedores, pero vende sobre todo a la demanda final \\
+Base & $BL < 1$ & $FL \ge 1$ & Provee insumos a muchos, pero compra poco \\
+Independiente & $BL < 1$ & $FL < 1$ & Está poco conectado: compra y vende poco a las demás actividades \\
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+
+\chapter{{Cómo se comprobó cada matriz}}\label{{mip:cap:controles}}
+
+\section{{Las comprobaciones internas}}
+
+Cada una de las {n_lib} matrices se volvió a abrir una vez terminada y pasó las mismas siete comprobaciones, hechas con
+las matrices ya terminadas:
+\begin{{enumerate}}
+\item las dimensiones de $\mathbf{{Z}}$, $\mathbf{{A}}$, $\mathbf{{L}}$ y $\mathbf{{B}}$ coinciden y los códigos van en el mismo orden;
+\item cada fila suma la producción de su actividad, ecuación~\eqref{{mip:eq:cierre}};
+\item cada columna suma lo mismo, con insumos importados, impuestos y valor agregado;
+\item $\mathbf{{A}} = \mathbf{{Z}}\hat{{\bm{{x}}}}^{{-1}}$ se reproduce y sus columnas suman menos de uno;
+\item la inversa reproduce la producción, $\mathbf{{L}}\bm{{f}} = \bm{{x}}$;
+\item cada actividad conserva el código y el nombre de la fuente;
+\item cada matriz se recalcula desde el cuadro de oferta y utilización y da el mismo resultado.
+\end{{enumerate}}
+Las diferencias que quedan son del orden de $10^{{-12}}$ en unidades relativas, es decir, errores de redondeo de la
+computadora. Además, se verificó que $\mathbf{{Z}}$ no tenga negativos y que la utilización leída reproduzca la oferta que
+declara cada fuente. Esta última comprobación existe porque el cierre del cuadro, por sí solo, no garantiza que el dato
+esté completo: el balanceo cerraría igual una fila a la que le falta una columna mal leída.
+
+\section{{El contraste con las matrices de los institutos}}\label{{mip:sec:oficiales}}
+
+La prueba más exigente es comparar con la MIP que publica el propio instituto, allí donde existe. La
+tabla~\ref{{mip:tab:oficiales}} compara los multiplicadores sector por sector.
+
+\begin{{table}}[H]
+\centering
+\footnotesize\setlength{{\tabcolsep}}{{3.5pt}}
+\caption{{Multiplicadores de producción frente a los de la matriz oficial}}\label{{mip:tab:oficiales}}
+\begin{{tabular}}{{@{{}}llP{{1.6cm}}rrrrr@{{}}}}
+\toprule
+Matriz & Fuente & Versión & Sectores & Nuestro & Oficial & Diferencia media & Mayor diferencia \\
+\midrule
+{tabla_oficiales()}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Nuestro y Oficial: multiplicador medio. Diferencia media: promedio de las diferencias absolutas sector por sector, en \% del multiplicador oficial. En Colombia, la comparación se hace con los 58 sectores de la matriz del DANE.\par}}
+\end{{table}}
+
+Los resultados se leen así:
+\begin{{itemize}}
+\item \textbf{{Brasil 2010 y 2015}} reproduce la inversa de Leontief del IBGE: la diferencia en la suma de $\mathbf{{L}}$ es de
+{es(abs(br_l.dif_suma_pct), 4)}\,\%. Es la confirmación de que la lectura del cuadro, la valoración y el modelo D son los del
+instituto.
+\item \textbf{{México 2013}} reconstruida desde el COU da un multiplicador medio de {es(mx_cou.dom_mult_medio, 4)}, frente a
+{es(mx_of.dom_mult_medio, 4)} de la matriz oficial del INEGI, que se construyó con su propio método.
+\item \textbf{{Colombia 2019 y 2021}} se aparta del DANE en 0,3 a 0,4\,\% en promedio. La versión total, donde el corte
+nacional e importado se cancela, reproduce el cuadro del DANE con una diferencia de 0,01\,\% en 2019, así que toda la
+brecha de la versión doméstica viene del origen de los insumos.
+\item \textbf{{Argentina 1997}} tiene la misma suma de $\mathbf{{Z}}$ que la matriz del INDEC y las mismas columnas, pero las
+celdas se apartan en {es(ar97.desvio_abs_pct, 0)}\,\% en valor absoluto (correlación {es(ar97.correlacion, 3)}). La diferencia
+está en las filas: el INDEC deja en cero las ventas intermedias de las actividades de no mercado (enseñanza y salud
+públicas, servicios sociales, servicio doméstico) y aplica ajustes propios en comercio mayorista y transporte de carga,
+que su metodología no documenta y que la propia publicación advierte. Aun así, los multiplicadores difieren
+{es(mof('Argentina', 1997, 'doméstica').ad.mean(), 2)}\,\% en promedio. No se forzó la coincidencia: hacerlo habría
+sido calzar con la respuesta.
+\item \textbf{{Uruguay 2016}} se contrastó con la MIP del BCU, que se publica en 11 sectores: la producción coincide en
+100,0\,\% y el valor agregado en 99,999\,\%; el consumo intermedio agregado difiere en {es(URU16['ci'], 2)}\,\%.
+\end{{itemize}}
+
+\chapter{{Lo que muestran las matrices}}\label{{mip:cap:resultados}}
+
+\section{{Multiplicadores de producción}}
+
+En las {n_lib} matrices, una unidad de demanda final genera en promedio entre {es(rng('dom_mult_medio')[0], 2)} y
+{es(rng('dom_mult_medio')[1], 2)} unidades de producción nacional. La figura~\ref{{mip:fig:mult}} muestra el multiplicador medio
+de cada país en el tiempo y la tabla~\ref{{mip:tab:mult}} trae el detalle.
+
+\begin{{figure}}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{{nuevas/fig_mip_mult}}
+\caption{{Multiplicador medio de producción de la versión doméstica, por país y año}}\label{{mip:fig:mult}}
+\end{{figure}}
+
+Los países se ordenan casi sin cambios a lo largo del tiempo. \textbf{{Brasil}} tiene los multiplicadores más altos, entre
+{es(br.dom_mult_medio.min(), 2)} y {es(br.dom_mult_medio.max(), 2)}: su economía produce adentro buena parte de los insumos
+que usa. \textbf{{Argentina}} le sigue, muy estable entre {es(ar.dom_mult_medio.min(), 2)} y {es(ar.dom_mult_medio.max(), 2)}
+desde 1997. \textbf{{Colombia}} se mantiene alrededor de {es(co.dom_mult_medio.mean(), 2)} y \textbf{{Uruguay}}, entre
+{es(s[s.pais == 'Uruguay'].dom_mult_medio.min(), 2)} y {es(s[s.pais == 'Uruguay'].dom_mult_medio.max(), 2)}.
+\textbf{{México}} es el caso distinto: tiene los más bajos y además en descenso, de {es(mx.dom_mult_medio.iloc[0], 2)} en 2008 a
+{es(mx.dom_mult_medio.iloc[-1], 2)} en 2018, mientras la parte importada de sus insumos intermedios pasó de
+{es(mx.importado_pct.iloc[0], 0)}\,\% a {es(mx.importado_pct.iloc[-1], 0)}\,\%. Sus cadenas productivas son largas, pero una parte
+creciente de ellas pasa por el exterior.
+
+\section{{Lo que se va afuera: doméstica frente a total}}
+
+La distancia entre el multiplicador de la versión total y el de la doméstica mide cuánto del arrastre de la demanda se
+filtra en importaciones. En Argentina y Brasil la versión total es entre {es(min(dif['Argentina'].min(), dif['Brasil'].min()), 0)}
+y {es(max(dif['Argentina'].max(), dif['Brasil'].max()), 0)}\,\% más alta; en Colombia y Uruguay, entre
+{es(min(dif['Colombia'].min(), dif['Uruguay'].min()), 0)} y {es(max(dif['Colombia'].max(), dif['Uruguay'].max()), 0)}\,\%; en
+México, entre {es(dif['México'].min(), 0)} y {es(dif['México'].max(), 0)}\,\%. Por eso los dos multiplicadores no se comparan
+entre sí, y por eso los resultados del informe usan siempre la versión doméstica.
+
+\begin{{longtable}}{{@{{}}lrrrrrrr@{{}}}}
+\caption{{Multiplicadores medios, contenido importado y sectores clave de cada matriz}}\label{{mip:tab:mult}}\\
+\toprule
+País & Año & Actividades & Doméstica & Total & Diferencia & Insumo importado & Clave \\
+\midrule
+\endfirsthead
+\toprule
+País & Año & Actividades & Doméstica & Total & Diferencia & Insumo importado & Clave \\
+\midrule
+\endhead
+{tabla_multiplicadores()}
+\bottomrule
+\end{{longtable}}
+{{\footnotesize Doméstica y Total: multiplicador medio de producción, promedio simple de las actividades. Insumo importado: parte importada del consumo intermedio. Clave: actividades con $BL \ge 1$ y $FL \ge 1$. México usa las matrices oficiales del INEGI.\par}}
+
+\section{{Los sectores clave}}\label{{mip:sec:clave}}
+
+Para el año del análisis estructural (Argentina, Brasil y México 2018; Colombia y Uruguay 2017), la
+figura~\ref{{fig:cuad_mip}} ubica cada sector relevante, los que pesan al menos 0,2\,\% de la producción, según sus dos
+encadenamientos. Entre {nmin} y {nmax} sectores por país son clave, y pesan poco en el PIB: entre
+{pc(min(QD[p]['mip']['resumen']['Clave']['peso'] for p in PA))} y {pc(max(QD[p]['mip']['resumen']['Clave']['peso'] for p in PA))}
+(tabla~\ref{{tab:cuad_mip}}). Son sobre todo la energía y la refinación, la química, los metales y los minerales, que
+compran mucho a sus proveedores y venden a casi todos; en Argentina y Colombia se suma la ganadería. En Uruguay ese
+lugar lo ocupan el agro y la silvicultura.
+
+\begin{{figure}}[H]
+\centering
+\includegraphics[width=\linewidth]{{nuevas/fig_cuad_mip}}
+\caption{{Encadenamientos hacia atrás y hacia adelante de cada sector relevante}}\label{{fig:cuad_mip}}
+\end{{figure}}
+
+\begin{{table}}[H]
+\centering
+\footnotesize\setlength{{\tabcolsep}}{{3pt}}
+\caption{{Sectores clave y encadenamientos extremos}}\label{{tab:cuad_mip}}
+\begin{{tabular}}{{@{{}}P{{1.9cm}}P{{1.4cm}}rP{{4.7cm}}P{{2.7cm}}P{{2.7cm}}@{{}}}}
+\toprule
+País y año & Clave & PIB & Clave de mayor peso & Mayor hacia atrás ($BL$) & Mayor hacia adelante ($FL$) \\
+\midrule
+{tabla_cuadrante()}
+\bottomrule
+\end{{tabular}}
+\par\smallskip{{\footnotesize\raggedright Clave: número de sectores clave entre los relevantes. PIB: peso de los sectores clave en el PIB de las actividades relevantes.\par}}
+\end{{table}}
+
+Los mayores encadenamientos hacia atrás están en la agroindustria. La industria de la carne es la que más arrastra en
+Argentina, Brasil y México, y en Colombia y Uruguay la superan por poco el café elaborado y la madera; los lácteos
+aparecen en tres de los cinco países. Son actividades que transforman materias primas nacionales y por eso cada peso de
+su demanda vuelve al campo. Los mayores encadenamientos hacia adelante son más variados: servicios petroleros en
+Argentina, medios audiovisuales en Brasil, almacenamiento y transporte en Colombia, servicios corporativos en México y
+cereales en Uruguay.
+
+En el otro extremo están las actividades independientes, que compran y venden poco a las demás. Es el grupo que más pesa
+en la economía, con entre {pc(min(ind.values()))} y {pc(max(ind.values()))} del PIB, y lo encabezan el comercio, la
+administración pública y los servicios inmobiliarios. Su efecto sobre el resto llega sobre todo por los salarios que
+pagan, que es lo que mide el multiplicador tipo II de la Parte~\ref{{parte:est}}.
+
+\section{{Cuidados al usar las matrices}}
+
+Las matrices describen la tecnología de un año a precios de ese año. El modelo supone que las actividades mantienen su
+estructura de compras cuando cambia la demanda, que no hay límites de capacidad y que los precios no cambian; para
+cambios grandes o de largo plazo es una aproximación. Los montos están en moneda corriente de cada país, así que los
+niveles no se comparan entre países ni entre años sin deflactar; los multiplicadores y las composiciones sí. Las
+clasificaciones también cambian: Argentina pasa de 124 actividades en 1997 a 162 en 2004 y 107 desde 2018, Uruguay de
+107 en 2012 a 95 en 2016, y México 2012 tiene 259 ramas sobre el año base 2008, frente a 262 y 263 de 2013 y 2018. Por
+eso las comparaciones en el tiempo se hacen con promedios y no actividad por actividad. Por último, donde el origen de
+los insumos se estimó con proporcionalidad, el multiplicador puede estar algunos puntos por encima del que daría el
+dato medido (tabla~\ref{{mip:tab:sesgo}}).
+"""

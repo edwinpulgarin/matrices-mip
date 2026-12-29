@@ -42,7 +42,7 @@ ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 
 # ═══════════════════════════════════════════ matemáticas que faltaban ═══════════════════════════════════════════
 
-B.MATH_SYM.update({"top": "⊤", "lVert": "‖", "rVert": "‖", "ne": "≠", "neq": "≠", "ast": "∗", "partial": "∂",
+B.MATH_SYM.update({"top": "T", "lVert": "‖", "rVert": "‖", "ne": "≠", "neq": "≠", "ast": "∗", "partial": "∂",
                    "lvert": "|", "rvert": "|", "sim": "∼", "circ": "∘", "forall": "∀", "exists": "∃"})
 B.CALLIGRAPHIC.update({"B": "ℬ", "D": "𝒟", "E": "ℰ", "H": "ℋ", "I": "ℐ", "K": "𝒦", "L": "ℒ", "M": "ℳ", "O": "𝒪",
                        "P": "𝒫", "Q": "𝒬", "R": "ℛ", "S": "𝒮", "T": "𝒯", "U": "𝒰", "V": "𝒱", "W": "𝒲", "X": "𝒳",
@@ -66,7 +66,7 @@ def _cmd(self, sty):
             if name == "mathbb":
                 return ("r", "".join(BB.get(c, c) for c in a), "p")
             if name in ("mathsf", "operatorname"):
-                return ("r", "⊤", "p") if a.strip() == "T" else ("grp", self.sub_parse(a, "p"))
+                return ("r", "T", "p") if a.strip() == "T" else ("grp", self.sub_parse(a, "p"))
             if name in ("boldsymbol", "textbf"):
                 return ("grp", self.sub_parse(a, "bi" if name == "boldsymbol" else "b"))
             return ("acc", "\u0305" if name == "overline" else "\u0302", self.sub_parse(a, sty))
@@ -110,6 +110,8 @@ def sabor(t: str) -> str:
     t = re.sub(r"\\(noindent|clearpage|smallskip|medskip|bigskip)\b", lambda m: "\\newpage" if m.group(1) == "clearpage" else "", t)
     t = re.sub(r"\\[vh]space\*?\{[^}]*\}", "", t)
     t = t.replace("\\textwidth", "\\linewidth").replace("\\allowbreak{}", "")
+    t = re.sub(r"\\T(?![a-zA-Z])", r"^{\\mathsf{T}}", t)
+    t = re.sub(r"\\[td]frac(?![a-zA-Z])", r"\\frac", t)  # traspuesta: superíndice T en todo el informe, como en el PDF
     t = re.sub(r"\{\\small\s*(\\begin\{longtable\})", r"\1", t)
     t = t.replace("\\end{longtable}}", "\\end{longtable}")
 
@@ -360,14 +362,64 @@ class R(B.Renderer):
         b = dict(b, indent=False)
         super().r_par(b, indent, list_ctx, prev)
 
+    def _ultimo_es_salto(self) -> bool:
+        """True si lo último escrito en el cuerpo es un salto de página (o nada todavía): evita páginas en blanco
+        cuando un \\clearpage precede a un capítulo, que también abre página."""
+        body = self.doc.element.body
+        for el in reversed(list(body)):
+            if el.tag == qn("w:sectPr"):
+                continue
+            if el.tag != qn("w:p"):
+                return False
+            texto = "".join(t.text or "" for t in el.iter(qn("w:t"))).strip()
+            if texto:
+                return False
+            if any(br.get(qn("w:type")) == "page" for br in el.iter(qn("w:br"))) or el.find(".//" + qn("w:sectPr")) is not None:
+                return True
+            if el.find(".//" + qn("w:drawing")) is not None or el.find(".//" + qn("m:oMath")) is not None:
+                return False
+            continue  # párrafo vacío: mirar el anterior
+        return True
+
     def salto(self):
+        if self._ultimo_es_salto():
+            return
         p = self.par()
         p.add_run().add_break(WD_BREAK.PAGE)
 
+    def quitar_saltos_previos(self):
+        """Borra los párrafos vacíos y los saltos de página que quedaron al final: el título siguiente abre página
+        con «salto de página anterior», que nunca deja una hoja en blanco aunque la anterior esté llena."""
+        body = self.doc.element.body
+        for el in reversed(list(body)):
+            if el.tag == qn("w:sectPr"):
+                continue
+            if el.tag != qn("w:p") or el.find(".//" + qn("w:sectPr")) is not None:
+                break
+            if "".join(t.text or "" for t in el.iter(qn("w:t"))).strip() or el.find(".//" + qn("w:drawing")) is not None \
+                    or el.find(".//" + qn("m:oMath")) is not None:
+                break
+            body.remove(el)
+
+    def par(self, style=None):
+        p = super().par(style)
+        if getattr(self, "pend_salto", False):
+            p.paragraph_format.page_break_before = True
+            self.pend_salto = False
+        return p
+
+    def r_newpage(self, *_):
+        # el siguiente párrafo abre página («salto de página anterior»); un párrafo con salto podía quedar solo
+        # en una hoja cuando la anterior venía llena
+        self.quitar_saltos_previos()  # un párrafo vacío tras una tabla también podía caer solo en una hoja
+        self.pend_salto = True
+
     def r_part(self, b, *_):
-        self.salto()
-        for _ in range(5):
+        self.quitar_saltos_previos()
+        for i in range(5):
             self.spacer(28)
+            if i == 0:
+                self.doc.paragraphs[-1].paragraph_format.page_break_before = True
         t = B.fixed_table(self.doc, 1, [B.TEXT_W])
         B.table_margins(t, 400, 300)
         cell = t.rows[0].cells[0]
@@ -393,8 +445,9 @@ class R(B.Renderer):
         return p
 
     def r_chapter(self, b, *_):
-        self.salto()
+        self.quitar_saltos_previos()
         p = self._titulo("Heading 1", b, 20, CIE)
+        p.paragraph_format.page_break_before = True
         borde_inferior(p)
         self.refs_mode = b["title"] == "Referencias"
 
