@@ -156,11 +156,11 @@ MATH_SYM = {
     "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "to": "→", "rightarrow": "→",
     "leftarrow": "←", "leftrightarrow": "↔", "times": "×", "cdot": "⋅", "approx": "≈",
     "ldots": "…", "dots": "…", "infty": "∞", "cdots": "⋯", "pm": "±",
-    "rho": "ρ", "lambda": "λ", "kappa": "κ", "mu": "μ", "beta": "β", "gamma": "γ", "delta": "δ", "theta": "θ",
+    "rho": "ρ", "lambda": "λ", "kappa": "κ", "mu": "μ", "beta": "β", "gamma": "γ", "delta": "δ", "theta": "θ", "eta": "η",
     "tau": "τ", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "Lambda": "Λ",
 }
 LETTERS = {"alpha", "varepsilon", "epsilon", "phi", "pi", "sigma", "ell", "imath", "rho", "lambda", "kappa", "mu",
-           "beta", "gamma", "delta", "theta", "tau", "omega"}
+           "beta", "gamma", "delta", "theta", "eta", "tau", "omega"}
 CALLIGRAPHIC = {"A": "\U0001D49C", "C": "\U0001D49E", "G": "\U0001D4A2", "J": "\U0001D4A5",
                 "N": "\U0001D4A9", "F": "\u2131"}
 SPACES = {",": "\u2009", ";": "\u2005", ":": "\u2005", " ": " ", "!": ""}
@@ -286,6 +286,8 @@ class MathParser:
             return ("grp", self.sub_parse(raw, sty))
         if name == "mathrm":
             return ("grp", self.sub_parse(self.arg(), "p"))
+        if name == "mathit":
+            return ("grp", self.sub_parse(self.arg(), sty))
         if name == "mathbf":
             return ("grp", self.sub_parse(self.arg(), "b"))
         if name == "bm":
@@ -1565,7 +1567,11 @@ try {
     $doc = $word.Documents.Open('%s')
     $t1 = $doc.Styles.Item(-20); $t1.Font.Bold = $true; $t1.ParagraphFormat.SpaceBefore = 8
     $t2 = $doc.Styles.Item(-21); $t2.Font.Bold = $false; $t2.ParagraphFormat.LeftIndent = 11
+    try { $tf = $doc.Styles.Item(-51); $tf.Font.Bold = $false } catch {}
     foreach ($toc in $doc.TablesOfContents) { $toc.Update() }
+    foreach ($tof in $doc.TablesOfFigures) { $tof.Update() }
+    foreach ($f in $doc.Fields) { if ($f.Type -eq 13 -and $f.Code.Text -match 'Leyenda') { $f.Result.Font.Bold = $false; $f.Result.ParagraphFormat.SpaceBefore = 2 } }
+    foreach ($k in -2,-3,-4,-5) { try { $doc.Styles.Item($k).ParagraphFormat.Hyphenation = $false } catch {} }
     $doc.Save()
     $doc.Close()
 } finally { $word.Quit() }

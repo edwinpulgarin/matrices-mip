@@ -1,0 +1,2282 @@
+\frontmatter
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+
+\chapter*{Resumen ejecutivo}
+\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+\markboth{Resumen ejecutivo}{}
+
+La Actividad 2 pide mirar la estructura productiva de cada país con las matrices insumo-producto del proyecto: qué
+actividades sostienen el PIB y las exportaciones, cuáles están más encadenadas, cuánto dependen de insumos importados,
+quién recibe los salarios según su sexo, cómo gastan los hogares según su ingreso y cuánto producción y empleo mueve
+cada compra final. Este informe responde punto por punto para Argentina, Brasil, Colombia, México y Uruguay, con el
+método de cada cálculo y sus resultados.
+
+\section*{Qué se hizo}
+
+\begin{itemize}
+\item \textbf{Análisis estructural} de todas las actividades de cada matriz: aporte al PIB y a las exportaciones,
+encadenamientos hacia atrás y hacia adelante, tipología de Rasmussen, insumos importados directos e indirectos e
+identificación de los sectores más encadenados.
+\item \textbf{Apertura de la fila de remuneraciones} de los asalariados por sexo (y por área urbana o rural, donde la
+encuesta lo permite) con las encuestas de hogares de cada país.
+\item \textbf{Apertura del consumo de los hogares} por decil de ingreso con las encuestas de presupuestos de los
+hogares, \textbf{balanceada con RAS} para que respete a la vez las cuentas nacionales y la encuesta.
+\item \textbf{Efectos multiplicadores}: multiplicadores de Leontief (tipo I y tipo II, con los hogares dentro del
+modelo) y de Ghosh.
+\item \textbf{Multiplicador del empleo}: ocupaciones de los sectores prioritarios con las encuestas de empleo, vector
+de requerimientos directos de empleo y cálculo del multiplicador, con su numerador y su denominador.
+\end{itemize}
+
+\section*{Principales resultados}
+
+\paragraph{Estructura.} Las diez actividades que más aportan al PIB reúnen entre 48\,\% (México) y 59\,\% (Brasil)
+del total. Las exportaciones están más concentradas: sus diez primeras actividades suman entre 57\,\% (Uruguay) y 80\,\% (Colombia).
+Los sectores clave, los que compran y venden por encima del promedio, pesan entre 6\,\% y
+13\,\% del PIB, pero en Colombia explican el 45\,\% de las
+exportaciones por el petróleo. México es el caso aparte: el 24\,\% de cada unidad de demanda final
+se va en insumos importados, contra 8\,\% a
+11\,\% en los demás.
+
+\paragraph{Remuneraciones por sexo.} Las mujeres reciben entre 37\,\% (México y Argentina) y 45\,\% (Colombia) de la
+remuneración de los asalariados. Su parte es mayor en el servicio doméstico, la enseñanza, la salud y los servicios
+sociales, y mínima en la minería, el transporte, la construcción y parte del agro y de la industria. En
+los cinco países los sectores clave son el grupo que menos remuneración paga a mujeres.
+
+\paragraph{Hogares por decil.} El decil más rico consume
+entre 3,5 veces (Argentina) y 9,0 veces (México) lo que consume el más pobre. El RAS
+converge en 7 a 11
+iteraciones, con error menor que $10^{-12}$, y reasigna entre 0,3\,\%
+y 3,0\,\% del consumo respecto de la estructura inicial.
+
+\paragraph{Multiplicadores.} Una unidad de demanda final mueve entre 1,43 (México) y 1,84 (Brasil) unidades de
+producción (tipo I). Si además se cuenta el gasto de los salarios que se generan, el efecto sube entre
+17\,\% (México) y 46\,\% (Brasil). El multiplicador de Ghosh, que mira la cadena desde la
+oferta, ordena las actividades de otra manera: la correlación de rangos con Leontief es baja en los cinco países.
+
+\paragraph{Empleo.} Por cada empleo directo hay entre 1,47 (México) y 1,66 (Colombia) empleos en toda la economía en el año
+más reciente con encuesta de empleo. Es decir, entre 0,47 y 0,66
+empleos en la cadena de proveedores por cada empleo del sector que vende a la demanda final. Los sectores prioritarios
+emplean sobre todo trabajadores agropecuarios, de los servicios personales, conductores y vendedores (en Argentina,
+también de la construcción y la enseñanza), con menos mujeres y menos asalariados que el resto de la economía.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{2.9pt}
+\caption{Indicadores principales de la Actividad 2, por país}\label{tab:resumen}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+País & Año & Act. & Clave & Top 10 & Imp. & Tipo I & Ghosh & Tipo II & Mujeres & D10/D1 & Empleo \\
+\midrule
+Argentina & 2018 & 80 & 20 & 53\,\% & 8,5\,\% & 1,74 & 1,83 & 2,24 & 37\,\% & 3,5 & 1,54 \\
+Brasil & 2018 & 62 & 19 & 59\,\% & 8,4\,\% & 1,84 & 1,88 & 2,68 & 40\,\% & 1,3 & 1,58 \\
+Colombia & 2017 & 53 & 12 & 54\,\% & 10,8\,\% & 1,70 & 1,70 & 2,00 & 45\,\% & 7,2 & 1,66 \\
+México & 2018 & 100 & 20 & 48\,\% & 23,6\,\% & 1,43 & 1,44 & 1,68 & 37\,\% & 9,0 & 1,47 \\
+Uruguay & 2017 & 80 & 14 & 53\,\% & 9,9\,\% & 1,60 & 1,65 & 2,26 & 41\,\% & -- & 1,48 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Act.: actividades con al menos 0,2\,\% de la producción, sobre las que se calculan los conteos y los promedios. Clave: número de sectores clave. Top 10: parte del PIB de las diez actividades que más aportan. Imp.: contenido importado, insumos importados directos e indirectos por unidad de demanda final, promedio ponderado por la demanda final. Tipo I, Ghosh y tipo II: multiplicadores medios de producción. Mujeres: parte de las mujeres en la remuneración de los asalariados. D10/D1: consumo del decil más rico sobre el del más pobre (Brasil: clase de ingreso más alta sobre la más baja; Uruguay sin encuesta de gasto). Empleo: multiplicador de empleo del país en su año foco (Argentina y Colombia 2023, Brasil 2015, México 2018, Uruguay 2017).\par}
+\end{table}
+
+
+
+\mainmatter
+
+\chapter{Qué pide la actividad y cómo se responde}\label{cap:alcance}
+
+La Actividad 2 de los términos de referencia es el análisis económico y social de la estructura productiva. Para
+Argentina, Brasil, México y Uruguay, y también para Colombia, pide:
+
+\begin{enumerate}
+\item \textbf{Análisis estructural con énfasis en los sectores estudiados}: aporte al PIB, aporte a las exportaciones,
+eslabonamientos productivos, insumos importados e identificación de los sectores más encadenados.
+\item \textbf{Apertura de la fila de pago a los trabajadores por sexo}, con encuestas de hogares.
+\item \textbf{Apertura de la demanda de los hogares por decil o quintil de ingreso}, con las encuestas de presupuesto
+familiar, y su \textbf{balanceo con RAS} u otro método iterativo.
+\item \textbf{Cálculo de los efectos multiplicadores}: multiplicadores de Leontief y de Ghosh, y el multiplicador del
+empleo, que a su vez tiene tres pasos: las ocupaciones asociadas con los sectores prioritarios según las encuestas de
+empleo, el vector de requerimientos directos de empleo y el multiplicador.
+\end{enumerate}
+
+La tabla~\ref{tab:mapa} dice dónde se responde cada punto. Los capítulos~\ref{cap:datos} y~\ref{cap:metodo} reúnen
+los datos y las fórmulas comunes; el capítulo~\ref{cap:conclusiones} resume lo que muestran las cinco economías.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dónde se responde cada punto de la Actividad 2}\label{tab:mapa}
+\begin{tabular}{@{}P{11.2cm}r@{}}
+\toprule
+Punto de la actividad & Capítulo o sección \\
+\midrule
+Aporte al PIB y a las exportaciones & \ref{cap:pib} \\
+Eslabonamientos productivos e identificación de los sectores más encadenados & \ref{cap:enc} \\
+Insumos importados & \ref{cap:imp} \\
+Apertura de la fila de pago a los trabajadores por sexo & \ref{cap:sexo} \\
+Apertura de la demanda de los hogares por decil de ingreso & \ref{cap:deciles} \\
+Balanceo con RAS & \ref{sec:ras} \\
+Multiplicadores de Leontief y de Ghosh & \ref{cap:mult} \\
+Ocupaciones asociadas con los sectores prioritarios & \ref{sec:ocup} \\
+Vector de requerimientos directos de empleo & \ref{sec:ldir} \\
+Cálculo del multiplicador del empleo & \ref{sec:multemp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Dos años por país}
+
+Cada cálculo necesita una matriz y una encuesta del mismo año, o de años cercanos. Por eso el informe usa dos años por
+país (tabla~\ref{tab:paises}):
+
+\begin{itemize}
+\item El \textbf{análisis estructural, las aperturas por sexo y por decil y los multiplicadores de producción} usan la
+matriz del año de la encuesta de presupuestos de los hogares: Argentina, Brasil y México 2018; Colombia y Uruguay 2017.
+\item El \textbf{multiplicador del empleo y las ocupaciones} usan el año foco del empleo, el más reciente con matriz y
+encuesta de empleo: Argentina 2023, Brasil 2015, Colombia 2023, México 2018 y Uruguay 2017. El capítulo~\ref{cap:empleo}
+muestra además el multiplicador de los 35 país-año disponibles.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{4.0pt}
+\caption{Matrices, encuestas y años por país}\label{tab:paises}
+\begin{tabular}{@{}lrrllrrl@{}}
+\toprule
+País & Año & Activ. & Encuesta de empleo & Encuesta de gasto & Grupos & Año foco & Encuesta \\
+\midrule
+Argentina & 2018 & 107 & EPH 2018 & ENGHo 2017-18 & 10 & 2023 & EPH 2023 \\
+Brasil & 2018 & 68 & PNAD-C 2018 & POF 2017-18 & 7 & 2015 & PNAD-C 2015 \\
+Colombia & 2017 & 61 & GEIH 2017 & ENPH 2016-17 & 10 & 2023 & GEIH 2023 \\
+México & 2018 & 263 & ENIGH 2018 & ENIGH 2018 & 10 & 2018 & ENIGH 2018 \\
+Uruguay & 2017 & 95 & ECH 2017 & no disponible & 1 & 2017 & ECH 2017 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright PNAD-C: PNAD Contínua. Año: año de la matriz del análisis estructural, el de la encuesta de gasto de los hogares. Activ.: actividades de la matriz (México: 263 ramas de la MIP oficial del INEGI). Grupos: grupos de ingreso de la apertura del consumo. Año foco: año de la matriz del multiplicador de empleo y de las ocupaciones, el más reciente con matriz y encuesta de empleo.\par}
+\end{table}
+
+
+\section{Convenciones}
+
+\begin{itemize}
+\item \textbf{Actividades relevantes.} Los conteos, los rankings y los promedios se calculan sobre las actividades con
+al menos 0,2\,\% de la producción del país. Las demás se calculan igual, pero una actividad muy pequeña puede tener
+indicadores extremos que no dicen nada de la economía. Son 375 actividades relevantes en
+los cinco países, que concentran entre 91\,\% y 99\,\%
+del PIB.
+\item \textbf{Promedios.} Salvo que se diga otra cosa, los multiplicadores medios son promedios simples de las
+actividades relevantes, y los indicadores de comercio exterior se ponderan por la demanda final.
+\item \textbf{Matriz doméstica.} Todas las matrices son actividad $\times$ actividad, a precios básicos y de origen
+doméstico: los insumos importados se registran aparte, de modo que los multiplicadores miden lo que ocurre dentro de cada
+país.
+\item \textbf{Nombres.} Las tablas usan nombres cortos en español; el código de la actividad en cada país permite
+volver al nombre oficial.
+\end{itemize}
+
+
+\chapter{Datos}\label{cap:datos}
+
+\section{Las matrices}
+
+Cada país usa su matriz insumo-producto del proyecto, actividad $\times$ actividad, a precios básicos y de origen
+doméstico. De ella se toman el consumo intermedio doméstico $\mat{Z}$, la producción $\vect{x}$, la demanda final
+doméstica por componente (consumo final, formación bruta de capital y exportaciones), el valor agregado bruto
+$\vect{v}$, los impuestos netos sobre los productos $\vect{\tau}$ y el consumo intermedio importado $\vect{z}^{M}$ de
+cada actividad. Para México se usa la MIP oficial del INEGI 2018, con 263 ramas.
+
+Las cinco matrices cumplen las identidades de fila y de columna (tabla~\ref{tab:ctrl}). Dos tienen residuos de columna
+que vienen de la fuente. En Colombia 2017 es de $3{,}4\cdot10^{-5}$. En Uruguay 2017, el BCU publica en la oferta una
+producción negativa de $-$378,77 millones (producto 11 en la actividad A.11); la matriz la netea contra A.6, el mayor
+productor de ese producto, y deja el valor agregado como lo publica el BCU, de modo que esas dos actividades no cierran
+por columna en ese monto (1,5\,\% de su producción). La identidad $\mat{L}\vect{f}=\vect{x}$, que es la que usan los
+multiplicadores de Leontief, cierra en los cinco países a menos de $10^{-10}$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Controles de las matrices del análisis estructural}\label{tab:ctrl}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Matriz & Filas & Columnas & $\mat{L}\vect{f}=\vect{x}$ & Ghosh & D.1/VAB \\
+\midrule
+Argentina 2018 & $1{,}5\cdot10^{-9}$ & $1{,}7\cdot10^{-9}$ & $5{,}6\cdot10^{-12}$ & $4{,}5\cdot10^{-12}$ & 47,4\,\% \\
+Brasil 2018 & $2{,}2\cdot10^{-10}$ & $1{,}7\cdot10^{-10}$ & $8{,}0\cdot10^{-12}$ & $5{,}5\cdot10^{-12}$ & 50,8\,\% \\
+Colombia 2017 & $2{,}8\cdot10^{-9}$ & $3{,}4\cdot10^{-5}$ & $4{,}6\cdot10^{-11}$ & $6{,}0\cdot10^{-6}$ & 33,1\,\% \\
+México 2018 & $2{,}9\cdot10^{-15}$ & $<10^{-15}$ & $<10^{-15}$ & $<10^{-15}$ & 26,1\,\% \\
+Uruguay 2017 & $1{,}8\cdot10^{-9}$ & 1,51\,\% & $3{,}1\cdot10^{-11}$ & 0,17\,\% & 47,5\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Residuo máximo, relativo a la producción de la actividad. Filas: $\mat{Z}\vect{\imath}+\vect{f}=\vect{x}$. Columnas: $\vect{\imath}\T\mat{Z}+\vect{z}^{M\mathsf{T}}+\vect{\tau}\T+\vect{v}\T=\vect{x}\T$. Ghosh: $\vect{x}\T=\vect{v}^{*\mathsf{T}}\mat{G}$, con $\vect{v}^*$ los insumos primarios. D.1/VAB: remuneración de los asalariados sobre el valor agregado bruto.\par}
+\end{table}
+
+
+\section{Remuneraciones y consumo de los hogares}
+
+Las matrices publicadas traen el valor agregado y el consumo final, pero no siempre separan la remuneración de los
+asalariados (D.1) ni el consumo de los hogares. Se tomaron de las cuentas nacionales de cada país:
+
+\begin{itemize}
+\item \textbf{Argentina}: remuneración del trabajo asalariado de la cuenta de generación del ingreso del INDEC, por
+sección de actividad, repartida dentro de cada sección en proporción al valor agregado de cada actividad de la matriz.
+\item \textbf{Brasil}: fila de remuneraciones de las tablas de recursos y usos 2018 del IBGE, con las 68 actividades de
+la matriz.
+\item \textbf{Colombia}: fila de remuneración de los asalariados del cuadro de oferta y utilización 2017 del DANE, con
+las 61 actividades de la matriz; el consumo de los hogares sale del cuadro detallado por producto.
+\item \textbf{México}: fila de remuneración de asalariados y columna de consumo privado de la propia MIP del INEGI.
+\item \textbf{Uruguay}: fila de remuneración de asalariados del cuadro de oferta y utilización agregado del BCU (11
+agrupaciones), repartida por valor agregado dentro de cada agrupación.
+\end{itemize}
+
+Cuando el consumo de los hogares viene por producto y a precios de comprador, la parte de los hogares en el consumo
+final de cada actividad $j$ se obtiene con la matriz de participaciones de mercado $\mat{D}$ de la matriz:
+\begin{equation}
+\eta_j = \frac{\sum_p D_{jp}\, h_p}{\sum_p D_{jp}\, \phi_p}, \qquad h_j = \eta_j \cdot \phi^{\mathrm{MIP}}_j ,
+\label{eq:hogares}
+\end{equation}
+donde $h_p$ es el consumo de los hogares y $\phi_p$ el consumo final total del producto $p$, y $\phi^{\mathrm{MIP}}_j$ el
+consumo final doméstico a precios básicos de la actividad en la matriz. La remuneración pesa
+entre 26\,\% (México) y 51\,\% (Brasil) del valor agregado. Donde pesa poco, como en México y Colombia,
+hay mucho ingreso mixto de trabajadores por cuenta propia y mucho excedente.
+
+\section{Empleo}
+
+El vector de empleo por actividad es el de las cuentas nacionales: puestos de trabajo del INEGI, ocupaciones del IBGE y
+puestos del INDEC (por sección, distribuidos con la EPH). En Colombia son los trabajos equivalentes a tiempo completo de
+la Matriz de Trabajo del DANE, repartidos dentro de cada agrupación con la GEIH. Uruguay no publica empleo por actividad
+en sus cuentas nacionales: el vector son las personas ocupadas de la Encuesta Continua de Hogares. Cada país mide el
+empleo a su manera, de modo que los niveles no se comparan entre países; los multiplicadores sí, porque no tienen
+unidades.
+
+\section{Encuestas de hogares}\label{sec:encuestas}
+
+\begin{itemize}
+\item \textbf{Argentina}: EPH 2018 (cuatro trimestres, aglomerados urbanos) para el ingreso de los asalariados por rama,
+sexo y decil; ENGHo 2017-18 para el gasto por división de consumo y el ingreso por decil. La EPH no cubre la población
+rural: la apertura es solo por sexo.
+\item \textbf{Brasil}: PNAD Contínua 2018 para el rendimiento de los empleados por actividad, sexo y área; POF 2017-18
+para el gasto por clase de rendimiento familiar. La POF no publica deciles en sus cuadros: se usan sus siete clases de
+ingreso como grupos.
+\item \textbf{Colombia}: GEIH 2017 (doce meses) para el salario de los asalariados por actividad, sexo y área
+(cabecera y resto) y el decil de ingreso del hogar; ENPH 2016-17 (87.201 hogares) para el ingreso y el gasto de consumo
+por decil. Se apartan las cotizaciones a la seguridad social y los servicios de crédito, que no son consumo en las
+cuentas nacionales.
+\item \textbf{México}: ENIGH 2018, una sola encuesta para todo: ingreso del trabajo subordinado por actividad, sexo y
+área (rural son las localidades de menos de 2.500 habitantes), deciles de hogares por ingreso corriente y gasto por
+rubro, con la estimación del alquiler de la vivienda propia.
+\item \textbf{Uruguay}: ECH 2017 para el ingreso de los asalariados por actividad, sexo y área. La encuesta de gastos e
+ingresos de los hogares 2016-17 no está disponible: los hogares quedan como un solo grupo.
+\end{itemize}
+
+\section{De la rama de la encuesta a la actividad de la matriz}
+
+En los cinco países la rama de actividad de la encuesta se lleva a la actividad de la matriz con la misma regla: se
+usa el código más detallado; si corresponde a una sola actividad, se asigna directo; si la matriz separa el productor
+público del privado, decide la pregunta sobre el empleador; si el código abarca varias actividades, la persona se
+reparte en proporción al insumo de trabajo de cada una según las cuentas nacionales (en Uruguay, que no publica empleo
+por actividad, en proporción al valor agregado). En la apertura de las remuneraciones, si una actividad tiene menos de
+30 asalariados en la encuesta, su reparto por sexo y área se toma del grupo de actividades al que pertenece y, si
+tampoco alcanza, del total nacional.
+
+
+\chapter{Método del análisis estructural}\label{cap:metodo}
+
+Todo el análisis sale de dos inversas. Con $\diag{x}$ la matriz diagonal de la producción, los coeficientes técnicos
+y los de distribución son
+\begin{equation}
+\mat{A} = \mat{Z}\,\diag{x}^{-1}, \qquad \mat{L} = (\mat{I}-\mat{A})^{-1} \qquad \text{(Leontief),} \label{eq:leontief}
+\end{equation}
+\begin{equation}
+\mat{B} = \diag{x}^{-1}\mat{Z}, \qquad \mat{G} = (\mat{I}-\mat{B})^{-1} \qquad \text{(Ghosh).} \label{eq:ghosh}
+\end{equation}
+$A_{ij}$ es lo que la actividad $j$ compra a la $i$ por unidad que produce; $L_{ij}$, la producción de $i$ que hace
+falta, directa e indirectamente, para entregar una unidad de $j$ a la demanda final. $B_{ij}$ es la parte de la
+producción de $i$ que se vende a $j$; $G_{ij}$, la producción de $j$ que habilita una unidad de insumo primario en $i$.
+
+\section{Aporte al PIB y a las exportaciones}
+
+\begin{equation}
+\text{aporte al PIB}_j = \frac{v_j}{\sum_i v_i}, \qquad \text{aporte a las exportaciones}_j = \frac{\mathit{ex}_j}{\sum_i \mathit{ex}_i},
+\label{eq:aportes}
+\end{equation}
+con $v_j$ el valor agregado bruto y $\mathit{ex}_j$ las exportaciones de la actividad. La orientación exportadora es la parte de la
+producción que se exporta, $\mathit{ex}_j/x_j$. La suma de los valores agregados a precios básicos más los impuestos netos sobre
+los productos es el PIB; el aporte se mide sobre el valor agregado.
+
+\section{Encadenamientos de Rasmussen}
+
+Los encadenamientos comparan cuánto arrastra cada actividad con el promedio de la economía. Con $n$ actividades,
+\begin{equation}
+BL_j = \frac{\tfrac{1}{n}\sum_i L_{ij}}{\tfrac{1}{n^2}\sum_{i,k} L_{ik}}, \qquad
+FL_i = \frac{\tfrac{1}{n}\sum_j G_{ij}}{\tfrac{1}{n^2}\sum_{k,j} G_{kj}} .
+\label{eq:rasmussen}
+\end{equation}
+$BL_j > 1$ dice que la actividad $j$ compra a sus proveedores más que el promedio (encadenamiento hacia atrás). $FL_i > 1$
+dice que la actividad $i$ vende sus productos como insumo más que el promedio (encadenamiento hacia adelante). El
+encadenamiento hacia adelante se mide con la inversa de Ghosh, como recomiendan Miller y Blair (2009, sección 12.2),
+porque la fila de la inversa de Leontief mezcla el tamaño de la demanda de los compradores con la dependencia del
+proveedor.
+
+\recuadro{\textbf{Tipología de Rasmussen.}\\[2pt]
+• \textbf{Clave}: $BL \ge 1$ y $FL \ge 1$. Compra y vende por encima del promedio: es nudo de la cadena.\\[2pt]
+• \textbf{Impulsor}: solo $BL \ge 1$. Arrastra a sus proveedores, pero vende sobre todo a la demanda final.\\[2pt]
+• \textbf{Base}: solo $FL \ge 1$. Provee insumos a muchos, pero compra poco.\\[2pt]
+• \textbf{Independiente}: $BL < 1$ y $FL < 1$. Vende a la demanda final y compra poco a las demás.}
+
+Los \textbf{sectores más encadenados} son los clave, y entre ellos se ordenan por el promedio de sus dos índices,
+$(BL_j + FL_j)/2$. Dos indicadores completan la lectura:
+
+\begin{itemize}
+\item \textbf{Chenery-Watanabe}: los encadenamientos directos, $\sum_i z_{ij}/x_j$ hacia atrás y $\sum_k z_{jk}/x_j$
+hacia adelante, con umbral 0,5. Clasifican cada actividad en manufactura intermedia, manufactura final, primaria
+intermedia o primaria final (en el sentido del destino de su producción, no de su sector).
+\item \textbf{Dispersión}: el coeficiente de variación de la columna de $\mat{L}$. Una actividad con dispersión baja reparte
+su arrastre entre muchos proveedores; con dispersión alta, lo concentra en pocos. Solo se compara dentro de un país.
+\end{itemize}
+
+\section{Insumos importados}
+
+Hay tres medidas, de la más directa a la más completa:
+\begin{equation}
+\frac{z^{M}_j}{x_j}, \qquad \frac{z^{M}_j}{\sum_i z_{ij} + z^{M}_j}, \qquad \mu_j = \bigl(\vect{z}^{M\mathsf{T}}\diag{x}^{-1}\mat{L}\bigr)_j .
+\label{eq:importados}
+\end{equation}
+La primera es el insumo importado por unidad producida; la segunda, la parte importada del consumo intermedio; la
+tercera, el \textbf{contenido importado total}: los insumos importados que se usan en toda la cadena doméstica por cada
+unidad de demanda final de $j$. El promedio de la economía pondera $\mu_j$ por la demanda final.
+
+Una identidad ayuda a leer $\mu_j$. Por columna, los coeficientes de insumos domésticos, importados, valor agregado e
+impuestos suman uno. Multiplicando por $\mat{L}$:
+\begin{equation}
+\underbrace{\vect{v}\T\diag{x}^{-1}\mat{L}}_{\text{valor agregado doméstico}} +
+\underbrace{\vect{z}^{M\mathsf{T}}\diag{x}^{-1}\mat{L}}_{\text{contenido importado}} +
+\underbrace{\vect{\tau}\T\diag{x}^{-1}\mat{L}}_{\text{impuestos}} = \vect{\imath}\T .
+\label{eq:identidad}
+\end{equation}
+De cada unidad de demanda final, lo que no se va en importaciones ni en impuestos queda como valor agregado dentro del
+país.
+
+
+\chapter{Aporte al PIB y a las exportaciones}\label{cap:pib}
+
+El PIB de las cinco economías es, sobre todo, servicios: comercio, administración pública, actividades inmobiliarias
+(que incluyen el alquiler imputado de la vivienda propia) y servicios a empresas. Las exportaciones cuentan otra
+historia. Las diez actividades que más aportan al PIB reúnen entre 48\,\% (México) y 59\,\% (Brasil) del total,
+mientras que las diez que más exportan reúnen entre 57\,\% (Uruguay) y 80\,\% (Colombia) de las ventas al exterior
+(tabla~\ref{tab:conc}). Las exportaciones dependen de pocas actividades, y salvo el comercio, que aparece en las dos
+listas porque los márgenes de las ventas externas son producción comercial, son en general distintas de las que pesan en
+el PIB.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{Concentración del PIB y de las exportaciones}\label{tab:conc}
+\begin{tabular}{@{}lrrrP{3.6cm}P{3.6cm}@{}}
+\toprule
+País & Top 10 PIB & Top 10 export. & Export./prod. & Mayor aporte al PIB & Mayor exportador \\
+\midrule
+Argentina & 53\,\% & 66\,\% & 7,0\,\% & Comercio minorista (9,8\,\%) & Aceites vegetales (16\,\%) \\
+Brasil & 59\,\% & 67\,\% & 7,3\,\% & Comercio (11,4\,\%) & Agricultura (17\,\%) \\
+Colombia & 54\,\% & 80\,\% & 8,1\,\% & Inmobiliarias (9,7\,\%) & Petróleo y gas (25\,\%) \\
+México & 48\,\% & 60\,\% & 21,3\,\% & Comercio al por mayor (9,9\,\%) & Automóviles y camiones (14\,\%) \\
+Uruguay & 53\,\% & 57\,\% & 14,4\,\% & Inmobiliarias (12,6\,\%) & Carne vacuna (10\,\%) \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Top 10: parte de las diez actividades que más aportan. Export./prod.: exportaciones sobre la producción de toda la economía.\par}
+\end{table}
+
+
+\section{Qué sostiene el PIB}
+
+En los cinco países los dos primeros lugares del PIB son servicios. En Argentina, el comercio minorista
+(9,8\,\%) y la administración pública (8,3\,\%); en
+Brasil, el comercio (11,4\,\%) y la administración pública
+(10,2\,\%); en Colombia y Uruguay, las actividades inmobiliarias
+(9,7\,\% y 12,6\,\%), seguidas del comercio; en México,
+el comercio al por mayor y el comercio al por menor, que juntos suman 19,7\,\%. La
+tabla~\ref{tab:pib} muestra las ocho primeras de cada país. Entre 4 y 6 de esas ocho
+son independientes en la tipología de Rasmussen: venden a la demanda final y compran relativamente poco a las demás
+actividades, de modo que su peso en el PIB no se traduce en arrastre sobre la cadena.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.4cm} r r r l@{}}
+\caption{Las ocho actividades que más aportan al PIB de cada país}\label{tab:pib}\\
+\toprule
+ & Actividad & PIB & Export. & Export./prod. & Tipología \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & PIB & Export. & Export./prod. & Tipología \\\midrule
+\endhead
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Comercio minorista & 9,8\,\% & 8,8\,\% & 8,5\,\% & Independiente \\
+ & Administración pública & 8,3\,\% & 0,1\,\% & 0,1\,\% & Independiente \\
+ & Comercio mayorista & 6,1\,\% & 4,9\,\% & 7,7\,\% & Base \\
+ & Servicios a empresas & 5,0\,\% & 3,5\,\% & 6,2\,\% & Base \\
+ & Construcción & 4,7\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Enseñanza pública & 4,7\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Salud y servicios sociales privados & 4,3\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Propiedad de la vivienda & 4,2\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Comercio & 11,4\,\% & 10,7\,\% & 8,3\,\% & Independiente \\
+ & Administración pública & 10,2\,\% & 0,3\,\% & 0,3\,\% & Independiente \\
+ & Inmobiliarias & 9,8\,\% & 0,3\,\% & 0,5\,\% & Independiente \\
+ & Finanzas y seguros & 7,0\,\% & 0,7\,\% & 0,9\,\% & Base \\
+ & Educación pública & 4,9\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Construcción & 4,0\,\% & 0,4\,\% & 0,7\,\% & Impulsor \\
+ & Agricultura & 3,5\,\% & 17,1\,\% & 37,4\,\% & Independiente \\
+ & Servicios administrativos & 2,9\,\% & 0,8\,\% & 2,5\,\% & Base \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Inmobiliarias & 9,7\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Comercio & 8,9\,\% & 0,1\,\% & 0,1\,\% & Independiente \\
+ & Administración pública y defensa & 6,6\,\% & 0,1\,\% & 0,2\,\% & Independiente \\
+ & Finanzas y seguros & 4,7\,\% & 0,3\,\% & 0,5\,\% & Base \\
+ & Alojamiento y comida & 4,4\,\% & 4,2\,\% & 7,4\,\% & Impulsor \\
+ & Salud y servicios sociales & 4,3\,\% & 0,1\,\% & 0,2\,\% & Impulsor \\
+ & Servicios administrativos & 4,1\,\% & 1,2\,\% & 3,6\,\% & Base \\
+ & Cultivos agrícolas & 4,1\,\% & 5,6\,\% & 15,5\,\% & Independiente \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Comercio al por mayor & 9,9\,\% & 4,8\,\% & 14,9\,\% & Independiente \\
+ & Comercio al por menor & 9,8\,\% & 4,8\,\% & 14,9\,\% & Independiente \\
+ & Alquiler de inmuebles & 8,6\,\% & 0,1\,\% & 0,6\,\% & Independiente \\
+ & Autotransporte de carga & 3,7\,\% & 2,9\,\% & 21,1\,\% & Independiente \\
+ & Edificación residencial & 3,6\,\% & 0,0\,\% & 0,1\,\% & Impulsor \\
+ & Petróleo y gas & 2,7\,\% & 5,5\,\% & 55,7\,\% & Base \\
+ & Escuelas de educación básica y media & 2,7\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Automóviles y camiones & 2,5\,\% & 13,7\,\% & 67,3\,\% & Impulsor \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Inmobiliarias & 12,6\,\% & 3,5\,\% & 6,2\,\% & Independiente \\
+ & Comercio & 8,4\,\% & 8,9\,\% & 16,3\,\% & Independiente \\
+ & Administración pública & 5,5\,\% & 0,5\,\% & 1,5\,\% & Independiente \\
+ & Servicios profesionales & 5,1\,\% & 4,0\,\% & 13,4\,\% & Base \\
+ & Servicios hospitalarios & 4,6\,\% & 0,1\,\% & 0,4\,\% & Independiente \\
+ & Construcción de edificios & 4,3\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+ & Servicios financieros & 4,1\,\% & 1,4\,\% & 6,0\,\% & Base \\
+ & Enseñanza primaria y secundaria & 3,7\,\% & 0,0\,\% & 0,0\,\% & Independiente \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize PIB: parte en el valor agregado bruto. Export.: parte en las exportaciones del país. Export./prod.: parte de la producción de la actividad que se exporta. Tipología de Rasmussen (sección~\ref{sec:tipologia}).}
+
+
+
+\section{Qué se exporta}
+
+La figura~\ref{fig:pibexp} compara, para las seis actividades que más exportan, su parte en las exportaciones con su
+parte en el PIB. El patrón es el de economías especializadas en recursos naturales, con México como excepción:
+
+\begin{itemize}
+\item \textbf{Argentina} exporta agro y agroindustria: aceites vegetales (16\,\% de las
+exportaciones) y cultivos agrícolas (15\,\%). Las dos juntas aportan
+4,6\,\% del PIB.
+\item \textbf{Brasil} reparte más sus exportaciones: la agricultura lleva el 17\,\%, seguida del
+comercio, el petróleo y gas y el mineral de hierro, que exporta el 71\,\% de lo que produce.
+\item \textbf{Colombia} depende de dos actividades extractivas: el petróleo y gas (25\,\%) y el carbón
+(13\,\%). El carbón exporta casi toda su producción
+(95\,\%).
+\item \textbf{México} exporta manufactura integrada a cadenas globales: automóviles y camiones (14\,\%),
+autopartes (12\,\%) y computadoras (6\,\%). Estas actividades exportan más de la
+mitad de lo que producen, y entre 42\,\% y 78\,\% de cada unidad de su demanda final se va en
+insumos importados.
+\item \textbf{Uruguay} exporta carne vacuna (10\,\%), papel, soja y servicios de compraventa y
+reexportación, además del comercio y el alojamiento, que recoge el gasto de los turistas.
+\end{itemize}
+
+La tabla~\ref{tab:exp} amplía la lista a las ocho primeras, con su orientación exportadora y su contenido importado.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.4cm} r r r r@{}}
+\caption{Las ocho actividades que más exportan en cada país}\label{tab:exp}\\
+\toprule
+ & Actividad & Export. & Export./prod. & PIB & Cont. imp. \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Export. & Export./prod. & PIB & Cont. imp. \\\midrule
+\endhead
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Aceites vegetales & 16,4\,\% & 45\,\% & 1,5\,\% & 16\,\% \\
+ & Cultivos agrícolas & 15,1\,\% & 26\,\% & 3,1\,\% & 13\,\% \\
+ & Comercio minorista & 8,8\,\% & 9\,\% & 9,8\,\% & 4\,\% \\
+ & Comercio mayorista & 4,9\,\% & 8\,\% & 6,1\,\% & 5\,\% \\
+ & Minerales metalíferos no ferrosos & 4,6\,\% & 83\,\% & 0,5\,\% & 5\,\% \\
+ & Vehículos automotores y carrocerías & 4,2\,\% & 19\,\% & 0,7\,\% & 27\,\% \\
+ & Servicios a empresas & 3,5\,\% & 6\,\% & 5,0\,\% & 6\,\% \\
+ & Carne & 3,1\,\% & 14\,\% & 0,5\,\% & 6\,\% \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Agricultura & 17,1\,\% & 37\,\% & 3,5\,\% & 14\,\% \\
+ & Comercio & 10,7\,\% & 8\,\% & 11,4\,\% & 5\,\% \\
+ & Petróleo y gas & 9,3\,\% & 36\,\% & 1,7\,\% & 16\,\% \\
+ & Mineral de hierro & 7,5\,\% & 71\,\% & 0,8\,\% & 11\,\% \\
+ & Carne, lácteos y pesca & 4,8\,\% & 14\,\% & 0,8\,\% & 10\,\% \\
+ & Siderurgia & 4,7\,\% & 27\,\% & 0,6\,\% & 20\,\% \\
+ & Otros alimentos & 4,0\,\% & 11\,\% & 1,1\,\% & 13\,\% \\
+ & Celulosa y papel & 3,7\,\% & 30\,\% & 0,5\,\% & 15\,\% \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Petróleo y gas & 25,4\,\% & 56\,\% & 3,3\,\% & 9\,\% \\
+ & Carbón & 13,4\,\% & 95\,\% & 1,6\,\% & 5\,\% \\
+ & Refinación del petróleo & 7,8\,\% & 19\,\% & 1,3\,\% & 29\,\% \\
+ & Químicos básicos y abonos & 6,7\,\% & 23\,\% & 1,6\,\% & 30\,\% \\
+ & Metalurgia y productos de metal & 6,2\,\% & 40\,\% & 0,7\,\% & 17\,\% \\
+ & Café elaborado & 6,0\,\% & 78\,\% & 0,1\,\% & 12\,\% \\
+ & Cultivos agrícolas & 5,6\,\% & 15\,\% & 4,1\,\% & 8\,\% \\
+ & Alojamiento y comida & 4,2\,\% & 7\,\% & 4,4\,\% & 9\,\% \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Automóviles y camiones & 13,7\,\% & 67\,\% & 2,5\,\% & 42\,\% \\
+ & Autopartes & 12,0\,\% & 56\,\% & 2,2\,\% & 55\,\% \\
+ & Computadoras y periféricos & 5,7\,\% & 78\,\% & 0,4\,\% & 78\,\% \\
+ & Petróleo y gas & 5,5\,\% & 56\,\% & 2,7\,\% & 13\,\% \\
+ & Comercio al por mayor & 4,8\,\% & 15\,\% & 9,9\,\% & 7\,\% \\
+ & Comercio al por menor & 4,8\,\% & 15\,\% & 9,8\,\% & 8\,\% \\
+ & Equipo de audio y video & 3,5\,\% & 93\,\% & 0,4\,\% & 71\,\% \\
+ & Equipo de comunicación & 3,3\,\% & 85\,\% & 0,4\,\% & 59\,\% \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Carne vacuna & 9,6\,\% & 47\,\% & 1,2\,\% & 8\,\% \\
+ & Comercio & 8,9\,\% & 16\,\% & 8,4\,\% & 4\,\% \\
+ & Papel & 8,4\,\% & 69\,\% & 1,1\,\% & 14\,\% \\
+ & Compraventa y reexportaciones & 6,7\,\% & 62\,\% & 1,4\,\% & 29\,\% \\
+ & Soja & 5,9\,\% & 73\,\% & 0,7\,\% & 21\,\% \\
+ & Alojamiento & 4,1\,\% & 45\,\% & 1,1\,\% & 7\,\% \\
+ & Servicios profesionales & 4,0\,\% & 13\,\% & 5,1\,\% & 4\,\% \\
+ & Inmobiliarias & 3,5\,\% & 6\,\% & 12,6\,\% & 2\,\% \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize Cont. imp.: contenido importado total por unidad de demanda final, $\mu_j$ (ecuación~\ref{eq:importados}).}
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_pib_export}
+\caption{Las seis actividades que más exportan: parte en las exportaciones y en el PIB de cada país}\label{fig:pibexp}
+\end{figure}
+
+
+La relación entre exportaciones y producción mide cuán abierta está cada economía hacia afuera:
+entre 7,0\,\% (Argentina) y 21,3\,\% (México) de la producción se exporta. Uruguay y México son las más
+abiertas; Argentina y Brasil, las más volcadas al mercado interno.
+
+
+\chapter{Eslabonamientos productivos y sectores más encadenados}\label{cap:enc}
+
+Un sector está encadenado cuando su actividad mueve a otros. Hacia atrás, porque compra insumos a proveedores
+domésticos; hacia adelante, porque lo que produce se usa como insumo en otras actividades. La tipología de Rasmussen
+cruza las dos direcciones y separa cuatro grupos (sección~\ref{sec:tipologia}).
+
+\section{La tipología de cada país}\label{sec:tipologia}
+
+La tabla~\ref{tab:tipologia} cuenta cuántas actividades caen en cada grupo y cuánto pesan. Entre
+12 y 20 actividades por país son
+clave, y pesan entre 6\,\% y 13\,\%
+del PIB. Los independientes son el grupo más grande en PIB en los cinco países
+(entre 43\,\% (Colombia) y 61\,\% (México)): comercio, Estado, vivienda, enseñanza y salud. Es una
+regularidad de las matrices insumo-producto: lo que más pesa en el PIB vende a la demanda final.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{Tipología de Rasmussen: actividades, PIB y exportaciones de cada grupo}\label{tab:tipologia}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+País & \multicolumn{3}{c}{Clave} & \multicolumn{3}{c}{Impulsor} & \multicolumn{3}{c}{Base} & \multicolumn{3}{c}{Independiente} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}  & N.º & PIB & Exp. & N.º & PIB & Exp. & N.º & PIB & Exp. & N.º & PIB & Exp. \\
+\midrule
+Argentina & 20 & 12\,\% & 25\,\% & 23 & 15\,\% & 39\,\% & 19 & 26\,\% & 18\,\% & 18 & 46\,\% & 17\,\% \\
+Brasil & 19 & 12\,\% & 23\,\% & 16 & 13\,\% & 21\,\% & 11 & 20\,\% & 17\,\% & 16 & 55\,\% & 39\,\% \\
+Colombia & 12 & 13\,\% & 45\,\% & 12 & 18\,\% & 17\,\% & 13 & 26\,\% & 14\,\% & 16 & 43\,\% & 25\,\% \\
+México & 20 & 7\,\% & 7\,\% & 26 & 19\,\% & 24\,\% & 14 & 13\,\% & 8\,\% & 40 & 61\,\% & 61\,\% \\
+Uruguay & 14 & 6\,\% & 12\,\% & 21 & 14\,\% & 40\,\% & 23 & 26\,\% & 20\,\% & 22 & 53\,\% & 28\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Actividades relevantes (al menos 0,2\,\% de la producción). PIB y Exp.: parte del grupo en el valor agregado y en las exportaciones de esas actividades. Encadenamiento hacia adelante medido con Ghosh.\par}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_tipologia}
+\caption{Peso de cada grupo de la tipología en el PIB y en las exportaciones (actividades relevantes)}\label{fig:tipologia}
+\end{figure}
+
+
+Las exportaciones muestran qué grupo lleva la inserción externa de cada país. En Colombia, los sectores clave
+(petróleo y gas, refinación, metalurgia) explican el 45\,\% de las exportaciones. En
+Argentina y Uruguay el grupo exportador son los impulsores, que allí son sobre todo agroindustria: aceites vegetales en
+Argentina, carne vacuna y papel en Uruguay (39\,\% y
+40\,\% de las exportaciones). En México, el 61\,\% de las
+exportaciones sale de actividades independientes: la manufactura exportadora compra buena parte de sus insumos afuera
+y por eso, medida con la matriz doméstica, arrastra poco a la economía nacional.
+
+\section{El mapa de los encadenamientos}
+
+La figura~\ref{fig:enc} ubica cada actividad según sus dos índices. El cuadrante de arriba a la derecha es el de los
+sectores clave. En Argentina, Brasil, Colombia y México hay energía en ese cuadrante (electricidad, gas o refinación);
+en Uruguay lo ocupan el agro y la agroindustria (cultivos, ganado, leche, silvicultura, madera). El agro también es
+clave en Argentina (cultivos y cría de animales), Colombia (ganadería) y México (bovinos y avicultura), y en México lo son
+además los corporativos y otros servicios a empresas. Las actividades grandes (círculos mayores) se concentran abajo a
+la izquierda: son las independientes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_encadenamientos}
+\caption{Encadenamientos hacia atrás (BL) y hacia adelante (FL, Ghosh) de cada actividad. El tamaño del círculo es su peso en el PIB}\label{fig:enc}
+\end{figure}
+
+
+\section{Los sectores más encadenados}\label{sec:masenc}
+
+La tabla~\ref{tab:masenc} ordena los sectores clave por el promedio de sus dos índices. Son las actividades que más
+transmiten un cambio de su demanda o de su oferta al resto de la economía. Tres rasgos se repiten:
+
+\begin{itemize}
+\item \textbf{La energía y los combustibles} aparecen en cuatro de los cinco países (todos menos Uruguay), porque venden
+a casi todas las actividades y compran mucho a otras (petróleo, gas, transporte, equipos).
+\item \textbf{Los insumos industriales} (químicos, plásticos, metalurgia, papel, minerales no metálicos) son clave en
+Argentina, Brasil, Colombia y México: compran a la cadena y le venden a la construcción y a la industria.
+\item \textbf{El agro} es el núcleo de los sectores clave en Uruguay (cultivos, ganado, leche, silvicultura) y aparece
+también en Argentina, Colombia y México: compra insumos y vende a la agroindustria.
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.0cm} r r r r r@{}}
+\caption{Los sectores más encadenados de cada país (sectores clave con mayor índice promedio)}\label{tab:masenc}\\
+\toprule
+ & Actividad & BL & FL & Promedio & PIB & Export. \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & BL & FL & Promedio & PIB & Export. \\\midrule
+\endhead
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Plásticos y caucho sintético & 1,13 & 1,61 & 1,37 & 0,3\,\% & 0,9\,\% \\
+ & Químicos orgánicos básicos & 1,13 & 1,53 & 1,33 & 0,3\,\% & 1,0\,\% \\
+ & Aluminio y otros no ferrosos & 1,10 & 1,52 & 1,31 & 0,2\,\% & 1,1\,\% \\
+ & Alimentos para animales & 1,29 & 1,31 & 1,30 & 0,2\,\% & 0,2\,\% \\
+ & Electricidad & 1,10 & 1,47 & 1,28 & 1,6\,\% & 0,0\,\% \\
+ & Papel y productos de papel & 1,11 & 1,42 & 1,27 & 0,4\,\% & 0,5\,\% \\
+ & Fundición de hierro y acero & 1,08 & 1,37 & 1,23 & 0,2\,\% & 0,2\,\% \\
+ & Impresión & 1,04 & 1,40 & 1,22 & 0,3\,\% & 0,1\,\% \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Televisión, radio y cine & 1,02 & 1,85 & 1,43 & 0,3\,\% & 0,1\,\% \\
+ & Químicos orgánicos e inorgánicos & 1,11 & 1,58 & 1,35 & 0,4\,\% & 1,3\,\% \\
+ & Refinación del petróleo & 1,29 & 1,36 & 1,33 & 0,7\,\% & 1,8\,\% \\
+ & Agroquímicos, pinturas y químicos diversos & 1,15 & 1,40 & 1,27 & 0,3\,\% & 0,7\,\% \\
+ & Metales no ferrosos & 1,22 & 1,30 & 1,26 & 0,3\,\% & 2,1\,\% \\
+ & Otros servicios profesionales & 1,09 & 1,41 & 1,25 & 0,6\,\% & 0,4\,\% \\
+ & Mantenimiento y reparación de máquinas & 1,02 & 1,42 & 1,22 & 0,5\,\% & 0,4\,\% \\
+ & Caucho y plástico & 1,15 & 1,27 & 1,21 & 0,5\,\% & 0,8\,\% \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Refinación del petróleo & 1,27 & 1,38 & 1,32 & 1,3\,\% & 7,8\,\% \\
+ & Electricidad & 1,19 & 1,36 & 1,28 & 2,0\,\% & 0,0\,\% \\
+ & Obras especializadas & 1,10 & 1,30 & 1,20 & 1,9\,\% & 0,0\,\% \\
+ & Producción de gas & 1,14 & 1,21 & 1,18 & 0,5\,\% & 0,0\,\% \\
+ & Caucho y plástico & 1,08 & 1,24 & 1,16 & 0,3\,\% & 1,3\,\% \\
+ & Papel y cartón & 1,14 & 1,17 & 1,16 & 0,4\,\% & 1,0\,\% \\
+ & Ganadería & 1,04 & 1,23 & 1,14 & 1,8\,\% & 0,3\,\% \\
+ & Impresión & 1,08 & 1,16 & 1,12 & 0,2\,\% & 0,2\,\% \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Corporativos & 1,06 & 1,70 & 1,38 & 0,6\,\% & 0,0\,\% \\
+ & Cemento y concreto & 1,21 & 1,41 & 1,31 & 0,3\,\% & 0,1\,\% \\
+ & Alimentos para animales & 1,12 & 1,41 & 1,26 & 0,2\,\% & 0,1\,\% \\
+ & Administración de negocios & 1,12 & 1,39 & 1,26 & 0,3\,\% & 0,3\,\% \\
+ & Productos de hierro y acero & 1,03 & 1,46 & 1,25 & 0,3\,\% & 0,2\,\% \\
+ & Pulpa, papel y cartón & 1,02 & 1,45 & 1,24 & 0,2\,\% & 0,1\,\% \\
+ & Seguridad y protección & 1,03 & 1,43 & 1,23 & 0,3\,\% & 0,0\,\% \\
+ & Avicultura & 1,27 & 1,16 & 1,22 & 0,3\,\% & 0,0\,\% \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Otros cereales y cultivos & 1,24 & 1,80 & 1,52 & 0,4\,\% & 0,1\,\% \\
+ & Almidones y alimentos para animales & 1,32 & 1,60 & 1,46 & 0,1\,\% & 0,1\,\% \\
+ & Silvicultura & 1,20 & 1,53 & 1,36 & 0,7\,\% & 0,5\,\% \\
+ & Madera y corcho & 1,40 & 1,15 & 1,27 & 0,2\,\% & 1,2\,\% \\
+ & Cemento y hormigón & 1,20 & 1,32 & 1,26 & 0,1\,\% & 0,2\,\% \\
+ & Molinería de trigo y otros cereales & 1,26 & 1,19 & 1,22 & 0,1\,\% & 0,0\,\% \\
+ & Leche en predio & 1,15 & 1,28 & 1,21 & 0,9\,\% & 0,3\,\% \\
+ & Otros animales & 1,31 & 1,08 & 1,19 & 0,2\,\% & 0,1\,\% \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize Promedio: $(BL+FL)/2$. Uruguay tiene 14 sectores clave, Colombia 12; se muestran los ocho de mayor índice.}
+
+
+
+Los encadenamientos hacia atrás más altos son de la agroindustria (tabla~\ref{tab:blfl}): la carne en Argentina,
+Brasil y México, el café elaborado y la carne en Colombia, la madera y los lácteos en Uruguay. Compran materia prima
+agropecuaria, alimento para animales, envases, transporte y energía, y venden sobre todo a la demanda final; por eso
+casi todas son impulsoras y no clave. Los encadenamientos hacia adelante más altos son de actividades que venden casi
+todo como insumo, en general pequeñas: almacenamiento y apoyo al transporte, corporativos, otros cereales y cultivos, servicios petroleros y televisión, radio y cine.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Las tres actividades con mayor encadenamiento hacia atrás y hacia adelante}\label{tab:blfl}
+\begin{tabular}{@{}l P{6.6cm} P{6.6cm}@{}}
+\toprule
+País & Hacia atrás (BL) & Hacia adelante (FL) \\
+\midrule
+Argentina & Carne (1,44); Molinería y almidones (1,33); Refinación del petróleo (1,33) & Servicios petroleros (1,78); Plásticos y caucho sintético (1,61); Químicos orgánicos básicos (1,53) \\
+Brasil & Carne, lácteos y pesca (1,36); Azúcar (1,30); Refinación del petróleo (1,29) & Televisión, radio y cine (1,85); Químicos orgánicos e inorgánicos (1,58); Alquileres no inmobiliarios (1,43) \\
+Colombia & Café elaborado (1,38); Carne (1,35); Refinación del petróleo (1,27) & Almacenamiento y apoyo al transporte (1,55); Minerales metalíferos (1,53); Servicios administrativos (1,47) \\
+México & Carne (1,42); Lácteos (1,33); Metales no ferrosos (1,31) & Corporativos (1,70); Minerales no metálicos (1,66); Otros cultivos (1,58) \\
+Uruguay & Madera y corcho (1,40); Lácteos (1,39); Carne vacuna (1,39) & Otros cereales y cultivos (1,80); Almidones y alimentos para animales (1,60); Silvicultura (1,53) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Encadenamientos directos y dispersión}
+
+La clasificación de Chenery-Watanabe (tabla~\ref{tab:cw}) mira solo las compras y ventas directas. En cuatro países
+predominan las actividades «primarias finales», que compran poco y venden a la demanda final: son sobre todo los
+servicios. En Argentina son algo más las «primarias intermedias» (28, contra
+26). México es el extremo (63 de 100),
+porque buena parte de su manufactura compra sus insumos afuera y, medida con la matriz doméstica, parece comprar poco.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Clasificación de Chenery-Watanabe (número de actividades)}\label{tab:cw}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+País & Manuf. intermedia & Manuf. final & Primaria intermedia & Primaria final \\
+\midrule
+Argentina & 10 & 16 & 28 & 26 \\
+Brasil & 18 & 9 & 13 & 22 \\
+Colombia & 6 & 9 & 15 & 23 \\
+México & 2 & 9 & 26 & 63 \\
+Uruguay & 7 & 9 & 27 & 37 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Manufactura: encadenamiento directo hacia atrás $\ge 0{,}5$; intermedia: hacia adelante $\ge 0{,}5$. «Primaria» y «manufactura» describen el patrón de compras, no el sector económico.\par}
+\end{table}
+
+
+La dispersión del arrastre completa la lectura. Un sector clave con dispersión alta concentra sus compras en pocos
+proveedores: es el caso de la electricidad en Argentina, Brasil y Colombia, que compra sobre todo combustibles, de modo
+que su arrastre es grande pero estrecho. Uno con dispersión baja lo reparte entre muchos, como los alimentos para
+animales en Argentina o la molinería en Uruguay: un aumento de su demanda llega a más actividades.
+
+
+\chapter{Insumos importados}\label{cap:imp}
+
+Cuando una actividad compra insumos importados, parte del efecto de su demanda se va afuera. Por eso las matrices del
+proyecto registran las importaciones intermedias aparte y los multiplicadores miden solo lo que se produce dentro del
+país. Este capítulo mide cuánto pesa lo que se va.
+
+\section{Cuánto se importa}
+
+Los insumos importados son entre 10,8\,\% (Brasil) y 38,2\,\% (México) del consumo intermedio
+(tabla~\ref{tab:imp}). Medido por unidad de demanda final, con los insumos importados de toda la cadena, el contenido
+importado va de 8,4\,\% a 23,6\,\%. México es el
+caso extremo: el 38\,\% de sus insumos intermedios es importado, más del doble que en cualquier otro país,
+y sus tres principales exportaciones manufactureras llevan entre 42\,\% y 78\,\% de contenido
+importado.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Insumos importados por país y por grupo de la tipología}\label{tab:imp}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+País & Imp./CI & Cont. imp. & Mediana & Clave & Impulsor & Base & Indep. \\
+\midrule
+Argentina & 11,4\,\% & 8,5\,\% & 10,1\,\% & 14,8\,\% & 12,6\,\% & 6,4\,\% & 5,2\,\% \\
+Brasil & 10,8\,\% & 8,4\,\% & 10,7\,\% & 16,7\,\% & 13,7\,\% & 5,9\,\% & 4,8\,\% \\
+Colombia & 14,2\,\% & 10,8\,\% & 12,5\,\% & 17,5\,\% & 12,5\,\% & 14,7\,\% & 6,5\,\% \\
+México & 38,2\,\% & 23,6\,\% & 19,5\,\% & 35,5\,\% & 23,1\,\% & 19,6\,\% & 22,9\,\% \\
+Uruguay & 15,7\,\% & 9,9\,\% & 13,3\,\% & 19,4\,\% & 13,9\,\% & 11,0\,\% & 6,7\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Imp./CI: insumos importados sobre el consumo intermedio total. Cont. imp.: contenido importado total por unidad de demanda final, ponderado por la demanda final (ecuación~\ref{eq:importados}). Mediana: de las actividades relevantes, sin ponderar. Columnas por grupo: contenido importado ponderado por la demanda final.\par}
+\end{table}
+
+
+En los cinco países los sectores clave son el grupo que más importa: compran mucho a la cadena, y una parte de esa
+cadena está afuera (combustibles, químicos, equipos). Los independientes, que son sobre todo servicios, importan bastante
+menos. Así, el grupo que más arrastra a la economía doméstica también es el que más filtra hacia el exterior, y sus
+multiplicadores serían mayores si importara menos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_importados}
+\caption{Contenido importado total de cada actividad relevante. La línea es el promedio ponderado por la demanda final; el tamaño del círculo, el peso en el PIB}\label{fig:imp}
+\end{figure}
+
+
+\section{Las actividades que más importan}
+
+La tabla~\ref{tab:imp_top} muestra las seis actividades con mayor contenido importado de cada país. Son, sobre todo,
+manufacturas de equipos (electrónica, vehículos, maquinaria), químicos y plásticos. En Uruguay encabeza la refinación,
+que procesa crudo importado. En México la lista es de electrónica, equipo aeroespacial y equipo médico, con contenidos
+importados de 61\,\% a 78\,\%: en buena parte son plantas que ensamblan componentes
+importados para exportar.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.6cm} r r r l@{}}
+\caption{Las seis actividades con mayor contenido importado de cada país}\label{tab:imp_top}\\
+\toprule
+ & Actividad & $z^{M}_j/x_j$ & Sobre CI & Total $\mu_j$ & Tipología \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & $z^{M}_j/x_j$ & Sobre CI & Total $\mu_j$ & Tipología \\\midrule
+\endhead
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Componentes electrónicos y comunicación & 38\,\% & 45\,\% & 50\,\% & Clave \\
+ & Plásticos y caucho sintético & 23\,\% & 31\,\% & 32\,\% & Clave \\
+ & Gas por redes & 25\,\% & 33\,\% & 29\,\% & Impulsor \\
+ & Vehículos automotores y carrocerías & 19\,\% & 27\,\% & 27\,\% & Impulsor \\
+ & Radio y televisión & 16\,\% & 23\,\% & 26\,\% & Clave \\
+ & Envases y productos plásticos & 13\,\% & 21\,\% & 25\,\% & Clave \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Informática, electrónica y óptica & 29\,\% & 38\,\% & 39\,\% & Impulsor \\
+ & Químicos orgánicos e inorgánicos & 26\,\% & 32\,\% & 37\,\% & Clave \\
+ & Otros equipos de transporte & 24\,\% & 34\,\% & 32\,\% & Impulsor \\
+ & Agroquímicos, pinturas y químicos diversos & 19\,\% & 24\,\% & 30\,\% & Clave \\
+ & Caucho y plástico & 13\,\% & 18\,\% & 24\,\% & Clave \\
+ & Automóviles, camiones y ómnibus & 13\,\% & 16\,\% & 23\,\% & Impulsor \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Vehículos y equipo de transporte & 32\,\% & 46\,\% & 40\,\% & Independiente \\
+ & Equipo eléctrico y electrónico & 32\,\% & 52\,\% & 37\,\% & Independiente \\
+ & Caucho y plástico & 25\,\% & 34\,\% & 35\,\% & Clave \\
+ & Químicos básicos y abonos & 24\,\% & 38\,\% & 30\,\% & Base \\
+ & Maquinaria y equipo & 23\,\% & 37\,\% & 29\,\% & Base \\
+ & Refinación del petróleo & 17\,\% & 23\,\% & 29\,\% & Clave \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Computadoras y periféricos & 72\,\% & 83\,\% & 78\,\% & Independiente \\
+ & Equipo de audio y video & 69\,\% & 92\,\% & 71\,\% & Independiente \\
+ & Equipo aeroespacial & 63\,\% & 84\,\% & 67\,\% & Independiente \\
+ & Componentes electrónicos & 62\,\% & 82\,\% & 66\,\% & Independiente \\
+ & Material médico y dental & 63\,\% & 88\,\% & 66\,\% & Independiente \\
+ & Instrumentos de medición y equipo médico & 58\,\% & 80\,\% & 61\,\% & Independiente \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Refinación del petróleo & 37\,\% & 48\,\% & 43\,\% & Base \\
+ & Aceites & 36\,\% & 47\,\% & 42\,\% & Impulsor \\
+ & Agencias de viajes & 31\,\% & 41\,\% & 42\,\% & Impulsor \\
+ & Caucho y plástico & 35\,\% & 51\,\% & 41\,\% & Base \\
+ & Químicos básicos y biocombustibles & 32\,\% & 45\,\% & 39\,\% & Clave \\
+ & Vehículos automotores & 23\,\% & 30\,\% & 36\,\% & Impulsor \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize $z^{M}_j/x_j$: insumo importado por unidad producida. Sobre CI: parte importada del consumo intermedio de la actividad. Total: contenido importado directo e indirecto por unidad de demanda final.}
+
+
+
+
+\chapter{Remuneraciones por sexo}\label{cap:sexo}
+
+La matriz insumo-producto trae una sola fila de remuneración de los asalariados por actividad. La Actividad 2 pide
+abrirla por sexo, para saber cuánto de lo que paga cada actividad llega a hombres y cuánto a mujeres. La apertura usa
+las encuestas de hogares: la encuesta dice cómo se reparte el ingreso laboral dentro de cada actividad, y las cuentas
+nacionales dicen cuánto paga la actividad en total.
+
+\section{Método}
+
+Sea $\pi_{jk}$ la parte del grupo de trabajadores $k$ (hombre o mujer, urbano o rural) en el ingreso laboral de los
+asalariados de la actividad $j$, según la encuesta de empleo. La fila de remuneraciones $\vect{d}$ se abre en una matriz
+$\mat{W}$:
+\begin{equation}
+W_{kj} = d_j \, \pi_{jk}, \qquad \sum_k W_{kj} = d_j .
+\label{eq:sexo}
+\end{equation}
+La encuesta solo reparte: el total de cada actividad es siempre el de las cuentas nacionales. El ingreso laboral de la
+encuesta es el del trabajo principal de los asalariados, con su factor de expansión, y la rama se lleva a la actividad de
+la matriz con la regla de la sección~\ref{sec:encuestas}. Con $\mat{W}$ se calcula también cuánto ingreso de cada sexo
+genera una unidad de demanda final de cada actividad, en toda la cadena:
+\begin{equation}
+\vect{\omega}_k\T = \vect{W}_k\,\diag{x}^{-1}\mat{L} ,
+\label{eq:ingsexo}
+\end{equation}
+donde $\vect{W}_k$ es la fila del grupo $k$.
+
+\section{Cuánto reciben las mujeres}
+
+Las mujeres reciben entre 36,7\,\% (México y Argentina) y 44,5\,\% (Colombia) de la remuneración de los asalariados
+(tabla~\ref{tab:sexo} y figura~\ref{fig:sexo}). En Argentina, Brasil, México y Uruguay su parte en la remuneración es
+menor que su parte en el empleo: el cociente está por debajo de uno. Colombia es la excepción
+(44,5\,\% de la remuneración y 37,5\,\% del empleo). No quiere decir que allí las mujeres ganen
+más que los hombres. El empleo de la matriz incluye a los trabajadores por cuenta propia, que en Colombia son muchos y
+en su mayoría hombres, mientras que la remuneración solo cuenta asalariados, y las asalariadas se concentran en
+actividades con salarios altos en las cuentas nacionales (administración pública, enseñanza, salud, finanzas). Es, sobre
+todo, un efecto de composición.
+
+El área rural recibe poco: entre 3,0\,\% (Uruguay) y 9,6\,\% (México) de la remuneración en
+los cuatro países con apertura por área. El trabajo rural es en buena parte por cuenta propia o familiar, y no entra en
+la remuneración de asalariados.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Remuneración de los asalariados por sexo y área}\label{tab:sexo}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+País & D.1/VAB & Mujeres & Rural & Mujeres en el empleo & Cociente \\
+\midrule
+Argentina 2018 & 47,4\,\% & 36,7\,\% & -- & 43,6\,\% & 0,84 \\
+Brasil 2018 & 50,8\,\% & 40,0\,\% & 4,4\,\% & 43,3\,\% & 0,92 \\
+Colombia 2017 & 33,1\,\% & 44,5\,\% & 8,2\,\% & 37,5\,\% & 1,19 \\
+México 2018 & 26,1\,\% & 36,7\,\% & 9,6\,\% & 40,8\,\% & 0,90 \\
+Uruguay 2017 & 47,5\,\% & 41,1\,\% & 3,0\,\% & 44,9\,\% & 0,92 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Mujeres y Rural: parte en la remuneración de los asalariados de cuentas nacionales. Mujeres en el empleo: parte en el empleo total de la matriz del mismo año (asalariados y no asalariados). Cociente: parte en la remuneración sobre parte en el empleo. Argentina: la EPH cubre solo aglomerados urbanos.\par}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_sexo}
+\caption{Reparto de la remuneración de los asalariados por sexo y área. Argentina: solo por sexo (la EPH cubre los aglomerados urbanos)}\label{fig:sexo}
+\end{figure}
+
+
+\section{En qué actividades}
+
+La parte de las mujeres cambia mucho entre actividades (tabla~\ref{tab:sexo_act}). Es mayor en el servicio doméstico,
+la enseñanza, la salud y los servicios sociales, y en la confección, y mínima en la minería, el transporte, la
+construcción, parte del agro y la industria pesada. Este patrón ordena también la tipología: en los cinco países
+los sectores clave son el grupo que menos remuneración paga a mujeres (entre 12\,\% (Uruguay) y 24\,\% (Colombia y México)).
+Los independientes, donde están la enseñanza, la salud y el comercio, son el grupo que más paga a mujeres en
+cuatro países; en Colombia lo son los impulsores (tabla~\ref{tab:sexo_tipo} y figura~\ref{fig:brecha}). Una
+política que impulse a los sectores más encadenados genera, en su efecto directo, empleo asalariado mayormente
+masculino.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{8.4cm} r r@{}}
+\caption{Actividades con mayor y menor parte de las mujeres en la remuneración}\label{tab:sexo_act}\\
+\toprule
+ & Actividad & Mujeres & Parte en D.1 \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Mujeres & Parte en D.1 \\\midrule
+\endhead
+\multicolumn{4}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Servicio doméstico & 97\,\% & 1,7\,\% \\
+ & Enseñanza privada & 77\,\% & 2,4\,\% \\
+ & Enseñanza pública & 69\,\% & 10,1\,\% \\
+ & Salud y servicios sociales privados & 62\,\% & 3,3\,\% \\
+\cmidrule(l){2-4}
+ & Productos de caucho & 4\,\% & 0,1\,\% \\
+ & Pesca & 4\,\% & 0,3\,\% \\
+ & Servicios petroleros & 4\,\% & 0,4\,\% \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Servicio doméstico & 90\,\% & 2,5\,\% \\
+ & Educación pública & 70\,\% & 9,3\,\% \\
+ & Confección & 68\,\% & 0,6\,\% \\
+ & Salud privada & 67\,\% & 3,0\,\% \\
+\cmidrule(l){2-4}
+ & Metales no ferrosos & 5\,\% & 0,2\,\% \\
+ & Azúcar & 6\,\% & 0,3\,\% \\
+ & Ganadería & 7\,\% & 0,7\,\% \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Servicio doméstico & 93\,\% & 2,0\,\% \\
+ & Salud y servicios sociales & 72\,\% & 7,5\,\% \\
+ & Educación de no mercado & 60\,\% & 7,6\,\% \\
+ & Alojamiento y comida & 60\,\% & 4,8\,\% \\
+\cmidrule(l){2-4}
+ & Café (cultivo) & 7\,\% & 1,1\,\% \\
+ & Carbón & 7\,\% & 1,1\,\% \\
+ & Minerales metalíferos & 9\,\% & 0,1\,\% \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Servicio doméstico & 86\,\% & 1,9\,\% \\
+ & Otros servicios personales & 67\,\% & 0,0\,\% \\
+ & Consultorios médicos & 65\,\% & 2,7\,\% \\
+ & Escuelas de educación básica y media & 63\,\% & 10,1\,\% \\
+\cmidrule(l){2-4}
+ & Minerales no metálicos & 2\,\% & 0,4\,\% \\
+ & Taxis & 5\,\% & 1,7\,\% \\
+ & Transporte urbano de pasajeros & 5\,\% & 0,9\,\% \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Residencias y asistencia social & 84\,\% & 1,5\,\% \\
+ & Prendas de vestir & 84\,\% & 0,2\,\% \\
+ & Servicio doméstico & 81\,\% & 2,2\,\% \\
+ & Enseñanza primaria y secundaria & 79\,\% & 6,1\,\% \\
+\cmidrule(l){2-4}
+ & Madera y corcho & 5\,\% & 0,2\,\% \\
+ & Construcción de edificios & 6\,\% & 5,2\,\% \\
+ & Minas y canteras & 6\,\% & 0,1\,\% \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize Arriba, las cuatro actividades relevantes con mayor parte de las mujeres; abajo, las tres con menor parte. Parte en D.1: peso de la actividad en la remuneración de los asalariados del país.}
+
+
+
+\begin{table}[H]
+\centering
+\small
+\caption{Parte de las mujeres en la remuneración, por grupo de la tipología}\label{tab:sexo_tipo}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+País & Clave & Impulsor & Base & Independiente & Total \\
+\midrule
+Argentina & 14\,\% & 20\,\% & 29\,\% & 48\,\% & 37\,\% \\
+Brasil & 19\,\% & 25\,\% & 37\,\% & 49\,\% & 40\,\% \\
+Colombia & 24\,\% & 52\,\% & 43\,\% & 45\,\% & 45\,\% \\
+México & 24\,\% & 26\,\% & 34\,\% & 43\,\% & 37\,\% \\
+Uruguay & 12\,\% & 43\,\% & 33\,\% & 47\,\% & 41\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_brecha}
+\caption{Parte de las mujeres en la remuneración de los asalariados, por grupo de la tipología}\label{fig:brecha}
+\end{figure}
+
+
+\section{El ingreso de las mujeres por unidad de demanda}
+
+La ecuación~\eqref{eq:ingsexo} lleva la apertura a toda la cadena: cuánta remuneración de cada sexo se genera por una
+unidad de demanda final de cada actividad, contando la que pagan sus proveedores (tabla~\ref{tab:ing_sexo}). En promedio,
+las mujeres reciben entre 30\,\% (Argentina) y 42\,\% (Colombia) del ingreso laboral que genera la demanda. En los cinco países, la
+actividad que más ingreso de mujeres genera por unidad de demanda es el servicio doméstico, seguida de la enseñanza, la
+salud y los servicios sociales.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Ingreso laboral generado por unidad de demanda final, por sexo (tipo I)}\label{tab:ing_sexo}
+\begin{tabular}{@{}lrrrP{6.6cm}@{}}
+\toprule
+País & Hombres & Mujeres & Parte mujeres & Mayor ingreso de las mujeres por unidad de demanda \\
+\midrule
+Argentina & 0,247 & 0,108 & 30\,\% & Servicio doméstico; Enseñanza pública; Salud y servicios sociales públicos \\
+Brasil & 0,258 & 0,144 & 36\,\% & Servicio doméstico; Educación pública; Salud pública \\
+Colombia & 0,147 & 0,108 & 42\,\% & Servicio doméstico; Educación de no mercado; Salud y servicios sociales \\
+México & 0,140 & 0,079 & 36\,\% & Servicio doméstico; Escuelas de educación básica y media; Consultorios médicos \\
+Uruguay & 0,243 & 0,129 & 35\,\% & Servicio doméstico; Enseñanza primaria y secundaria; Residencias y asistencia social \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Remuneración de los asalariados de cada sexo generada en toda la economía por una unidad de demanda final, promedio simple de las actividades relevantes: $(\vect{W}_k\diag{x}^{-1}\mat{L})_j$.\par}
+\end{table}
+
+
+
+\chapter{Hogares por decil de ingreso}\label{cap:deciles}
+
+La matriz trae el consumo de los hogares como una sola columna. La Actividad 2 pide abrirla por decil de ingreso, para
+saber qué compra cada grupo de hogares y, más adelante, cuánta producción mueve el gasto de cada uno. La apertura combina
+dos fuentes que no coinciden: las cuentas nacionales dicen cuánto consumen los hogares de cada actividad; las encuestas
+de presupuesto familiar dicen cuánto gasta cada grupo y en qué. El RAS las reconcilia.
+
+\section{La estructura inicial}
+
+Sea $h_j$ el consumo de los hogares de producción doméstica de la actividad $j$ (ecuación~\eqref{eq:hogares}) y $g$ los
+grupos de ingreso. Cada actividad se asigna a una categoría de gasto de la encuesta, $\kappa(j)$: alimentos, vivienda,
+transporte, restaurantes, salud, educación\ldots{} En Colombia la asignación es más fina: cada actividad toma la
+distribución entre deciles de las clases de gasto de cuatro dígitos que son su producto. El comercio y las actividades
+sin una categoría propia usan la estructura del gasto total. La estructura inicial reparte el consumo de cada actividad
+como la encuesta reparte su categoría:
+\begin{equation}
+C^0_{jg} = h_j \, \frac{Q_{\kappa(j),g}}{\sum_{g'} Q_{\kappa(j),g'}} ,
+\label{eq:c0}
+\end{equation}
+donde $Q_{\kappa g}$ es el gasto del grupo $g$ en la categoría $\kappa$ según la encuesta. Las filas de $\mat{C}^0$ ya suman
+$h_j$, pero sus columnas no tienen por qué coincidir con lo que gasta cada grupo, porque la composición del gasto de la
+encuesta y la de las cuentas nacionales difieren.
+
+\section{El balanceo con RAS}\label{sec:ras}
+
+El total de cada grupo se fija con la encuesta: el consumo de los hogares de cuentas nacionales se reparte entre grupos
+en proporción a su gasto total en la encuesta,
+\begin{equation}
+\theta_g = \sum_j h_j \cdot \frac{\sum_\kappa Q_{\kappa g}}{\sum_{\kappa,g'} Q_{\kappa g'}} .
+\label{eq:totales}
+\end{equation}
+El RAS (Stone, 1961; Bacharach, 1970; Naciones Unidas, 2018, cap.~11) busca la matriz más parecida a $\mat{C}^0$, en
+el sentido de la mínima información, que cumpla a la vez los totales de las filas y los de las columnas:
+\begin{equation}
+\mat{C} = \hat{\vect{r}}\,\mat{C}^0\,\hat{\vect{s}}, \qquad \mat{C}\vect{\imath} = \vect{h}, \qquad
+\vect{\imath}\T\mat{C} = \vect{\theta}\T .
+\label{eq:ras}
+\end{equation}
+El algoritmo alterna dos pasos hasta converger: ajusta las filas, $r_j \leftarrow h_j / \sum_g C_{jg}$, y luego las
+columnas, $s_g \leftarrow \theta_g / \sum_j C_{jg}$. Así, las cuentas nacionales fijan cuánto se consume de cada actividad y
+la encuesta, cuánto gasta cada grupo, y la estructura interna se conserva tanto como permiten las dos restricciones.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Convergencia del RAS}\label{tab:ras}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+País & Grupos & Iteraciones & Error final & Desvío inicial & Consumo reasignado \\
+\midrule
+Argentina & 10 & 7 & $6\cdot10^{-13}$ & 4,8\,\% & 1,0\,\% \\
+Brasil & 7 & 7 & $9\cdot10^{-13}$ & 1,2\,\% & 0,3\,\% \\
+Colombia & 10 & 11 & $8\cdot10^{-13}$ & 10,1\,\% & 3,0\,\% \\
+México & 10 & 9 & $5\cdot10^{-14}$ & 4,8\,\% & 1,5\,\% \\
+Uruguay & 1 & 0 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Error final: máxima diferencia relativa entre las sumas de la matriz balanceada y sus totales. Desvío inicial: máxima diferencia relativa entre el gasto de un grupo en la estructura inicial $\mat{C}^0$ y su total. Consumo reasignado: parte del consumo de los hogares que el RAS mueve entre celdas, $\tfrac12\sum|C-C^0|/\sum C$.\par}
+\end{table}
+
+
+El RAS converge en 7 a 11
+iteraciones con un error final menor que $10^{-12}$ (tabla~\ref{tab:ras}). El ajuste es chico: antes del balanceo el
+gasto de un grupo se apartaba de su total a lo sumo un 10,1\,\%, y el RAS reasigna entre
+0,3\,\% y 3,0\,\% del
+consumo. Colombia tiene el ajuste mayor: su estructura inicial es la más fina, y la composición del gasto de la ENPH se
+aparta más de la de las cuentas nacionales. Uruguay no tiene encuesta de gasto disponible: sus hogares quedan como un
+solo grupo y no hay nada que balancear.
+
+\section{Del consumo al ingreso}
+
+Para cerrar el modelo con los hogares (capítulo~\ref{cap:mult}) hace falta saber también cuánto ingreso recibe cada
+grupo y de qué actividades. Con la propensión media a consumir de la encuesta, $apc_g$ = gasto / ingreso, y la parte
+doméstica a precios básicos del consumo de los hogares, $\delta$:
+\begin{equation}
+Y_g = \frac{\theta_g / \delta}{apc_g}, \qquad c_{jg} = \frac{C_{jg}}{Y_g} .
+\label{eq:ingreso}
+\end{equation}
+El ingreso laboral de cada grupo sale de la misma encuesta de empleo de la apertura por sexo: $P_{gk}$ es la parte del
+ingreso laboral de los asalariados del grupo de trabajadores $k$ que va a hogares del decil $g$, y
+\begin{equation}
+V_{gj} = \frac{1}{x_j}\sum_k P_{gk}\, W_{kj}
+\label{eq:vgj}
+\end{equation}
+es el ingreso laboral del decil $g$ por unidad producida por la actividad $j$. Así, la fila de pagos a los
+trabajadores queda abierta a la vez por sexo y área (ecuación~\eqref{eq:sexo}) y por decil del hogar que la recibe.
+
+\section{Qué muestran los deciles}
+
+El consumo crece con el ingreso (tabla~\ref{tab:deciles} y figura~\ref{fig:deciles}). El decil más rico consume
+3,5 veces lo que el más pobre en Argentina, 7,2 en Colombia y 9,0 en
+México. La remuneración de los asalariados está más concentrada que el consumo en Colombia y México: el decil más rico
+recibe el 41\,\% y el 33\,\% de ella, y el más pobre apenas el 0,03\,\% en Colombia y el
+0,6\,\% en México. En Colombia los deciles se ordenan por el ingreso total del hogar, y un solo salario suele
+bastar para ubicar al hogar por encima de los tres primeros deciles, que viven sobre todo del trabajo por cuenta propia,
+las transferencias y las ayudas: la parte de los asalariados salta de 1,1\,\% en el tercer decil a
+4,6\,\% en el cuarto. En Argentina, en cambio, la remuneración se reparte entre deciles de forma parecida al
+consumo (el decil más rico recibe el 20\,\%). La propensión media a consumir cae con el
+ingreso en los tres países, decil a decil, y en el decil más pobre
+el gasto supera al ingreso declarado (1,32 veces en Argentina, 2,56 en Colombia y
+1,35 en México). Es un rasgo conocido de las encuestas de hogares, que mezcla subdeclaración del
+ingreso, gasto financiado con ahorro o deuda y transferencias en especie.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Consumo, ingreso laboral y propensión a consumir por decil}\label{tab:deciles}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+País & \multicolumn{4}{c}{Consumo de los hogares} & \multicolumn{2}{c}{Ingreso laboral} & \multicolumn{2}{c}{Gasto/ingreso} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9} & D1 & D5 & D10 & D10/D1 & D1 & D10 & D1 & D10 \\
+\midrule
+Argentina & 5,4\,\% & 8,1\,\% & 18,5\,\% & 3,5 & 3,0\,\% & 19,5\,\% & 1,32 & 0,59 \\
+Colombia & 3,9\,\% & 7,3\,\% & 28,2\,\% & 7,2 & 0,03\,\% & 41,3\,\% & 2,56 & 0,54 \\
+México & 3,1\,\% & 7,4\,\% & 27,9\,\% & 9,0 & 0,6\,\% & 33,2\,\% & 1,35 & 0,67 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Consumo: parte de cada decil en el consumo de los hogares de producción doméstica, después del RAS. Ingreso laboral: parte de cada decil en la remuneración de los asalariados de cuentas nacionales, abierta con la encuesta de empleo. Gasto/ingreso: propensión media a consumir de la encuesta de gasto.\par}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_deciles}
+\caption{Parte de cada decil en el consumo de los hogares (izquierda) y propensión media a consumir (derecha)}\label{fig:deciles}
+\end{figure}
+
+
+La composición del gasto también cambia con el ingreso (figura~\ref{fig:composicion}). Los alimentos son entre
+19\,\% y 25\,\% del consumo del grupo más pobre, y entre 6\,\% y
+9\,\% del consumo del más rico. A medida que sube el ingreso ganan peso la salud, la educación y el
+transporte privado (vehículos y combustible) y, en Brasil y Colombia, los servicios financieros. Esa diferencia importa
+para los multiplicadores: el gasto de los hogares pobres va a actividades con más contenido doméstico.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_composicion}
+\caption{Composición del consumo de cada decil por categoría de gasto (Brasil: clases de ingreso familiar). El comercio son los márgenes comerciales del consumo, que en la matriz son producción de la actividad comercial}\label{fig:composicion}
+\end{figure}
+
+
+Brasil se abre en las siete clases de rendimiento familiar que publica la POF (tabla~\ref{tab:brasil}). Las clases no
+tienen el mismo número de familias, de modo que su parte en el consumo no se compara con la de un decil. Su propensión a
+consumir no cae con el ingreso: es menor en la clase más baja (0,76) y en la más alta
+(0,85) que en las intermedias (hasta 1,10). El gasto de cada clase viene de la POF y
+el ingreso, de la PNAD Contínua: son dos encuestas distintas, de modo que su cociente no es una propensión en sentido
+estricto. Por eso Brasil se compara con los otros países por la composición del gasto y no por la propensión.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Brasil 2018: consumo y propensión a consumir por clase de ingreso familiar}\label{tab:brasil}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Ingreso familiar mensual (miles de R\$) & Familias (miles) & Consumo & Gasto/ingreso \\
+\midrule
+Hasta 1,9 & 16.737 & 8,9\,\% & 0,76 \\
+1,9 a 2,9 & 13.080 & 10,6\,\% & 0,96 \\
+2,9 a 5,7 & 21.099 & 26,2\,\% & 1,01 \\
+5,7 a 9,5 & 9.509 & 19,2\,\% & 1,10 \\
+9,5 a 14,3 & 4.257 & 12,0\,\% & 1,07 \\
+14,3 a 23,9 & 2.629 & 11,0\,\% & 1,01 \\
+Más de 23,9 & 1.706 & 12,1\,\% & 0,85 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Clases de rendimiento de la POF 2017-18. Consumo: parte de cada clase en el consumo de los hogares, después del RAS.\par}
+\end{table}
+
+
+
+\chapter{Efectos multiplicadores de Leontief y de Ghosh}\label{cap:mult}
+
+Los multiplicadores responden a la pregunta central del análisis insumo-producto: si cambia la demanda o la oferta de una
+actividad, ¿cuánto cambia la producción de toda la economía? El de Leontief mira desde la demanda: cuánto hay que producir
+en toda la cadena para entregar una unidad a la demanda final. El de Ghosh mira desde la oferta: cuánta producción
+aguas abajo habilita una unidad de insumo primario.
+
+\section{Leontief: el multiplicador de la demanda}
+
+El multiplicador de producción tipo I de la actividad $j$ es la suma de la columna de $\mat{L}$, y se descompone en tres
+partes:
+\begin{equation}
+\sum_i L_{ij} = \underbrace{1}_{\text{inicial}} + \underbrace{\sum_i A_{ij}}_{\text{directo}} +
+\underbrace{\Bigl(\sum_i L_{ij} - 1 - \sum_i A_{ij}\Bigr)}_{\text{indirecto}} .
+\label{eq:multI}
+\end{equation}
+La unidad inicial es la propia entrega a la demanda final; el efecto directo, lo que la actividad compra a sus
+proveedores domésticos; el indirecto, lo que esos proveedores compran a los suyos, y así sucesivamente.
+
+Una unidad de demanda final mueve en promedio entre 1,43 (México) y 1,84 (Brasil) unidades de producción
+(tabla~\ref{tab:mult}). El orden refleja la profundidad de las cadenas domésticas: Brasil y Argentina, economías grandes
+y diversificadas, compran más dentro del país; México, que importa buena parte de sus insumos, tiene el multiplicador más
+bajo y el efecto indirecto más corto (0,12, contra 0,22
+a 0,39 en los demás). En los cinco países el efecto directo es mayor que el indirecto: la
+mayor parte del arrastre ocurre en el primer anillo de proveedores.
+
+\begin{table}[H]
+\centering
+\small\setlength{\tabcolsep}{4.2pt}
+\caption{Multiplicadores de producción de Leontief y de Ghosh}\label{tab:mult}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+País & \multicolumn{6}{c}{Leontief (tipo I)} & \multicolumn{2}{c}{Ghosh} \\ \cmidrule(lr){2-7}\cmidrule(lr){8-9} & Medio & Mediana & Mín. & Máx. & Directo & Indirecto & Medio & Máx. \\
+\midrule
+Argentina & 1,74 & 1,79 & 1,00 & 2,52 & 0,42 & 0,32 & 1,83 & 3,24 \\
+Brasil & 1,84 & 1,88 & 1,00 & 2,52 & 0,45 & 0,39 & 1,88 & 3,54 \\
+Colombia & 1,70 & 1,65 & 1,00 & 2,34 & 0,42 & 0,28 & 1,70 & 2,67 \\
+México & 1,43 & 1,42 & 1,00 & 2,03 & 0,31 & 0,12 & 1,44 & 2,63 \\
+Uruguay & 1,60 & 1,56 & 1,00 & 2,25 & 0,38 & 0,22 & 1,65 & 3,01 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Actividades relevantes. Directo: $\sum_i A_{ij}$; indirecto: multiplicador $-$ 1 $-$ directo. Ghosh: $\sum_k G_{jk}$.\par}
+\end{table}
+
+
+La tabla~\ref{tab:mult_top} muestra las actividades con mayor multiplicador. Son, otra vez, la agroindustria (carne,
+lácteos, café elaborado, azúcar, molinería, madera), la refinación y algunas manufacturas que compran mucho a la cadena
+doméstica. Su multiplicador ronda o supera 2: por cada unidad que venden a la demanda final, la economía produce cerca
+de dos o más.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.0cm} r r r r l@{}}
+\caption{Las seis actividades con mayor multiplicador de producción de cada país}\label{tab:mult_top}\\
+\toprule
+ & Actividad & Tipo I & Directo & Indirecto & Tipo II & Tipología \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Tipo I & Directo & Indirecto & Tipo II & Tipología \\\midrule
+\endhead
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Carne & 2,52 & 0,80 & 0,72 & 2,93 & Impulsor \\
+ & Molinería y almidones & 2,32 & 0,70 & 0,62 & 2,75 & Impulsor \\
+ & Refinación del petróleo & 2,32 & 0,79 & 0,52 & 2,68 & Clave \\
+ & Lácteos & 2,28 & 0,67 & 0,61 & 2,71 & Impulsor \\
+ & Alimentos para animales & 2,25 & 0,66 & 0,59 & 2,66 & Clave \\
+ & Cacao, chocolate y confitería & 2,11 & 0,61 & 0,51 & 2,52 & Impulsor \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Carne, lácteos y pesca & 2,52 & 0,78 & 0,74 & 3,28 & Impulsor \\
+ & Azúcar & 2,40 & 0,79 & 0,60 & 3,17 & Impulsor \\
+ & Refinación del petróleo & 2,38 & 0,68 & 0,69 & 2,77 & Clave \\
+ & Biocombustibles & 2,35 & 0,74 & 0,61 & 3,03 & Clave \\
+ & Automóviles, camiones y ómnibus & 2,35 & 0,69 & 0,66 & 3,15 & Impulsor \\
+ & Otros alimentos & 2,34 & 0,72 & 0,62 & 3,04 & Impulsor \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Café elaborado & 2,34 & 0,91 & 0,44 & 2,75 & Impulsor \\
+ & Carne & 2,29 & 0,73 & 0,56 & 2,44 & Impulsor \\
+ & Refinación del petróleo & 2,16 & 0,59 & 0,57 & 2,21 & Clave \\
+ & Lácteos & 2,15 & 0,64 & 0,51 & 2,48 & Impulsor \\
+ & Electricidad & 2,03 & 0,54 & 0,49 & 2,12 & Clave \\
+ & Aceites y grasas & 2,03 & 0,61 & 0,42 & 2,26 & Clave \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Carne & 2,03 & 0,63 & 0,40 & 2,17 & Impulsor \\
+ & Lácteos & 1,90 & 0,60 & 0,30 & 2,09 & Impulsor \\
+ & Metales no ferrosos & 1,87 & 0,61 & 0,26 & 1,97 & Impulsor \\
+ & Vías de comunicación & 1,86 & 0,59 & 0,27 & 2,05 & Impulsor \\
+ & Avicultura & 1,82 & 0,54 & 0,28 & 1,95 & Clave \\
+ & Seguros y fianzas & 1,78 & 0,56 & 0,21 & 2,06 & Impulsor \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Madera y corcho & 2,25 & 0,69 & 0,56 & 2,85 & Clave \\
+ & Lácteos & 2,24 & 0,68 & 0,55 & 2,80 & Impulsor \\
+ & Carne vacuna & 2,23 & 0,72 & 0,51 & 2,81 & Impulsor \\
+ & Carne de aves y cerdo, chacinados & 2,20 & 0,63 & 0,57 & 2,74 & Impulsor \\
+ & Almidones y alimentos para animales & 2,13 & 0,62 & 0,50 & 2,57 & Clave \\
+ & Otros animales & 2,11 & 0,57 & 0,54 & 2,60 & Clave \\
+\bottomrule
+\end{longtable}
+}
+
+
+\section{Ghosh: el multiplicador de la oferta}
+
+El multiplicador de Ghosh de la actividad $j$ es la suma de la fila de $\mat{G}$, $\sum_k G_{jk}$: la producción de toda la
+economía que habilita una unidad de insumo primario (trabajo, capital, importaciones) en $j$, si su producción se
+distribuye entre los compradores con los coeficientes de la matriz. Como modelo causal de cantidades es poco plausible
+(Oosterhaven, 1988), y Dietzenbacher (1997) lo reinterpreta como un modelo de precios; aquí se lee como una medida de
+cuán aguas arriba está la actividad, de cuánto de la economía depende de lo que ella provee.
+
+Los multiplicadores de Ghosh van, en promedio, entre 1,44 (México) y 1,88 (Brasil), con máximos por encima de 3 en
+Argentina, Brasil y Uruguay (tabla~\ref{tab:ghosh_top}). Encabezan las actividades que venden casi todo como insumo: los
+servicios petroleros y los químicos y plásticos básicos en Argentina; la televisión y el cine y los químicos en Brasil; el
+almacenamiento y los minerales metalíferos en Colombia; los corporativos y los minerales no metálicos en México; los
+cultivos, los alimentos para animales y la silvicultura en Uruguay. La figura~\ref{fig:lg} cruza los dos multiplicadores: la correlación de rangos es baja en los cinco países
+(entre 0,05 (Uruguay) y 0,23 (Brasil)). Las actividades que más arrastran desde la demanda no son las que más sostienen desde la
+oferta. Por eso un análisis de sectores estratégicos necesita las dos miradas, que es lo que hace la tipología.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_leontief_ghosh}
+\caption{Multiplicador de Leontief frente al de Ghosh por actividad. $\rho$: correlación de rangos de Spearman}\label{fig:lg}
+\end{figure}
+
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{7.4cm} r r l@{}}
+\caption{Las cinco actividades con mayor multiplicador de Ghosh de cada país}\label{tab:ghosh_top}\\
+\toprule
+ & Actividad & Ghosh & Leontief & Tipología \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Ghosh & Leontief & Tipología \\\midrule
+\endhead
+\multicolumn{5}{@{}l}{\textbf{\textcolor{mar}{Argentina 2018}}} \\
+ & Servicios petroleros & 3,24 & 1,51 & Base \\
+ & Plásticos y caucho sintético & 2,93 & 1,98 & Clave \\
+ & Químicos orgánicos básicos & 2,77 & 1,98 & Clave \\
+ & Aluminio y otros no ferrosos & 2,75 & 1,92 & Clave \\
+ & Abonos y agroquímicos & 2,74 & 1,70 & Base \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textbf{\textcolor{mar}{Brasil 2018}}} \\
+ & Televisión, radio y cine & 3,54 & 1,88 & Clave \\
+ & Químicos orgánicos e inorgánicos & 3,02 & 2,05 & Clave \\
+ & Alquileres no inmobiliarios & 2,74 & 1,52 & Base \\
+ & Mantenimiento y reparación de máquinas & 2,72 & 1,88 & Clave \\
+ & Otros servicios profesionales & 2,70 & 2,01 & Clave \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textbf{\textcolor{mar}{Colombia 2017}}} \\
+ & Almacenamiento y apoyo al transporte & 2,67 & 1,57 & Base \\
+ & Minerales metalíferos & 2,63 & 1,45 & Base \\
+ & Servicios administrativos & 2,54 & 1,31 & Base \\
+ & Actividades profesionales y técnicas & 2,37 & 1,43 & Base \\
+ & Refinación del petróleo & 2,37 & 2,16 & Clave \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textbf{\textcolor{mar}{México 2018}}} \\
+ & Corporativos & 2,63 & 1,52 & Clave \\
+ & Minerales no metálicos & 2,56 & 1,30 & Base \\
+ & Otros cultivos & 2,44 & 1,22 & Base \\
+ & Servicios de empleo & 2,41 & 1,06 & Base \\
+ & Contabilidad y auditoría & 2,33 & 1,18 & Base \\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017}}} \\
+ & Otros cereales y cultivos & 3,01 & 1,99 & Clave \\
+ & Almidones y alimentos para animales & 2,69 & 2,13 & Clave \\
+ & Silvicultura & 2,56 & 1,93 & Clave \\
+ & Correo y mensajería & 2,46 & 1,45 & Base \\
+ & Minas y canteras & 2,38 & 1,56 & Base \\
+\bottomrule
+\end{longtable}
+}
+
+
+\section{Tipo II: los hogares dentro del modelo}
+
+El multiplicador tipo I deja fuera un efecto: los salarios que paga la cadena se gastan, y ese gasto vuelve a pedir
+producción. El modelo tipo II lo incorpora cerrando la matriz con las filas de ingreso laboral de los grupos de hogares
+(ecuación~\eqref{eq:vgj}) y sus columnas de consumo por unidad de ingreso (ecuación~\eqref{eq:ingreso}), como propone
+Miyazawa (1976):
+\begin{equation}
+\mat{A}^* = \begin{bmatrix} \mat{A} & \mat{c} \\ \mat{V} & \mat{0} \end{bmatrix}, \qquad
+\mat{L}^* = (\mat{I} - \mat{A}^*)^{-1} = \begin{bmatrix} \mat{L}^*_{11} & \mat{L}^*_{12} \\ \mat{L}^*_{21} & \mat{L}^*_{22} \end{bmatrix} .
+\label{eq:miyazawa}
+\end{equation}
+\begin{itemize}
+\item \textbf{Multiplicador de producción tipo II}: la suma de la columna $j$ de $\mat{L}^*_{11}$. El \textbf{efecto
+inducido} es tipo II $-$ tipo I.
+\item \textbf{Ingreso laboral tipo II}: la suma de la columna $j$ de $\mat{L}^*_{21}$; cada fila, el ingreso de un decil.
+\item \textbf{Producción por unidad de ingreso del decil $g$}: la suma de la columna $g$ de $\mat{L}^*_{12}$.
+\item \textbf{Multiplicador del ingreso entre grupos}: $\mat{L}^*_{22}$, la matriz de Miyazawa, que dice cuánto ingreso
+recibe cada decil cuando otro recibe una unidad y la gasta.
+\end{itemize}
+
+Solo se endogeniza la remuneración de los asalariados; el ingreso mixto y el excedente quedan fuera. El radio espectral de
+$\mat{A}^*$ va de 0,46 a 0,68: el modelo ampliado está
+bien definido en los cinco países. El tipo II es un techo, porque supone que el ingreso adicional se gasta con la
+propensión media y sin restricciones de capacidad.
+
+Con los hogares dentro, el multiplicador medio sube entre 17\,\% (México) y 46\,\% (Brasil)
+(tabla~\ref{tab:tipo2} y figura~\ref{fig:mult}). El efecto inducido es mayor donde la remuneración pesa más en el valor
+agregado (Brasil, Uruguay, Argentina) y menor donde pesa poco (México, Colombia), porque allí una parte grande del
+ingreso que genera la producción es ingreso mixto y excedente, que el modelo no hace volver al consumo.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\caption{Multiplicadores tipo II: el efecto del gasto de los hogares}\label{tab:tipo2}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+País & Tipo I & Tipo II & Inducido & Aumento & D.1/VAB & Ingreso I & Ingreso II & Radio \\
+\midrule
+Argentina & 1,74 & 2,24 & 0,50 & 28\,\% & 47\,\% & 0,355 & 0,453 & 0,62 \\
+Brasil & 1,84 & 2,68 & 0,84 & 46\,\% & 51\,\% & 0,403 & 0,573 & 0,68 \\
+Colombia & 1,70 & 2,00 & 0,30 & 18\,\% & 33\,\% & 0,255 & 0,304 & 0,56 \\
+México & 1,43 & 1,68 & 0,25 & 17\,\% & 26\,\% & 0,220 & 0,249 & 0,46 \\
+Uruguay & 1,60 & 2,26 & 0,66 & 42\,\% & 48\,\% & 0,372 & 0,530 & 0,64 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Promedios de las actividades relevantes. Inducido: tipo II $-$ tipo I. Aumento: tipo II sobre tipo I. Ingreso: remuneración de los asalariados generada en toda la economía por unidad de demanda final. Radio: radio espectral de $\mat{A}^*$. Uruguay: un solo grupo de hogares con propensión a consumir igual a uno, por lo que su tipo II es un techo.\par}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_multiplicadores}
+\caption{Descomposición del multiplicador medio de producción: efecto inicial, directo, indirecto e inducido por el consumo de los hogares}\label{fig:mult}
+\end{figure}
+
+
+\section{El ingreso de cada decil}
+
+La tabla~\ref{tab:miyazawa} y la figura~\ref{fig:ingreso} muestran cuánta producción genera una unidad de ingreso de
+cada decil cuando se gasta. En Argentina, Colombia y México la producción por unidad de ingreso cae decil a decil: los
+hogares pobres gastan una parte mayor de su ingreso y la gastan en bienes con más contenido doméstico; los ricos ahorran
+más y compran más bienes importados. En Colombia el decil más pobre genera 4,29
+unidades de producción por unidad de ingreso, porque su gasto declarado supera su ingreso: es la propensión de la
+encuesta, no una propiedad de la economía, y conviene leer ese valor con cuidado. En Brasil el resultado sigue a su
+propensión a consumir por clase (capítulo~\ref{cap:deciles}): una unidad de ingreso genera 2,35
+unidades de producción en la clase intermedia que más gasta, frente a 1,59 en la clase más
+baja y 1,81 en la más alta.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Lo que genera una unidad de ingreso de cada decil al gastarse}\label{tab:miyazawa}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+País & \multicolumn{5}{c}{Producción por unidad de ingreso del decil} & \multicolumn{2}{c}{Ingreso total (Miyazawa)} \\ \cmidrule(lr){2-6}\cmidrule(lr){7-8} & D1 & D3 & D5 & D7 & D10 & D1 & D10 \\
+\midrule
+Argentina & 2,39 & 1,62 & 1,47 & 1,38 & 1,06 & 1,45 & 1,21 \\
+Colombia & 4,29 & 1,97 & 1,61 & 1,37 & 0,92 & 1,59 & 1,17 \\
+México & 1,95 & 1,42 & 1,31 & 1,20 & 0,94 & 1,22 & 1,12 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Producción: $\sum_i (\mat{L}^*_{12})_{ig}$. Ingreso total: suma de la columna $g$ de la matriz multiplicadora de Miyazawa $\mat{L}^*_{22}$, el ingreso laboral de todos los deciles (incluida la unidad inicial) que genera una unidad de ingreso del decil $g$.\par}
+\end{table}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_ingreso_grupo}
+\caption{Producción que genera una unidad de ingreso de cada decil al gastarse}\label{fig:ingreso}
+\end{figure}
+
+
+La matriz de Miyazawa resume la interdependencia entre grupos. Una unidad de ingreso que recibe el decil más pobre, al
+gastarse, termina generando más ingreso laboral en el conjunto de los deciles que una unidad que recibe el más rico:
+1,45 frente a 1,21 en Argentina, 1,59 frente a
+1,17 en Colombia y 1,22 frente a 1,12 en México
+(contando la unidad inicial). La redistribución hacia los deciles bajos tiene, por esta vía, un efecto multiplicador mayor
+sobre la producción y el ingreso.
+
+
+\chapter{Multiplicador del empleo}\label{cap:empleo}
+
+El multiplicador del empleo dice cuántos empleos hay en toda la economía por cada empleo directo de un sector que vende
+a la demanda final. La Actividad 2 lo pide en tres pasos: analizar las ocupaciones de los sectores prioritarios con las
+encuestas de empleo, calcular el vector de requerimientos directos de empleo y calcular el multiplicador. Este capítulo
+usa el año foco del empleo de cada país (capítulo~\ref{cap:alcance}).
+
+\section{Los sectores prioritarios}\label{sec:prio}
+
+Los sectores prioritarios son, entre las actividades con al menos 0,2\,\% de la producción, los sectores clave de
+Rasmussen ($BL>1$ y $FL>1$), que son los más encadenados, más las diez actividades con mayor requerimiento total de empleo
+$e_j$, que son las que más empleo mueven por unidad de demanda final. Se excluye el servicio doméstico, que no es un
+sector de política. La tabla~\ref{tab:prio} cuenta los prioritarios de cada país; la tabla~\ref{tab:prio_lista} los lista
+con su empleo y su perfil laboral.
+
+Dos diferencias con la tipología del capítulo~\ref{cap:enc}: aquí la matriz es la del año foco del empleo, y el
+encadenamiento hacia adelante se mide con la fila de la inversa de Leontief, como en el cálculo del multiplicador de
+empleo del proyecto. Por eso el número de sectores clave de la tabla~\ref{tab:prio} no coincide con el de la
+tabla~\ref{tab:tipologia}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sectores prioritarios por país (año foco del empleo)}\label{tab:prio}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+País & Clave & Más empleo & Ambos & Prioritarios & Parte del empleo \\
+\midrule
+Argentina 2023 & 17 & 10 & 0 & 27 & 46\,\% \\
+Brasil 2015 & 11 & 10 & 0 & 21 & 29\,\% \\
+Colombia 2023 & 8 & 10 & 0 & 18 & 46\,\% \\
+México 2018 & 26 & 10 & 2 & 34 & 28\,\% \\
+Uruguay 2017 & 10 & 10 & 0 & 20 & 20\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Clave: $BL>1$ y $FL>1$, con $FL$ medido por la fila de $\mat{L}$ en la matriz del año foco. Más empleo: entre las diez de mayor requerimiento total de empleo $e_j$. Se excluye el servicio doméstico, que no es un sector de política.\par}
+\end{table}
+
+
+Los dos criterios casi no se superponen: los sectores clave son intensivos en capital y emplean poco por unidad
+producida, mientras que los de mayor requerimiento de empleo son el agro, la confección y los muebles, la reparación, los
+restaurantes, la enseñanza y los servicios personales. Solo en México dos actividades cumplen ambos
+criterios. Juntos, los prioritarios reúnen
+entre 20\,\% (Uruguay) y 46\,\% (Colombia y Argentina) del empleo.
+
+{\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{longtable}{@{}l P{4.9cm} l r r r r r r@{}}
+\caption{Los sectores prioritarios de cada país, por requerimiento total de empleo}\label{tab:prio_lista}\\
+\toprule
+ & Actividad & Motivo & Empleo (miles) & $l_j$ & $e_j$ & Mult. & Mujeres & Asalar. \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Motivo & Empleo (miles) & $l_j$ & $e_j$ & Mult. & Mujeres & Asalar. \\\midrule
+\endhead
+\multicolumn{9}{@{}l}{\textbf{\textcolor{mar}{Argentina 2023 ($l$ y $e$ por 1.000 millones de pesos)}}} \\
+ & Otros servicios personales & Empleo & 523 & 758,8 & 778,4 & 1,03 & 70\,\% & 26\,\% \\
+ & Enseñanza privada & Empleo & 750 & 205,9 & 243,2 & 1,18 & 76\,\% & 78\,\% \\
+ & Esparcimiento y cultura & Empleo & 399 & 184,6 & 241,6 & 1,31 & 38\,\% & 75\,\% \\
+ & Comercio y reparación de automotores & Empleo & 614 & 209,9 & 237,0 & 1,13 & 13\,\% & 62\,\% \\
+ & Muebles y otras manufacturas & Empleo & 240 & 187,9 & 222,2 & 1,18 & 35\,\% & 47\,\% \\
+ & Reparación de efectos personales & Empleo & 153 & 199,7 & 216,7 & 1,09 & 22\,\% & 23\,\% \\
+ & Enseñanza pública & Empleo & 1.535 & 199,1 & 204,0 & 1,02 & 75\,\% & 100\,\% \\
+ & Prendas de vestir & Empleo & 245 & 157,0 & 198,7 & 1,27 & 68\,\% & 56\,\% \\
+ & Salud y servicios sociales públicos & Empleo & 512 & 143,8 & 169,4 & 1,18 & 68\,\% & 100\,\% \\
+ & Construcción & Empleo & 1.902 & 116,7 & 151,1 & 1,29 & 4\,\% & 58\,\% \\
+ & Transporte automotor & Clave & 674 & 85,0 & 136,3 & 1,60 & 8\,\% & 67\,\% \\
+ & Cultivos agrícolas & Clave & 1.184 & 87,8 & 136,0 & 1,55 & 16\,\% & 48\,\% \\
+ & Textiles & Clave & 101 & 65,0 & 128,5 & 1,98 & 48\,\% & 75\,\% \\
+ & Restaurantes y bares & Clave & 666 & 68,3 & 124,1 & 1,82 & 47\,\% & 81\,\% \\
+ & Otros productos de metal & Clave & 210 & 86,0 & 120,6 & 1,40 & 5\,\% & 68\,\% \\
+ & Intermediación monetaria & Clave & 109 & 39,1 & 113,0 & 2,89 & 47\,\% & 94\,\% \\
+ & Otros productos químicos & Clave & 159 & 27,2 & 70,2 & 2,58 & 39\,\% & 95\,\% \\
+ & Aceites vegetales & Clave & 8 & 1,1 & 68,4 & 63,80 & 25\,\% & 96\,\% \\
+ & Telecomunicaciones & Clave & 113 & 22,7 & 61,3 & 2,70 & 33\,\% & 96\,\% \\
+ & Papel y productos de papel & Clave & 37 & 14,5 & 59,9 & 4,12 & 21\,\% & 96\,\% \\
+ & Electricidad & Clave & 75 & 14,1 & 59,6 & 4,22 & 19\,\% & 92\,\% \\
+ & Vehículos automotores y carrocerías & Clave & 64 & 7,7 & 59,4 & 7,69 & 11\,\% & 98\,\% \\
+ & Envases y productos plásticos & Clave & 60 & 16,3 & 47,6 & 2,92 & 16\,\% & 92\,\% \\
+ & Químicos orgánicos básicos & Clave & 6 & 3,6 & 44,6 & 12,52 & 20\,\% & 95\,\% \\
+ & Refinación del petróleo & Clave & 12 & 1,6 & 41,2 & 25,15 & 22\,\% & 100\,\% \\
+ & Plásticos y caucho sintético & Clave & 9 & 2,7 & 37,3 & 13,79 & 20\,\% & 95\,\% \\
+ & Aluminio y otros no ferrosos & Clave & 9 & 5,9 & 35,9 & 6,13 & 10\,\% & 93\,\% \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{\textcolor{mar}{Brasil 2015 ($l$ y $e$ por millón de reales)}}} \\
+ & Ganadería & Empleo & 6.201 & 45,3 & 52,7 & 1,16 & 18\,\% & 40\,\% \\
+ & Confección & Empleo & 1.695 & 27,7 & 37,8 & 1,37 & 80\,\% & 54\,\% \\
+ & Asociaciones y servicios personales & Empleo & 4.000 & 27,5 & 34,0 & 1,24 & 64\,\% & 37\,\% \\
+ & Producción forestal, pesca y acuicultura & Empleo & 965 & 29,8 & 33,7 & 1,13 & 22\,\% & 29\,\% \\
+ & Artes y espectáculos & Empleo & 986 & 28,5 & 33,1 & 1,16 & 39\,\% & 63\,\% \\
+ & Alimentación fuera del hogar & Empleo & 4.940 & 22,1 & 29,5 & 1,34 & 57\,\% & 57\,\% \\
+ & Carne, lácteos y pesca & Empleo & 737 & 2,9 & 28,6 & 9,90 & 38\,\% & 90\,\% \\
+ & Educación privada & Empleo & 2.484 & 22,4 & 25,6 & 1,14 & 70\,\% & 88\,\% \\
+ & Productos de madera & Empleo & 382 & 14,4 & 25,1 & 1,75 & 21\,\% & 63\,\% \\
+ & Alojamiento & Empleo & 446 & 18,6 & 24,9 & 1,34 & 59\,\% & 93\,\% \\
+ & Transporte terrestre & Clave & 3.780 & 11,4 & 16,8 & 1,48 & 10\,\% & 59\,\% \\
+ & Productos de metal & Clave & 725 & 7,9 & 14,4 & 1,81 & 12\,\% & 75\,\% \\
+ & Otros servicios profesionales & Clave & 502 & 5,3 & 12,6 & 2,36 & 45\,\% & 54\,\% \\
+ & Caucho y plástico & Clave & 446 & 4,4 & 11,0 & 2,51 & 28\,\% & 95\,\% \\
+ & Celulosa y papel & Clave & 202 & 2,5 & 10,8 & 4,31 & 30\,\% & 92\,\% \\
+ & Siderurgia & Clave & 124 & 1,2 & 8,9 & 7,31 & 9\,\% & 98\,\% \\
+ & Telecomunicaciones & Clave & 233 & 1,4 & 8,5 & 5,87 & 38\,\% & 96\,\% \\
+ & Agroquímicos, pinturas y químicos diversos & Clave & 95 & 1,3 & 7,5 & 5,91 & 25\,\% & 97\,\% \\
+ & Químicos orgánicos e inorgánicos & Clave & 101 & 0,7 & 5,9 & 8,47 & 27\,\% & 96\,\% \\
+ & Refinación del petróleo & Clave & 23 & 0,1 & 5,1 & 81,56 & 13\,\% & 98\,\% \\
+ & Electricidad y gas & Clave & 153 & 0,6 & 4,9 & 8,34 & 19\,\% & 98\,\% \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{\textcolor{mar}{Colombia 2023 ($l$ y $e$ por 1.000 millones de pesos)}}} \\
+ & Café (cultivo) & Empleo & 460 & 25,7 & 28,5 & 1,11 & 19\,\% & 3\,\% \\
+ & Muebles y colchones & Empleo & 153 & 20,9 & 28,0 & 1,34 & 12\,\% & 52\,\% \\
+ & Café elaborado & Empleo & 6 & 0,4 & 24,2 & 68,90 & 39\,\% & 90\,\% \\
+ & Reparación de vehículos & Empleo & 369 & 17,8 & 21,3 & 1,20 & 6\,\% & 39\,\% \\
+ & Pesca y acuicultura & Empleo & 118 & 14,5 & 19,2 & 1,32 & 11\,\% & 7\,\% \\
+ & Servicios administrativos & Empleo & 1.181 & 15,8 & 18,8 & 1,20 & 64\,\% & 47\,\% \\
+ & Textiles & Empleo & 403 & 12,9 & 18,7 & 1,45 & 73\,\% & 49\,\% \\
+ & Comercio & Empleo & 3.505 & 12,2 & 17,3 & 1,42 & 50\,\% & 50\,\% \\
+ & Transporte terrestre & Empleo & 1.259 & 12,1 & 17,2 & 1,42 & 6\,\% & 30\,\% \\
+ & Arte y otros servicios & Empleo & 988 & 12,4 & 17,0 & 1,38 & 54\,\% & 31\,\% \\
+ & Metalurgia y productos de metal & Clave & 192 & 4,5 & 13,2 & 2,95 & 8\,\% & 63\,\% \\
+ & Molinería y almidones & Clave & 222 & 4,6 & 11,1 & 2,40 & 51\,\% & 69\,\% \\
+ & Obras especializadas & Clave & 265 & 5,2 & 10,7 & 2,05 & 8\,\% & 43\,\% \\
+ & Caucho y plástico & Clave & 83 & 3,7 & 10,1 & 2,69 & 34\,\% & 94\,\% \\
+ & Minerales no metálicos & Clave & 76 & 2,2 & 6,5 & 3,01 & 17\,\% & 80\,\% \\
+ & Petróleo y gas & Clave & 42 & 0,4 & 5,0 & 11,61 & 26\,\% & 99\,\% \\
+ & Electricidad & Clave & 54 & 0,6 & 3,4 & 6,15 & 23\,\% & 95\,\% \\
+ & Refinación del petróleo & Clave & 4 & 0,0 & 3,2 & 86,38 & 24\,\% & 100\,\% \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{\textcolor{mar}{México 2018 ($l$ y $e$ por millón de pesos)}}} \\
+ & Otros cultivos & Empleo & 2.832 & 20,0 & 21,0 & 1,05 & 16\,\% & 49\,\% \\
+ & Oleaginosas, leguminosas y cereales & Empleo & 2.017 & 11,8 & 12,4 & 1,05 & 16\,\% & 49\,\% \\
+ & Cimentaciones y estructuras & Empleo & 775 & 7,1 & 7,5 & 1,07 & 3\,\% & 83\,\% \\
+ & Servicios de empleo & Empleo & 4.088 & 7,0 & 7,1 & 1,01 & 53\,\% & 86\,\% \\
+ & Bovinos & Clave y empleo & 598 & 2,6 & 7,0 & 2,72 & 57\,\% & 23\,\% \\
+ & Azúcar, chocolates y dulces & Clave y empleo & 126 & 0,7 & 6,6 & 9,52 & 50\,\% & 66\,\% \\
+ & Reparación de automóviles y camiones & Empleo & 722 & 5,9 & 6,3 & 1,07 & 6\,\% & 67\,\% \\
+ & Hortalizas & Empleo & 532 & 4,9 & 5,4 & 1,11 & 16\,\% & 49\,\% \\
+ & Restaurantes & Empleo & 1.907 & 4,3 & 5,3 & 1,23 & 63\,\% & 58\,\% \\
+ & Frutales y nueces & Empleo & 774 & 4,5 & 4,8 & 1,06 & 16\,\% & 49\,\% \\
+ & Alimentos para animales & Clave & 18 & 0,1 & 3,8 & 36,43 & 50\,\% & 66\,\% \\
+ & Seguridad y protección & Clave & 281 & 2,8 & 3,5 & 1,26 & 16\,\% & 99\,\% \\
+ & Lácteos & Clave & 121 & 0,5 & 3,3 & 5,97 & 50\,\% & 66\,\% \\
+ & Carne & Clave & 260 & 0,4 & 3,0 & 8,20 & 50\,\% & 66\,\% \\
+ & Impresión & Clave & 114 & 1,3 & 2,2 & 1,64 & 33\,\% & 79\,\% \\
+ & Bebidas & Clave & 178 & 0,4 & 2,1 & 5,18 & 21\,\% & 91\,\% \\
+ & Administración de negocios & Clave & 188 & 1,3 & 2,1 & 1,65 & 53\,\% & 86\,\% \\
+ & Otras industrias alimentarias & Clave & 88 & 0,4 & 2,1 & 4,95 & 50\,\% & 66\,\% \\
+ & Conservas y alimentos preparados & Clave & 80 & 0,7 & 2,0 & 2,70 & 50\,\% & 66\,\% \\
+ & Vidrio & Clave & 89 & 0,9 & 1,8 & 1,90 & 24\,\% & 73\,\% \\
+ & Agua & Clave & 123 & 1,0 & 1,7 & 1,77 & 19\,\% & 94\,\% \\
+ & Productos de cartón y papel & Clave & 130 & 0,7 & 1,4 & 2,15 & 43\,\% & 86\,\% \\
+ & Productos de plástico & Clave & 231 & 0,5 & 1,2 & 2,37 & 36\,\% & 97\,\% \\
+ & Cemento y concreto & Clave & 57 & 0,3 & 1,2 & 3,89 & 24\,\% & 73\,\% \\
+ & Productos farmacéuticos & Clave & 61 & 0,3 & 0,9 & 2,97 & 33\,\% & 95\,\% \\
+ & Jabones y productos de tocador & Clave & 53 & 0,3 & 0,9 & 2,56 & 33\,\% & 95\,\% \\
+ & Pulpa, papel y cartón & Clave & 19 & 0,2 & 0,9 & 4,13 & 43\,\% & 86\,\% \\
+ & Productos de hierro y acero & Clave & 30 & 0,1 & 0,8 & 6,13 & 16\,\% & 99\,\% \\
+ & Hierro y acero & Clave & 14 & 0,1 & 0,7 & 10,62 & 16\,\% & 99\,\% \\
+ & Metales no ferrosos & Clave & 22 & 0,1 & 0,7 & 10,66 & 16\,\% & 99\,\% \\
+ & Corporativos & Clave & 42 & 0,2 & 0,7 & 3,52 & 57\,\% & 100\,\% \\
+ & Resinas, hules y fibras & Clave & 8 & 0,1 & 0,6 & 11,00 & 33\,\% & 95\,\% \\
+ & Químicos básicos & Clave & 35 & 0,1 & 0,5 & 6,57 & 33\,\% & 95\,\% \\
+ & Derivados del petróleo & Clave & 30 & 0,0 & 0,3 & 10,48 & 14\,\% & 100\,\% \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017 ($l$ y $e$ por 1.000 millones de pesos uruguayos)}}} \\
+ & Reparación de computadoras y enseres & Empleo & 12 & 2.038,0 & 2.198,9 & 1,08 & 40\,\% & 20\,\% \\
+ & Otros servicios personales & Empleo & 27 & 1.732,6 & 1.908,9 & 1,10 & 74\,\% & 29\,\% \\
+ & Hortalizas & Empleo & 18 & 1.692,8 & 1.896,1 & 1,12 & 22\,\% & 48\,\% \\
+ & Prendas de vestir & Empleo & 13 & 1.456,6 & 1.833,9 & 1,26 & 87\,\% & 35\,\% \\
+ & Otros animales & Empleo & 10 & 1.065,9 & 1.578,9 & 1,48 & 30\,\% & 46\,\% \\
+ & Frutales, viñedos y otros cultivos & Empleo & 16 & 1.441,4 & 1.551,0 & 1,08 & 28\,\% & 78\,\% \\
+ & Otra enseñanza & Empleo & 12 & 1.385,1 & 1.516,1 & 1,09 & 63\,\% & 42\,\% \\
+ & Residencias y asistencia social & Empleo & 26 & 1.035,7 & 1.385,9 & 1,34 & 88\,\% & 85\,\% \\
+ & Restaurantes & Empleo & 49 & 1.000,5 & 1.333,2 & 1,33 & 53\,\% & 65\,\% \\
+ & Reparación y repuestos de vehículos & Empleo & 35 & 1.114,9 & 1.314,5 & 1,18 & 8\,\% & 49\,\% \\
+ & Ganado vacuno y ovino & Clave & 48 & 848,7 & 1.167,9 & 1,38 & 19\,\% & 54\,\% \\
+ & Madera y corcho & Clave & 7 & 433,9 & 1.055,9 & 2,43 & 12\,\% & 65\,\% \\
+ & Leche en predio & Clave & 21 & 679,9 & 1.032,6 & 1,52 & 20\,\% & 54\,\% \\
+ & Carne vacuna & Clave & 12 & 143,0 & 928,3 & 6,49 & 19\,\% & 98\,\% \\
+ & Silvicultura & Clave & 12 & 402,8 & 820,3 & 2,04 & 11\,\% & 67\,\% \\
+ & Otros cereales y cultivos & Clave & 6 & 221,9 & 667,9 & 3,01 & 15\,\% & 66\,\% \\
+ & Soja & Clave & 6 & 169,7 & 606,4 & 3,57 & 16\,\% & 60\,\% \\
+ & Almidones y alimentos para animales & Clave & 1 & 102,8 & 574,6 & 5,59 & 21\,\% & 96\,\% \\
+ & Papel & Clave & 4 & 76,7 & 520,0 & 6,78 & 29\,\% & 88\,\% \\
+ & Químicos básicos y biocombustibles & Clave & 1 & 52,4 & 334,8 & 6,39 & 31\,\% & 98\,\% \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize $l_j$: empleo directo por unidad producida; $e_j$: empleo de toda la economía por unidad de demanda final; Mult.: $e_j/l_j$. Empleo en la unidad de cada país: puestos (Argentina, México), ocupaciones (Brasil), trabajos equivalentes a tiempo completo (Colombia) y personas (Uruguay).}
+
+
+
+\section{Las ocupaciones de los sectores prioritarios}\label{sec:ocup}
+
+Cada encuesta de empleo clasifica la ocupación de cada persona: la CIUO-08 en Brasil, Colombia y Uruguay (subgrupo
+principal, dos dígitos), el SINCO 2011 en México (división, un dígito) y el CNO-2001 en Argentina (carácter ocupacional).
+El empleo de cada actividad se abre por ocupación con la estructura de la encuesta, igual que la apertura por sexo:
+\begin{equation}
+E_{oj} = E_j\, \pi_{jo}, \qquad \sum_o E_{oj} = E_j ,
+\label{eq:ocup}
+\end{equation}
+con $\pi_{jo}$ la parte de la ocupación $o$ en los ocupados de la actividad $j$ según la encuesta. Sumando sobre los
+sectores prioritarios y sobre el resto se obtiene la estructura ocupacional de cada grupo (figura~\ref{fig:ocup}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_ocupaciones}
+\caption{Las seis ocupaciones con más empleo en los sectores prioritarios: parte en el empleo de los prioritarios y del resto de la economía}\label{fig:ocup}
+\end{figure}
+
+
+Las ocupaciones de los sectores prioritarios son las de los sectores que más empleo mueven, y pesan en ellos varias
+veces más que en el resto de la economía:
+
+\begin{itemize}
+\item \textbf{Argentina}: ocupaciones de la construcción y la infraestructura y de la educación (cada una, cerca de la sexta
+parte del empleo de los prioritarios), seguidas de la producción industrial y artesanal, el transporte y la gastronomía.
+\item \textbf{Brasil}: trabajadores de los servicios personales, agricultores calificados, conductores y peones
+agropecuarios.
+\item \textbf{Colombia}: vendedores (más de la quinta parte), conductores y limpiadores.
+\item \textbf{México}: actividades elementales y de apoyo (casi la tercera parte), trabajadores agropecuarios y de los
+servicios personales.
+\item \textbf{Uruguay}: agricultores calificados, trabajadores de los servicios personales y peones agropecuarios.
+\end{itemize}
+
+El perfil confirma el patrón (tabla~\ref{tab:perfil}): en los cinco países los prioritarios tienen menos mujeres y menos
+asalariados que el resto. Es, en buena parte, el empleo del agro, el transporte, la construcción y los servicios
+personales, con mucho trabajo por cuenta propia. Salvo en Argentina, donde entre los prioritarios está la enseñanza,
+tienen además menos ocupaciones de calificación alta. Una política sobre los sectores prioritarios llega a trabajadores
+con menos protección laboral que el promedio, y conviene acompañarla de medidas que lleguen también a las mujeres.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Perfil del empleo: sectores prioritarios frente al resto (año foco)}\label{tab:perfil}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+País & Grupo & Empleo (M) & Mujeres & Asalariados & Calif. alta & Media & Baja \\
+\midrule
+Argentina & Prioritarios & 10,37 & 37,0\,\% & 69,9\,\% & 30,6\,\% & 56,9\,\% & 12,4\,\% \\
+ & Resto & 12,08 & 51,2\,\% & 77,2\,\% & 24,2\,\% & 51,6\,\% & 23,7\,\% \\
+\addlinespace[2pt]
+Brasil & Prioritarios & 29,22 & 40,6\,\% & 56,3\,\% & 18,4\,\% & 67,7\,\% & 14,0\,\% \\
+ & Resto & 72,73 & 42,8\,\% & 72,7\,\% & 24,3\,\% & 54,2\,\% & 21,5\,\% \\
+\addlinespace[2pt]
+Colombia & Prioritarios & 9,38 & 40,3\,\% & 43,5\,\% & 16,6\,\% & 66,7\,\% & 16,7\,\% \\
+ & Resto & 11,11 & 41,4\,\% & 55,8\,\% & 30,6\,\% & 39,2\,\% & 30,2\,\% \\
+\addlinespace[2pt]
+México & Prioritarios & 16,64 & 33,9\,\% & 65,4\,\% & 14,6\,\% & 53,0\,\% & 32,4\,\% \\
+ & Resto & 42,86 & 43,5\,\% & 78,4\,\% & 21,8\,\% & 56,6\,\% & 21,6\,\% \\
+\addlinespace[2pt]
+Uruguay & Prioritarios & 0,34 & 38,2\,\% & 56,9\,\% & 10,1\,\% & 68,5\,\% & 21,4\,\% \\
+ & Resto & 1,31 & 46,6\,\% & 75,3\,\% & 25,3\,\% & 57,1\,\% & 17,7\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Calificación armonizada: alta = directivos, profesionales y técnicos; media = administrativos, servicios, ventas, agro calificado, oficios y operadores; baja = ocupaciones elementales.\par}
+\end{table}
+
+
+\section{El vector de requerimientos directos de empleo}\label{sec:ldir}
+
+El vector de requerimientos directos es el empleo de cada actividad por unidad producida:
+\begin{equation}
+l_j = \frac{E_j}{x_j} .
+\label{eq:ldir}
+\end{equation}
+Está en empleos por unidad de moneda corriente del año, de modo que se compara entre actividades de un mismo país, no
+entre países. La tabla~\ref{tab:ldir} muestra las seis actividades más intensivas en trabajo de cada país. El servicio
+doméstico encabeza en los cinco. Le siguen el agro (ganadería y producción forestal en Brasil, café en Colombia,
+cultivos en México, hortalizas y frutales en Uruguay), los servicios personales y de reparación, la confección y los
+muebles y, en Argentina, la enseñanza, con requerimientos varias veces mayores que la mediana. En las actividades
+intensivas en capital (petróleo, refinación, electricidad) el requerimiento directo es mínimo.
+
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}l P{6.6cm} r r r r@{}}
+\caption{Vector de requerimientos directos de empleo: las seis actividades más intensivas en trabajo}\label{tab:ldir}\\
+\toprule
+ & Actividad & Empleo (miles) & $l_j$ & $e_j$ & Mult. \\
+\midrule
+\endfirsthead
+\toprule  & Actividad & Empleo (miles) & $l_j$ & $e_j$ & Mult. \\\midrule
+\endhead
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Argentina 2023 (por 1.000 millones de pesos)}}} \\
+ & Servicio doméstico & 1.642 & 1.597,8 & 1.597,8 & 1,00 \\
+ & Otros servicios personales & 523 & 758,8 & 778,4 & 1,03 \\
+ & Comercio y reparación de automotores & 614 & 209,9 & 237,0 & 1,13 \\
+ & Enseñanza privada & 750 & 205,9 & 243,2 & 1,18 \\
+ & Reparación de efectos personales & 153 & 199,7 & 216,7 & 1,09 \\
+ & Enseñanza pública & 1.535 & 199,1 & 204,0 & 1,02 \\
+ & \textit{Mediana de las actividades} & & 32,0 & 77,6 & 2,40 \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Brasil 2015 (por millón de reales)}}} \\
+ & Servicio doméstico & 6.381 & 102,9 & 102,9 & 1,00 \\
+ & Ganadería & 6.201 & 45,3 & 52,7 & 1,16 \\
+ & Producción forestal, pesca y acuicultura & 965 & 29,8 & 33,7 & 1,13 \\
+ & Artes y espectáculos & 986 & 28,5 & 33,1 & 1,16 \\
+ & Confección & 1.695 & 27,7 & 37,8 & 1,37 \\
+ & Asociaciones y servicios personales & 4.000 & 27,5 & 34,0 & 1,24 \\
+ & \textit{Mediana de las actividades} & & 7,1 & 12,7 & 1,84 \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Colombia 2023 (por 1.000 millones de pesos)}}} \\
+ & Servicio doméstico & 569 & 63,6 & 63,6 & 1,00 \\
+ & Café (cultivo) & 460 & 25,7 & 28,5 & 1,11 \\
+ & Muebles y colchones & 153 & 20,9 & 28,0 & 1,34 \\
+ & Reparación de vehículos & 369 & 17,8 & 21,3 & 1,20 \\
+ & Servicios administrativos & 1.181 & 15,8 & 18,8 & 1,20 \\
+ & Pesca y acuicultura & 118 & 14,5 & 19,2 & 1,32 \\
+ & \textit{Mediana de las actividades} & & 5,1 & 11,1 & 2,04 \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{México 2018 (por millón de pesos)}}} \\
+ & Servicio doméstico & 2.375 & 23,7 & 23,7 & 1,00 \\
+ & Otros cultivos & 2.832 & 20,0 & 21,0 & 1,05 \\
+ & Oleaginosas, leguminosas y cereales & 2.017 & 11,8 & 12,4 & 1,05 \\
+ & Cimentaciones y estructuras & 775 & 7,1 & 7,5 & 1,07 \\
+ & Servicios de empleo & 4.088 & 7,0 & 7,1 & 1,01 \\
+ & Reparación de automóviles y camiones & 722 & 5,9 & 6,3 & 1,07 \\
+ & \textit{Mediana de las actividades} & & 0,7 & 1,7 & 1,80 \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}l}{\textbf{\textcolor{mar}{Uruguay 2017 (por 1.000 millones de pesos uruguayos)}}} \\
+ & Servicio doméstico & 113 & 5.131,8 & 5.131,8 & 1,00 \\
+ & Reparación de computadoras y enseres & 12 & 2.038,0 & 2.198,9 & 1,08 \\
+ & Otros servicios personales & 27 & 1.732,6 & 1.908,9 & 1,10 \\
+ & Hortalizas & 18 & 1.692,8 & 1.896,1 & 1,12 \\
+ & Prendas de vestir & 13 & 1.456,6 & 1.833,9 & 1,26 \\
+ & Frutales, viñedos y otros cultivos & 16 & 1.441,4 & 1.551,0 & 1,08 \\
+ & \textit{Mediana de las actividades} & & 400,0 & 779,5 & 1,64 \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize Actividades con al menos 0,2\,\% de la producción. $l_j = E_j/x_j$ es el vector de requerimientos directos; $e_j$, el requerimiento total.}
+
+
+
+\section{El cálculo del multiplicador}\label{sec:multemp}
+
+Con el vector de requerimientos directos y la inversa de Leontief, el requerimiento total de empleo de la actividad $j$
+es el empleo de toda la economía por unidad de su demanda final, y el multiplicador es el cociente entre los dos:
+\begin{equation}
+e_j = \sum_i l_i\, L_{ij}, \qquad m_j = \frac{e_j}{l_j}, \qquad m_j - 1 = \frac{e_j - l_j}{l_j} .
+\label{eq:multemp}
+\end{equation}
+El \textbf{denominador} $l_j$ es el empleo directo por unidad producida en el sector; el \textbf{numerador} $e_j$, el
+empleo de toda la economía por unidad de demanda final del sector. El multiplicador del país es el promedio de los
+multiplicadores sectoriales ponderado por el empleo directo de cada sector:
+\begin{equation}
+M = \frac{\sum_j E_j\, m_j}{\sum_j E_j} = \frac{\sum_j x_j\, e_j}{\sum_j E_j} .
+\label{eq:multpais}
+\end{equation}
+Su denominador es el empleo total del país. Su numerador suma el empleo de cada sector multiplicado por su
+multiplicador; no es un conteo de personas, porque el empleo indirecto de un sector es empleo directo de otro y se
+cuenta más de una vez. Por eso solo tiene sentido dividido por el denominador. Se pondera por el empleo porque algunos
+sectores emplean muy poco directamente y compran mucho a otros: su multiplicador se dispara aunque el empleo que mueven
+sea pequeño, y sin ponderar inflarían el número del país.
+
+\recuadro{\textbf{Un ejemplo.} La construcción de edificaciones de Colombia en 2023 tiene 955.452 trabajos
+equivalentes a tiempo completo y una producción de 92.069.000 millones de pesos. Su requerimiento directo es
+$l$ = 10,38 empleos por cada 1.000 millones de pesos producidos, y su requerimiento total, $e$ = 15,94 empleos
+en toda la economía por cada 1.000 millones de pesos de demanda final. El multiplicador es 15,94 / 10,38 =
+1,54: por cada empleo directo en la construcción de edificaciones hay 0,54 empleos en sus proveedores
+(cemento, acero, transporte, comercio y servicios).}
+
+Para el país, el multiplicador de Colombia 2023 es 1,66: el numerador, 34,01 millones, sobre el
+denominador, 20,49 millones de trabajos equivalentes a tiempo completo. Cada sector aporta su parte en el empleo
+por su multiplicador, y la suma de los aportes es el número del país (tabla~\ref{tab:aporte}). El comercio, el mayor
+empleador, aporta él solo 0,24 de los 1,66.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Colombia 2023: cómo se suma el multiplicador del país}\label{tab:aporte}
+\begin{tabular}{@{}P{8.4cm}rrr@{}}
+\toprule
+Sector & Parte del empleo & Multiplicador & Aporte \\
+\midrule
+Comercio & 17,1\,\% & 1,42 & 0,242 \\
+Alojamiento y comida & 6,9\,\% & 1,57 & 0,108 \\
+Cultivos agrícolas & 7,8\,\% & 1,20 & 0,094 \\
+Transporte terrestre & 6,1\,\% & 1,42 & 0,087 \\
+Administración pública y defensa & 3,4\,\% & 2,14 & 0,072 \\
+Edificaciones & 4,7\,\% & 1,54 & 0,072 \\
+\textit{Resto (55 sectores)} & 54,0\,\% & 1,82 & 0,985 \\ \midrule
+\textbf{Colombia 2023} & 100\,\% & & \textbf{1,660} \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Aporte = parte en el empleo $\times$ multiplicador. La columna suma el multiplicador del país.\par}
+\end{table}
+
+
+En los cinco países, por cada empleo directo hay entre 1,47 (México) y 1,66 (Colombia) empleos en toda la economía
+(tabla~\ref{tab:multpais}). Cada país mide el empleo en su unidad, por eso el numerador y el denominador no se comparan
+entre países; el multiplicador sí, porque es un cociente entre dos cantidades en la misma unidad.
+
+\begin{table}[H]
+\centering
+\footnotesize\setlength{\tabcolsep}{4.4pt}
+\caption{Multiplicador de empleo de cada país: denominador, numerador y resultado (año foco)}\label{tab:multpais}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+País & Año & Unidad & Denominador (M) & Numerador (M) & Multiplicador & En la cadena \\
+\midrule
+Argentina & 2023 & puestos & 22,45 & 34,66 & \textbf{1,54} & 0,54 \\
+Brasil & 2015 & ocupaciones & 101,96 & 161,09 & \textbf{1,58} & 0,58 \\
+Colombia & 2023 & tiempo completo & 20,49 & 34,01 & \textbf{1,66} & 0,66 \\
+México & 2018 & puestos & 59,51 & 87,64 & \textbf{1,47} & 0,47 \\
+Uruguay & 2017 & personas & 1,64 & 2,44 & \textbf{1,48} & 0,48 \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Denominador: empleo directo total, $\sum_j E_j$. Numerador: $\sum_j E_j m_j$. En la cadena: empleos en los proveedores por cada empleo directo.\par}
+\end{table}
+
+
+El orden casi no cambia en el tiempo (figura~\ref{fig:multemp} y tabla~\ref{tab:mult35}): Colombia y Brasil son las
+economías donde cada empleo arrastra más empleo; México y Uruguay, las que menos. Argentina sube de forma sostenida entre
+2018 y 2023.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_mult_empleo}
+\caption{Multiplicador de empleo del país en cada año disponible}\label{fig:multemp}
+\end{figure}
+
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Multiplicador de empleo por país y año (35 país-año)}\label{tab:mult35}\\
+\toprule
+País & Año & Denominador (M) & Numerador (M) & Multiplicador & Prioritarios \\
+\midrule
+\endfirsthead
+\toprule País & Año & Denominador (M) & Numerador (M) & Multiplicador & Prioritarios \\\midrule
+\endhead
+Argentina & {2018} & 20,57 & 31,00 & {1,51} & 27 \\
+ & {2019} & 20,86 & 31,52 & {1,51} & 27 \\
+ & {2020} & 19,29 & 29,43 & {1,53} & 27 \\
+ & {2021} & 20,59 & 31,55 & {1,53} & 26 \\
+ & {2022} & 21,82 & 33,58 & {1,54} & 27 \\
+ & \textbf{2023} & 22,45 & 34,66 & \textbf{1,54} & 27 \\
+\addlinespace[2pt]
+Brasil & {2010} & 98,12 & 157,90 & {1,61} & 21 \\
+ & {2011} & 99,56 & 161,05 & {1,62} & 22 \\
+ & {2012} & 100,96 & 162,31 & {1,61} & 21 \\
+ & {2013} & 102,54 & 163,92 & {1,60} & 22 \\
+ & {2014} & 105,47 & 168,72 & {1,60} & 20 \\
+ & \textbf{2015} & 101,96 & 161,09 & \textbf{1,58} & 21 \\
+ & {2016} & 100,36 & 160,21 & {1,60} & 22 \\
+ & {2017} & 101,62 & 161,76 & {1,59} & 24 \\
+ & {2018} & 104,34 & 166,43 & {1,60} & 23 \\
+ & {2019} & 106,00 & 169,33 & {1,60} & 22 \\
+ & {2020} & 99,25 & 160,76 & {1,62} & 23 \\
+ & {2021} & 105,07 & 172,97 & {1,65} & 22 \\
+\addlinespace[2pt]
+Colombia & {2015} & 18,84 & 31,26 & {1,66} & 18 \\
+ & {2016} & 18,98 & 31,56 & {1,66} & 19 \\
+ & {2017} & 19,07 & 31,63 & {1,66} & 18 \\
+ & {2018} & 19,38 & 32,09 & {1,66} & 18 \\
+ & {2019} & 19,40 & 31,89 & {1,64} & 20 \\
+ & {2020} & 15,79 & 25,89 & {1,64} & 20 \\
+ & {2021} & 18,68 & 30,98 & {1,66} & 19 \\
+ & {2022} & 19,88 & 32,80 & {1,65} & 19 \\
+ & \textbf{2023} & 20,49 & 34,01 & \textbf{1,66} & 18 \\
+ & {2024} & 20,84 & 33,94 & {1,63} & 16 \\
+\addlinespace[2pt]
+México & {2008} & 47,44 & 67,57 & {1,42} & 27 \\
+ & {2012} & 42,20 & 60,31 & {1,43} & 28 \\
+ & {2013} & 57,47 & 83,13 & {1,45} & 28 \\
+ & \textbf{2018} & 59,51 & 87,64 & \textbf{1,47} & 34 \\
+\addlinespace[2pt]
+Uruguay & {2012} & 1,56 & 2,28 & {1,46} & 23 \\
+ & {2016} & 1,64 & 2,46 & {1,49} & 24 \\
+ & \textbf{2017} & 1,64 & 2,44 & \textbf{1,48} & 20 \\
+\bottomrule
+\end{longtable}
+}
+\noindent{\footnotesize En negrita, el año foco de cada país. En millones, en la unidad de empleo de cada país.}
+
+
+
+Si además se cuenta el empleo que genera el gasto de los salarios (modelo tipo II del capítulo~\ref{cap:mult}), el
+requerimiento de empleo por unidad de demanda final sube (tabla~\ref{tab:emp2}). Este cálculo usa el año del análisis
+estructural, que es el de la encuesta de gasto.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Empleo tipo II: el efecto del gasto de los hogares (año del análisis estructural)}\label{tab:emp2}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+País & Multiplicador de empleo tipo I & Aumento con el tipo II \\
+\midrule
+Argentina 2018 & 1,51 & 45\,\% \\
+Brasil 2018 & 1,60 & 65\,\% \\
+Colombia 2017 & 1,66 & 24\,\% \\
+México 2018 & 1,47 & 23\,\% \\
+Uruguay 2017 & 1,48 & 54\,\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize\raggedright Aumento: promedio de las actividades relevantes del cociente entre el requerimiento total de empleo tipo II, $\vect{l}\T\mat{L}^*_{11}$, y el tipo I, $\vect{l}\T\mat{L}$.\par}
+\end{table}
+
+
+
+\chapter{Conclusiones}\label{cap:conclusiones}
+
+\section{Lo que muestra cada punto de la actividad}
+
+\begin{itemize}
+\item \textbf{Estructura.} El PIB de las cinco economías descansa en servicios que venden a la demanda final y arrastran
+poco; las exportaciones, en pocas actividades de recursos naturales (o, en México, de manufactura ensambladora). Los
+sectores más encadenados son la energía, los insumos industriales y el agro, que en Uruguay es el núcleo de la cadena:
+pesan poco en el PIB pero transmiten cualquier cambio al resto.
+\item \textbf{Insumos importados.} El contenido importado de la demanda final va de 8,4\,\% a
+23,6\,\%. Los sectores clave son los que más importan en los cinco países, de modo que
+parte de su arrastre se filtra al exterior.
+\item \textbf{Remuneraciones por sexo.} Las mujeres reciben entre 37\,\% y
+45\,\% de la remuneración, concentrada en enseñanza, salud y servicios. En
+los cinco países los sectores clave son el grupo que menos paga a mujeres.
+\item \textbf{Hogares por decil.} El consumo de los hogares se abrió por decil con RAS en Argentina, Colombia y México, y
+por clase de ingreso en Brasil, respetando a la vez las cuentas nacionales y las encuestas. El gasto de los deciles bajos
+se concentra en alimentos y, en los tres países con deciles, genera más producción doméstica por unidad de ingreso.
+\item \textbf{Multiplicadores.} Leontief ordena las economías por la profundidad de sus cadenas: Brasil y Argentina
+arriba, México abajo. Ghosh identifica otras actividades, las que sostienen la oferta. Con los hogares dentro del modelo
+el efecto sube entre un sexto y la mitad.
+\item \textbf{Empleo.} Por cada empleo directo hay entre 1,47 y 1,66
+empleos en toda la economía. Los sectores prioritarios emplean sobre todo trabajadores agropecuarios, de los servicios
+personales, conductores y vendedores, con menos mujeres y menos asalariados que el resto.
+\end{itemize}
+
+\section{Lo que muestra cada país}
+
+\begin{itemize}
+\item \textbf{Argentina}: cadenas internas largas (multiplicador 1,74) y una inserción externa agroindustrial, de
+sectores impulsores. El agro es clave.
+\item \textbf{Brasil}: la economía más integrada hacia adentro (1,84) y la de mayor efecto inducido por el consumo
+(46\,\%), porque la remuneración pesa la mitad del valor agregado.
+\item \textbf{Colombia}: exportaciones concentradas en petróleo y carbón, con el petróleo y la refinación entre los sectores
+clave, y el multiplicador de empleo más alto de los cinco países (1,66).
+\item \textbf{México}: la economía más abierta (24\,\% de contenido importado), con una manufactura exportadora
+poco conectada con la cadena nacional y el menor multiplicador de producción (1,43).
+\item \textbf{Uruguay}: una economía pequeña y abierta, con el agro y la agroindustria (ganado, leche, carne, madera) como
+núcleo de sus encadenamientos.
+\end{itemize}
+
+\section{Límites de los resultados}
+
+\begin{itemize}
+\item Los multiplicadores suponen coeficientes fijos y capacidad ociosa: miden efectos de corto plazo, sin cambios de
+precios ni de tecnología.
+\item El tipo II es un techo: supone que todo el ingreso adicional se gasta con la propensión media. Solo se endogeniza la
+remuneración de los asalariados.
+\item Las aperturas por sexo, área, decil y ocupación toman la estructura de las encuestas. En la apertura de las
+remuneraciones, las actividades con pocos casos usan la estructura de su grupo.
+\item Uruguay no tiene encuesta de gasto disponible: sus hogares son un solo grupo, sin apertura por decil, y su tipo II
+supone una propensión a consumir igual a uno.
+\item Brasil se abre por las siete clases de ingreso familiar de la POF, no por deciles, porque la POF no publica deciles en
+sus cuadros.
+\item Los requerimientos de empleo están en moneda corriente de cada año: se comparan dentro de un país. Entre países se
+comparan los multiplicadores.
+\end{itemize}
+
+
+\appendix
+
+\chapter{Notación}\label{anx:notacion}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Notación}\label{tab:notacion}
+\begin{tabular}{@{}lP{11.6cm}@{}}
+\toprule
+Símbolo & Significado \\
+\midrule
+$\mat{Z}$ & Consumo intermedio doméstico entre actividades \\
+$\vect{x}$, $\diag{x}$ & Producción y su matriz diagonal \\
+$\vect{f}$ & Demanda final doméstica \\
+$\vect{v}$, $\vect{z}^{M}$, $\vect{\tau}$ & Valor agregado, consumo intermedio importado e impuestos netos sobre los productos \\
+$\mat{A}$, $\mat{L}$ & Coeficientes técnicos e inversa de Leontief \\
+$\mat{B}$, $\mat{G}$ & Coeficientes de distribución e inversa de Ghosh \\
+$BL_j$, $FL_j$ & Encadenamientos de Rasmussen hacia atrás y hacia adelante \\
+$\mu_j$ & Contenido importado total por unidad de demanda final \\
+$\vect{d}$, $\mat{W}$ & Remuneración de los asalariados y su apertura por sexo y área \\
+$\vect{h}$, $\mat{C}^0$, $\mat{C}$ & Consumo de los hogares, estructura inicial y balanceada por grupo de ingreso \\
+$\vect{r}$, $\vect{s}$ & Factores de ajuste de filas y columnas del RAS \\
+$\theta_g$, $Y_g$ & Consumo e ingreso del grupo de hogares $g$ \\
+$Q_{\kappa g}$ & Gasto del grupo $g$ en la categoría $\kappa$ según la encuesta \\
+$\pi_{jk}$, $\pi_{jo}$ & Parte del grupo de trabajadores $k$ o de la ocupación $o$ en la actividad $j$ \\
+$apc_g$ & Propensión media a consumir del grupo $g$ \\
+$\mat{V}$, $\mat{c}$ & Ingreso laboral por unidad producida y consumo por unidad de ingreso, por grupo \\
+$\mat{A}^*$, $\mat{L}^*$ & Matriz ampliada con los hogares y su inversa (Miyazawa) \\
+$E_j$, $l_j$, $e_j$ & Empleo, requerimiento directo y requerimiento total de empleo \\
+$m_j$, $M$ & Multiplicador de empleo del sector y del país \\
+$\vect{\imath}$ & Vector de unos \\
+$^{\mathsf{T}}$ & Traspuesta (un vector sin traspuesta es columna) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\chapter{Fichas por país}\label{anx:fichas}
+
+Cada ficha reúne los indicadores principales del país en el año del análisis estructural y, para el empleo, en su año foco.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Argentina 2018: ficha de la Actividad 2}\label{tab:ficha_argentina}
+\begin{tabular}{@{}P{6.2cm}P{8.6cm}@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Actividades (relevantes / total) & 80 / 107 \\
+Diez actividades que más aportan al PIB & 53\,\% del PIB \\
+Diez actividades que más exportan & 66\,\% de las exportaciones \\
+Exportaciones sobre producción & 7,0\,\% \\
+Sectores clave & 20 (12\,\% del PIB) \\
+Más encadenados & Plásticos y caucho sintético; Químicos orgánicos básicos; Aluminio y otros no ferrosos \\
+Insumos importados / consumo intermedio & 11,4\,\% \\
+Contenido importado de la demanda final & 8,5\,\% \\
+Remuneración / valor agregado & 47,4\,\% \\
+Mujeres en la remuneración & 36,7\,\% \\
+Consumo del decil más rico / más pobre & 3,5 \\
+Multiplicador de producción tipo I / tipo II & 1,74 / 2,24 \\
+Multiplicador de Ghosh medio & 1,83 \\
+Multiplicador de empleo (2023) & 1,54 (34,66 / 22,45 millones) \\
+Sectores prioritarios (2023) & 27; mayor requerimiento: Otros servicios personales; Enseñanza privada; Esparcimiento y cultura \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\caption{Brasil 2018: ficha de la Actividad 2}\label{tab:ficha_brasil}
+\begin{tabular}{@{}P{6.2cm}P{8.6cm}@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Actividades (relevantes / total) & 62 / 68 \\
+Diez actividades que más aportan al PIB & 59\,\% del PIB \\
+Diez actividades que más exportan & 67\,\% de las exportaciones \\
+Exportaciones sobre producción & 7,3\,\% \\
+Sectores clave & 19 (12\,\% del PIB) \\
+Más encadenados & Televisión, radio y cine; Químicos orgánicos e inorgánicos; Refinación del petróleo \\
+Insumos importados / consumo intermedio & 10,8\,\% \\
+Contenido importado de la demanda final & 8,4\,\% \\
+Remuneración / valor agregado & 50,8\,\% \\
+Mujeres en la remuneración & 40,0\,\% \\
+Consumo por grupo de ingreso & siete clases de la POF \\
+Multiplicador de producción tipo I / tipo II & 1,84 / 2,68 \\
+Multiplicador de Ghosh medio & 1,88 \\
+Multiplicador de empleo (2015) & 1,58 (161,09 / 101,96 millones) \\
+Sectores prioritarios (2015) & 21; mayor requerimiento: Ganadería; Confección; Asociaciones y servicios personales \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\caption{Colombia 2017: ficha de la Actividad 2}\label{tab:ficha_colombia}
+\begin{tabular}{@{}P{6.2cm}P{8.6cm}@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Actividades (relevantes / total) & 53 / 61 \\
+Diez actividades que más aportan al PIB & 54\,\% del PIB \\
+Diez actividades que más exportan & 80\,\% de las exportaciones \\
+Exportaciones sobre producción & 8,1\,\% \\
+Sectores clave & 12 (13\,\% del PIB) \\
+Más encadenados & Refinación del petróleo; Electricidad; Obras especializadas \\
+Insumos importados / consumo intermedio & 14,2\,\% \\
+Contenido importado de la demanda final & 10,8\,\% \\
+Remuneración / valor agregado & 33,1\,\% \\
+Mujeres en la remuneración & 44,5\,\% \\
+Consumo del decil más rico / más pobre & 7,2 \\
+Multiplicador de producción tipo I / tipo II & 1,70 / 2,00 \\
+Multiplicador de Ghosh medio & 1,70 \\
+Multiplicador de empleo (2023) & 1,66 (34,01 / 20,49 millones) \\
+Sectores prioritarios (2023) & 18; mayor requerimiento: Café (cultivo); Muebles y colchones; Café elaborado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\caption{México 2018: ficha de la Actividad 2}\label{tab:ficha_mexico}
+\begin{tabular}{@{}P{6.2cm}P{8.6cm}@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Actividades (relevantes / total) & 100 / 263 \\
+Diez actividades que más aportan al PIB & 48\,\% del PIB \\
+Diez actividades que más exportan & 60\,\% de las exportaciones \\
+Exportaciones sobre producción & 21,3\,\% \\
+Sectores clave & 20 (7\,\% del PIB) \\
+Más encadenados & Corporativos; Cemento y concreto; Alimentos para animales \\
+Insumos importados / consumo intermedio & 38,2\,\% \\
+Contenido importado de la demanda final & 23,6\,\% \\
+Remuneración / valor agregado & 26,1\,\% \\
+Mujeres en la remuneración & 36,7\,\% \\
+Consumo del decil más rico / más pobre & 9,0 \\
+Multiplicador de producción tipo I / tipo II & 1,43 / 1,68 \\
+Multiplicador de Ghosh medio & 1,44 \\
+Multiplicador de empleo (2018) & 1,47 (87,64 / 59,51 millones) \\
+Sectores prioritarios (2018) & 34; mayor requerimiento: Otros cultivos; Oleaginosas, leguminosas y cereales; Cimentaciones y estructuras \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+\caption{Uruguay 2017: ficha de la Actividad 2}\label{tab:ficha_uruguay}
+\begin{tabular}{@{}P{6.2cm}P{8.6cm}@{}}
+\toprule
+Indicador & Valor \\
+\midrule
+Actividades (relevantes / total) & 80 / 95 \\
+Diez actividades que más aportan al PIB & 53\,\% del PIB \\
+Diez actividades que más exportan & 57\,\% de las exportaciones \\
+Exportaciones sobre producción & 14,4\,\% \\
+Sectores clave & 14 (6\,\% del PIB) \\
+Más encadenados & Otros cereales y cultivos; Almidones y alimentos para animales; Silvicultura \\
+Insumos importados / consumo intermedio & 15,7\,\% \\
+Contenido importado de la demanda final & 9,9\,\% \\
+Remuneración / valor agregado & 47,5\,\% \\
+Mujeres en la remuneración & 41,1\,\% \\
+Consumo por grupo de ingreso & sin encuesta de gasto (un grupo) \\
+Multiplicador de producción tipo I / tipo II & 1,60 / 2,26 \\
+Multiplicador de Ghosh medio & 1,65 \\
+Multiplicador de empleo (2017) & 1,48 (2,44 / 1,64 millones) \\
+Sectores prioritarios (2017) & 20; mayor requerimiento: Reparación de computadoras y enseres; Otros servicios personales; Hortalizas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\backmatter
+
+\chapter*{Referencias}
+\addcontentsline{toc}{chapter}{Referencias}
+\markboth{Referencias}{}
+
+\section*{Bibliografía metodológica}
+\refitem{Bacharach, M. (1970). \emph{Biproportional Matrices and Input-Output Change}. Cambridge University Press.}
+\refitem{Chenery, H. B. y Watanabe, T. (1958). International comparisons of the structure of production. \emph{Econometrica}, 26(4), 487--521.}
+\refitem{Dietzenbacher, E. (1997). In vindication of the Ghosh model: a reinterpretation as a price model. \emph{Journal of Regional Science}, 37(4), 629--651.}
+\refitem{Ghosh, A. (1958). Input-output approach in an allocation system. \emph{Economica}, 25(97), 58--64.}
+\refitem{Miller, R. E. y Blair, P. D. (2009). \emph{Input-Output Analysis: Foundations and Extensions} (2.ª ed.). Cambridge University Press.}
+\refitem{Miyazawa, K. (1976). \emph{Input-Output Analysis and the Structure of Income Distribution}. Springer.}
+\refitem{Naciones Unidas (2018). \emph{Handbook on Supply, Use and Input-Output Tables with Extensions and Applications}. Serie F, n.º 74, rev. 1. Nueva York.}
+\refitem{Oosterhaven, J. (1988). On the plausibility of the supply-driven input-output model. \emph{Journal of Regional Science}, 28(2), 203--217.}
+\refitem{Rasmussen, P. N. (1956). \emph{Studies in Inter-Sectoral Relations}. Copenhague: Einar Harks.}
+\refitem{Stone, R. (1961). \emph{Input-Output and National Accounts}. París: OECE.}
+
+\section*{Fuentes estadísticas}
+\refitem{BCU, Banco Central del Uruguay: cuadros de oferta y utilización 2016-2022; INE: Encuesta Continua de Hogares 2017.}
+\refitem{DANE, Departamento Administrativo Nacional de Estadística: cuadros de oferta y utilización y Matriz de Trabajo; Gran Encuesta Integrada de Hogares 2017 y 2023; Encuesta Nacional de Presupuestos de los Hogares 2016-2017.}
+\refitem{IBGE, Instituto Brasileiro de Geografia e Estatística: tabelas de recursos e usos 2015 y 2018; PNAD Contínua 2015 y 2018; Pesquisa de Orçamentos Familiares 2017-2018.}
+\refitem{INDEC, Instituto Nacional de Estadística y Censos: cuadros de oferta y utilización; cuenta de generación del ingreso e insumo de mano de obra; Encuesta Permanente de Hogares 2018 y 2023; Encuesta Nacional de Gastos de los Hogares 2017-2018.}
+\refitem{INEGI, Instituto Nacional de Estadística y Geografía: Matriz de Insumo-Producto 2018; Encuesta Nacional de Ingresos y Gastos de los Hogares 2018.}

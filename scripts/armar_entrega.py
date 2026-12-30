@@ -6,6 +6,7 @@ Estructura (la misma que describen el anexo de entregables del informe y la lám
     LEEME.txt · INDICE_de_archivos.xlsx
     01_Informe_final_y_presentacion   02_Matrices_MIP   03_Emisiones_GEI   04_Empleo
     05_Analisis_estructural   06_Notas_metodologicas   07_Informes_interactivos   08_Auditorias_y_contrastes
+    09_Actividad_2
 
 Copia solo entregables vigentes: nada de microdatos, cachés, código, bloqueos de Office (~$) ni versiones
 anteriores. Quedan fuera, por obsoletos: analisis_ambiental.html (datos de la OCDE), fuentes_gei.html (contraste
@@ -38,6 +39,8 @@ CARPETAS = {  # carpeta: (qué contiene, para qué sirve)
     "07_Informes_interactivos": ("Informes HTML; se abren con doble clic en el navegador",
                                  "Explorar los resultados con gráficos y filtros"),
     "08_Auditorias_y_contrastes": ("Libros de control", "Revisar el balanceo y las comparaciones con matrices oficiales"),
+    "09_Actividad_2": ("Informe de la Actividad 2 (Word y PDF) y su explorador interactivo (HTML)",
+                       "Análisis estructural, aperturas por sexo e ingreso, RAS, Leontief y Ghosh y multiplicador de empleo de los cinco países"),
 }
 
 plan = []  # (origen, destino relativo, descripción)
@@ -135,6 +138,14 @@ for n, d in [("informe_dom_total.xlsx", "Indicadores de las 39 matrices, en Exce
              ("MIP_Colombia_2021_FORMULAS.xlsx", "MIP de Colombia 2021 con todas las fórmulas a la vista, para seguir el cálculo")]:
     pon(R / "output/libros_auxiliares" / n, "08_Auditorias_y_contrastes", d)
 
+# 09 · Actividad 2
+C = "09_Actividad_2"
+for e, d in [("pdf", "Informe de la Actividad 2 (PDF): método y resultados de los cinco países"),
+             ("docx", "Informe de la Actividad 2 (Word editable), mismo contenido que el PDF")]:
+    pon(R / f"reports/actividad2/actividad2.{e}", f"{C}/Informe_Actividad_2_cinco_paises.{e}", d)
+pon(INF / "actividad2.html", f"{C}/Explorador_Actividad_2.html",
+    "Explorador interactivo de la Actividad 2: filtros por país, tipología y sector; tablas descargables en CSV")
+
 # ── controles antes de copiar ──
 top = lambda d: d.parts[0]
 assert {top(d) for _, d, _ in plan} == set(CARPETAS)
@@ -161,7 +172,8 @@ lineas = [f"MATRICES INSUMO-PRODUCTO DE CINCO PAÍSES: ARGENTINA, BRASIL, COLOMB
           "POR DÓNDE EMPEZAR",
           "  1. 01_Informe_final_y_presentacion: la presentación da el panorama; el informe final, el detalle.",
           "  2. INDICE_de_archivos.xlsx: cada archivo de la entrega, con su país, año y qué contiene.",
-          "  3. Los libros de Excel de cada tema (carpetas 02 a 05).", "",
+          "  3. Los libros de Excel de cada tema (carpetas 02 a 05).",
+          "  4. 09_Actividad_2: el informe de la Actividad 2 y su explorador interactivo.", "",
           "CARPETAS"]
 for c, (que, para) in CARPETAS.items():
     lineas += [f"  {c}", f"      {que}.", f"      {para}."]

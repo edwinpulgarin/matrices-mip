@@ -51,7 +51,7 @@ BB = {"R": "ℝ", "N": "ℕ", "Z": "ℤ", "Q": "ℚ", "C": "ℂ", "1": "𝟙", "
 DESCONOCIDOS: set[str] = set()
 _orig_cmd = B.MathParser.command
 CONOCIDOS = (set(B.MATH_SYM) | {"quad", "qquad", "bigl", "bigr", "big", "Bigl", "Bigr", "left", "right", "label", "textstyle",
-                                "displaystyle", "scriptstyle", "begin", "mathrm", "mathbf", "bm", "mathcal", "text",
+                                "displaystyle", "scriptstyle", "begin", "mathrm", "mathit", "mathbf", "bm", "mathcal", "text",
                                 "textrm", "texttt", "hat", "bar", "frac", "sum", "underbrace", "max", "min", "log", "exp",
                                 "end"})
 
@@ -571,6 +571,30 @@ def motivo() -> str:
     return str(f)
 
 
+# Textos de la portada y de la ficha: otro documento con el mismo diseño los cambia antes de llamar a build().
+TITULO = "Matrices insumo-producto de cinco países de América Latina"
+SUBTITULO = ("Construcción, extensiones ambiental y de empleo, y análisis estructural de Argentina, Brasil, Colombia, "
+             "México y Uruguay")
+LINEA = "Informe final: metodología y resultados"
+FICHA = [
+    ("Título", "Matrices insumo-producto de cinco países de América Latina. Informe final: metodología y resultados"),
+    ("Versión", "Final, FECHA"),
+    ("Cobertura", "39 matrices insumo-producto (38 país-año, 1997–2024), 36 matrices ambientales, 35 matrices con empleo, "
+                  "5 análisis estructurales y la serie de México estimada por el INEGI (16 matrices, 2003–2018)"),
+    ("Contenido", "Método y resultados de la construcción de las matrices, la extensión ambiental, la cuenta de empleo y el "
+                  "análisis estructural; el multiplicador de empleo paso a paso, los sectores dominantes y las conclusiones"),
+    ("Fuentes", "Cuadros de oferta y utilización y matrices de los institutos de estadística (INDEC, IBGE, DANE, INEGI, BCU), "
+                "inventarios nacionales de gases de efecto invernadero y encuestas de hogares de cada país"),
+    ("Elaboración", "Equipo del proyecto MIP"),
+]
+
+
+def sin_guiones(p):
+    """La portada no parte palabras con guion."""
+    ppr = p.paragraph_format.element.get_or_add_pPr()
+    ppr.insert_element_before(B.m_el("w:suppressAutoHyphens"), "w:kinsoku", "w:wordWrap", "w:overflowPunct", "w:topLinePunct", "w:autoSpaceDE", "w:autoSpaceDN", "w:bidi", "w:adjustRightInd", "w:snapToGrid", "w:spacing", "w:ind", "w:contextualSpacing", "w:mirrorIndents", "w:suppressOverlap", "w:jc", "w:textDirection", "w:textAlignment", "w:textboxTightWrap", "w:outlineLvl", "w:divId", "w:cnfStyle", "w:rPr", "w:sectPr", "w:pPrChange")
+
+
 def portada(doc: Document):
     t = B.fixed_table(doc, 1, [B.TEXT_W - 5600, 5600])
     c0, c1 = t.rows[0].cells
@@ -581,34 +605,23 @@ def portada(doc: Document):
         B.Renderer(doc).spacer(30)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    run(p, "Matrices insumo-producto de cinco países de América Latina", 30, bold=True, color=MAR, font=SANS)
+    run(p, TITULO, 30, bold=True, color=MAR, font=SANS)
     p.paragraph_format.space_after = Pt(14)
+    sin_guiones(p)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    run(p, "Construcción, extensiones ambiental y de empleo, y análisis estructural de Argentina, Brasil, Colombia, "
-           "México y Uruguay", 15, color="1B2733", font=SANS)
+    run(p, SUBTITULO, 15, color="1B2733", font=SANS)
+    sin_guiones(p)
     p.paragraph_format.space_after = Pt(30)
     p = doc.add_paragraph()
-    run(p, "Informe final: metodología y resultados", 13, bold=True, color=AZ, font=SANS)
+    run(p, LINEA, 13, bold=True, color=AZ, font=SANS)
     p = doc.add_paragraph()
     run(p, FECHA, 11, color=GRI, font=SANS)
     p.add_run().add_break(WD_BREAK.PAGE)
     # ficha
     for _ in range(14):
         B.Renderer(doc).spacer(26)
-    filas = [
-        ("Título", "Matrices insumo-producto de cinco países de América Latina. Informe final: metodología y resultados"),
-        ("Versión", f"Final, {FECHA}"),
-        ("Cobertura", "39 matrices insumo-producto (38 país-año, 1997–2024), 36 matrices ambientales, 35 matrices con empleo, "
-                      "5 análisis estructurales y la serie de México estimada por el INEGI (16 matrices, 2003–2018)"),
-        ("Contenido", "Reúne y actualiza las cuatro notas metodológicas del proyecto —construcción de las matrices, extensión "
-                      "ambiental, cuenta de empleo y análisis estructural— y agrega el multiplicador de empleo paso a paso, la "
-                      "síntesis por sectores dominantes y las conclusiones"),
-        ("Archivos", "Carpeta de entrega (anexo B): libros de Excel por país y año, notas en Word y PDF, informes interactivos y "
-                     "presentación"),
-        ("Reproducción", "Cada cifra se genera con los scripts del repositorio del proyecto; el anexo de cada parte indica cuáles"),
-        ("Elaboración", "Equipo del proyecto MIP"),
-    ]
+    filas = [(a, v.replace("FECHA", FECHA)) for a, v in FICHA]
     t = B.fixed_table(doc, len(filas), [2100, B.TEXT_W - 2100])
     B.table_margins(t, 60, 40)
     for k, (a, v) in enumerate(filas):
